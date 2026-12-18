@@ -1,0 +1,242 @@
+[
+  {
+    "category": "screw",
+    "defect_type": "scratch_neck",
+    "defect_type_count": 25,
+    "test_index": 89,
+    "filename": "scratch_neck/000.png",
+    "image": "data\\raw\\mvtec_ad\\screw\\test\\scratch_neck\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\screw\\ground_truth\\scratch_neck\\000_mask.png",
+    "image_sha256": "608a17e6067b8b990f44169bab76de407bddece19d0a396acaa4d00f71eb19ba",
+    "mask_sha256": "6ea0b573ad9f101a5f09308182ebabf10469c97fc6f82e39ca3fc0077dba0e49",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 176
+  },
+  {
+    "category": "screw",
+    "defect_type": "manipulated_front",
+    "defect_type_count": 24,
+    "test_index": 41,
+    "filename": "manipulated_front/000.png",
+    "image": "data\\raw\\mvtec_ad\\screw\\test\\manipulated_front\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\screw\\ground_truth\\manipulated_front\\000_mask.png",
+    "image_sha256": "e9bdcdd0ef90d82b13a97a0b6b2ab0e0bf0c894408a9bc4dbb8c4b6503186eab",
+    "mask_sha256": "46db61f53968c876a733697fdaa33f7ef8f8a2913c09a38df93ef2089a6bcc0e",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 238
+  },
+  {
+    "category": "metal_nut",
+    "defect_type": "bent",
+    "defect_type_count": 25,
+    "test_index": 0,
+    "filename": "bent/000.png",
+    "image": "data\\raw\\mvtec_ad\\metal_nut\\test\\bent\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\metal_nut\\ground_truth\\bent\\000_mask.png",
+    "image_sha256": "602cceb099d5aa10a416f31cd6370ef9d8c810118f4ada9dbc9c28e91a889e0b",
+    "mask_sha256": "2ba625f7fa1357d3d31b84c39f38b5a2ddc546d751f3186388d0b7a4be150938",
+    "original_size": [
+      700,
+      700
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 2892
+  },
+  {
+    "category": "metal_nut",
+    "defect_type": "flip",
+    "defect_type_count": 23,
+    "test_index": 47,
+    "filename": "flip/000.png",
+    "image": "data\\raw\\mvtec_ad\\metal_nut\\test\\flip\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\metal_nut\\ground_truth\\flip\\000_mask.png",
+    "image_sha256": "86ee9fac2a1ea560536782de2122ce44f24dce115b3d9e7f4b5d87f57b40e773",
+    "mask_sha256": "1c26bfe33daef64d705efed07bd2d2ef16eb99369b5fedf99f1b40c666e50056",
+    "original_size": [
+      700,
+      700
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 31719
+  },
+  {
+    "category": "grid",
+    "defect_type": "bent",
+    "defect_type_count": 12,
+    "test_index": 0,
+    "filename": "bent/000.png",
+    "image": "data\\raw\\mvtec_ad\\grid\\test\\bent\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\grid\\ground_truth\\bent\\000_mask.png",
+    "image_sha256": "20a158b8868f08156ea79cabd42b1ff174b2d69adbe08b2f46737a851847e8bc",
+    "mask_sha256": "9fed5beddf20ccb0bfa75a93e7744435dc52c1cd3ffe5fb9cdcdabe9aea560b1",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 342
+  },
+  {
+    "category": "grid",
+    "defect_type": "broken",
+    "defect_type_count": 12,
+    "test_index": 12,
+    "filename": "broken/000.png",
+    "image": "data\\raw\\mvtec_ad\\grid\\test\\broken\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\grid\\ground_truth\\broken\\000_mask.png",
+    "image_sha256": "9f0f649d7120425428025badaa7373f46bd33e3d79f3138dfc23183bc54da4cd",
+    "mask_sha256": "1510dadfdcab0cfad7da9555676d94030deb051f4ad80bd418882562d0abcf94",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 449
+  },
+  {
+    "category": "capsule",
+    "defect_type": "crack",
+    "defect_type_count": 23,
+    "test_index": 0,
+    "filename": "crack/000.png",
+    "image": "data\\raw\\mvtec_ad\\capsule\\test\\crack\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\capsule\\ground_truth\\crack\\000_mask.png",
+    "image_sha256": "6462a533da731a19e4df05fc1815719b94603aee341a2ac620add75ec2334ef4",
+    "mask_sha256": "650a3bca9dda64b435441238a0d0fd6e4db4ec3cd74f25a5c152e6a2333beb2d",
+    "original_size": [
+      1000,
+      1000
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 166
+  },
+  {
+    "category": "capsule",
+    "defect_type": "scratch",
+    "defect_type_count": 23,
+    "test_index": 89,
+    "filename": "scratch/000.png",
+    "image": "data\\raw\\mvtec_ad\\capsule\\test\\scratch\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\capsule\\ground_truth\\scratch\\000_mask.png",
+    "image_sha256": "f2affe78c2d06202819520c1d74a13cd4ff2467d5c6eaa52f073c2b0644f449f",
+    "mask_sha256": "59d5cfde64cf7de7bc7a6123daadc9827153bad3f0af7c6408d2fd71b70ebf42",
+    "original_size": [
+      1000,
+      1000
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 218
+  },
+  {
+    "category": "transistor",
+    "defect_type": "bent_lead",
+    "defect_type_count": 10,
+    "test_index": 0,
+    "filename": "bent_lead/000.png",
+    "image": "data\\raw\\mvtec_ad\\transistor\\test\\bent_lead\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\transistor\\ground_truth\\bent_lead\\000_mask.png",
+    "image_sha256": "82bf661fb868a80558fc45f4fc356c96888bf26827005a57aea6aa707e13483a",
+    "mask_sha256": "01373cc4717936b4815c23312e159f591cc41d5a245ec9ee8c47baa4ff321ac6",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 283
+  },
+  {
+    "category": "transistor",
+    "defect_type": "cut_lead",
+    "defect_type_count": 10,
+    "test_index": 10,
+    "filename": "cut_lead/000.png",
+    "image": "data\\raw\\mvtec_ad\\transistor\\test\\cut_lead\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\transistor\\ground_truth\\cut_lead\\000_mask.png",
+    "image_sha256": "f4ab373b9ffe8a94b0bf4586c17c610b84c5e8e374b90c1bc082a07a7a7b7d8b",
+    "mask_sha256": "43f3f593a5f234f4f7683d896f085b162c8aa7ac4a43e09ca39de0e5cd747c2e",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 739
+  },
+  {
+    "category": "carpet",
+    "defect_type": "color",
+    "defect_type_count": 19,
+    "test_index": 0,
+    "filename": "color/000.png",
+    "image": "data\\raw\\mvtec_ad\\carpet\\test\\color\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\carpet\\ground_truth\\color\\000_mask.png",
+    "image_sha256": "12dff41957a900a38a9def83edbea55006c9190109678fc29b0d96b546ecae28",
+    "mask_sha256": "dddfe66b56bd36a64f996b0e29173cb22bc8d73f4c50249a32da84c9e9e8e06c",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 3858
+  },
+  {
+    "category": "carpet",
+    "defect_type": "thread",
+    "defect_type_count": 19,
+    "test_index": 98,
+    "filename": "thread/000.png",
+    "image": "data\\raw\\mvtec_ad\\carpet\\test\\thread\\000.png",
+    "mask": "data\\raw\\mvtec_ad\\carpet\\ground_truth\\thread\\000_mask.png",
+    "image_sha256": "c99519607bd5ff30cbe4536e8335b5fb2f383ef6ce5a74c06e5f789dc9db8ff1",
+    "mask_sha256": "53c92c394435d6c2d1dc9afada37856dc036a7ab540a4821a991e3152ca84117",
+    "original_size": [
+      1024,
+      1024
+    ],
+    "display_size": [
+      224,
+      224
+    ],
+    "positive_gt_pixels_in_model_crop": 416
+  }
+]

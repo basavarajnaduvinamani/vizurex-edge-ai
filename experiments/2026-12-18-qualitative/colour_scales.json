@@ -1,0 +1,86 @@
+[
+  {
+    "category": "screw",
+    "method": "dinov2_vits14",
+    "vmin": 0.022048303857445717,
+    "vmax": 0.2941504120826721,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "screw",
+    "method": "patchcore_wrn50",
+    "vmin": 0.01835697889328003,
+    "vmax": 0.578758955001831,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "metal_nut",
+    "method": "dinov2_vits14",
+    "vmin": 0.02852904051542282,
+    "vmax": 0.43965545296669006,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "metal_nut",
+    "method": "patchcore_wrn50",
+    "vmin": 0.009327408857643604,
+    "vmax": 0.8274464011192322,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "grid",
+    "method": "dinov2_vits14",
+    "vmin": 0.06165637448430061,
+    "vmax": 0.5100968480110168,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "grid",
+    "method": "patchcore_wrn50",
+    "vmin": 0.1429360955953598,
+    "vmax": 0.5034380555152893,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "capsule",
+    "method": "dinov2_vits14",
+    "vmin": 0.00825295876711607,
+    "vmax": 0.18809926509857178,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "capsule",
+    "method": "patchcore_wrn50",
+    "vmin": 0.01198572013527155,
+    "vmax": 0.2210988700389862,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "transistor",
+    "method": "dinov2_vits14",
+    "vmin": 0.027750423178076744,
+    "vmax": 0.24281661212444305,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "transistor",
+    "method": "patchcore_wrn50",
+    "vmin": 0.023445433005690575,
+    "vmax": 0.5525640249252319,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "carpet",
+    "method": "dinov2_vits14",
+    "vmin": 0.031135108321905136,
+    "vmax": 0.5957907438278198,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  },
+  {
+    "category": "carpet",
+    "method": "patchcore_wrn50",
+    "vmin": 0.06042351573705673,
+    "vmax": 0.6377587914466858,
+    "scope": "Both selected smoothed maps together; not per-image normalization"
+  }
+]
