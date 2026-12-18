@@ -1,0 +1,128 @@
+[
+  {
+    "path": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p3\\musc\\C0\\bottle\\mvtec_ad\\dinov2_vitb14\\imagesize336\\results.xlsx",
+    "rows": [
+      [
+        null,
+        "auroc_px",
+        "f1_px",
+        "ap_px",
+        "aupro",
+        "auroc_sp",
+        "f1_sp",
+        "ap_sp"
+      ],
+      [
+        "bottle",
+        99.26487659705107,
+        81.79833305201115,
+        84.09976027159111,
+        96.79973876669723,
+        100,
+        100,
+        99.99999999999997
+      ],
+      [
+        "mean",
+        99.26487659705107,
+        81.79833305201115,
+        84.09976027159111,
+        96.79973876669723,
+        100,
+        100,
+        99.99999999999997
+      ]
+    ],
+    "matches_log": {
+      "image AUROC (%)": true,
+      "image F1 (%)": true,
+      "image AP (%)": true,
+      "pixel AUROC (%)": true,
+      "AUPRO (%)": true
+    }
+  },
+  {
+    "path": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p3\\musc\\C0\\metal_nut\\mvtec_ad\\dinov2_vitb14\\imagesize336\\results.xlsx",
+    "rows": [
+      [
+        null,
+        "auroc_px",
+        "f1_px",
+        "ap_px",
+        "aupro",
+        "auroc_sp",
+        "f1_sp",
+        "ap_sp"
+      ],
+      [
+        "metal_nut",
+        87.8096619843545,
+        61.63907869791457,
+        55.48768896423176,
+        91.80477378954497,
+        97.60508308895406,
+        98.93617021276596,
+        99.36135953807496
+      ],
+      [
+        "mean",
+        87.8096619843545,
+        61.63907869791457,
+        55.48768896423176,
+        91.80477378954497,
+        97.60508308895406,
+        98.93617021276596,
+        99.36135953807496
+      ]
+    ],
+    "matches_log": {
+      "image AUROC (%)": true,
+      "image F1 (%)": true,
+      "image AP (%)": true,
+      "pixel AUROC (%)": true,
+      "AUPRO (%)": true
+    }
+  },
+  {
+    "path": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p3\\musc\\C0\\screw\\mvtec_ad\\dinov2_vitb14\\imagesize336\\results.xlsx",
+    "rows": [
+      [
+        null,
+        "auroc_px",
+        "f1_px",
+        "ap_px",
+        "aupro",
+        "auroc_sp",
+        "f1_sp",
+        "ap_sp"
+      ],
+      [
+        "screw",
+        97.18706899898586,
+        23.21010644990815,
+        13.47393568543065,
+        88.10463077781203,
+        60.38122566099611,
+        85.92057761732852,
+        79.17145056687842
+      ],
+      [
+        "mean",
+        97.18706899898586,
+        23.21010644990815,
+        13.47393568543065,
+        88.10463077781203,
+        60.38122566099611,
+        85.92057761732852,
+        79.17145056687842
+      ]
+    ],
+    "matches_log": {
+      "image AUROC (%)": true,
+      "image F1 (%)": true,
+      "image AP (%)": true,
+      "pixel AUROC (%)": true,
+      "AUPRO (%)": true
+    }
+  }
+]

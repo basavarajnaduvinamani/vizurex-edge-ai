@@ -1,0 +1,58 @@
+Already on 'exp/2026-12-14-gpu-eval'
+exp/2026-12-14-gpu-eval
+5388c26ce57f230aa58b54d8890de226980476c5
+5388c26ce57f230aa58b54d8890de226980476c5
+?? experiments/2026-12-14/ENV.md
+?? experiments/2026-12-14/p1_gpu/branch_sha.txt
+?? experiments/2026-12-14/p1_gpu/cuda_check.json
+?? experiments/2026-12-14/p1_gpu/cuda_check.log
+?? experiments/2026-12-14/p1_gpu/cuda_check.py
+?? experiments/2026-12-14/p1_gpu/envs.txt
+?? experiments/2026-12-14/p1_gpu/power_query_attempt.txt
+?? experiments/2026-12-14/p1_gpu/power_status.json
+?? experiments/2026-12-14/p1_gpu/preflight.txt
+?? experiments/2026-12-14/p1_gpu/run.log
+?? experiments/2026-12-14/p1_gpu/time_dinov2.py
+?? experiments/2026-12-14/p1_gpu/timing.md
+?? experiments/2026-12-14/p1_gpu_v2/branch_end.txt
+?? experiments/2026-12-14/p1_gpu_v2/git_status_end.txt
+?? experiments/2026-12-14/p1_gpu_v2/main_sha_end.txt
+?? experiments/2026-12-14/p1_gpu_v2/run.log
+?? experiments/2026-12-14/p1_gpu_v2/time_dinov2.py
+?? experiments/2026-12-14/p1_gpu_v2/timing.md
+?? experiments/2026-12-14/p1_gpu_v2/validation.txt
+?? experiments/2026-12-14/p2_res448/preflight.txt
+?? experiments/2026-12-14/p2_res448/process_check.txt
+?? experiments/2026-12-14/p3_newmodel/preflight.txt
+?? experiments/2026-12-14/p3_newmodel/timeline.txt
+Python: C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-fewshot\Scripts\python.exe
+Python version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+Torch: 2.7.0+cu126
+Torchvision: 0.22.0+cu126
+Timm: 1.0.30
+Numpy: 2.2.5
+Torch CUDA: 12.6
+Environment: existing; no installation
+CUDA wheel index: not found (existing environment)
+Mon Dec 14 04:56:45 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.91                 KMD Version: 610.91        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce GTX 1650      WDDM  |   00000000:01:00.0 Off |                  N/A |
+| N/A   45C    P8              3W /   50W |       0MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+memory.free [MiB]
+3935 MiB

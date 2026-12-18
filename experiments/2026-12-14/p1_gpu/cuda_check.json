@@ -1,0 +1,15 @@
+{
+  "torch": "2.7.0+cu126",
+  "cuda": "12.6",
+  "cudnn": 90701,
+  "available": true,
+  "device": "NVIDIA GeForce GTX 1650",
+  "compute_capability": [
+    7,
+    5
+  ],
+  "total_memory_MB": 4095.6875,
+  "max_abs_diff": 0.000518798828125,
+  "float16_matmul_ran": true,
+  "passed": true
+}

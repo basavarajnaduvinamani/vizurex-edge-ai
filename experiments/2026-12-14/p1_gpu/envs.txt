@@ -1,0 +1,25 @@
+ENV: C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-fewshot\Scripts\python.exe
+C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-fewshot\Scripts\python.exe 2.7.0+cu126 12.6 True
+1.0.30 2.2.5
+faiss ok
+ENV: C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv\Scripts\python.exe
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'timm'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'faiss'
+ENV: C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-clean\Scripts\python.exe
+C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-clean\Scripts\python.exe 2.7.0+cpu None False
+1.0.30 2.2.5
+faiss ok
+ENV: C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-phase1\Scripts\python.exe
+C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\.venv-phase1\Scripts\python.exe 2.7.0+cpu None False
+1.0.30 2.2.5
+faiss ok
+COMMAND: py -0p
+No installed Pythons found!
+not found: venv/Scripts/python.exe

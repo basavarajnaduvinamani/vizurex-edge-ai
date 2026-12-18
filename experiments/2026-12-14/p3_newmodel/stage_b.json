@@ -1,0 +1,37 @@
+{
+  "eligibility_utc": "2026-12-13T23:49:10.666709+00:00",
+  "remaining_s_at_eligibility": 4010.333291,
+  "head": "650eb5125edab87a692067585836794aebbefb83",
+  "output_path_deviation": "Upstream clone contains a stub output folder; fresh --save_dir C:\\visurex-ext\\INP-Former\\saved_results_v2 selected to obey no-overwrite rule.",
+  "checkpoint_path": "C:\\visurex-ext\\INP-Former\\saved_results_v2\\INP-Former-Few-Shot-4_dataset=MVTec-AD_Encoder=dinov2reg_vit_base_14_Resize=448_Crop=392_INP_num=6\\model.pth",
+  "checkpoint_size_bytes": 620500945,
+  "checkpoint_sha256": "518d7a57587583251313edf81dfd44abd79ffd86c50f9bb8620af3716b862667",
+  "log": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p3\\logs\\inp_former_retry.log",
+  "run": {
+    "command": [
+      "C:\\visurex-ext\\venv-p3\\Scripts\\python.exe",
+      "INP_Former_Few_Shot_3cat.py",
+      "--dataset",
+      "MVTec-AD",
+      "--data_path",
+      "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+      "--shot",
+      "4",
+      "--phase",
+      "test",
+      "--batch_size",
+      "1",
+      "--save_dir",
+      "C:\\visurex-ext\\INP-Former\\saved_results_v2"
+    ],
+    "cwd": "C:\\visurex-ext\\INP-Former",
+    "pid": 17760,
+    "start_utc": "2026-12-13T23:50:38.732090+00:00",
+    "cap_seconds": 1500,
+    "capped": false,
+    "end_utc": "2026-12-13T23:54:01.812543+00:00",
+    "wall_s": 203.09399999998277,
+    "returncode": 0
+  },
+  "status": "ran"
+}

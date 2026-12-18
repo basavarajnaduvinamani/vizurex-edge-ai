@@ -1,0 +1,1 @@
+Power query fallback attempt: SyntaxError: unterminated string literal (detected at line 1). Corrected invocation succeeded; see power_status.json.

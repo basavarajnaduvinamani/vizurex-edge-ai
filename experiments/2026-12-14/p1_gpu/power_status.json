@@ -1,0 +1,6 @@
+{
+  "api": "GetSystemPowerStatus",
+  "success": true,
+  "ACLineStatus": 1,
+  "status": "AC"
+}

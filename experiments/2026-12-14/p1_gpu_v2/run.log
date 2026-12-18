@@ -1,0 +1,36 @@
+START ViT-S 224
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ViT-S 224 fp32 OK
+ViT-S 224 fp16_autocast OK
+START ViT-S 448
+ViT-S 448 fp32 OK
+ViT-S 448 fp16_autocast OK
+START ViT-B 224
+ViT-B 224 fp32 OK
+ViT-B 224 fp16_autocast OK
+START ViT-B 448
+ViT-B 448 fp32 OK
+ViT-B 448 fp16_autocast OK
+CPU START 224
+CPU START 448
+# DINOv2 timing
+
+| model | size | grid | precision | embed_ms median | embed_ms p95 | gpu_forward_ms median | gpu_forward_ms p95 | peak MB | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| ViT-S | 224 | [16, 16] | fp32 | 13.031649999902584 | 15.387260002898984 | 12.536384105682373 | 12.786297798156738 | 95.72412109375 | OK |
+| ViT-S | 224 | [16, 16] | fp16_autocast | not run | not run | 54.27372932434082 | 54.68189182281494 | 137.54833984375 | OK |
+| ViT-S | 448 | [32, 32] | fp32 | 50.977000006241724 | 51.23419998708414 | 49.7747688293457 | 50.20790405273438 | 113.00927734375 | OK |
+| ViT-S | 448 | [32, 32] | fp16_autocast | not run | not run | 193.17211151123047 | 193.61571197509767 | 152.033203125 | OK |
+| ViT-B | 224 | [16, 16] | fp32 | 41.53259999293368 | 41.894740000134334 | 40.95078468322754 | 41.26524429321289 | 344.7490234375 | OK |
+| ViT-B | 224 | [16, 16] | fp16_autocast | not run | not run | 191.18306732177734 | 191.65543212890626 | 518.248046875 | OK |
+| ViT-B | 448 | [32, 32] | fp32 | 164.33099999267142 | 164.8178299990832 | 163.04234313964844 | 163.62459869384764 | 375.7216796875 | OK |
+| ViT-B | 448 | [32, 32] | fp16_autocast | not run | not run | 671.3402709960938 | 671.7445465087891 | 534.30712890625 | OK |
+| ViT-S | 224 | [16, 16] | CPU, 4 threads | 56.80030002258718 | 61.02784500399139 | not run | not run | not run | OK |
+| ViT-S | 448 | [32, 32] | CPU, 4 threads | 273.47155001189094 | 312.57948499551276 | not run | not run | not run | OK |
+
+CPU 224 median falls in requested 106-139 ms range: False. Measured median: 56.80030002258718 ms.
+
+ViT-S 448 fp32 fits at batch 1: yes
+
+ViT-B 448 fp32 fits at batch 1: yes
+

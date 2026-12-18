@@ -1,0 +1,42 @@
+[
+  {
+    "method": "MuSc",
+    "category": "metal_nut",
+    "overlapping P2 window": "r224_bottle.status.json",
+    "P2 start UTC": "2026-12-13T23:41:30.594327+00:00",
+    "P2 end UTC": "2026-12-13T23:42:30.689806+00:00",
+    "source": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r224_bottle.status.json"
+  },
+  {
+    "method": "MuSc",
+    "category": "metal_nut",
+    "overlapping P2 window": "r224_metal_nut.status.json",
+    "P2 start UTC": "2026-12-13T23:40:25.326521+00:00",
+    "P2 end UTC": "2026-12-13T23:41:30.434692+00:00",
+    "source": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r224_metal_nut.status.json"
+  },
+  {
+    "method": "MuSc",
+    "category": "bottle",
+    "overlapping P2 window": "r448_bottle.status.json",
+    "P2 start UTC": "2026-12-13T23:37:22.351361+00:00",
+    "P2 end UTC": "2026-12-13T23:40:25.151996+00:00",
+    "source": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r448_bottle.status.json"
+  },
+  {
+    "method": "MuSc",
+    "category": "metal_nut",
+    "overlapping P2 window": "r448_bottle.status.json",
+    "P2 start UTC": "2026-12-13T23:37:22.351361+00:00",
+    "P2 end UTC": "2026-12-13T23:40:25.151996+00:00",
+    "source": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r448_bottle.status.json"
+  },
+  {
+    "method": "MuSc",
+    "category": "bottle",
+    "overlapping P2 window": "r448_metal_nut.status.json",
+    "P2 start UTC": "2026-12-13T23:33:53.102383+00:00",
+    "P2 end UTC": "2026-12-13T23:37:22.191352+00:00",
+    "source": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r448_metal_nut.status.json"
+  }
+]

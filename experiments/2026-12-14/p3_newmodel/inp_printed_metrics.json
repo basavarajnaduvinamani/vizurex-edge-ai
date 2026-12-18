@@ -1,0 +1,34 @@
+{
+  "source": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p3\\logs\\inp_former_retry.log",
+  "printed_scale": "0-1",
+  "percent_conversion": "Decimal(printed value) * 100; no extra precision recovered",
+  "categories": {
+    "bottle": {
+      "image AUROC (%)": "1.0000",
+      "image AP (%)": "1.0000",
+      "image F1 (%)": "1.0000",
+      "pixel AUROC (%)": "0.9893",
+      "pixel AP (%)": "0.8682",
+      "pixel F1 (%)": "0.8067",
+      "AUPRO (%)": "0.9666"
+    },
+    "metal_nut": {
+      "image AUROC (%)": "1.0000",
+      "image AP (%)": "1.0000",
+      "image F1 (%)": "1.0000",
+      "pixel AUROC (%)": "0.9654",
+      "pixel AP (%)": "0.7612",
+      "pixel F1 (%)": "0.8229",
+      "AUPRO (%)": "0.9442"
+    },
+    "screw": {
+      "image AUROC (%)": "0.8754",
+      "image AP (%)": "0.9602",
+      "image F1 (%)": "0.8735",
+      "pixel AUROC (%)": "0.9904",
+      "pixel AP (%)": "0.4950",
+      "pixel F1 (%)": "0.5202",
+      "AUPRO (%)": "0.9549"
+    }
+  }
+}

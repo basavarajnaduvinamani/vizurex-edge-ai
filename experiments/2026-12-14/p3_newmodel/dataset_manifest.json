@@ -1,0 +1,23 @@
+{
+  "data_path": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+  "categories": {
+    "bottle": {
+      "test_n": 83,
+      "test_good_n": 20,
+      "train_exists": true,
+      "ground_truth_exists": true
+    },
+    "metal_nut": {
+      "test_n": 115,
+      "test_good_n": 22,
+      "train_exists": true,
+      "ground_truth_exists": true
+    },
+    "screw": {
+      "test_n": 160,
+      "test_good_n": 41,
+      "train_exists": true,
+      "ground_truth_exists": true
+    }
+  }
+}

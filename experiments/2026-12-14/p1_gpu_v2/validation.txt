@@ -1,0 +1,15 @@
+GPU: NVIDIA GeForce GTX 1650
+Cache: C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\artifacts\2026-12-14\p1_gpu_v2\hf_cache
+Memory before: memory.used [MiB]
+0 MiB
+Failures: []
+ViT-S 224 fp32 embed_n 50 forward_n 50
+ViT-S 224 fp16_autocast embed_n 0 forward_n 50
+ViT-S 448 fp32 embed_n 50 forward_n 50
+ViT-S 448 fp16_autocast embed_n 0 forward_n 50
+ViT-B 224 fp32 embed_n 50 forward_n 50
+ViT-B 224 fp16_autocast embed_n 0 forward_n 50
+ViT-B 448 fp32 embed_n 50 forward_n 50
+ViT-B 448 fp16_autocast embed_n 0 forward_n 50
+ViT-S 224 CPU, 4 threads embed_n 20 forward_n 0
+ViT-S 448 CPU, 4 threads embed_n 20 forward_n 0

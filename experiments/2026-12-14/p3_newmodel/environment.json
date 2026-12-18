@@ -1,0 +1,12 @@
+{
+  "venv": "C:\\visurex-ext\\venv-p3",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "torch": "2.7.0+cu126",
+  "torchvision": "0.22.0+cu126",
+  "cuda": "12.6",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "cuda_wheel_index": "https://download.pytorch.org/whl/cu126",
+  "adeval_install_returncode": 0,
+  "ready_utc": "2026-12-13T23:35:17.618278+00:00"
+}

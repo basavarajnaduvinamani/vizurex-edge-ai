@@ -1,0 +1,1 @@
+All P2 timing columns: contaminated (P3 running in parallel). Process evidence: process_check_verified.json records C:/visurex-ext/venv-p3/Scripts/python.exe running pip install during the first invocation. P3 is not a process started or controlled by this task.

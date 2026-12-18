@@ -1,0 +1,40 @@
+{
+  "start": "2026-12-13T23:27:02.927115+00:00",
+  "python": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\.venv-fewshot\\Scripts\\python.exe",
+  "out": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2",
+  "cache": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\cache\\hf\\hub",
+  "timing_contamination": "not independently determined; process query denied",
+  "runs": [
+    {
+      "tag": "r224",
+      "category": "screw",
+      "exit_code": 0
+    },
+    {
+      "tag": "r448",
+      "category": "screw",
+      "exit_code": 0
+    },
+    {
+      "tag": "r448",
+      "category": "metal_nut",
+      "exit_code": 0
+    },
+    {
+      "tag": "r448",
+      "category": "bottle",
+      "exit_code": 0
+    },
+    {
+      "tag": "r224",
+      "category": "metal_nut",
+      "exit_code": 0
+    },
+    {
+      "tag": "r224",
+      "category": "bottle",
+      "exit_code": 0
+    }
+  ],
+  "wall_seconds": 927.8910000000033
+}

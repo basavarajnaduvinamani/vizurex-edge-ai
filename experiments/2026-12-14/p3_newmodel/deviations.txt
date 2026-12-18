@@ -1,0 +1,4 @@
+py -3.11 failed: No installed Python found! Used base Python path from existing pyvenv.cfg solely to create new isolated environment.
+
+Upstream clone contains a stub output folder; fresh --save_dir C:\visurex-ext\INP-Former\saved_results_v2 selected to obey no-overwrite rule.
+TORCH_HOME and later pip cache are redirected under C:\visurex-ext. TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 is enforced for capped subprocesses. The initial torch pip command used the existing default pip cache before subsequent commands were redirected; no existing environment was modified.

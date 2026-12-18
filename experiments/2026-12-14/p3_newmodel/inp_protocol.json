@@ -1,0 +1,33 @@
+{
+  "source": "C:\\visurex-ext\\INP-Former\\INP_Former_Few_Shot_3cat.py",
+  "defaults": {
+    "--dataset": "MVTec-AD",
+    "--data_path": "E:\\IMSN-LW\\dataset\\mvtec_anomaly_detection",
+    "--save_dir": "./saved_results",
+    "--save_name": "INP-Former-Few-Shot",
+    "--encoder": "dinov2reg_vit_base_14",
+    "--input_size": 448,
+    "--crop_size": 392,
+    "--INP_num": 6,
+    "--total_epochs": 200,
+    "--batch_size": 16,
+    "--shot": 4,
+    "--phase": "train"
+  },
+  "command": [
+    "C:\\visurex-ext\\venv-p3\\Scripts\\python.exe",
+    "INP_Former_Few_Shot_3cat.py",
+    "--dataset",
+    "MVTec-AD",
+    "--data_path",
+    "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+    "--shot",
+    "4",
+    "--phase",
+    "test",
+    "--batch_size",
+    "1",
+    "--save_dir",
+    "C:\\visurex-ext\\INP-Former\\saved_results_v2"
+  ]
+}

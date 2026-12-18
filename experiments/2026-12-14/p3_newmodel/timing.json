@@ -1,0 +1,10 @@
+{
+  "conservative_deadline_anchor_utc": "2026-12-13T23:26:01+00:00",
+  "first_explicit_clock_observation_utc": "2026-12-13T23:26:16+00:00",
+  "exact_first_command_timestamp": "unavailable; anchor is conservatively earlier",
+  "end_utc": "2026-12-13T23:55:44.510953+00:00",
+  "total_minutes_from_conservative_anchor": 29.72518255,
+  "measured_minutes_from_first_clock_observation": 29.47518255,
+  "limit_minutes": 90,
+  "time_box_hit": false
+}

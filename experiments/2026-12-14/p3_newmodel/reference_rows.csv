@@ -1,0 +1,10 @@
+method,img size,category,k,seed,image AUROC (0-1),source
+dinov2_vits14,224,bottle,8,0,1.0,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,bottle,8,1,0.996031746031746,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,bottle,8,2,0.9992063492063492,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,metal_nut,8,0,0.9975562072336266,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,metal_nut,8,1,0.993646138807429,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,metal_nut,8,2,0.9980449657869013,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,screw,8,0,0.8317278130764502,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,screw,8,1,0.8335724533715925,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv
+dinov2_vits14,224,screw,8,2,0.8237343717974994,C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\docs\sprint\S2_RESULTS\per_seed.csv

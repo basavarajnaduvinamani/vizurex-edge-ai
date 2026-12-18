@@ -1,0 +1,41 @@
+COMMAND: git rev-parse --show-toplevel
+C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development
+COMMAND: git branch --show-current
+feat/meta-bridge-skeleton
+COMMAND: git log -1 --format="%H %an %ad %s"
+b54baff1598b166fd0ffb55d8c730ecb2bd69e84 Basavaraj A Naduvinamani Wed Nov 4 10:41:43 2026 +0530 Add DAT 1.0.1 glasses development bridge and first-light checklist
+COMMAND: git rev-parse main
+5388c26ce57f230aa58b54d8890de226980476c5
+COMMAND: git status --porcelain
+?? experiments/
+COMMAND: git config user.name
+Basavaraj A Naduvinamani
+COMMAND: git config user.email
+156603296+basavarajnaduvinamani@users.noreply.github.com
+COMMAND: nvidia-smi
+Mon Dec 14 04:40:41 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.91                 KMD Version: 610.91        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce GTX 1650      WDDM  |   00000000:01:00.0 Off |                  N/A |
+| N/A   41C    P8              3W /   50W |       0MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+COMMAND: nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used,power.limit --format=csv
+name, driver_version, memory.total [MiB], memory.used [MiB], power.limit [W]
+NVIDIA GeForce GTX 1650, 610.91, 4096 MiB, 0 MiB, [N/A]
+COMMAND: powercfg /getactivescheme
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+COMMAND: (Get-CimInstance Win32_Battery).BatteryStatus

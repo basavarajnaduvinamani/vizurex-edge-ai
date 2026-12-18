@@ -1,0 +1,37 @@
+[
+  {
+    "ProcessId": 9560,
+    "ParentProcessId": 12644,
+    "CommandLine": "\"C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\.venv-fewshot\\Scripts\\python.exe\" -B experiments/2026-12-14/p2_res448/run_p2.py"
+  },
+  {
+    "ProcessId": 21968,
+    "ParentProcessId": 9560,
+    "CommandLine": "\"C:\\Users\\Viraj\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -B experiments/2026-12-14/p2_res448/run_p2.py"
+  },
+  {
+    "ProcessId": 23364,
+    "ParentProcessId": 21968,
+    "CommandLine": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\.venv-fewshot\\Scripts\\python.exe -B C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\experiments\\2026-12-14\\p2_res448\\run_capped.py --cap-seconds 1200 --log C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r224_screw.log --status C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r224_screw.status.json -- C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\.venv-fewshot\\Scripts\\python.exe -B scripts/run_fewshot.py --data-root data/raw/mvtec_ad --categories screw --methods dinov2_vits14 dinov2_vits14_masked --shots 8 --seeds 0 1 2 --resize 256 --imagesize 224 --threads 4 --output C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\r224\\screw"
+  },
+  {
+    "ProcessId": 20668,
+    "ParentProcessId": 23364,
+    "CommandLine": "\"C:\\Users\\Viraj\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -B C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\experiments\\2026-12-14\\p2_res448\\run_capped.py --cap-seconds 1200 --log C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r224_screw.log --status C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\logs\\r224_screw.status.json -- C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\.venv-fewshot\\Scripts\\python.exe -B scripts/run_fewshot.py --data-root data/raw/mvtec_ad --categories screw --methods dinov2_vits14 dinov2_vits14_masked --shots 8 --seeds 0 1 2 --resize 256 --imagesize 224 --threads 4 --output C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\r224\\screw"
+  },
+  {
+    "ProcessId": 22756,
+    "ParentProcessId": 20668,
+    "CommandLine": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\.venv-fewshot\\Scripts\\python.exe -B scripts/run_fewshot.py --data-root data/raw/mvtec_ad --categories screw --methods dinov2_vits14 dinov2_vits14_masked --shots 8 --seeds 0 1 2 --resize 256 --imagesize 224 --threads 4 --output C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\r224\\screw"
+  },
+  {
+    "ProcessId": 8112,
+    "ParentProcessId": 22756,
+    "CommandLine": "\"C:\\Users\\Viraj\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" -B scripts/run_fewshot.py --data-root data/raw/mvtec_ad --categories screw --methods dinov2_vits14 dinov2_vits14_masked --shots 8 --seeds 0 1 2 --resize 256 --imagesize 224 --threads 4 --output C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-14\\p2\\r224\\screw"
+  },
+  {
+    "ProcessId": 24804,
+    "ParentProcessId": 20360,
+    "CommandLine": "\"C:\\visurex-ext\\venv-p3\\Scripts\\python.exe\" -m pip install torch==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cu126"
+  }
+]
