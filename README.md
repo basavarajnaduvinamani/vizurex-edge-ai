@@ -1,5 +1,30 @@
 # VisureX Edge AI
 
+## MSc dissertation (University of Birmingham, Dec 2026)
+
+Dissertation: `Naduvinamani-bxn577.pdf`.
+
+- December 2026 experiments are on branch [`exp/2026-12-14-gpu-eval`](https://github.com/basavarajnaduvinamani/vizurex-edge-ai/tree/exp/2026-12-14-gpu-eval): GPU timing and resolution study in [`experiments/`](https://github.com/basavarajnaduvinamani/vizurex-edge-ai/tree/exp/2026-12-14-gpu-eval/experiments/), aggregation ablation in [`experiments/2026-12-18-aggregation/`](https://github.com/basavarajnaduvinamani/vizurex-edge-ai/tree/exp/2026-12-14-gpu-eval/experiments/2026-12-18-aggregation/), and anomaly-map figure in [`experiments/2026-12-18-qualitative/`](https://github.com/basavarajnaduvinamani/vizurex-edge-ai/tree/exp/2026-12-14-gpu-eval/experiments/2026-12-18-qualitative/).
+- The glasses app is on branch [`feat/meta-bridge-skeleton`](https://github.com/basavarajnaduvinamani/vizurex-edge-ai/tree/feat/meta-bridge-skeleton).
+
+Existing local install and test commands, from the [software handover](docs/SOFTWARE_HANDOVER.md) linked below (run Python commands in the isolated environment):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/bootstrap_clean.ps1
+python -m pytest backend/test_api.py backend/test_quality.py backend/test_bundles.py -q
+python -m pytest scripts/test_capture_manifest.py scripts/test_dataset_validator.py -q
+node scripts/test_frontend.mjs
+```
+
+Browser install/build commands from the [browser README](deploy/onboarding/README.md), run in `deploy/onboarding/` after its documented model-export prerequisites:
+
+```powershell
+npm ci --ignore-scripts
+npm run build
+```
+
+Model weights, datasets and generated runtime assets remain local prerequisites; these commands do not download the dissertation experiments from another branch.
+
 Prototype · work in progress (Oct–Dec 2026)
 
 Built at WCTE (Walmart Centre for Tech Excellence) · Wadhwani School of Data Science & AI · IIT Madras
