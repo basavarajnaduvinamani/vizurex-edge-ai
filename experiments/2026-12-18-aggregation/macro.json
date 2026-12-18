@@ -1,0 +1,62 @@
+[
+  {
+    "method": "patchcore_wrn50",
+    "variant": "existing",
+    "category_bootstrap_ci95": [
+      0.8668523615722369,
+      0.967343013017843
+    ],
+    "n_categories": 15,
+    "bootstrap_replicates": 10000,
+    "macro_auroc_by_seed": [
+      0.9214501490799573,
+      0.9194533741502788,
+      0.9316418726855831
+    ]
+  },
+  {
+    "method": "patchcore_wrn50",
+    "variant": "changed",
+    "category_bootstrap_ci95": [
+      0.8629974347184799,
+      0.9715135169824225
+    ],
+    "n_categories": 15,
+    "bootstrap_replicates": 10000,
+    "macro_auroc_by_seed": [
+      0.9217403812908562,
+      0.9209814261155462,
+      0.9334922594508426
+    ]
+  },
+  {
+    "method": "dinov2_vits14",
+    "variant": "existing",
+    "category_bootstrap_ci95": [
+      0.9269409275598218,
+      0.9812620736330482
+    ],
+    "n_categories": 15,
+    "bootstrap_replicates": 10000,
+    "macro_auroc_by_seed": [
+      0.9522682798300461,
+      0.9570180384853367,
+      0.9585783411112618
+    ]
+  },
+  {
+    "method": "dinov2_vits14",
+    "variant": "changed",
+    "category_bootstrap_ci95": [
+      0.9169773830133382,
+      0.9753491617574308
+    ],
+    "n_categories": 15,
+    "bootstrap_replicates": 10000,
+    "macro_auroc_by_seed": [
+      0.9428562002915858,
+      0.9474937807584973,
+      0.9528670545428854
+    ]
+  }
+]

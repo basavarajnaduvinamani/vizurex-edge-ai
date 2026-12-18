@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "summary_rows": 64,
+  "seed_rows": 180,
+  "original_configurations_reproduced": 90,
+  "changed_configurations": 90,
+  "original_source_hashes_unchanged": true,
+  "max_original_test_score_delta": 0.0,
+  "max_original_calibration_delta": 0.0
+}
