@@ -7,9 +7,10 @@ const flag = document.querySelector('#flag-open');
 const dialog = document.querySelector('#flag-dialog');
 flag?.addEventListener('click', () => dialog.showModal());
 dialog?.addEventListener('close', () => flag?.focus());
-const okay = document.querySelector('#okay-first');
-const confirmation = document.querySelector('#okay-confirm');
-okay?.addEventListener('click', () => {
+for (const prefix of ['', 'flag-']) {
+  const okay = document.getElementById(prefix+'okay-first');
+  const confirmation = document.getElementById(prefix+'okay-confirm');
+  okay?.addEventListener('click', () => {
   okay.hidden = true;
   confirmation.hidden = false;
   confirmation.querySelector('button').focus();
@@ -17,6 +18,14 @@ okay?.addEventListener('click', () => {
     confirmation.hidden = true;
     okay.hidden = false;
   }, 4000);
+  });
+}
+document.querySelectorAll('[data-row-link]').forEach(row => {
+  row.addEventListener('click', event => {
+    if (!event.target.closest('a, button, input') && !getSelection()?.toString()) {
+      row.querySelector('a')?.click();
+    }
+  });
 });
 document.addEventListener('keydown', event => {
   const actions = document.querySelector('.bench-actions');

@@ -11,11 +11,12 @@ const browser = await chromium.launch({
   executablePath: process.env.VISUREX_CHROMIUM || undefined,
   args: ['--no-sandbox'],
 });
-const target = 'build/reports/shots/demo';
+const target = process.env.VISUREX_SHOTS || 'build/reports/shots/demo';
 await mkdir(target,{recursive:true});
 
 try {
-  for (const [label,viewport] of [['desktop',{width:1920,height:1080}]]) {
+  const mobile = process.env.VISUREX_MOBILE === '1';
+  for (const [label,viewport] of mobile ? [['mobile',{width:390,height:844}]] : [['desktop',{width:1920,height:1080}]]) {
     const context = await browser.newContext({viewport, reducedMotion:'reduce'});
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
@@ -28,6 +29,23 @@ try {
     async function shot(labelForScreen) {
       await page.evaluate(() => document.fonts.ready);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
+      if (process.env.VISUREX_CLUTTER === '1' && labelForScreen !== 'classic') {
+        const issues = await page.evaluate(() => {
+          const shown = node => node.getClientRects().length &&
+            !node.closest('details:not([open]), dialog:not([open]), [hidden]') &&
+            getComputedStyle(node).visibility !== 'hidden';
+          const withinException = node => node.closest('details.menu, .bench-actions, .flag-actions, #flag-dialog, .people');
+          return {
+            primary: [...document.querySelectorAll('.btn-primary')].filter(shown).length,
+            buttons: [...document.querySelectorAll('button')].filter(node => shown(node) && !withinException(node)).length,
+            tabs: document.querySelectorAll('.main-tabs > *').length,
+            underlines: [...document.querySelectorAll('nav a')].filter(node => getComputedStyle(node).textDecorationLine.includes('underline')).length,
+            footers: document.querySelectorAll('footer').length,
+            captions: [...document.querySelectorAll('figcaption')].filter(node => node.textContent.includes('Sample image')).length,
+          };
+        });
+        assert(issues.primary <= 1 && issues.buttons <= 3 && issues.tabs <= 5 && issues.underlines === 0 && issues.footers === 0 && issues.captions <= 1, JSON.stringify({url:page.url(),issues}));
+      }
       await page.screenshot({path:path.join(target,label+'-'+labelForScreen+'.png')});
     }
     async function sign(person) {
@@ -41,6 +59,7 @@ try {
     await go('/');
     await shot('sign-in');
     await sign('Ananya');
+    await page.locator('.main-tabs summary').getByText('More',{exact:true}).click();
     await post('Reset demo');
     await go('/reports');
     await shot('weekly');
@@ -59,9 +78,10 @@ try {
     await go('/import');
     await shot('import');
     await post('Import sample parts as Manual');
-    await page.getByText('SP-101 · Spacer').waitFor();
+    await page.getByText('SP-101, Spacer').waitFor();
     await go('/register');
     await shot('register');
+    await page.locator('main summary').getByText('More',{exact:true}).click();
     const download = page.waitForEvent('download');
     await page.getByRole('link',{name:'Export Excel'}).click();
     assert.equal((await download).suggestedFilename(),'visurex-sample-register.xlsx');
@@ -74,14 +94,18 @@ try {
       await post('Capture sample piece');
       if(i===9){
         await shot('bench');
+        await page.locator('h1').click();
+        await page.keyboard.press('Space');
+        await page.getByText('Check the circled spot first.',{exact:true}).waitFor();
         await post('Open flag check');
         await shot('flag-check');
         await page.keyboard.press('Escape');
+        assert(await page.locator('#flag-open:focus').count());
         await post('Defect');
       } else if (i===27) {
         await post('Defect');
       } else {
-        await post('Glanced: no issue');
+        await post('Looks okay, next piece');
       }
     }
     await page.getByRole('link',{name:'Lot decision'}).click();
@@ -126,6 +150,7 @@ try {
     await page.locator('#view-home h1').waitFor();
     await page.locator('[data-route=inspect]').first().click();
     await page.locator('#view-inspect h1').waitFor();
+    await shot('classic');
     assert.deepEqual(errors,[]);
     console.log(label+' walkthrough passed');
     await context.close();

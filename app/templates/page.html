@@ -7,135 +7,160 @@
 <form method="post" action="/action/{{ action }}/{{ key }}" {% if action in ['settle','waiting'] %}hx-post="/action/{{ action }}/{{ key }}" hx-swap="none"{% endif %} class="inline">
 <input type="hidden" name="return_to" value="/{{ screen }}{% if screen in ['bench','decision','sort','record','part'] and key %}/{{ key }}{% endif %}">
 {% for name,value in fields.items() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
-<button {% if primary %}class="primary"{% endif %}>{{ label }}</button></form>
+<button {% if primary %}class="btn-primary"{% endif %}>{{ label }}</button></form>
 {% endmacro %}
 {% macro sample(variant='normal', alt='Sample washer') %}
-<figure class="sample"><img src="/static/washer-{{ variant }}.png" alt="{{ alt }}"><figcaption>Sample image</figcaption></figure>
+<figure class="sample"><img src="/static/washer-{{ variant }}.png" alt="{{ alt }}"><span class="sample-badge">Sample</span></figure>
 {% endmacro %}
-<header class="site-head"><a class="brand" href="/">VisureX</a><span>Demo Precision Components</span>
-{% if user in users %}<a href="/" class="switch">{{ users[user][0] }} · Switch inspector or role</a>{% endif %}</header>
-<div class="demo-banner">Demo factory with sample data. Results are illustrative, not tested on real parts.{% if hosted %} Demo resets automatically.{% endif %}</div>
-{% if user and screen!='bench' %}<nav aria-label="Demo screens">
-{% for link,title in [('today','Today'),('bench','Bench'),('register','Lot register'),('parts','Parts'),('station','Station'),('ncr','Nonconformance'),('settle','Settle queue'),('handover','Handover'),('reports','Reports'),('audit','Audit pack')] %}
-{% if (link!='bench' or user!='owner') and (link!='reports' or user=='owner') and (link!='settle' or user in ['lead','senior']) and (link!='audit' or user in ['lead','owner']) %}
-<a href="/{{ link }}" {% if screen==link %}aria-current="page"{% endif %}>{{ title }}</a>{% endif %}{% endfor %}</nav>{% endif %}
+{% macro pill(status) %}<span class="status" data-state="{{ status|lower|replace(' ','-') }}" {% if status in ['Accepted','Failed','Rejected'] %}data-confirmed="true"{% endif %}>{{ {'Checking':'In progress','Failed':'Rejected','Manual only':'Manual','Critical':'Check fully'}.get(status,status) }}</span>{% endmacro %}
+{% macro metric(label,value,context,href) %}<a class="metric panel" href="{{ href }}"><span>{{ label }}</span><strong>{{ value }}</strong><span>{{ context }}</span></a>{% endmacro %}
+<header class="site-head"><a class="brand" href="/">VisureX</a><span class="factory-name">Demo Precision Components</span>
+<a href="/about" class="sample-pill" title="Demo factory with sample data. Results are illustrative, not tested on real parts.">Sample data</a>
+{% if user in users %}<details class="menu person-menu"><summary aria-label="Switch person">{{ users[user][0] }}, {{ users[user][1] }}</summary><div class="menu-items"><a href="/">Switch person</a><a href="/about">About this demo</a><a href="/classic">Single-photo demo</a></div></details>{% endif %}</header>
+{% if user and screen!='home' %}
+{% set tabs = {'owner':[('reports','This week'),('register','Lots'),('parts','Parts'),('ncr','Problems')], 'lead':[('today','Today'),('register','Lots'),('parts','Parts'),('ncr','Problems')], 'senior':[('today','Today'),('bench','Bench'),('settle','Settle')]}.get(user,[('today','Today'),('bench','Bench')]) %}
+{% set selected = {'part':'parts','import':'parts','record':'ncr','decision':'register' if user in ['owner','lead'] else 'bench','sort':'register','audit':'register','today':'reports' if user=='owner' else 'today'}.get(screen,screen) %}
+<nav class="main-tabs" aria-label="Demo screens">
+{% for link,title in tabs %}<a href="/{{ link }}" {% if selected==link %}aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}
+{% if user in ['lead','owner'] %}<details class="menu"><summary>More</summary><div class="menu-items"><a href="/station">Station</a>
+{% if user=='lead' %}<a href="/settle">Settle queue</a><a href="/handover">Handover</a>{% endif %}<a href="/audit">Audit pack</a>
+{% if user=='owner' %}<a href="/import">Import</a>{{ button('reset','demo','Reset demo') }}{% endif %}</div></details>{% endif %}
+</nav>{% endif %}
 <main>
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 {% if screen=='home' %}
-<section class="intro"><p class="label">Inspection and lot records</p><h1>Try the demo</h1><p>Walk through a shift at Demo Precision Components. Pick a role to open its workspace.</p></section>
-<div class="roles">{% for id,person in users.items() %}<form method="post" action="/signin/{{ id }}"><button aria-label="Sign in as {{ person[0] }}, {{ person[1] }}" aria-describedby="role-{{ id }}"><span class="initial">{{ person[0][0] }}</span><strong>{{ person[0] }}</strong><span>{{ person[1] }}</span><span class="role-help" id="role-{{ id }}">{{ role_help[id] }}</span></button></form>{% endfor %}</div>
-<p><a href="/classic">Open the single-photo demo</a> <a class="secondary-link" href="/about">About this demo</a></p>
+{% macro role_tile(id) %}{% set person=users[id] %}<form method="post" action="/signin/{{ id }}"><button aria-label="Sign in as {{ person[0] }}, {{ person[1] }}" aria-describedby="role-{{ id }}"><strong>{{ person[0] }}</strong><span>{{ person[1] }}</span><span class="role-help" id="role-{{ id }}">{{ role_help[id] }}</span></button></form>{% endmacro %}
+<section class="intro"><h1>Try the demo</h1><p>Choose a role to open its workspace.</p></section>
+<div class="roles">{{ role_tile('owner') }}{{ role_tile('lead') }}{{ role_tile('inspector') }}</div>
+<details class="people"><summary>More people</summary><div class="roles">{{ role_tile('senior') }}{{ role_tile('inspector2') }}</div></details>
+<p class="quiet-links"><a href="/classic">Single-photo demo</a> <a href="/about">About this demo</a></p>
 {% elif screen=='about' %}
-<h1>About the demo</h1><p>Fictional plant, people, parts, lot records and qualification evidence. Sample images are generated washer drawings from the VisureX single-photo demo.</p>
+<h1>About this demo</h1><p>Demo factory with sample data. Results are illustrative, not tested on real parts.</p><p>Sample images are generated washer drawings. {% if hosted %}Demo workspaces reset automatically.{% endif %}</p>
 <p>The factory walkthrough uses fixed sample advice. Open the single-photo demo to score a photo in the browser.</p>
 {% elif screen=='today' %}
 <h1>Today</h1><p>{{ users[user][1] }} workspace</p>
-{% if user=='owner' %}<section><h2>Monday review</h2><a class="button primary" href="/reports">Open weekly page</a></section>{{ button('reset','demo','Reset demo') }}
-{% elif user in ['lead','senior'] %}<section><h2>On hold</h2>{% for code,lot in state.lots.items() if lot.status=='On hold' %}<p><a href="/decision/{{ code }}">{{ code }}</a> · {{ lot.part }} · {{ lot.defects }} confirmed defects</p>{% else %}<p>No lots on hold.</p>{% endfor %}</section>
-<section><h2>Settle queue</h2><a href="/settle">{{ state.queue|length }} of 15</a><p>Waiting tray: {{ state.waiting|length }} piece{{ '' if state.waiting|length==1 else 's' }}</p></section>
-<section><h2>Parts near qualifying</h2><p><a href="/part/B-40?tab=Evidence">B-40 shadow evidence</a></p><h2>Suspensions</h2><a href="/part/M8">M8 light change</a></section>
-{% endif %}
-{% if user!='owner' %}<section><h2>Bench ready</h2><p>Golden check passed today. Re-placement test passed.</p><a class="button primary" href="/bench">Start next</a></section>
-<section><h2>Practice sign-off</h2><p>Sample data. Flat washer W-12 · Kiran and Asha · signed by Meera.</p></section>{% endif %}
+{% if user=='owner' %}<a class="button btn-primary" href="/reports">Open weekly page</a>
+{% elif user in ['lead','senior'] %}
+{% set holds=state.lots.values()|selectattr('status','equalto','On hold')|list %}
+<div class="metrics">{% if user=='lead' %}{{ metric('On hold',holds|length,'Lots awaiting a decision','/register?status=On+hold') }}{% endif %}
+{{ metric('To settle',state.queue|length ~ ' of 15','Disagreements in the queue','/settle') }}
+{{ metric('Waiting tray',state.waiting|length,'Pieces needing a final call','/settle#waiting') }}
+{% if user=='lead' %}{{ metric('Problems open',state.ncrs.values()|rejectattr('status','equalto','Closed')|list|length,'Records awaiting closure','/ncr') }}{% endif %}</div>{% endif %}
+{% if user!='owner' %}<section class="panel next-lot"><h2>Next lot</h2><p>Bench ready. Golden check passed today.</p><a class="button btn-primary" href="/bench">Start next lot</a></section>{% endif %}
+{% if user=='senior' %}<a href="/handover">Shift handover</a>{% endif %}
 {% elif screen=='bench' and not key %}
-<h1>Scan a lot card</h1><p>Choose a lot to start.</p><form id="lot-scan"><label>Lot card <input id="lot-code" required pattern="[A-Za-z0-9-]+" placeholder="L-115"></label><button class="primary">Open lot</button></form>
-{% for code,item in state.lots.items() if item.status in ['Ready','Checking'] %}<p><a href="/bench/{{ code }}">{{ code }} · {{ item.part }}</a></p>{% endfor %}
+<h1>Scan a lot card</h1><p>Choose a lot to start.</p><form id="lot-scan"><label>Lot card <input id="lot-code" required pattern="[A-Za-z0-9-]+" placeholder="L-115"></label><button class="btn-primary">Open lot</button></form>
+{% for code,item in state.lots.items() if item.status in ['Ready','Checking'] %}<p><a href="/bench/{{ code }}">{{ code }}, {{ item.part }}</a></p>{% endfor %}
 {% elif screen=='bench' %}
 {% set piece=lot.pieces[-1] if lot.pieces else none %}
-<div class="bench-heading"><h1>{{ parts[lot.part][0] if lot.part in parts else state.imported[lot.part] }} · {{ key }}</h1><a href="/today">Back to Today</a></div>
-<div class="bench-banner">{% if lot.part in parts and parts[lot.part][5] %}<strong>Check fully.</strong> Critical part. Check every piece fully.{% elif lot.get('reinspect') %}Re-inspection. Check every piece by hand.{% elif lot.part!='W-12' %}Camera advice off. Check by hand.{% else %}Lot mode. Confirm each piece before advancing.{% endif %}</div>
+<div class="bench-heading"><h1>Lot {{ key }}, {{ (parts[lot.part][0] if lot.part in parts else state.imported[lot.part])|lower }} {{ lot.part }}</h1>
+{% if lot.pieces and lot.status=='Checking' %}<details class="menu"><summary>More</summary><div class="menu-items"><form method="post" action="/action/undo/{{ key }}"><label>Undo reason <select name="reason"><option>Wrong piece</option><option>Entry error</option></select></label><button>Undo last piece</button></form></div></details>{% endif %}</div>
+<div class="bench-banner">{% if lot.part in parts and parts[lot.part][5] %}<strong>Check fully.</strong> Critical part. Check every piece fully.{% elif lot.get('reinspect') %}Re-inspection. Check every piece by hand.{% elif lot.part!='W-12' %}Camera advice off. Check by hand.{% endif %}</div>
+<p class="strip">Piece {{ lot.pieces|length }} of {{ n }}, defects {{ defects }} of {{ ac }} allowed</p>
+<progress aria-label="Pieces checked" max="{{ n }}" value="{{ lot.pieces|length }}"></progress>
 <div class="bench-layout"><div>
 <figure class="sample bench-photo" {% if piece %}data-photo-key="{{ key }}:{{ piece.seq }}" data-source="{{ piece.source }}"{% endif %}>
 <div class="photo-frame"><img src="/static/washer-{{ 'defect' if piece and piece.tag=='Look here' else 'normal' }}.png" alt="Inspection piece">
 {% if piece and piece.tag=='Look here' %}<span class="photo-circle" aria-label="Area flagged for review"></span>{% endif %}</div>
-<figcaption>Sample image</figcaption></figure>
+<span class="sample-badge">Sample</span></figure></div><aside>
 {% if piece and not piece.call %}
 {% set style={'Looks normal':'normal','Look here':'look','Retake':'retake','Manual':'manual'}[piece.tag] %}
 <div class="decision-slip" data-advice="{{ style }}" role="status">
 <svg viewBox="0 0 100 100" aria-hidden="true">{% if style=='normal' %}<circle cx="50" cy="50" r="36"/>{% elif style=='look' %}<path d="M50 10 92 87H8Z"/>{% elif style=='retake' %}<rect x="14" y="14" width="72" height="72" stroke-dasharray="12 8"/>{% else %}<path d="M15 50H85"/>{% endif %}</svg>
-<div><strong>{{ 'Check by hand' if style=='manual' else piece.tag }}</strong><p>{{ {'normal':'Camera saw nothing. Glance and go.','look':'Check the circled spot.','retake':'Photo needs another capture.','manual':'Record your inspection.'}[style] }}</p><span>{{ piece.source }}</span></div></div>
-{% endif %}</div>
-<aside><h2>Check {{ n }}, allow {{ ac }}</h2><p class="strip">Piece {{ lot.pieces|length }} of {{ n }}<br>Defects {{ defects }} of {{ ac }} allowed</p><p>Waiting tray {{ waiting }}</p>{{ sample('normal','Good sample reference') }}
-<div class="piece-strip">{% for checked in lot.pieces if checked.call=='Defect' %}<span data-confirmed="true">Defect · {{ checked.seq }}</span>{% endfor %}</div>
-{% if piece and not piece.call and piece.tag=='Look here' %}<button id="flag-open" type="button">Open flag check</button>{% endif %}</aside></div>
+<div><strong>{{ 'Check by hand' if style=='manual' else piece.tag }}</strong><p>{{ {'normal':'Check the piece before moving on.','look':'Check the circled spot.','retake':'Take the photo again.','manual':'Record your inspection.'}[style] }}</p></div></div>
+{% endif %}
+{% if piece and not piece.call and piece.tag=='Look here' %}<button id="flag-open" type="button">Open flag check</button>{% endif %}
 <div class="bench-actions" data-tag="{{ piece.tag if piece and not piece.call else '' }}">
 {% if lot.status not in ['Ready','Checking'] %}<a class="button" href="/decision/{{ key }}">Lot decision</a>
 {% elif piece and not piece.call %}
 {% if piece.tag=='Retake' %}{{ button('record',key,'Retake photo',{'call':'Retry'},true) }}
 {% else %}
-{% if piece.tag=='Looks normal' %}{{ button('record',key,'Glanced: no issue',{'call':'Glanced: no issue'},true) }}{% endif %}
+{% if piece.tag=='Looks normal' %}{{ button('record',key,'Looks okay, next piece',{'call':'Glanced: no issue'},true) }}{% endif %}
 {{ button('record',key,'Defect',{'call':'Defect'}) }}
 <button type="button" id="okay-first">Okay</button><span id="okay-confirm" hidden>{{ button('record',key,'Tap again: Okay',{'call':'Okay','confirmed':'yes'}) }}</span>
 {{ button('record',key,'Not sure',{'call':'Not sure'}) }}{% endif %}
 {% elif lot.pieces|length<n %}{{ button('capture',key,'Capture sample piece',{},true) }}
-{% else %}<a class="button primary" href="/decision/{{ key }}">Lot decision</a>{% endif %}
-{% if lot.pieces and lot.status=='Checking' %}<form method="post" action="/action/undo/{{ key }}"><label>Undo reason <select name="reason"><option>Wrong piece</option><option>Entry error</option></select></label><button>Undo last piece</button></form>{% endif %}
-<p id="pedal-message" role="status"></p></div>
-<dialog id="flag-dialog"><h2>Check the circled spot</h2><div class="comparison">{{ sample('defect','This piece with marked defect') }}{{ sample('normal','Good reference') }}</div><p>Reject like the marked sample. Accept like the good reference.</p><form method="dialog"><button>Back to photo</button></form></dialog>
+{% else %}<a class="button btn-primary" href="/decision/{{ key }}">Lot decision</a>{% endif %}
+<p id="pedal-message" role="status"></p></div></aside></div>
+{% if waiting or defects %}<details><summary>Piece records{% if waiting %}, {{ waiting }} waiting{% endif %}</summary><div class="piece-strip">{% for checked in lot.pieces if checked.call=='Defect' %}<span data-confirmed="true">Defect, piece {{ checked.seq }}</span>{% endfor %}</div></details>{% endif %}
+<dialog id="flag-dialog"><div class="title-row"><h2>Check the circled spot</h2><form method="dialog"><button>Back to photo</button></form></div>
+<div class="comparison"><div><h3>This piece</h3>{{ sample('defect','This piece with marked defect') }}</div><div><h3>Good reference</h3>{{ sample('normal','Good reference') }}</div></div>
+<p>Use the good reference and reject sample to make your call.</p><details><summary>Reject sample</summary>{{ sample('defect','Reject sample') }}</details>
+<div class="flag-actions">{{ button('record',key,'Defect',{'call':'Defect'}) }}<button type="button" id="flag-okay-first">Okay</button><span id="flag-okay-confirm" hidden>{{ button('record',key,'Tap again: Okay',{'call':'Okay','confirmed':'yes'}) }}</span></div></dialog>
 {% elif screen=='decision' %}
-<h1>Lot decision · {{ key }}</h1><p>Check {{ n }}, allow {{ ac }}.</p><p>{{ lot.defects if not lot.pieces else defects }} confirmed defects. {{ pending }} flags unconfirmed. {{ waiting }} pieces in the waiting tray for this lot.</p>
-<p class="status {{ 'confirmed' if lot.status=='Accepted' else 'hold' }}">{{ lot.status }}</p>
+<h1>Lot decision, {{ key }}</h1>{{ pill(lot.status) }}
+<p>{{ lot.defects if not lot.pieces else defects }} defects found, {{ ac }} allowed.{% if lot.status=='On hold' %} Lot goes on hold.{% elif lot.status=='Accepted' %} Lot accepted.{% elif lot.pieces|length==n and defects>ac %} Recording this decision puts the lot on hold.{% endif %}</p>
 {% if lot.status in ['Checking','Ready'] %}{% if not pending and not waiting and lot.pieces|length==n %}{{ button('decide',key,'Record lot decision',{},true) }}{% else %}<p>Finish the sample, confirm flags and clear the waiting tray before deciding.</p><a href="/bench/{{ key }}">Back to bench</a>{% endif %}
 {% elif lot.status=='On hold' and user=='lead' %}{{ button('sort',key,'Send to sort',{},true) }}{% elif lot.status=='Sorting' and user=='lead' %}<a href="/sort/{{ key }}">Open sort</a>{% elif lot.get('ncr') %}<a href="/record/{{ lot.ncr }}">{{ lot.ncr }}</a>{% endif %}
 {% elif screen=='sort' %}
-<h1>Sort {{ key }}</h1><p>Account for {{ lot.qty }} pieces. Ask the lead to settle any Unsure pieces before drafting the record.</p><form method="post" action="/action/sort-finish/{{ key }}"><input type="hidden" name="return_to" value="/sort/{{ key }}">{% for field in ['good','defect','unsure'] %}<label>{{ field|capitalize }} <input required name="{{ field }}" type="number" min="0" value="0"></label>{% endfor %}<button class="primary">Draft nonconformance record</button></form>
+<h1>Sort {{ key }}</h1><p>Account for {{ lot.qty }} pieces. Ask the lead to settle any Unsure pieces before drafting the record.</p><form method="post" action="/action/sort-finish/{{ key }}"><input type="hidden" name="return_to" value="/sort/{{ key }}">{% for field in ['good','defect','unsure'] %}<label>{{ field|capitalize }} <input required name="{{ field }}" type="number" min="0" value="0"></label>{% endfor %}<button class="btn-primary">Draft nonconformance record</button></form>
 {% elif screen=='register' %}
-<h1>Lot register</h1><form method="get" class="filters"><label>Part <input name="part" value="{{ filters.get('part','') }}"></label><label>Decision <select name="status"><option value="">All</option>{% for value in ['Accepted','On hold','Failed','Sorting','Ready','Checking'] %}<option {% if filters.get('status')==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label><label>From <input type="date" name="start" value="{{ filters.get('start','') }}"></label><label>To <input type="date" name="end" value="{{ filters.get('end','') }}"></label><button>Filter</button></form>
-<p><a class="button" href="/register.xlsx?{{ filters }}">Export Excel</a> {% if user in ['owner','lead'] %}<a class="button primary" href="/audit">Audit pack</a>{% endif %}</p>
+<div class="title-row"><h1>Lot register</h1><details class="menu"><summary>More</summary><div class="menu-items"><a href="/register.xlsx?{{ filters }}">Export Excel</a>{% if user in ['owner','lead'] %}<a href="/audit">Audit pack</a>{% endif %}</div></details></div>
+<form method="get" class="filters"><label>Search lots <input type="search" name="q" value="{{ filters.get('q','') }}" placeholder="Lot, part or inspector"></label><details class="menu"><summary>Filter</summary><div class="menu-items"><label>Part <input name="part" value="{{ filters.get('part','') }}"></label><label>Decision <select name="status"><option value="">All</option>{% for value in ['Accepted','On hold','Failed','Sorting','Ready','Checking'] %}<option {% if filters.get('status')==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label><label>From <input type="date" name="start" value="{{ filters.get('start','') }}"></label><label>To <input type="date" name="end" value="{{ filters.get('end','') }}"></label></div></details><button>Apply</button></form>
 {% include 'register.html' %}
+{% elif screen=='lot' %}
+<div class="title-row"><h1>Lot {{ key }}</h1>{{ pill(lot.status) }}</div>
+<section class="panel"><dl class="records">
+{% for label,value in [('Date',lot.day),('Part',lot.part),('Quantity',lot.qty),('Sampled',lot.sampled),('Flags',lot.flags),('Confirmed defects',lot.defects),('Inspector',lot.actor),('Minutes',lot.minutes if lot.minutes is not none else 'Pending'),('Recipe',lot.recipe),('Entry','Entered after' if lot.after else 'Recorded at the bench')] %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+</dl></section>
+{% if user in ['lead','owner'] %}<a href="/audit/{{ key }}">Audit pack</a>{% endif %}
+{% if user=='lead' and lot.status in ['On hold','Sorting'] %}<a class="button btn-primary" href="/decision/{{ key }}">Review decision</a>{% endif %}
+{% if lot.ncr %}<a href="/record/{{ lot.ncr }}">{{ lot.ncr }}</a>{% endif %}
 {% elif screen=='parts' %}
-<h1>Parts</h1>{% if user=='lead' %}<a class="button primary" href="/import">Import part list</a>{% endif %}
-<dl class="records">{% for id,part in parts.items() %}<div><dt><a href="/part/{{ id }}">{{ id }} · {{ part[0] }}</a></dt><dd>{{ part[1] }} — {{ part[2] }}</dd></div>{% endfor %}{% for id,name in state.imported.items() %}<div><dt><a href="/part/{{ id }}">{{ id }} · {{ name }}</a></dt><dd>Manual</dd></div>{% endfor %}</dl>
+<div class="title-row"><h1>Parts</h1>{% if user in ['lead','owner'] %}<details class="menu"><summary>More</summary><div class="menu-items"><a href="/import">Import part list</a></div></details>{% endif %}</div>
+<table class="register"><thead><tr><th>Part</th><th>Status</th><th>Check</th></tr></thead><tbody>{% for id,part in parts.items() %}<tr data-row-link><td data-label="Part"><a href="/part/{{ id }}">{{ id }}, {{ part[0] }}</a></td><td data-label="Status">{{ pill('Critical' if part[5] else part[1]) }}</td><td data-label="Check">{{ part[3] }}</td></tr>{% endfor %}{% for id,name in state.imported.items() %}<tr data-row-link><td data-label="Part"><a href="/part/{{ id }}">{{ id }}, {{ name }}</a></td><td data-label="Status">{{ pill('Manual') }}</td><td data-label="Check">Visual check</td></tr>{% endfor %}</tbody></table>
 {% elif screen=='import' %}
 <h1>Import part list</h1><p>Paste CSV with part_no and name columns. Imported parts start in Manual.</p><form method="post" action="/action/import/parts"><input type="hidden" name="return_to" value="/import"><label>Part list (CSV)<textarea name="csv" rows="6" required>part_no,name
 SP-101,Spacer
 PL-102,Lock plate
-WT-104,Wave washer</textarea></label><button class="primary">Import sample parts as Manual</button></form>
+WT-104,Wave washer</textarea></label><button class="btn-primary">Import sample parts as Manual</button></form>
 {% elif screen=='part' %}
-<h1>{{ part[0] }} · {{ key }}</h1><p class="status">{{ part[1] }}</p><p>{{ part[2] }}</p>{% if part[5] %}<p class="bench-banner"><strong>Check fully.</strong> Critical part. Check every piece fully.</p>{% endif %}
-<nav class="tabs" aria-label="Part card sections">{% for name in ['Checks','Views','Limit samples','Drawings','Evidence','Lots'] %}<a href="/part/{{ key }}?tab={{ name|urlencode }}" {% if tab==name %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
-{% if tab=='Checks' %}<h2>Checks</h2><p>{{ part[3] }} · {{ part[4] }} · {{ 'Critical' if part[5] else 'Noncritical' }}</p><p>{{ 'Check every piece' if not part[6] else 'Check ' ~ part[6] }}; allow {{ part[7] }}.</p>
-{% elif tab=='Views' %}<h2>Views</h2><p>Top view · centre crop template · rim mask · Bench jig 01.</p>{{ sample() }}
+<div class="title-row"><h1>{{ part[0] }}, {{ key }}</h1>{{ pill('Critical' if part[5] else part[1]) }}</div><p>{{ part[2] }}</p>
+<div class="tabs" role="group" aria-label="Part card sections">{% for name in ['Checks','Views','Limit samples','Drawings','Evidence','Lots'] %}<a href="/part/{{ key }}?tab={{ name|urlencode }}" {% if tab==name %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</div>
+{% if tab=='Checks' %}<h2>Checks</h2><p>{{ part[3] }}, {{ part[4] }}, {{ 'Critical' if part[5] else 'Noncritical' }}</p><p>{{ 'Check every piece' if not part[6] else 'Check ' ~ part[6] }}; allow {{ part[7] }}.</p>
+{% elif tab=='Views' %}<h2>Views</h2><p>Top view, centre crop template, rim mask, Bench jig 01.</p>{{ sample() }}
 {% elif tab=='Limit samples' %}<h2>Limit samples</h2><div class="comparison"><div>Accept like this{{ sample() }}</div><div>Reject like this{{ sample('defect') }}</div></div>
 {% elif tab=='Drawings' %}<h2>Drawings</h2><p>{{ key }} drawing, revision A. Stored document placeholder (sample data).</p>
-{% elif tab=='Lots' %}<h2>Lots</h2>{% for id,lot in state.lots.items() if lot.part==key %}<p>{{ id }} · {{ lot.status }}</p>{% else %}<p>No lots recorded for this part.</p>{% endfor %}
+{% elif tab=='Lots' %}<h2>Lots</h2>{% for id,lot in state.lots.items() if lot.part==key %}<p>{{ id }}, {{ lot.status }}</p>{% else %}<p>No lots recorded for this part.</p>{% endfor %}
 {% elif tab=='Evidence' %}<h2>Evidence</h2>
-{% if key in ['W-12','B-40'] %}{% set assisted=key=='W-12' %}{% for label,value,target in [('Defect pieces',31 if assisted else 17,29),('Good pieces',64 if assisted else 41,59)] %}<p>{{ label }} {{ value }} of {{ target }}</p><progress value="{{ value }}" max="{{ [value,target]|max }}">{{ value }}</progress>{% endfor %}
-{% if assisted %}<p>Sample data · 0 misses from 31 defect pieces and 0 false alarms from 64 good pieces.</p><p>One-sided 95% bounds: catch at least 90.8%; false alarms at most 4.6%.</p><p>{{ state.recipe }}</p>
+{% if key in ['W-12','B-40'] %}{% set assisted=key=='W-12' %}<section class="panel evidence">{% for label,value,target in [('Defect pieces',31 if assisted else 17,29),('Good pieces',64 if assisted else 41,59)] %}<label for="evidence-{{ loop.index }}">{{ label }} <strong>{{ value }} of {{ target }}</strong></label><progress id="evidence-{{ loop.index }}" value="{{ value }}" max="{{ [value,target]|max }}">{{ value }}</progress>{% endfor %}
+<p>Assisting requires the target counts, passing bounds and independent sign-off.</p></section>
+{% if assisted %}<p>Sample data, 0 misses from 31 defect pieces and 0 false alarms from 64 good pieces.</p><p>One-sided 95% bounds: catch at least 90.8%; false alarms at most 4.6%.</p><p>{{ state.recipe }}</p>
 {% if user=='lead' %}<form method="post" action="/action/recipe-create/W-12"><label>Recipe draft note <input name="note" required maxlength="200"></label><button>Register recipe draft</button></form>{% endif %}
 {% if state.recipe_draft and not state.recipe_draft.approved %}<p>Pending independent signature.</p>{% if user in ['owner','lead'] %}{{ button('recipe-approve','W-12','Co-sign recipe') }}{% endif %}{% endif %}
 {% else %}<p>Qualification bounds pending. Evidence counts are below the minimum.</p>{% endif %}
 {% else %}<p>{{ part[2] }}</p>{% endif %}{% endif %}
 {% elif screen=='station' %}
-<h1>Bench station</h1><dl class="records"><div><dt>Camera serial</dt><dd>Demo-CAM-01</dd></div><div><dt>Light and jig</dt><dd>Diffuse bench light · Jig 01</dd></div><div><dt>Golden pair</dt><dd>Passed today · {{ today }} · Sample data</dd></div><div><dt>Re-placement test</dt><dd>Passed · Sample data</dd></div><div><dt>Health</dt><dd>Sample profile ready</dd></div></dl>
+<h1>Bench station</h1><dl class="records"><div><dt>Camera serial</dt><dd>Demo-CAM-01</dd></div><div><dt>Light and jig</dt><dd>Diffuse bench light, Jig 01</dd></div><div><dt>Golden pair</dt><dd>Passed today, {{ today }}, Sample data</dd></div><div><dt>Re-placement test</dt><dd>Passed, Sample data</dd></div><div><dt>Health</dt><dd>Sample profile ready</dd></div></dl>
 {% elif screen=='ncr' %}
-<h1>Nonconformance records</h1><dl class="records">{% for id,item in state.ncrs.items() %}<div><dt><a href="/record/{{ id }}">{{ id }}</a></dt><dd>{{ item.status }} · {{ item.lot }}</dd></div>{% endfor %}</dl>
+<h1>Problem reports (NCR)</h1><table class="register"><thead><tr><th>Problem</th><th>Lot</th><th>Status</th></tr></thead><tbody>{% for id,item in state.ncrs.items() %}<tr data-row-link><td data-label="Problem"><a href="/record/{{ id }}">{{ id }}</a></td><td data-label="Lot">{{ item.lot }}</td><td data-label="Status">{{ pill(item.status) }}</td></tr>{% endfor %}</tbody></table>
 {% elif screen=='record' %}
-{% set source=state.lots[ncr.lot] %}<h1>{{ key }}</h1><p class="status">{{ ncr.status }}</p>
-<dl class="records"><div><dt>Source lot</dt><dd>{{ ncr.lot }}</dd></div><div><dt>Supplier</dt><dd>{{ source.supplier }}</dd></div><div><dt>Recipe</dt><dd>{{ source.recipe }}</dd></div><div><dt>Lot quantity</dt><dd>{{ source.qty }}</dd></div><div><dt>Sort counts</dt><dd>{% if source.sort %}{{ source.sort[0] }} Good · {{ source.sort[1] }} Defect · {{ source.sort[2] }} Unsure{% else %}Pending{% endif %}</dd></div><div><dt>Containment</dt><dd>{{ ncr.containment }}</dd></div></dl>
-<h2>History</h2><ol class="ncr-history">{% for entry in ncr.history %}<li><strong>{{ entry.status }}</strong> · {{ entry.who }} · {{ entry.when }}</li>{% else %}<li>No history was recorded for this session.</li>{% endfor %}</ol>
+{% set source=state.lots[ncr.lot] %}<div class="title-row"><h1>Problem report (NCR), {{ key }}</h1>{{ pill(ncr.status) }}</div>
+<p>Follow-up for lot {{ ncr.lot }}{% if ncr.reinspection %}, re-inspection {{ ncr.reinspection }} ({{ state.lots[ncr.reinspection].status|lower }}){% endif %}.</p>
 {% if ncr.suggested %}<p class="hold">Suggested quantities, supplier, recipe and containment. Confirm before submitting.</p>{% endif %}
-{% if user=='lead' and ncr.status=='Draft' %}<form method="post" action="/action/submit-ncr/{{ key }}"><input type="hidden" name="return_to" value="/record/{{ key }}"><label>Containment <input name="containment" value="{{ ncr.containment }}" required></label><label><input type="checkbox" name="confirm" value="yes" required> Confirm suggested fields</label><button class="primary">Submit record</button></form>
+{% if user=='lead' and ncr.status=='Draft' %}<form method="post" action="/action/submit-ncr/{{ key }}"><input type="hidden" name="return_to" value="/record/{{ key }}"><label>Containment <input name="containment" value="{{ ncr.containment }}" required></label><label><input type="checkbox" name="confirm" value="yes" required> Confirm suggested fields</label><button class="btn-primary">Submit record</button></form>
 {% elif user=='lead' and ncr.status=='Open' %}{{ button('contain',key,'Record containment',{},true) }}
 {% elif user=='lead' and ncr.status=='Containment' %}{{ button('reinspect',key,'Open re-inspection lot',{},true) }}{% endif %}
-{% if ncr.reinspection %}<p>Linked re-inspection lot: {{ ncr.reinspection }} · {{ state.lots[ncr.reinspection].status }}</p>{% endif %}
+<div class="detail-panels"><section class="panel"><h2>Details</h2><dl class="records"><div><dt>Source lot</dt><dd>{{ ncr.lot }}</dd></div><div><dt>Supplier</dt><dd>{{ source.supplier }}</dd></div><div><dt>Recipe</dt><dd>{{ source.recipe }}</dd></div><div><dt>Lot quantity</dt><dd>{{ source.qty }}</dd></div><div><dt>Sort counts</dt><dd>{% if source.sort %}{{ source.sort[0] }} Good, {{ source.sort[1] }} Defect, {{ source.sort[2] }} Unsure{% else %}Pending{% endif %}</dd></div><div><dt>Containment</dt><dd>{{ ncr.containment }}</dd></div></dl></section>
+<section class="panel"><h2>History</h2><ol class="ncr-history">{% for entry in ncr.history %}<li><strong>{{ entry.status }}</strong><span>{{ entry.who }}, {{ entry.when }}</span></li>{% else %}<li>No history was recorded for this session.</li>{% endfor %}</ol></section></div>
 {% elif screen=='settle' %}
 <h1>Settle queue</h1><p>{{ state.queue|length }} of 15</p><progress max="15" value="{{ state.queue|length }}"></progress>
-{% for part,group in state.queue|groupby('part') %}<section><h2>{{ part }}</h2>{% for item in group %}<p>Piece {{ item.id }} · Inspector: {{ item.call }} · Camera: {{ item.advice }}</p>
-{% for option in ['Inspector right','Camera right','Unclear'] %}{{ button('settle',item.id,option,{'call':option}) }}{% endfor %}{% endfor %}</section>{% else %}<p>Nothing to settle.</p>{% endfor %}
-<h2>Waiting tray</h2>{% for item in state.waiting %}<p>{{ item.lot }} · Piece needs a final call</p>{{ button('waiting',item.id,'Confirm defect',{'call':'Defect'}) }} {{ button('waiting',item.id,'Confirm okay',{'call':'Okay'}) }}{% else %}<p>No pieces waiting.</p>{% endfor %}
+{% for part,group in state.queue|groupby('part') %}<section><h2>{{ part }}</h2>{% for item in group %}<details class="settle-item" name="resolve-piece"><summary>Piece {{ item.id }}, {{ item.advice|lower }}</summary><p>Inspector chose {{ item.call|lower }}.</p>
+{% for option in ['Inspector right','Camera right','Unclear'] %}{{ button('settle',item.id,option,{'call':option}) }}{% endfor %}</details>{% endfor %}</section>{% else %}<p>Nothing to settle.</p>{% endfor %}
+<h2 id="waiting">Waiting tray</h2>{% for item in state.waiting %}<details class="settle-item" name="resolve-piece"><summary>{{ item.lot }}, piece needs a final call</summary>{{ button('waiting',item.id,'Confirm defect',{'call':'Defect'}) }} {{ button('waiting',item.id,'Confirm okay',{'call':'Okay'}) }}</details>{% else %}<p>No pieces waiting.</p>{% endfor %}
 {% elif screen=='handover' %}
-<h1>Shift handover</h1><p>{{ state.handover.day }} · {{ state.handover.notes }}</p><p>Signed by {{ state.handover.signed }} · {{ 'Accepted by ' ~ state.handover.accepted if state.handover.accepted else 'Awaiting acceptance' }}</p>
+<h1>Shift handover</h1><p>{{ state.handover.day }}, {{ state.handover.notes }}</p><p>Signed by {{ state.handover.signed }}, {{ 'Accepted by ' ~ state.handover.accepted if state.handover.accepted else 'Awaiting acceptance' }}</p>
 {% if user in ['lead','senior'] %}<form method="post" action="/action/handover-sign/shift"><label>Shift notes<textarea name="notes" required maxlength="300">{{ state.handover.notes }}</textarea></label><button>Sign handover</button></form>{{ button('handover-accept','shift','Accept handover') }}{% endif %}
 {% elif screen=='reports' %}
-<article class="report"><h1>VisureX weekly page</h1><p>Sample data · Weekly review · {{ today }}</p><button data-print>Print weekly page</button>
-<dl class="records"><div><dt>Lots recorded</dt><dd>{{ state.lots|length }}</dd></div><div><dt>Inspector minutes per lot</dt><dd>6 minutes per recorded sample lot. No measured baseline.</dd></div><div><dt>Checks assisting</dt><dd>1 · W-12 washer edge damage</dd></div><div><dt>Checks refused</dt><dd>M8 light change · P-3 critical, manual only · C-2 unsuitable for camera</dd></div><div><dt>Station checks</dt><dd>Golden pair passed today</dd></div><div><dt>Nonconformance records</dt><dd>{% for code,record in state.ncrs.items() %}{{ code }} {{ record.status }}. {% endfor %}</dd></div></dl>
-<h2>Held or failed lots</h2>{% for code,lot in rows if lot.status in ['On hold','Failed'] %}<p>{{ code }} · {{ lot.part }} · {{ lot.status }}</p>{% endfor %}<a href="/audit">Build audit pack</a></article>
+<article class="report"><div class="title-row"><h1>This week</h1><details class="menu"><summary>More</summary><div class="menu-items"><button data-print>Print weekly page</button><a href="/audit">Audit pack</a></div></details></div><p>Sample records through {{ today }}.</p>
+{% set checked=state.lots.values()|selectattr('sampled','gt',0)|list %}{% set accepted=checked|selectattr('status','equalto','Accepted')|list %}
+<div class="metrics">{{ metric('Lots checked',checked|length,'Lots with recorded pieces','/register') }}{{ metric('Accepted',((accepted|length/checked|length*100)|round|int ~ '%') if checked else '—','Of checked lots','/register?status=Accepted') }}{{ metric('Problems open',state.ncrs.values()|rejectattr('status','equalto','Closed')|list|length,'Records awaiting closure','/ncr') }}{{ metric('Parts on camera advice',1,'Flat washer W-12','/part/W-12?tab=Evidence') }}</div>
+<section class="panel"><h2>Needs your sign-off</h2><table class="register"><thead><tr><th>Item</th><th>Reason</th></tr></thead><tbody>{% if state.recipe_draft and not state.recipe_draft.approved %}<tr data-row-link><td data-label="Item"><a href="/part/W-12?tab=Evidence">Washer recipe</a></td><td data-label="Reason">Independent signature pending</td></tr>{% else %}<tr><td colspan="2">No signatures pending.</td></tr>{% endif %}</tbody></table></section></article>
 {% elif screen=='audit' %}
-<h1>Lot audit pack</h1><p>Sample data · {{ today }}</p><button data-print>Print audit pack</button>
+<div class="title-row"><h1>Lot audit pack</h1><details class="menu"><summary>More</summary><div class="menu-items"><button data-print>Print audit pack</button></div></details></div><p>Sample records through {{ today }}.</p>
 {% if lot %}{% set audit_rows=[(key,lot)] %}{% else %}{% set audit_rows=rows %}{% endif %}
-{% for id,item in audit_rows %}<section class="pack-section"><h2>{{ id }} · {{ item.part }}</h2><p>{{ item.day }} · {{ item.status }} · inspector {{ item.actor }} · {{ item.recipe }}{% if item.after %} · Entered after{% endif %}</p><p>Sampled {{ item.sampled }} of {{ item.qty }} · confirmed defects {{ item.defects }} · flags {{ item.flags }}</p><p>Station Demo-CAM-01 · golden check passed · sample practice records for W-12.</p>{% if item.defects %}{{ sample('defect') }}{% endif %}
-{% if item.ncr %}<p>{{ item.ncr }} · {{ state.ncrs[item.ncr].status }} · re-inspection {{ state.ncrs[item.ncr].reinspection or 'pending' }}</p>{% endif %}{% if item.sort %}<p>Sort Good / Defect / Unsure: {{ item.sort|join(' / ') }}</p>{% endif %}</section>{% endfor %}
+{% for id,item in audit_rows %}<section class="pack-section"><h2>{{ id }}, {{ item.part }}</h2><p>{{ item.day }}, {{ item.status }}, inspector {{ item.actor }}, {{ item.recipe }}{% if item.after %}, Entered after{% endif %}</p><p>Sampled {{ item.sampled }} of {{ item.qty }}, confirmed defects {{ item.defects }}, flags {{ item.flags }}</p><p>Station Demo-CAM-01, golden check passed, sample practice records for W-12.</p>{% if item.defects %}{{ sample('defect') }}{% endif %}
+{% if item.ncr %}<p>{{ item.ncr }}, {{ state.ncrs[item.ncr].status }}, re-inspection {{ state.ncrs[item.ncr].reinspection or 'pending' }}</p>{% endif %}{% if item.sort %}<p>Sort Good / Defect / Unsure: {{ item.sort|join(' / ') }}</p>{% endif %}</section>{% endfor %}
 {% endif %}
-</main><footer><a href="/about">About</a> <a href="/classic">Single-photo demo</a> <span>Sample data</span></footer>
+</main>
 </body></html>

@@ -1,9 +1,7 @@
-<table class="register"><thead><tr>{% for name in ['No.','Date','Part','Qty','Sampled','Flags','Defects','Decision','Inspector','Minutes','NCR','Recipe','Entered after'] %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
-<tbody>{% for key,lot in rows %}<tr>
-<td data-label="No.">{% if user in ['owner','lead'] %}<a href="/audit/{{ key }}">{{ key }}</a>{% else %}{{ key }}{% endif %}</td>
-<td data-label="Date">{{ lot.day }}</td><td data-label="Part"><a href="/part/{{ lot.part }}">{{ lot.part }}</a></td>
-{% for name,value in [('Qty',lot.qty),('Sampled',lot.sampled),('Flags',lot.flags),('Defects',lot.defects)] %}<td data-label="{{ name }}" class="num">{{ value }}</td>{% endfor %}
-<td data-label="Decision" class="{{ 'confirmed' if lot.status=='Accepted' else 'hold' if lot.status=='On hold' else '' }}">{{ lot.status }}</td>
-<td data-label="Inspector">{{ lot.actor }}</td><td data-label="Minutes">{{ lot.minutes if lot.minutes is not none else 'Pending' }}</td>
-<td data-label="NCR">{% if lot.ncr %}<a href="/record/{{ lot.ncr }}">{{ lot.ncr }}</a>{% endif %}</td><td data-label="Recipe">{{ lot.recipe }}</td><td data-label="Entered after">{{ 'Entered after' if lot.after else '—' }}</td></tr>
+<table class="register"><thead><tr>{% for name in ['Lot','Date','Part','Sampled','Defects','Decision'] %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
+<tbody>{% for key,lot in rows %}<tr data-row-link>
+<td data-label="Lot"><a href="/lot/{{ key }}">{{ key }}</a></td>
+<td data-label="Date">{{ lot.day }}</td><td data-label="Part">{{ lot.part }}</td>
+<td data-label="Sampled" class="num">{{ lot.sampled }}</td><td data-label="Defects" class="num">{{ lot.defects }}</td>
+<td data-label="Decision">{{ pill(lot.status) }}</td></tr>
 {% endfor %}</tbody></table>{% if not rows %}<p>No lots match these filters.</p>{% endif %}

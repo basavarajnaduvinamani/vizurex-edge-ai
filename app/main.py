@@ -94,6 +94,7 @@ def get_lot(state, key):
 def register_rows(state, filters):
     return sorted(((key, lot) for key, lot in state["lots"].items()
         if (not filters.get("part") or lot["part"] == filters["part"])
+        and (not filters.get("q") or filters["q"].casefold() in f"{key} {lot['part']} {lot['actor']}".casefold())
         and (not filters.get("status") or lot["status"] == filters["status"])
         and (not filters.get("start") or lot["day"] >= filters["start"])
         and (not filters.get("end") or lot["day"] <= filters["end"])),
@@ -123,7 +124,7 @@ def dashboard(request: Request, screen: str):
     if screen not in {"today","bench","register","parts","import","station","ncr","settle","handover","reports","audit"}:
         raise HTTPException(404)
     user = actor(request)
-    allowed = {"bench": INSPECTORS, "import":{"lead"}, "settle": SETTLERS, "reports":{"owner"}, "audit":{"owner","lead"}}
+    allowed = {"bench": INSPECTORS, "import":{"lead","owner"}, "settle": SETTLERS, "reports":{"owner"}, "audit":{"owner","lead"}}
     if screen in allowed and user not in allowed[screen]:
         raise HTTPException(403)
     with session(ident(request)) as state:
@@ -134,6 +135,9 @@ def dashboard(request: Request, screen: str):
 def detail(request: Request, screen: str, key: str):
     user = actor(request)
     with session(ident(request)) as state:
+        if screen == "lot":
+            lot = get_lot(state, key)
+            return page(request, screen, state, key=key, lot=lot)
         if screen == "part" and (key in PARTS or key in state["imported"]):
             part = PARTS.get(key, (state["imported"].get(key),"Manual","Imported for manual inspection","Visual check","by eye",False,None,0))
             return page(request, screen, state, key=key, part=part)
@@ -159,7 +163,7 @@ def mutate(state, user, action, key, form):
         state.update(seed())
         return "/today"
     if action == "import":
-        require(user, {"lead"})
+        require(user, {"lead","owner"})
         reader = csv.DictReader(io.StringIO(form.get("csv","")))
         incoming = {}
         for row in reader:
