@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VisureX | {{ screen|capitalize }}</title><link rel="stylesheet" href="/static/tokens.css"><link rel="stylesheet" href="/static/demo.css">
-<script src="/static/htmx.min.js" defer></script><script src="/static/bench.js" defer></script></head>
-<body class="{{ 'bench-page' if screen=='bench' else '' }}">
+{% extends "base.html" %}
 {% macro button(action,key,label,fields={},primary=false) %}
 <form method="post" action="/action/{{ action }}/{{ key }}" {% if action in ['settle','waiting'] %}hx-post="/action/{{ action }}/{{ key }}" hx-swap="none"{% endif %} class="inline">
 <input type="hidden" name="return_to" value="/{{ screen }}{% if screen in ['bench','decision','sort','record','part'] and key %}/{{ key }}{% endif %}">
@@ -14,9 +10,9 @@
 {% endmacro %}
 {% macro pill(status) %}<span class="status" data-state="{{ status|lower|replace(' ','-') }}" {% if status in ['Accepted','Failed','Rejected'] %}data-confirmed="true"{% endif %}>{{ {'Checking':'In progress','Failed':'Rejected','Manual only':'Manual','Critical':'Check fully'}.get(status,status) }}</span>{% endmacro %}
 {% macro metric(label,value,context,href) %}<a class="metric panel" href="{{ href }}"><span>{{ label }}</span><strong>{{ value }}</strong><span>{{ context }}</span></a>{% endmacro %}
-<header class="site-head"><a class="brand" href="/">VisureX</a><span class="factory-name">Demo Precision Components</span>
-<a href="/about" class="sample-pill" title="Demo factory with sample data. Results are illustrative, not tested on real parts.">Sample data</a>
-{% if user in users %}<details class="menu person-menu"><summary aria-label="Switch person">{{ users[user][0] }}, {{ users[user][1] }}</summary><div class="menu-items"><a href="/">Switch person</a><a href="/about">About this demo</a><a href="/classic">Single-photo demo</a></div></details>{% endif %}</header>
+{% block factory %}<span class="factory-name">Demo Precision Components</span>{% endblock %}
+{% block person %}{% if user in users %}<details class="menu person-menu"><summary aria-label="Switch person">{{ users[user][0] }}, {{ users[user][1] }}</summary><div class="menu-items"><a href="/">Switch person</a><a href="/about">About this demo</a><a href="/classic">Single-photo demo</a></div></details>{% endif %}{% endblock %}
+{% block navigation %}
 {% if user and screen!='home' %}
 {% set tabs = {'owner':[('reports','This week'),('register','Lots'),('parts','Parts'),('ncr','Problems')], 'lead':[('today','Today'),('register','Lots'),('parts','Parts'),('ncr','Problems')], 'senior':[('today','Today'),('bench','Bench'),('settle','Settle')]}.get(user,[('today','Today'),('bench','Bench')]) %}
 {% set selected = {'part':'parts','import':'parts','record':'ncr','decision':'register' if user in ['owner','lead'] else 'bench','sort':'register','audit':'register','today':'reports' if user=='owner' else 'today'}.get(screen,screen) %}
@@ -26,7 +22,8 @@
 {% if user=='lead' %}<a href="/settle">Settle queue</a><a href="/handover">Handover</a>{% endif %}<a href="/audit">Audit pack</a>
 {% if user=='owner' %}<a href="/import">Import</a>{{ button('reset','demo','Reset demo') }}{% endif %}</div></details>{% endif %}
 </nav>{% endif %}
-<main>
+{% endblock %}
+{% block main %}
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 {% if screen=='home' %}
 {% macro role_tile(id) %}{% set person=users[id] %}<form method="post" action="/signin/{{ id }}"><button aria-label="Sign in as {{ person[0] }}, {{ person[1] }}" aria-describedby="role-{{ id }}"><strong>{{ person[0] }}</strong><span>{{ person[1] }}</span><span class="role-help" id="role-{{ id }}">{{ role_help[id] }}</span></button></form>{% endmacro %}
@@ -162,5 +159,4 @@ WT-104,Wave washer</textarea></label><button class="btn-primary">Import sample p
 {% for id,item in audit_rows %}<section class="pack-section"><h2>{{ id }}, {{ item.part }}</h2><p>{{ item.day }}, {{ item.status }}, inspector {{ item.actor }}, {{ item.recipe }}{% if item.after %}, Entered after{% endif %}</p><p>Sampled {{ item.sampled }} of {{ item.qty }}, confirmed defects {{ item.defects }}, flags {{ item.flags }}</p><p>Station Demo-CAM-01, golden check passed, sample practice records for W-12.</p>{% if item.defects %}{{ sample('defect') }}{% endif %}
 {% if item.ncr %}<p>{{ item.ncr }}, {{ state.ncrs[item.ncr].status }}, re-inspection {{ state.ncrs[item.ncr].reinspection or 'pending' }}</p>{% endif %}{% if item.sort %}<p>Sort Good / Defect / Unsure: {{ item.sort|join(' / ') }}</p>{% endif %}</section>{% endfor %}
 {% endif %}
-</main>
-</body></html>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VisureX | {{ screen|default('Plant')|capitalize }}</title>
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+  <script src="/static/bench.js" defer></script>
+</head>
+<body class="{{ 'bench-page' if screen=='bench' else '' }}">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-head">
+  <a class="brand" href="/">VisureX</a>
+  {% block factory %}{% endblock %}
+  {% if mode == 'demo' %}
+  <a href="/about" class="sample-pill" data-demo-band
+     title="Demo factory with sample data. Results are illustrative, not tested on real parts.">Sample data</a>
+  {% endif %}
+  {% block person %}{% endblock %}
+</header>
+{% block navigation %}{% endblock %}
+<main id="main-content" tabindex="-1">
+  {% block main %}{% endblock %}
+</main>
+</body>
+</html>

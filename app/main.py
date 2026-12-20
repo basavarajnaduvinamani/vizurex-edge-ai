@@ -22,8 +22,9 @@ HOSTED = bool(os.environ.get("VERCEL"))
 app = FastAPI()
 app.add_middleware(SessionMiddleware, secret_key=os.environ.get("VISUREX_SESSION_KEY", secrets.token_hex(32)),
                    same_site="lax", https_only=HOSTED)
-env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape())
-app.mount("/static", StaticFiles(directory=HERE / "static"), name="demo-static")
+DEMO_ASSETS = HERE / "visurex_app"
+env = Environment(loader=FileSystemLoader(DEMO_ASSETS / "templates"), autoescape=select_autoescape())
+app.mount("/static", StaticFiles(directory=DEMO_ASSETS / "static"), name="demo-static")
 CLASSIC = Path(os.environ.get("VISUREX_CLASSIC", ROOT / "artifacts/onboarding/dist"))
 
 
@@ -55,7 +56,7 @@ def actor(request):
 def page(request, screen, state=None, **context):
     template = env.get_template("page.html")
     return HTMLResponse(template.render(screen=screen, state=state, parts=PARTS, users=USERS, role_help=ROLE_HELP,
-        user=request.session.get("user"), today=date.today().isoformat(), hosted=HOSTED,
+        user=request.session.get("user"), today=date.today().isoformat(), hosted=HOSTED, mode="demo",
         tab=request.query_params.get("tab", "Checks"), error=request.query_params.get("error"),
         message=request.query_params.get("message"), filters=request.query_params, **context),
         headers={"Cache-Control": "no-store"})

@@ -27,7 +27,6 @@ packages = ["app", "visurex_app"]
 package-dir = {app = ".", visurex_app = "visurex_app"}
 
 [tool.setuptools.package-data]
-app = ["templates/*.html", "static/**/*", "static/*"]
 visurex_app = ["templates/*.html", "static/**/*", "static/*"]
 
 [tool.ruff.lint]

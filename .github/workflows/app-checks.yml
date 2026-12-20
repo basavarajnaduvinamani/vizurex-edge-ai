@@ -16,3 +16,13 @@ jobs:
       - run: pip install -e "app[dev]"
       - run: ruff check app
       - run: python -m pytest app/tests -q
+      - if: runner.os == 'Linux'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - if: runner.os == 'Linux'
+        run: npm ci --prefix app
+      - if: runner.os == 'Linux'
+        run: npx --prefix app playwright install --with-deps chromium
+      - if: runner.os == 'Linux'
+        run: npm --prefix app run e2e

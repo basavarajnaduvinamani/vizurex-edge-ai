@@ -1,0 +1,11 @@
+{
+  "name": "visurex-app-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test static-tests/*.test.mjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1"
+  }
+}

@@ -1,6 +1,11 @@
 """ASGI factory for the demo and private plant modes."""
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
@@ -23,6 +28,15 @@ def create_app(settings: Settings) -> FastAPI:
         policy = NetworkPolicy(lan_ip=settings.public_host or None, access_key=settings.secret_key)
         app.add_middleware(ApiAccess, policy=policy)
         app.add_middleware(TrustedHostMiddleware, allowed_hosts=policy.hosts)
+        assets = Path(__file__).resolve().parent
+        app.mount("/static", StaticFiles(directory=assets / "static"))
+        templates = Environment(
+            loader=FileSystemLoader(assets / "templates"), autoescape=select_autoescape()
+        )
+
+        @app.get("/", response_class=HTMLResponse)
+        def plant_home():
+            return templates.get_template("plant.html").render(mode=settings.mode)
     else:
         from app.main import app as demo
 

@@ -1,0 +1,31 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { defineConfig } from '@playwright/test';
+
+const dataDir = mkdtempSync(join(tmpdir(), 'visurex-e2e-'));
+const port = Number(process.env.VISUREX_E2E_PORT || 8765);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid VISUREX_E2E_PORT');
+const baseURL = `http://127.0.0.1:${port}`;
+
+export default defineConfig({
+  testDir: './e2e',
+  use: {
+    baseURL,
+    browserName: 'chromium',
+    launchOptions: process.env.VISUREX_CHROMIUM
+      ? { executablePath: process.env.VISUREX_CHROMIUM }
+      : {},
+    screenshot: 'only-on-failure',
+    viewport: { width: 1920, height: 1080 },
+  },
+  webServer: {
+    command: `python -m visurex_app serve --mode demo --port ${port}`,
+    url: `${baseURL}/healthz`,
+    env: {
+      VISUREX_DATA_DIR: dataDir,
+      VISUREX_DB: join(dataDir, 'demo.sqlite'),
+    },
+    reuseExistingServer: false,
+  },
+});
