@@ -126,22 +126,6 @@ try {
     await page.locator('#view-home h1').waitFor();
     await page.locator('[data-route=inspect]').first().click();
     await page.locator('#view-inspect h1').waitFor();
-    if (label === 'desktop' && process.env.VISUREX_TEST_ONNX === '1') {
-      await sign('Ananya');
-      await post('Reset demo');
-      await sign('Kiran');
-      await go('/bench/L-115');
-      const image = await page.request.get(base+'/classic/samples/test-normal-200.png');
-      assert.equal(image.status(),200);
-      await page.locator('#browser-capture input[type=file]').setInputFiles({
-        name:'washer.png', mimeType:'image/png', buffer:await image.body(),
-      });
-      await post('Check photo');
-      await page.getByText('Browser advice',{exact:true}).waitFor({timeout:90000});
-      await page.getByText('Camera photo',{exact:true}).waitFor();
-      await shot('browser-advice');
-      console.log('Browser ONNX advice passed');
-    }
     assert.deepEqual(errors,[]);
     console.log(label+' walkthrough passed');
     await context.close();

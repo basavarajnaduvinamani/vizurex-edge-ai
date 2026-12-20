@@ -23,11 +23,11 @@
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 {% if screen=='home' %}
 <section class="intro"><p class="label">Inspection and lot records</p><h1>Try the demo</h1><p>Walk through a shift at Demo Precision Components. Pick a role to open its workspace.</p></section>
-<div class="roles">{% for id,person in users.items() %}<form method="post" action="/signin/{{ id }}"><button aria-label="Sign in as {{ person[0] }}, {{ person[1] }}"><span class="initial">{{ person[0][0] }}</span><strong>{{ person[0] }}</strong><span>{{ person[1] }}</span></button></form>{% endfor %}</div>
+<div class="roles">{% for id,person in users.items() %}<form method="post" action="/signin/{{ id }}"><button aria-label="Sign in as {{ person[0] }}, {{ person[1] }}" aria-describedby="role-{{ id }}"><span class="initial">{{ person[0][0] }}</span><strong>{{ person[0] }}</strong><span>{{ person[1] }}</span><span class="role-help" id="role-{{ id }}">{{ role_help[id] }}</span></button></form>{% endfor %}</div>
 <p><a href="/classic">Open the single-photo demo</a> <a class="secondary-link" href="/about">About this demo</a></p>
 {% elif screen=='about' %}
 <h1>About the demo</h1><p>Fictional plant, people, parts, lot records and qualification evidence. Sample images are generated washer drawings from the VisureX single-photo demo.</p>
-<p>The camera gives advice. A person records each piece and decides the lot. Browser advice uses the local ONNX assets when available.</p>
+<p>The factory walkthrough uses fixed sample advice. Open the single-photo demo to score a photo in the browser.</p>
 {% elif screen=='today' %}
 <h1>Today</h1><p>{{ users[user][1] }} workspace</p>
 {% if user=='owner' %}<section><h2>Monday review</h2><a class="button primary" href="/reports">Open weekly page</a></section>{{ button('reset','demo','Reset demo') }}
@@ -68,7 +68,6 @@
 <button type="button" id="okay-first">Okay</button><span id="okay-confirm" hidden>{{ button('record',key,'Tap again: Okay',{'call':'Okay','confirmed':'yes'}) }}</span>
 {{ button('record',key,'Not sure',{'call':'Not sure'}) }}{% endif %}
 {% elif lot.pieces|length<n %}{{ button('capture',key,'Capture sample piece',{},true) }}
-{% if lot.part=='W-12' and not lot.get('reinspect') %}<form id="browser-capture" data-photo-key="{{ key }}:{{ lot.pieces|length+1 }}" method="post" action="/action/capture/{{ key }}"><input type="hidden" name="tag"><input type="hidden" name="source"><label>Optional camera photo <input type="file" accept="image/*" capture="environment"></label><button type="submit">Check photo</button><p id="browser-status" role="status"></p></form>{% endif %}
 {% else %}<a class="button primary" href="/decision/{{ key }}">Lot decision</a>{% endif %}
 {% if lot.pieces and lot.status=='Checking' %}<form method="post" action="/action/undo/{{ key }}"><label>Undo reason <select name="reason"><option>Wrong piece</option><option>Entry error</option></select></label><button>Undo last piece</button></form>{% endif %}
 <p id="pedal-message" role="status"></p></div>
@@ -113,7 +112,8 @@ WT-104,Wave washer</textarea></label><button class="primary">Import sample parts
 <h1>Nonconformance records</h1><dl class="records">{% for id,item in state.ncrs.items() %}<div><dt><a href="/record/{{ id }}">{{ id }}</a></dt><dd>{{ item.status }} · {{ item.lot }}</dd></div>{% endfor %}</dl>
 {% elif screen=='record' %}
 {% set source=state.lots[ncr.lot] %}<h1>{{ key }}</h1><p class="status">{{ ncr.status }}</p>
-<dl class="records"><div><dt>Source lot</dt><dd>{{ ncr.lot }}</dd></div><div><dt>Supplier</dt><dd>{{ source.supplier }}</dd></div><div><dt>Recipe</dt><dd>{{ source.recipe }}</dd></div><div><dt>Lot quantity</dt><dd>{{ source.qty }}</dd></div><div><dt>Sort counts</dt><dd>{{ source.sort if source.sort else 'Pending' }}</dd></div><div><dt>Containment</dt><dd>{{ ncr.containment }}</dd></div></dl>
+<dl class="records"><div><dt>Source lot</dt><dd>{{ ncr.lot }}</dd></div><div><dt>Supplier</dt><dd>{{ source.supplier }}</dd></div><div><dt>Recipe</dt><dd>{{ source.recipe }}</dd></div><div><dt>Lot quantity</dt><dd>{{ source.qty }}</dd></div><div><dt>Sort counts</dt><dd>{% if source.sort %}{{ source.sort[0] }} Good · {{ source.sort[1] }} Defect · {{ source.sort[2] }} Unsure{% else %}Pending{% endif %}</dd></div><div><dt>Containment</dt><dd>{{ ncr.containment }}</dd></div></dl>
+<h2>History</h2><ol class="ncr-history">{% for entry in ncr.history %}<li><strong>{{ entry.status }}</strong> · {{ entry.who }} · {{ entry.when }}</li>{% else %}<li>No history was recorded for this session.</li>{% endfor %}</ol>
 {% if ncr.suggested %}<p class="hold">Suggested quantities, supplier, recipe and containment. Confirm before submitting.</p>{% endif %}
 {% if user=='lead' and ncr.status=='Draft' %}<form method="post" action="/action/submit-ncr/{{ key }}"><input type="hidden" name="return_to" value="/record/{{ key }}"><label>Containment <input name="containment" value="{{ ncr.containment }}" required></label><label><input type="checkbox" name="confirm" value="yes" required> Confirm suggested fields</label><button class="primary">Submit record</button></form>
 {% elif user=='lead' and ncr.status=='Open' %}{{ button('contain',key,'Record containment',{},true) }}

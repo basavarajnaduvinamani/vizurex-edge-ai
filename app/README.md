@@ -11,8 +11,8 @@ plant. Roles share the same sample workspace within one browser session.
 SQLite lives in the system temp directory by default. Set VISUREX_DB to a
 different database path to run independently.
 
-The one-command local setup runs with seeded sample verdicts on a clean clone.
-To enable browser ONNX and the older single-photo demo, build the classic
+The one-command local setup runs the fixed factory sample sequence on a clean clone.
+To enable browser ONNX in the single-photo demo, build the classic
 assets using deploy/onboarding/README.md. The server uses
 artifacts/onboarding/dist by default, or the directory in VISUREX_CLASSIC.
 
@@ -34,10 +34,13 @@ With current classic assets built and the existing project link available:
 python -B app/stage_vercel.py --name demo-sprint-vercel-final
 cd artifacts/demo-sprint-vercel-final
 vercel project inspect --non-interactive
-vercel deploy --prod --yes
+$sessionKey = [Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+vercel deploy --prod --yes --env "VISUREX_SESSION_KEY=$sessionKey"
 ```
 
 The staging command writes a fresh upload directory and serves classic ONNX
-files through the static public directory. Check that the selected project is
+files through the static public directory. The generated session key is scoped
+to the deployment and keeps demo role cookies valid across function instances.
+Check that the selected project is
 the existing VisureX project before deploying. After deployment, check the
 role tiles at the root and open the classic Inspect screen at /classic.

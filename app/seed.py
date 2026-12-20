@@ -7,6 +7,23 @@ USERS = {
     "inspector": ("Kiran", "Inspector"),
     "inspector2": ("Asha", "Inspector"),
 }
+ROLE_HELP = {
+    "owner": "Reviews weekly reports and co-signs qualifications.",
+    "lead": "Decides held lots, approves records and manages re-inspection.",
+    "senior": "Checks pieces, settles disagreements and signs handover.",
+    "inspector": "Checks pieces, cannot reject lots.",
+    "inspector2": "Checks pieces, cannot reject lots.",
+}
+
+
+def sample_history(key, today):
+    steps = {
+        "NCR-01": [("Draft","Kiran",3,"08:30"),("Open","Meera",3,"08:45"),
+                   ("Containment","Meera",3,"09:00"),("Closed","Kiran",2,"10:15")],
+        "NCR-02": [("Draft","Asha",1,"11:20"),("Open","Meera",1,"11:45")],
+    }
+    return [{"status": status, "who": who, "when": f"{today-timedelta(days=days)} {time} (sample)"}
+            for status, who, days, time in steps.get(key, [])]
 
 PARTS = {
     "W-12": ("Flat washer", "Assisting", "Sample qualification signed by Meera and Ananya", "Edge damage", "camera", False, 32, 1),
@@ -40,9 +57,11 @@ def seed():
         "waiting": [{"id": 1, "lot": "L-111", "piece": None}],
         "ncrs": {
             "NCR-01": dict(lot="L-112", status="Closed", reinspection="L-113",
-                           containment="Rework and check all returned pieces", suggested=False),
+                           containment="Rework and check all returned pieces", suggested=False,
+                           history=sample_history("NCR-01", today)),
             "NCR-02": dict(lot="L-114", status="Open", reinspection=None,
-                           containment="Move suspect parts to the hold area", suggested=False),
+                           containment="Move suspect parts to the hold area", suggested=False,
+                           history=sample_history("NCR-02", today)),
         },
         "handover": {"day":str(today-timedelta(days=1)), "notes":"L-111 on hold. One piece waiting for a lead. Golden pair passed.",
                      "signed":"Dev", "accepted":None},

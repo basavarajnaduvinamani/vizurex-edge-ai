@@ -2,6 +2,7 @@
 from pathlib import Path
 import shutil
 import argparse
+import json
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
@@ -27,6 +28,14 @@ shutil.copytree(classic, stage / "public/classic", ignore=shutil.ignore_patterns
 source = root / "deploy/onboarding"
 for name in ("index.html", "app.mjs", "core.mjs", "style.css", "icon.svg"):
     shutil.copyfile(source / name, stage / "public/classic" / name)
+# Vercel can serve the static index at /classic without the trailing slash.
+# Give both forms the same asset root, including the runtime's WASM loader.
+classic_index = stage / "public/classic/index.html"
+classic_index.write_text(classic_index.read_text(encoding="utf-8").replace(
+    "<head>", '<head>\n  <base href="/classic/">', 1), encoding="utf-8")
+classic_script = stage / "public/classic/app.mjs"
+classic_script.write_text(classic_script.read_text(encoding="utf-8").replace(
+    "new URL('ort/',location.href)", "new URL('ort/',document.baseURI)"), encoding="utf-8")
 for name in ("fonts", "licenses"):
     shutil.copytree(source / name, stage / "public/classic" / name, dirs_exist_ok=True)
 for source_file in (source / "platform").glob("*.mjs"):
@@ -34,4 +43,7 @@ for source_file in (source / "platform").glob("*.mjs"):
         shutil.copyfile(source_file, stage / "public/classic/platform" / source_file.name)
 (stage / ".vercel").mkdir()
 shutil.copyfile(link, stage / ".vercel/project.json")
+(stage / "vercel.json").write_text(json.dumps({
+    "framework": "fastapi", "buildCommand": None, "outputDirectory": None, "installCommand": None,
+}), encoding="utf-8")
 print(stage)

@@ -13,8 +13,8 @@ from openpyxl import Workbook
 from starlette.middleware.sessions import SessionMiddleware
 
 from .db import session
-from .domain import INSPECTORS, SETTLERS, RuleError, counts, decide, ncr_from_inspection, plan, require
-from .seed import PARTS, USERS, seed
+from .domain import INSPECTORS, SETTLERS, RuleError, counts, decide, ncr_from_inspection, plan, record_ncr_status, require
+from .seed import PARTS, ROLE_HELP, USERS, seed
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -54,7 +54,7 @@ def actor(request):
 
 def page(request, screen, state=None, **context):
     template = env.get_template("page.html")
-    return HTMLResponse(template.render(screen=screen, state=state, parts=PARTS, users=USERS,
+    return HTMLResponse(template.render(screen=screen, state=state, parts=PARTS, users=USERS, role_help=ROLE_HELP,
         user=request.session.get("user"), today=date.today().isoformat(), hosted=HOSTED,
         tab=request.query_params.get("tab", "Checks"), error=request.query_params.get("error"),
         message=request.query_params.get("message"), filters=request.query_params, **context),
@@ -214,9 +214,10 @@ def mutate(state, user, action, key, form):
         if not ncr:
             raise HTTPException(404)
         if action == "submit-ncr" and ncr["status"] == "Draft" and form.get("confirm") == "yes":
-            ncr.update(suggested=False, status="Open", containment=form.get("containment","")[:300])
+            ncr.update(suggested=False, containment=form.get("containment","")[:300])
+            record_ncr_status(ncr, "Open", user)
         elif action == "contain" and ncr["status"] == "Open":
-            ncr["status"] = "Containment"
+            record_ncr_status(ncr, "Containment", user)
         elif action == "reinspect" and ncr["status"] == "Containment":
             if not ncr["reinspection"]:
                 source = state["lots"][ncr["lot"]]
@@ -242,7 +243,7 @@ def mutate(state, user, action, key, form):
                 raise RuleError("Enter whole numbers for the sort counts.") from error
             if min(values)<0:
                 raise RuleError("Sort counts cannot be negative.")
-            return "/record/"+ncr_from_inspection(state,key,values)
+            return "/record/"+ncr_from_inspection(state,key,values,user)
         raise RuleError("Only a held lot can be sent to sort.")
     require(user, INSPECTORS)
     if action == "decide":
@@ -260,9 +261,6 @@ def mutate(state, user, action, key, form):
         source = "Sample verdict"
         if lot["part"] == "W-12" and not lot.get("reinspect"):
             tag = "Look here" if len(pieces)==8 else "Looks normal"
-            tag = form.get("tag") if form.get("tag") in {"Look here","Looks normal","Retake"} else tag
-            if form.get("source")=="Browser advice":
-                source = "Browser advice"
         pieces.append({"tag":tag,"call":None,"source":source,"seq":len(pieces)+1})
         lot.update(status="Checking",actor=USERS[user][0])
     elif action == "record" and current and current["call"] is None:

@@ -59,7 +59,7 @@ def test_ncr_closes_on_reinspection():
     state = seed()
     lot = state["lots"]["L-111"]
     lot["status"] = "Sorting"
-    key = ncr_from_inspection(state,"L-111",[119,1,0])
+    key = ncr_from_inspection(state,"L-111",[119,1,0],"lead")
     assert state["ncrs"][key]["status"] == "Draft"
     with pytest.raises(RuleError):
         mutate(state,"lead","submit-ncr",key,{})
@@ -72,3 +72,7 @@ def test_ncr_closes_on_reinspection():
     mutate(state,"inspector","record",code,{"call":"Okay","confirmed":"yes"})
     decide(state,code,"inspector")
     assert state["ncrs"][key]["status"] == "Closed"
+    events = state["ncrs"][key]["history"]
+    assert [event["status"] for event in events] == ["Draft", "Open", "Containment", "Closed"]
+    assert [event["who"] for event in events] == ["Meera", "Meera", "Meera", "Kiran"]
+    assert all(event["when"].endswith("UTC") for event in events)

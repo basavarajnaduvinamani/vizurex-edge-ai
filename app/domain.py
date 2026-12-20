@@ -1,5 +1,7 @@
 """Lot and NCR rules shared by HTTP handlers and tests."""
-from .seed import PARTS
+from datetime import datetime, timezone
+
+from .seed import PARTS, USERS
 
 INSPECTORS = {"inspector", "inspector2", "senior", "lead"}
 SETTLERS = {"senior", "lead"}
@@ -40,18 +42,26 @@ def decide(state, key, actor):
     lot.update(sampled=n, defects=defects, flags=sum(p["tag"] == "Look here" for p in lot["pieces"]))
     lot["status"] = "On hold" if defects > ac else "Accepted"
     if lot.get("reinspect") and lot["status"] == "Accepted":
-        close_ncr(state, lot["reinspect"])
+        close_ncr(state, lot["reinspect"], actor)
 
 
-def close_ncr(state, key):
+def record_ncr_status(ncr, status, actor):
+    ncr["status"] = status
+    ncr.setdefault("history", []).append({
+        "status": status, "who": USERS[actor][0],
+        "when": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    })
+
+
+def close_ncr(state, key, actor):
     ncr = state["ncrs"][key]
     linked = state["lots"].get(ncr["reinspection"], {})
     if ncr["status"] != "Containment" or linked.get("status") != "Accepted":
         return
-    ncr["status"] = "Closed"
+    record_ncr_status(ncr, "Closed", actor)
 
 
-def ncr_from_inspection(state, key, values):
+def ncr_from_inspection(state, key, values, actor):
     lot = state["lots"][key]
     if lot["status"] != "Sorting" or lot.get("ncr"):
         raise RuleError("Send this lot to sort first.")
@@ -59,6 +69,7 @@ def ncr_from_inspection(state, key, values):
         raise RuleError("Account for all pieces and resolve the Unsure count before drafting.")
     number = next(f"NCR-{i:02}" for i in range(1,100) if f"NCR-{i:02}" not in state["ncrs"])
     lot.update(status="Failed", sort=values, ncr=number)
-    state["ncrs"][number] = dict(lot=key, status="Draft", reinspection=None,
+    state["ncrs"][number] = dict(lot=key, reinspection=None,
         containment="Move suspect parts to the hold area", suggested=True)
+    record_ncr_status(state["ncrs"][number], "Draft", actor)
     return number
