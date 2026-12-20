@@ -1,0 +1,23 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Import parts</h1>
+{% if errors %}<ul class="error" role="alert">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+{% if rows %}
+<p>Preview of {{ rows|length }} of {{ count }} parts.</p>
+<table class="register"><thead><tr><th>Part number</th><th>Name</th><th>Plan</th></tr></thead>
+<tbody>{% for part in rows %}<tr><td data-label="Part number">{{ part.part_no }}</td><td data-label="Name">{{ part.name }}</td><td data-label="Plan">{{ part.plan }}</td></tr>{% endfor %}</tbody></table>
+{% endif %}
+{% if source %}
+<form action="/parts/import/confirm" method="post">
+  <textarea name="source" hidden>{{ source }}</textarea>
+  <button class="btn-primary">Confirm parts</button>
+</form>
+<a href="/parts/import">Choose another file</a>
+{% else %}
+<form method="post" enctype="multipart/form-data">
+  <label>Parts CSV <input type="file" name="file" accept=".csv,text/csv" required></label>
+  <button class="btn-primary">Preview import</button>
+</form>
+<a href="/static/parts_template.csv" download>Download CSV template</a>
+{% endif %}
+{% endblock %}

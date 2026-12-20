@@ -38,6 +38,8 @@ def create_app(settings: Settings) -> FastAPI:
         add_repo_root()
         from backend.network import ApiAccess, NetworkPolicy
         from .auth.routes import router as auth_router
+        from .routes.parts import router as parts_router
+        from .routes.today import router as today_router
 
         policy = NetworkPolicy(lan_ip=settings.public_host or None, access_key=settings.secret_key)
         app.add_middleware(ApiAccess, policy=policy)
@@ -50,6 +52,8 @@ def create_app(settings: Settings) -> FastAPI:
             loader=FileSystemLoader(assets / "templates"), autoescape=select_autoescape()
         )
         app.include_router(auth_router)
+        app.include_router(parts_router)
+        app.include_router(today_router)
 
         @app.get("/", response_class=HTMLResponse)
         def plant_home():

@@ -83,3 +83,7 @@ CREATE TABLE demo_meta (
 ## T-04
 
 Added the plant PIN workflow, separately signed plant sessions, role gates, local user administration, and the idle switch. The public sample workspace retains its existing role chooser.
+
+## T-05
+
+Added the plant parts workspace, atomic CSV import, check editor, and the lead's first-run checklist. The CSV fixture contains fictional parts.

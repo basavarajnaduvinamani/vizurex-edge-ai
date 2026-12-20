@@ -1,0 +1,17 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<div class="title-row">
+  <h1>Parts</h1>
+  {% if person.role == 'lead' %}<a class="button btn-primary" href="/parts/import">Import parts</a>{% endif %}
+</div>
+{% if rows or query %}
+<form method="get"><label>Search parts <input name="q" value="{{ query }}"></label><button>Search</button></form>
+{% endif %}
+{% if rows %}
+<p>{{ rows|length }} parts</p>
+<table class="register"><thead><tr><th>Part number</th><th>Name</th><th>Status</th></tr></thead>
+<tbody>{% for part in rows %}<tr data-row-link><td data-label="Part number"><a href="/parts/{{ part.id }}">{{ part.part_no }}</a></td>
+<td data-label="Name">{{ part.name }}</td><td data-label="Status">{% include "_status_tag.html" %}</td></tr>{% endfor %}</tbody></table>
+{% elif query %}<p>No matching parts.</p>
+{% else %}<p>Import your part list (CSV) to begin.</p>{% endif %}
+{% endblock %}

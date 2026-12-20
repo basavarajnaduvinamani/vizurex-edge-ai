@@ -23,7 +23,7 @@ plant = ["opencv-python>=4.10,<5"]
 visurex = "visurex_app.__main__:main"
 
 [tool.setuptools]
-packages = ["app", "visurex_app", "visurex_app.auth"]
+packages = ["app", "visurex_app", "visurex_app.auth", "visurex_app.domain", "visurex_app.routes"]
 package-dir = {app = ".", visurex_app = "visurex_app"}
 
 [tool.setuptools.package-data]

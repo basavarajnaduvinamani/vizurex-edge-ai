@@ -7,7 +7,7 @@ from .. import audit
 from ..repository import Repository
 from .permissions import ROLE_PERMISSIONS
 from .pins import SignInError, hash_pin, sign_in
-from .session import active_user, clear_user, require_role, set_user
+from .session import clear_user, require_role, set_user
 
 router = APIRouter()
 
@@ -57,11 +57,6 @@ def switch(request: Request):
 def signout(request: Request):
     clear_user(request, keep_lot=False)
     return RedirectResponse("/signin", 303)
-
-
-@router.get("/today")
-def today(request: Request, user=Depends(active_user)):
-    return render(request, "plant.html", person=user, lot_id=request.session.get("lot_id"))
 
 
 @router.get("/station/users")

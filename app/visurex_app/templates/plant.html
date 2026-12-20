@@ -3,7 +3,20 @@
 {% if person %}
 <h1>Today</h1>
 {% if lot_id %}<p>Open lot {{ lot_id }}</p>{% endif %}
-{% if person.role in ['lead','setup'] %}<a class="button btn-primary" href="/station/users">Manage users</a>{% endif %}
+{% if person.role == 'lead' %}
+<section class="panel">
+  <h2>First run</h2>
+  <ol>
+    <li><a href="/parts/import">Import parts</a> <span>{{ 'Done' if ready.parts else 'To do' }}</span></li>
+    <li><a href="/station/users">Add users</a> <span>{{ 'Done' if ready.users else 'To do' }}</span></li>
+    <li>Station check <span>Comes later</span></li>
+    <li>First lot <span>{{ 'Done' if ready.lots else 'To do' }}</span></li>
+  </ol>
+  <a class="button btn-primary" href="/parts">Open parts</a>
+</section>
+{% elif person.role == 'setup' %}<a class="button btn-primary" href="/station/users">Manage users</a>
+{% elif person.role == 'owner' %}<a class="button btn-primary" href="/parts">Open parts</a>
+{% endif %}
 {% else %}
 <h1>Plant workspace</h1>
 <a class="button btn-primary" href="/signin">Sign in</a>
