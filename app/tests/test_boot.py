@@ -10,13 +10,14 @@ from visurex_app.settings import Settings
 
 
 @pytest.mark.parametrize("mode", ["demo", "plant"])
-def test_healthz(mode):
-    client = TestClient(create_app(Settings(mode=mode)), base_url="http://localhost")
-    response = client.get("/healthz")
-    assert response.status_code == 200
-    assert response.json() == {"ok": True, "mode": mode, "version": __version__}
-    if mode == "demo":
-        assert client.get("/").status_code == 200
+def test_healthz(mode, tmp_path):
+    with TestClient(create_app(Settings(mode=mode, data_dir=tmp_path)), base_url="http://localhost") as client:
+        response = client.get("/healthz")
+        assert response.status_code == 200
+        assert response.json() == {"ok": True, "mode": mode, "version": __version__}
+        assert (tmp_path / "visurex.sqlite").is_file()
+        if mode == "demo":
+            assert client.get("/").status_code == 200
 
 
 @pytest.mark.parametrize("mode", [None, "invalid"])

@@ -9,9 +9,9 @@ from visurex_app.settings import Settings
 ASSETS = Path(__file__).resolve().parents[1] / "visurex_app"
 
 
-def test_demo_band_only_in_demo():
+def test_demo_band_only_in_demo(tmp_path):
     for mode in ("demo", "plant"):
-        with TestClient(create_app(Settings(mode=mode)), base_url="http://localhost") as client:
+        with TestClient(create_app(Settings(mode=mode, data_dir=tmp_path / mode)), base_url="http://localhost") as client:
             response = client.get("/")
             assert response.status_code == 200
             assert ("data-demo-band" in response.text) == (mode == "demo")

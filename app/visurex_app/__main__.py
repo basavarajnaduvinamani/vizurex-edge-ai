@@ -2,7 +2,9 @@
 
 import argparse
 
+from .db import SQLiteDatabase
 from .main import create_app
+from .migrations import migrate
 from .settings import Settings
 
 
@@ -13,20 +15,21 @@ def main() -> None:
     serve.add_argument("--mode", choices=("demo", "plant"))
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", default=8765, type=int)
-    commands.add_parser("migrate")
+    migrate_command = commands.add_parser("migrate")
+    migrate_command.add_argument("--mode", choices=("demo", "plant"))
     args = parser.parse_args()
-
-    if args.command == "migrate":
-        print("no migrations yet")
-        return
-
-    import uvicorn
 
     try:
         settings = Settings.from_env(mode=args.mode)
+        if args.command == "migrate":
+            version = migrate(SQLiteDatabase(settings.data_dir / "visurex.sqlite"))
+            print(f"Schema version {version}")
+            return
         app = create_app(settings)
     except ValueError as exc:
         parser.error(str(exc))
+    import uvicorn
+
     uvicorn.run(app, host=args.host, port=args.port)
 
 

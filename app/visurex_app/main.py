@@ -1,5 +1,6 @@
 """ASGI factory for the demo and private plant modes."""
 
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -10,12 +11,22 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
 from ._repo import add_repo_root
+from .db import SQLiteDatabase
+from .migrations import migrate
 from .settings import Settings
 
 
 def create_app(settings: Settings) -> FastAPI:
-    app = FastAPI()
+    database = SQLiteDatabase(settings.data_dir / "visurex.sqlite")
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        migrate(database)
+        yield
+
+    app = FastAPI(lifespan=lifespan)
     app.state.settings = settings
+    app.state.database = database
 
     @app.get("/healthz")
     def health():
