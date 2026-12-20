@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  /* Record */
+  --paper:#f4f6f6; --surface:#fff; --ink:#1a2630; --muted:#52626d;
+  --rule:#d8dfe3; --field:#7d8c96; /* field darkened from #8c9ba5 to pass 3:1 */
+  --table:#edf1f2; --grid:#dde4e7;
+  --accent:#1f4e8c; --accent-strong:#183f72; --accent-tint:#eaf0f7;
+  --disabled-bg:#e6eaed; --disabled-ink:#5e6e79;
+  /* Detector advice (hang tag only) */
+  --tag-normal-band:#52626d; --tag-normal-body:#eef1f3; --tag-normal-mark:#1a2630;
+  --tag-look-band:#e8a33d;   --tag-look-body:#fff3df;   --tag-look-mark:#7a4600;
+  --tag-retake-band:#2b3137; --tag-retake-body:#2b3137; --tag-retake-hatch:#c4cdd2; --tag-retake-ink:#fff;
+  /* Confirmed by a person (never on detector output) */
+  --ok:#1e6b3f;  --ok-tint:#e3f1e8;
+  --bad:#b3261e; --bad-tint:#fbe7e5;
+  --hold:#7a4600; --hold-tint:#fff3df;
+  /* Type */
+  --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --narrow:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",sans-serif;
+  --fs-fine:.875rem;  /* 14px, desk only */
+  --fs-table:.9375rem;/* 15px */
+  --fs-body:1rem;     /* 16px */
+  --fs-h3:1.125rem; --fs-h2:1.375rem; --fs-h1:2rem;
+  --fs-bench:1.25rem;       /* 20px bench body; bench minimum is 18px */
+  --fs-bench-strip:1.75rem; /* 28px */
+  --fs-button:1.5rem;       /* 24px */
+  --fs-tag-verdict:6rem;    /* 96px, cap height about 67px */
+  --fs-tag-reason:2rem;     /* 32px */
+  --fs-banner:1.75rem;
+  /* Space, 4px base */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  /* Radii */
+  --r-sm:2px; --r:4px; --r-lg:6px; --tag-notch:24px;
+  /* Hit targets */
+  --hit-desk:44px; --hit-bench:88px; --hit-bench-min:64px;
+  /* Focus */
+  --focus:0 0 0 2px #fff, 0 0 0 5px var(--accent);
+  font:16px/1.55 var(--sans); accent-color:var(--accent);
+}
+:focus-visible { outline:none; box-shadow:var(--focus); }
+.num, td.num { font-variant-numeric:tabular-nums; text-align:right; }
