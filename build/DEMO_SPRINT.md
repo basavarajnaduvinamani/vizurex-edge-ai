@@ -31,3 +31,9 @@ Also write build/DEMO_SCRIPT.md: a 10-minute click-by-click walkthrough for the 
 
 ## Done means
 Runs locally from a clean clone with one command (document in app/README.md). pytest: test_seed_loads, test_roles_permissions, test_lot_rule, test_decision_blocked_until_flags_confirmed, test_ncr_closes_on_reinspection. Playwright: demo walkthrough script passes; screenshots of every screen. If time remains: deploy to Render free (render.yaml), report the onrender.com URL. Report: build/reports/DEMO.md. Push branch build/v1.
+
+## Deploy to the owner's live link: visualx.demo.vrsl.in (required)
+1. Find what serves it now: `nslookup visualx.demo.vrsl.in` (CNAME target tells you: vercel / onrender / netlify / other). Report it.
+2. Deploy the demo there, replacing what is live, using the CLI already logged in on this laptop (vercel / render). If the host is Vercel and FastAPI+SQLite cannot run well there, deploy to Render free (render.yaml, seed DB rebuilt on every start) and tell the owner the exact DNS record to change (CNAME visualx.demo -> <service>.onrender.com).
+3. If a login, payment or DNS change is needed, STOP and ask the owner in one short message with exact steps; do not guess credentials.
+4. Verify the live URL shows the demo sign-in tiles; add the URL and a screenshot to build/reports/DEMO.md.
