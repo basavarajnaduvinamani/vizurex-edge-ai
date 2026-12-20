@@ -26,6 +26,21 @@ Tests require pytest and httpx. Install the browser test dependencies using
 npm ci in deploy/onboarding and install Playwright Chromium, or set
 VISUREX_CHROMIUM to an installed Chromium executable.
 
+## Local plant sign-in
+
+With the repository checked out, choose a private data directory and run:
+
+```powershell
+python -m pip install -e "app[dev]"
+$env:VISUREX_DATA_DIR = Join-Path $env:LOCALAPPDATA 'VisureX'
+python -m visurex_app init-user --name 'Local setup'
+python -m visurex_app serve --mode plant
+```
+
+Open http://127.0.0.1:8765 and sign in with the setup PIN entered during initialization.
+Use **Manage users** to add the other roles. On loopback a fresh cookie signing key is
+generated on each restart unless VISUREX_SECRET_KEY is set.
+
 ## Existing Vercel project
 
 With current classic assets built and the existing project link available:

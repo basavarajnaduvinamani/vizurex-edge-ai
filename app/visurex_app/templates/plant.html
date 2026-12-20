@@ -1,5 +1,11 @@
-{% extends "base.html" %}
+{% extends "plant_top.html" %}
 {% block main %}
+{% if person %}
+<h1>Today</h1>
+{% if lot_id %}<p>Open lot {{ lot_id }}</p>{% endif %}
+{% if person.role in ['lead','setup'] %}<a class="button btn-primary" href="/station/users">Manage users</a>{% endif %}
+{% else %}
 <h1>Plant workspace</h1>
-<p>Plant inspection routes are not configured yet.</p>
+<a class="button btn-primary" href="/signin">Sign in</a>
+{% endif %}
 {% endblock %}

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/htmx.min.js" defer></script>
   <script src="/static/bench.js" defer></script>
+  {% if mode == 'plant' %}<script type="module" src="/static/idle-lock.mjs"></script>{% endif %}
 </head>
 <body class="{{ 'bench-page' if screen=='bench' else '' }}">
 <a class="skip-link" href="#main-content">Skip to main content</a>

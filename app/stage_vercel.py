@@ -20,7 +20,9 @@ if not link.is_file():
     raise SystemExit("Missing existing project link")
 stage.mkdir(parents=True, exist_ok=False)
 shutil.copytree(root / "app", stage / "app", ignore=shutil.ignore_patterns(
-    "__pycache__", "test_demo.py", "walkthrough.mjs", "stage_vercel.py"))
+    "__pycache__", "test_*.py", "walkthrough.mjs", "stage_vercel.py", "node_modules",
+    "data", "*.sqlite*", "*.egg-info", "e2e", "tests", "static-tests",
+    "test-results", "playwright-report"))
 shutil.copyfile(root / "app/requirements.txt", stage / "requirements.txt")
 (stage / "index.py").write_text("from app.main import app\n", encoding="utf-8")
 shutil.copytree(classic, stage / "public/classic", ignore=shutil.ignore_patterns(

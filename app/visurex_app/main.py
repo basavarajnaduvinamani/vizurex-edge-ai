@@ -2,12 +2,14 @@
 
 from contextlib import asynccontextmanager
 from pathlib import Path
+from secrets import token_urlsafe
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.middleware.sessions import SessionMiddleware
 
 from . import __version__
 from ._repo import add_repo_root
@@ -35,19 +37,23 @@ def create_app(settings: Settings) -> FastAPI:
     if settings.mode == "plant":
         add_repo_root()
         from backend.network import ApiAccess, NetworkPolicy
+        from .auth.routes import router as auth_router
 
         policy = NetworkPolicy(lan_ip=settings.public_host or None, access_key=settings.secret_key)
         app.add_middleware(ApiAccess, policy=policy)
+        app.add_middleware(SessionMiddleware, secret_key=settings.secret_key or token_urlsafe(),
+                           session_cookie="visurex_plant", same_site="strict", max_age=28800)
         app.add_middleware(TrustedHostMiddleware, allowed_hosts=policy.hosts)
         assets = Path(__file__).resolve().parent
         app.mount("/static", StaticFiles(directory=assets / "static"))
-        templates = Environment(
+        app.state.templates = Environment(
             loader=FileSystemLoader(assets / "templates"), autoescape=select_autoescape()
         )
+        app.include_router(auth_router)
 
         @app.get("/", response_class=HTMLResponse)
         def plant_home():
-            return templates.get_template("plant.html").render(mode=settings.mode)
+            return app.state.templates.get_template("plant.html").render(mode=settings.mode)
     else:
         from app.main import app as demo
 

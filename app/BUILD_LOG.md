@@ -79,3 +79,7 @@ CREATE TABLE demo_meta (
             PRIMARY KEY (plant_id,key)
         );
 ```
+
+## T-04
+
+Added the plant PIN workflow, separately signed plant sessions, role gates, local user administration, and the idle switch. The public sample workspace retains its existing role chooser.
