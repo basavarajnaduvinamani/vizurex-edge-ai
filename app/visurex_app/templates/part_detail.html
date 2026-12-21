@@ -6,8 +6,12 @@
 <label><input name="critical" type="checkbox" value="true" {% if check and check.critical %}checked{% endif %}> Critical</label>
 {% endmacro %}
 {% block main %}
-<h1>{{ part.name }}</h1>
-<p>{{ part.part_no }} {% include "_status_tag.html" %}</p>
+<div class="title-row"><h1>{{ part.name }}</h1></div>
+<dl class="title-block">
+  <div><dt>Part</dt><dd>{{ part.part_no }}</dd></div>
+  {% if part.drawing_rev %}<div><dt>Revision</dt><dd>{{ part.drawing_rev }}</dd></div>{% endif %}
+  <div class="state-cell"><dt>Status</dt><dd>{% include "_status_tag.html" %}</dd></div>
+</dl>
 <nav class="tabs" aria-label="Part sections">{% for name in tabs %}
 <a href="/parts/{{ part.id }}?tab={{ name|urlencode }}" {% if tab==name %}aria-current="page"{% endif %}>{{ name }}</a>
 {% endfor %}</nav>
@@ -31,4 +35,5 @@
 {% endif %}
 {% elif tab == 'Lots' %}<p>No lots to show.</p>
 {% else %}<p>Comes later.</p>{% endif %}
+<p class="audit-line">Record {{ part.part_no }}</p>
 {% endblock %}

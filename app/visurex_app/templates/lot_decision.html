@@ -1,8 +1,11 @@
 {% extends "plant_top.html" %}
 {% block main %}
-<h1>Lot decision</h1>
-<p>{{ lot.lot_no }}, {{ lot.name }}</p>
-<section class="panel">
+<div class="title-row"><h1>Lot decision</h1></div>
+<dl class="title-block">
+  <div><dt>Lot</dt><dd>{{ lot.lot_no }}</dd></div>
+  <div><dt>Part</dt><dd>{{ lot.part_no }}, {{ lot.name }}</dd></div>
+  <div><dt>Sample plan</dt><dd>{{ counts.target }} pcs, allow {{ counts.allowed }}</dd></div>
+  {% if lot.status == 'decided' and last or lot.status == 'held' %}<div class="state-cell"><dt>Decision</dt><dd>
   {% if lot.status == 'decided' and last %}
   {% if last.outcome == 'accept' %}
   <p class="status confirmed" data-confirmed="true">Lot accepted by {{ last.name }}</p>
@@ -11,7 +14,9 @@
   {% endif %}
   {% elif lot.status == 'held' %}
   <p class="status" data-state="on-hold">On hold</p>
-  {% endif %}
+  {% endif %}</dd></div>{% endif %}
+</dl>
+<section class="panel lot-decision-card">
   <p>{{ summary }}</p>
   {% if pending %}<p>{{ pending_text }}</p>{% endif %}
   {% if counts.checked < counts.target %}<p>Finish checking the sample before deciding.</p>{% endif %}
@@ -27,4 +32,5 @@
     {% else %}<a class="button btn-primary" href="/bench/lot/{{ lot.id }}">Back to bench</a>{% endif %}
   {% endif %}
 </section>
+<p class="audit-line">Record {{ lot.lot_no }}</p>
 {% endblock %}
