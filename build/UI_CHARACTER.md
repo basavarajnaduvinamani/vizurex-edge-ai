@@ -1,28 +1,49 @@
-# UI CHARACTER PASS (timebox 20 min, deadline 11:00 AM IST Mon 21 Dec)
-Owner: "Make the UI amazing, with a distinct character, like Second Read has its own. Not AI-sloppy. Do not copy Second Read." Visual pass only: CSS + template markup/copy. NO logic, route, data or test changes. Keep every feature from the UI_CLEANUP pass (one job per screen, one main button, short role nav, More menu).
+# UI CHARACTER PASS: "real factory software", own identity (timebox 25 min)
+Owner: "Polished, proper software with a distinct character. Not AI slop. Don't copy Second Read." Reviewed by a product designer, a front-end engineer and a QMS/shop-floor UX lead. Visual + markup pass only: NO logic, routes, data, ids, form actions, data-* attributes, button text or bench button order changes. Keep everything from UI_CLEANUP (one job per screen, one main button, short role nav, More menu).
 
-## The character: "a precision workshop's inspection system" (our own, not Second Read's)
-Lesson taken from Second Read (NOT its look): it feels like proper software because it has ONE metaphor from its own world (a marked answer sheet), ONE signature object, a tight palette, real typography and calm restraint. Do NOT copy its warm paper, Georgia serif or red accent. VisureX takes its metaphor from the machine shop: **engineering drawings, title blocks, gauges and QC stamps.**
+## Identity in one line
+VisureX looks like the quality system of a precision machine shop: drawing title blocks, controlled ids, signed decisions, audit lines. Quiet everywhere, one signature (the title block), one bold object on the bench (the hang tag). No marketing.
 
-1. **Palette (cool, technical):** background `#f3f5f6` (drafting film), panels `#ffffff`, ink `#16212b`, muted `#5d6b76`, rules `#d9dfe3`, hairline grid `#e8ecee`. Action colour = **machinist blue `#1f4e8c`** (one filled button per screen, links, selected tab). Tag colours stay as DESIGN_SYSTEM (steel / amber / charcoal hatch). Nothing else.
-2. **Typography (engineering, one family):** IBM Plex Sans for body (already shipped). Page titles and big numbers in **IBM Plex Sans Condensed 600** (drawing-label feel; fallback Plex Sans 600 with letter-spacing -0.4px). Part codes, lot ids, revisions, counts in **IBM Plex Mono** tabular. No serif anywhere.
-3. **Title block header (signature of every detail page).** Part card, lot, NCR pages open with a drawing-style title block: a bordered strip split into cells with tiny muted labels above values: `Part  W-12 | Name  Flat washer | Rev  v3 | Status  Assisting | Owner  Meera`. 1px ink border, cells separated by 1px rules, labels Plex 11px muted, values Plex Mono 15px. This is the strongest "real factory software" cue: use it, don't decorate around it.
-4. **QC stamps for decisions a person made.** Accepted / On hold / Rejected / Closed shown as inspection stamps: transparent fill, 2px border, radius 3px, Plex Sans Condensed 600 14px, letter-spacing .4px, a small mono date inside ("Accepted 21 Dec"), no rotation. Accepted `#1e6b3f`, On hold `#8a5a00`, Rejected `#b3261e`, Closed `#16212b`. Part statuses stay flat calm pills.
-5. **The hang tag is the one bold object (bench).** Real tag shape: notched corner via clip-path, punched hole (12px circle, background colour, 1px rule), the only shadow in the app `0 1px 2px #16212b14, 0 14px 28px -16px #16212b40`. Verdict word in Plex Sans Condensed 600.
-6. **Gauge-style evidence.** Evidence bars look like a measuring scale: 8px track, tick marks every 10%, a thin vertical marker at the 29 / 59 target with the label "needed", value in mono at the right end.
-7. **Tables = inspection sheets.** 48px rows, hairline rules, header labels Plex 12px muted, lot ids mono in the first column, numbers right-aligned mono. No zebra, no per-row buttons.
-8. **Numbers panels (Today / This week):** label Plex 13px muted, number Plex Sans Condensed 600 44px, one context line. No icons.
-9. **Top bar:** "VisureX" wordmark Plex Sans Condensed 600 20px, factory name muted, 1px rule under. "Sample data" pill dashed border, muted, 12px. Tabs: selected = ink + 2px blue underline.
-10. **Sign-in page:** left: headline (Plex Sans Condensed 600, 44px) "Inspection records your plant can trust." one-line lede, three role tiles as clean panels with a mono role code (OWN, QAL, INS) top-right in muted. Right: the hang tag large ("Look here", amber) beside a small title block of the sample part W-12. Quiet links below.
-11. **Buttons:** main filled blue, white Plex 15px 600, radius 4px, 44px (bench 88px). Secondary = text buttons. Defect button ink-outlined, never red fill.
+## Where things are (verified)
+- Templates: `app/visurex_app/templates/page.html` (ALL demo screens), plus plant screens `base.html, signin.html, bench_lot.html, register.html, part_detail.html, lot_lead.html, lot_decision.html, _hang_tag.html`.
+- CSS: `app/visurex_app/static/tokens.css`, `static/app.css` (append your block at the END so it wins), `static/hang-tag.css`. There is no demo.css.
+- Tests forbid: `<style>`, `style=`, `on*=` in templates; any `http(s)://` in static (no font URLs). Shipped fonts: Plex Sans 400/600 + Plex Sans Condensed 600 only. Mono stack = `ui-monospace,"SFMono-Regular",Consolas,monospace` + `font-variant-numeric:tabular-nums`.
+- Do not touch `/classic`, `sample_scoring.html`, any .js/.mjs, `static/ort`.
+
+## Tokens (tokens.css :root, keep existing names, override values)
+`--paper:#f3f5f6; --surface:#fff; --ink:#16212b; --muted:#5d6b76; --rule:#d9dfe3; --grid:#e8ecee; --accent:#1f4e8c; --accent-strong:#173d6e; --stamp-ok:#1e6b3f; --stamp-hold:#8a5a00; --stamp-bad:#b3261e; --stamp-closed:#16212b; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace; --cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif; --tag-shadow:0 1px 2px #16212b14,0 14px 28px -16px #16212b40;`
+Remove every other shadow, gradient and `text-transform` in app.css.
+
+## Desk rules (everything except Bench)
+1. Density like real enterprise software: max width 1240px, left-aligned on one 24px edge; body 15px; table rows 40px, cell padding 0 12px; key-value lists with a fixed 160px label column.
+2. Type: page titles `--cond` 600 28px, letter-spacing -0.3px; section heads Plex 600 16px; no serif anywhere. Ids, lot numbers, part codes, revisions, counts, times in `--mono` tabular.
+3. Times: 24-hour `09:42`; dates `21 Dec` only for days before today; relative only under 60 min ("12 min ago"). Quantities with units: `32 pcs`. Model scores always with threshold: `0.87 (limit 0.80)`.
+4. Top bar `.site-head`: 52px, white, 1px rule under. `.brand` "VisureX" in `--cond` 600 20px ink; `.factory-name` muted 14px; `.sample-pill` dashed 1px muted border, 12px. Tabs `.main-tabs a, .tabs a`: Plex 15px muted, `[aria-current]` ink + 2px accent underline, no other underlines.
+5. Buttons: `.btn-primary` filled accent, white Plex 600 15px, radius 4px, 40px high desk; secondary `button, .button` = white with 1px rule border, ink text, radius 4px; text links accent, underline on hover only. Panels `.panel, .menu`: white, 1px rule, radius 4px, no shadow.
+6. Today / This week (`.metrics/.metric`): replace the big stat tiles look with ONE summary line in a panel: e.g. "1 lot on hold | 4 of 15 to settle | 1 piece in waiting tray | 1 open problem report", figures in mono and each figure a link (reuse existing links/markup; restyle `.metric` as inline items separated by a 1px rule, number 18px mono 600, label 14px muted). Below it, the existing list/table and the single main button.
+7. Tables (`.register, .plant-register, .records`): hairline `--grid` row rules, header 12px muted sentence case, first column ids in mono, numbers right-aligned mono, whole row clickable, no zebra.
+8. Status: part states (`.status[data-state=…]`) = flat calm pills 13px, radius 999, tint bg, no border. Person-made outcomes in tables = plain coloured text (Accepted ok, On hold hold, Rejected bad, Closed ink), no border. The bordered STAMP is used ONLY inside the title block decision cell (rule 9): 2px border in stamp colour, radius 3px, `--cond` 600 14px, letter-spacing .4px, no rotation.
+9. SIGNATURE: drawing title block. Under the `title-row` of the part (page.html ~line 115), lot (~102) and NCR (~143) screens add
+   `<dl class="title-block"><div><dt>Part</dt><dd>…</dd></div>…</dl>` using ONLY fields the page already has (part code, name, status / lot id, part, qty, plan, decision / NCR id, source lot, state). Style: 1px ink border, cells in a row separated by 1px rules, `dt` 11px muted Plex, `dd` mono 15px ink, cell padding 8px 12px; the decision/state cell holds the stamp. On lot_decision.html style `.status.confirmed` as the stamp.
+10. Audit line at the foot of part, lot and NCR pages: 1px rule, then muted 13px mono-ish line from existing data, e.g. "Record L-112 | last change by Meera 21 Dec 09:42" (use what the page has; if no timestamp exists, show record id only; never invent).
+11. Evidence gauge: wrap each evidence `<progress>` in `<span class="gauge">`; 8px track `--grid`, fill accent; ticks only at 0, target, 100 (background-image); add sibling `<svg class="gauge-mark" aria-hidden="true"><line x1="{{pct}}%" x2="{{pct}}%" y1="0" y2="100%"/></svg>` with pct = target/max*100 (attribute, not style=), label "needed 29" / "needed 59" muted 12px, value mono at right.
+12. Sign-in (`screen=='home'`): NOT a landing page. Heading "Sign in to Demo Precision Components" (`--cond` 600 28px), one muted mono line "Sample plant | Shift A". Then the existing role tiles restyled as ONE bordered list: each row 52px, person name left (Plex 600 15px), role muted right, the one-line permission note muted 13px under the name; hover = `--paper` bg. "More people", "Single-photo demo", "About" as quiet text links under the list. Keep the existing h1 text if tests check "Try the demo" (grep tests first); if so put the new heading as the visible line under it. No hang tag, no hero image here.
+13. Microcopy where it's template text only (not button labels): no "Successfully", confirmations past tense with the person ("Accepted by Meera at 09:42"), middle dots replaced by " | " or a line break.
+
+## Bench (kiosk, 1920x1080, the one bold place)
+- Top strip 56px, mono: `L-115 | W-12 flat washer | piece 9 of 32 | defects 0 of 1 allowed | Kiran, Shift A` (use existing data; skip fields not present).
+- Left ~62%: photo large on `--surface` panel; the amber circle overlay as is.
+- Right ~38%: the hang tag (`.decision-slip`, `.plant-tag` in hang-tag.css): keep DESIGN_SYSTEM tag colours; real tag shape via a small notched corner clip-path; the ONLY shadow `--tag-shadow`; verdict word `--cond` 600; under it in mono the facts the page has (part, lot, piece). No punched-hole decoration, no tilt. Below the tag: the lot tally line in mono.
+- Bottom: `.bench-actions` three equal 88px buttons spanning the width, order unchanged; Okay filled accent, Defect ink outline, Not sure white outline; key hints `1 2 3` muted 12px under labels only if keyboard handling already exists.
+- Check the 600px media query in hang-tag.css still works with the clip-path.
 
 ## Forbidden
-Gradients, glow, emoji, ALL-CAPS labels, middle-dot meta strings, icons per row, hover lift, card shadows (except the tag), more than these colours, centred body text, any new animation except the existing tag stamp-in.
+Marketing headlines, hero images, stat-tile grids, icons per row, emoji, gradients, glow, card shadows (except the tag), ALL-CAPS, rotated elements, middle dots, serif fonts, new colours, new animations.
 
 ## Done
-1. Edit app/static/tokens.css + demo.css (+ templates for the sign-in hero and stamp/ledger classes). Keep /classic untouched.
-2. Run only `python -m pytest app -q` (owner said: no screenshot testing). Must pass.
-3. Commit "UI: lot-book character pass" as the owner (no AI lines), push branch ui/character, open PR to main.
-4. Deploy: first a Vercel PREVIEW. Open it once in the browser: sign-in, lead Today, bench, register, NCR. If it renders correctly and it is before 11:00 AM IST, promote to production (`vercel promote <preview-url>`) and merge the PR. If not ready by 11:00, STOP and leave production as is.
-5. Fallback (current good production): https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app ; if anything looks wrong after promote: `vercel rollback https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app`.
-6. Report in 5 lines: preview URL, production status, fallback URL, pytest result.
+1. Edit only tokens.css, app.css (appended block), hang-tag.css and the listed templates.
+2. Run only `python -m pytest app -q` (no screenshot testing). Must pass.
+3. Commit "UI: factory-software character pass" as the owner (no AI lines), push branch ui/character, open PR to main.
+4. Vercel PREVIEW deploy; open it once: sign-in, lead Today, bench, register, part W-12, NCR. If it renders right and it is before 11:05 AM IST, `vercel promote <preview>` and merge the PR. Otherwise STOP and leave production as is.
+5. Fallback (current good production): https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app ; rollback: `vercel rollback https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app`.
+6. Report 5 lines: preview URL, production status, fallback URL, pytest result, anything skipped.
