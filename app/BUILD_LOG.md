@@ -99,3 +99,7 @@ Added the plant lot decision, lead PIN confirmation, recorded reopening and wait
 ## T-08
 
 Added the plant register, Excel and CSV exports, paper-entry provenance and the paper reconciliation counter.
+
+## T-09
+
+Added online backup snapshots, offline verified restore, a plant server lock, PowerShell operations helpers and a restore drill record.

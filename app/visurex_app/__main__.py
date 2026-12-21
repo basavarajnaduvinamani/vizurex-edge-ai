@@ -1,13 +1,16 @@
 """Command-line entry point for VisureX."""
 
 import argparse
+import json
 from getpass import getpass
+from pathlib import Path
 
 from . import audit
 from .auth.pins import hash_pin
 from .db import SQLiteDatabase
 from .main import create_app
 from .migrations import migrate
+from .ops.backup import backup, restore
 from .settings import Settings
 
 
@@ -22,10 +25,24 @@ def main() -> None:
     migrate_command.add_argument("--mode", choices=("demo", "plant"))
     init_user = commands.add_parser("init-user", help="Create the first local setup user")
     init_user.add_argument("--name", required=True)
+    backup_command = commands.add_parser("backup")
+    backup_command.add_argument("--to", type=Path, required=True)
+    restore_command = commands.add_parser("restore")
+    restore_command.add_argument("--from", dest="snapshot", type=Path, required=True)
+    restore_command.add_argument("--yes", action="store_true")
     args = parser.parse_args()
 
     try:
-        settings = Settings.from_env(mode="plant" if args.command == "init-user" else args.mode)
+        settings = Settings.from_env(mode="plant" if args.command in {"init-user", "backup", "restore"} else args.mode)
+        if args.command == "backup":
+            print(json.dumps(backup(settings.data_dir / "visurex.sqlite", args.to), indent=2))
+            return
+        if args.command == "restore":
+            if not args.yes and input("Replace the stopped plant database with this snapshot? [y/N] ").lower() != "y":
+                print("Restore cancelled.")
+                return
+            print(json.dumps(restore(settings.data_dir / "visurex.sqlite", args.snapshot), indent=2))
+            return
         if args.command == "init-user":
             database = SQLiteDatabase(settings.data_dir / "visurex.sqlite")
             migrate(database)
@@ -47,7 +64,7 @@ def main() -> None:
             print(f"Schema version {version}")
             return
         app = create_app(settings)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         parser.error(str(exc))
     import uvicorn
 

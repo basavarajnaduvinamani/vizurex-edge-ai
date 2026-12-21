@@ -15,6 +15,7 @@ from . import __version__
 from ._repo import add_repo_root
 from .db import SQLiteDatabase
 from .migrations import migrate
+from .ops.backup import server_lock
 from .settings import Settings
 
 
@@ -23,8 +24,13 @@ def create_app(settings: Settings) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app):
-        migrate(database)
-        yield
+        if settings.mode == "plant":
+            with server_lock(database.path):
+                migrate(database)
+                yield
+        else:
+            migrate(database)
+            yield
 
     app = FastAPI(lifespan=lifespan)
     app.state.settings = settings
@@ -38,6 +44,7 @@ def create_app(settings: Settings) -> FastAPI:
         add_repo_root()
         from backend.network import ApiAccess, NetworkPolicy
         from .auth.routes import router as auth_router
+        from .routes.backups import router as backups_router
         from .routes.bench import router as bench_router
         from .routes.lot_decision import router as lot_decision_router
         from .routes.parts import router as parts_router
@@ -55,6 +62,7 @@ def create_app(settings: Settings) -> FastAPI:
             loader=FileSystemLoader(assets / "templates"), autoescape=select_autoescape()
         )
         app.include_router(auth_router)
+        app.include_router(backups_router)
         app.include_router(bench_router)
         app.include_router(lot_decision_router)
         app.include_router(parts_router)

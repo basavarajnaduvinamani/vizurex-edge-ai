@@ -19,6 +19,7 @@
   </form>
   {% endfor %}
   <a href="/register">Open lot register</a>
+  <a href="/station/backups">Backups</a>
 </section>
 <section class="panel">
   <h2>First run</h2>
@@ -30,7 +31,7 @@
   </ol>
   <a class="button btn-primary" href="/parts">Open parts</a>
 </section>
-{% elif person.role == 'setup' %}<a class="button btn-primary" href="/station/users">Manage users</a>
+{% elif person.role == 'setup' %}<a class="button btn-primary" href="/station/users">Manage users</a><p><a href="/station/backups">Backups</a></p>
 {% elif person.role == 'owner' %}<a class="button btn-primary" href="/register">Open lot register</a><p><a href="/parts">Open parts</a></p>
 {% elif person.role in ['inspector','senior'] %}<a class="button btn-primary" href="/bench">Open bench</a>
 {% endif %}
