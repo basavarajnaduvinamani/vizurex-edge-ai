@@ -7,7 +7,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-24.04, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +22,8 @@ jobs:
           node-version: "22"
       - if: runner.os == 'Linux'
         run: npm ci --prefix app
+      - if: runner.os == 'Linux'
+        run: npm --prefix app test
       - if: runner.os == 'Linux'
         run: npx --prefix app playwright install --with-deps chromium
       - if: runner.os == 'Linux'

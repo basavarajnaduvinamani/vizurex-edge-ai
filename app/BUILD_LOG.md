@@ -111,3 +111,7 @@ Added deterministic demo fixtures, generated sample images, daily demo epochs, s
 ## T-11
 
 Prepared the existing Vercel project candidate with welcome, health, headers and a live check workflow. Production promotion is gated on the rest of the full run.
+
+## T-12
+
+Added the scoring protocol, deterministic fake engine, shared tag cases and immutable approved recipes.

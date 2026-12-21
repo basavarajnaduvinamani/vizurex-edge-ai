@@ -86,6 +86,55 @@ MIGRATIONS = (
            inspector_id=(SELECT user_id FROM audit WHERE audit.plant_id=lot.plant_id
            AND entity='lot' AND entity_id=lot.id AND action='open' ORDER BY id LIMIT 1)""",
     ),
+    (
+        """CREATE TABLE station (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, name TEXT NOT NULL, camera_serial TEXT,
+            profile_version INTEGER NOT NULL DEFAULT 1, config_hash TEXT NOT NULL DEFAULT '',
+            UNIQUE (plant_id,id), UNIQUE (plant_id,name)
+        )""",
+        "CREATE UNIQUE INDEX part_check_plant_id ON part_check (plant_id,id)",
+        "CREATE UNIQUE INDEX piece_plant_id ON piece (plant_id,id)",
+        """CREATE TABLE view (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, part_check_id INTEGER NOT NULL,
+            name TEXT NOT NULL, template_sha TEXT, mask_sha TEXT, jig_id TEXT,
+            UNIQUE (plant_id,id), UNIQUE (plant_id,part_check_id,name),
+            FOREIGN KEY (plant_id,part_check_id) REFERENCES part_check (plant_id,id)
+        )""",
+        """CREATE TABLE recipe (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, view_id INTEGER NOT NULL, version INTEGER NOT NULL,
+            model TEXT NOT NULL CHECK (model IN ('dino-knn','patchcore')),
+            reference_ids_json TEXT NOT NULL, threshold REAL NOT NULL,
+            likely_threshold REAL NOT NULL CHECK (likely_threshold >= threshold),
+            artifact_sha256 TEXT NOT NULL, station_profile TEXT NOT NULL, created_by INTEGER NOT NULL,
+            approved_by INTEGER, approved_at TEXT, supersedes INTEGER,
+            CHECK ((approved_by IS NULL) = (approved_at IS NULL)),
+            UNIQUE (plant_id,id), UNIQUE (plant_id,view_id,version),
+            FOREIGN KEY (plant_id,view_id) REFERENCES view (plant_id,id),
+            FOREIGN KEY (plant_id,created_by) REFERENCES user (plant_id,id),
+            FOREIGN KEY (plant_id,approved_by) REFERENCES user (plant_id,id),
+            FOREIGN KEY (plant_id,supersedes) REFERENCES recipe (plant_id,id)
+        )""",
+        """CREATE TRIGGER recipe_frozen_update BEFORE UPDATE ON recipe WHEN OLD.approved_at IS NOT NULL
+            BEGIN SELECT RAISE(ABORT,'approved recipes are immutable'); END""",
+        """CREATE TRIGGER recipe_frozen_delete BEFORE DELETE ON recipe WHEN OLD.approved_at IS NOT NULL
+            BEGIN SELECT RAISE(ABORT,'approved recipes are immutable'); END""",
+        """CREATE TABLE capture (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, piece_id INTEGER NOT NULL, view_id INTEGER NOT NULL,
+            image_sha256 TEXT, captured_at TEXT NOT NULL,
+            FOREIGN KEY (plant_id,piece_id) REFERENCES piece (plant_id,id),
+            FOREIGN KEY (plant_id,view_id) REFERENCES view (plant_id,id)
+        )""",
+        """CREATE TABLE piece_tag (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, piece_id INTEGER NOT NULL, view_id INTEGER NOT NULL,
+            tag TEXT NOT NULL CHECK (tag IN ('looks_normal','look_here','retake','manual')),
+            hidden INTEGER NOT NULL DEFAULT 0 CHECK (hidden IN (0,1)), recipe_id INTEGER NOT NULL,
+            recipe_version INTEGER NOT NULL, engine TEXT NOT NULL,
+            trust TEXT NOT NULL CHECK (trust IN ('client','server')), latency_ms REAL, score REAL,
+            FOREIGN KEY (plant_id,piece_id) REFERENCES piece (plant_id,id),
+            FOREIGN KEY (plant_id,view_id) REFERENCES view (plant_id,id),
+            FOREIGN KEY (plant_id,recipe_id) REFERENCES recipe (plant_id,id)
+        )""",
+    ),
 )
 
 

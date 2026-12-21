@@ -15,6 +15,7 @@ class Settings:
     secret_key: str = field(default="", repr=False)
     public_host: str = ""
     plant_id: str = "plant-1"
+    engine: str = ""
 
     @classmethod
     def from_env(cls, mode: str | None = None) -> "Settings":
@@ -27,4 +28,5 @@ class Settings:
             secret_key=os.environ.get("VISUREX_SECRET_KEY", ""),
             public_host=os.environ.get("VISUREX_PUBLIC_HOST", ""),
             plant_id=os.environ.get("VISUREX_PLANT_ID", "plant-1"),
+            engine=os.environ.get("VISUREX_ENGINE", ""),
         )

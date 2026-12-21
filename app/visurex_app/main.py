@@ -18,6 +18,7 @@ from .db import SQLiteDatabase
 from .demo.reset import demo_day, reset_if_due
 from .migrations import migrate
 from .ops.backup import server_lock
+from .scoring.engine import engine_for
 from .security import SecurityHeaders
 from .settings import Settings
 
@@ -40,6 +41,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.add_middleware(SecurityHeaders, demo=settings.mode == "demo")
     app.state.settings = settings
     app.state.database = database
+    app.state.engine = engine_for(settings)
 
     @app.get("/healthz")
     def health():
