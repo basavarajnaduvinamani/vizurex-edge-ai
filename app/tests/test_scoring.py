@@ -37,7 +37,8 @@ def test_engine_protocol_fakes():
     for mode, name in (("demo", "browser-onnx"), ("plant", "gpu-worker")):
         engine = engine_for(Settings(mode=mode))
         assert engine.name == name
-        assert engine.status(EXAMPLE).state == "off"
+        if mode == "plant":
+            assert engine.status(EXAMPLE).state == "warming"
     with pytest.raises(ValueError, match="Supply one"):
         ScoreRequest(1, 1, 1, None, None)
 

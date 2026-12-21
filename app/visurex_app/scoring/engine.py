@@ -89,4 +89,6 @@ def engine_for(settings: Settings) -> ScoringEngine:
         from .browser_onnx import BrowserOnnxEngine
 
         return BrowserOnnxEngine(settings)
-    return UnavailableEngine("gpu-worker")
+    from .gpu_worker import GpuWorkerEngine
+
+    return GpuWorkerEngine(settings.data_dir, settings.plant_id)

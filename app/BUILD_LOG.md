@@ -119,3 +119,7 @@ Added the scoring protocol, deterministic fake engine, shared tag cases and immu
 ## T-13
 
 Built and locally verified the generated ONNX pack and the browser-only sample check. Kept the release URL empty pending the owner upload.
+
+## T-14
+
+Added the spawn-isolated plant scoring worker, manifest verification, device-aware nearest-neighbour evaluation and the replay command.

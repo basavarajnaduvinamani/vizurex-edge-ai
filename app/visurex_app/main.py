@@ -32,7 +32,12 @@ def create_app(settings: Settings) -> FastAPI:
         if settings.mode == "plant":
             with server_lock(database.path):
                 migrate(database)
-                yield
+                try:
+                    yield
+                finally:
+                    close_engine = getattr(_app.state.engine, "close", None)
+                    if close_engine:
+                        close_engine()
         else:
             reset_if_due(settings, database.path, demo_day())
             yield

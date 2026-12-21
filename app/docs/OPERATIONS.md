@@ -45,3 +45,18 @@ Open the live root, `/welcome`, `/healthz` and `/classic/`. Run **Live demo
 check** manually from GitHub Actions. Enable the scheduled check by setting
 the repository variable `VISUREX_LIVE_CHECK_ENABLED` to `true` after the
 new endpoints are live. The repository does not need a new domain or DNS entry.
+
+## Plant scoring setup
+
+Install the CUDA dependencies from `requirements-plant-gpu-lock.txt` on the
+plant PC. Provide one directory under `VISUREX_DATA_DIR/recipes` per approved
+recipe. Its name is the SHA-256 of its `manifest.json`. The manifest supplies
+`model`, `files` as filename-to-SHA-256 entries, and ordered `variants`.
+Each variant contains `size`, `weights`, `bank`, `threshold` and
+`likely_threshold`. The bank holds saved reference patch features in NumPy
+format. Weights are local state dictionaries for that variant. Use a separate
+bank and frozen thresholds for each resolution.
+
+Use the [replay script](../scripts/time_pedal_to_tag.py) with the approved
+recipe ID, version and view. Replay checks the worker only. Measure physical
+pedal-to-tag latency at the actual bench before enabling assistance.

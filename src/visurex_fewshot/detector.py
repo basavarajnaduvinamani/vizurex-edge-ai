@@ -79,7 +79,8 @@ class ForegroundMask:
 
 
 class KShotPatchNN:
-    def __init__(self, config: DetectorConfig, seed: int = 0, num_workers: int = 4):
+    def __init__(self, config: DetectorConfig, seed: int = 0, num_workers: int = 4,
+                 device: str | torch.device = "cpu"):
         self.config = config
         self.seed = seed
         self.num_workers = num_workers
@@ -87,6 +88,8 @@ class KShotPatchNN:
         self.memory_size = 0
         self.mask = None
         self._nn = None
+        self.device = torch.device(device)
+        self._device_bank = None
 
     def _prepare(self, features: np.ndarray) -> np.ndarray:
         features = features.astype(np.float32)
@@ -107,26 +110,42 @@ class KShotPatchNN:
             np.random.seed(self.seed)
             torch.manual_seed(self.seed)
             sampler = patchcore.sampler.ApproximateGreedyCoresetSampler(
-                self.config.coreset_fraction, torch.device("cpu"))
+                self.config.coreset_fraction, self.device)
             bank = np.ascontiguousarray(sampler.run(bank), dtype=np.float32)
         self.memory_size = int(bank.shape[0])
-        self._nn = patchcore.common.FaissNN(False, self.num_workers)
-        self._nn.fit(np.ascontiguousarray(bank))
+        if self.device.type == "cpu":
+            self._nn = patchcore.common.FaissNN(False, self.num_workers)
+            self._nn.fit(np.ascontiguousarray(bank))
+        else:
+            self._device_bank = torch.as_tensor(bank, dtype=torch.float32, device=self.device)
         self.mask = ForegroundMask(reference, grid) if self.config.masking else None
         return self
 
     def patch_scores(self, features: np.ndarray) -> np.ndarray:
         """Nearest-reference distance for every patch: (B, h * w)."""
-        if self._nn is None:
+        if self._nn is None and self._device_bank is None:
             raise RuntimeError("fit() must be called before scoring")
         b, n, d = features.shape
         query = np.ascontiguousarray(self._prepare(features).reshape(-1, d))
-        distances, _ = self._nn.run(1, query)
-        distances = np.maximum(distances[:, 0], 0.0)
+        if self._device_bank is None:
+            distances, _ = self._nn.run(1, query)
+            distances = np.maximum(distances[:, 0], 0.0)
+        else:
+            distances = self._nearest_on_device(query)
         if self.config.metric == "cosine":
             # Squared L2 between unit vectors is 2 * (1 - cos).
             distances = distances / 2.0
         return distances.reshape(b, n).astype(np.float32)
+
+    def _nearest_on_device(self, query: np.ndarray) -> np.ndarray:
+        with torch.inference_mode():
+            inputs = torch.as_tensor(query, dtype=torch.float32, device=self.device)
+            squared_query = inputs.square().sum(dim=1, keepdim=True)
+            best = torch.full((len(inputs),), float("inf"), dtype=torch.float32, device=self.device)
+            for group in self._device_bank.split(2048):
+                distances = squared_query + group.square().sum(1) - 2 * (inputs @ group.T)
+                best = torch.minimum(best, distances.min(dim=1).values)
+            return best.clamp_min_(0).cpu().numpy()
 
     def image_scores(self, patch_scores: np.ndarray, features: np.ndarray = None) -> np.ndarray:
         valid = np.ones_like(patch_scores, dtype=bool)
@@ -149,7 +168,7 @@ class KShotPatchNN:
         inherited PatchCore segmentor."""
         import patchcore.common
 
-        segmentor = patchcore.common.RescaleSegmentor(torch.device("cpu"), target_size=tuple(image_size))
+        segmentor = patchcore.common.RescaleSegmentor(self.device, target_size=tuple(image_size))
         grids = patch_scores.reshape(-1, *self.grid).astype(np.float32)
         return np.stack(segmentor.convert_to_segmentation(grids))
 

@@ -28,7 +28,7 @@ def tag_for(raw: RawScore, recipe: Recipe, part: Part, *, blind: bool = False, s
     if not raw.quality.ok:
         return Tag("retake", None, banner, hidden, raw.quality.reason or "Take the photo again.")
     if raw.score is None or not isfinite(raw.score):
-        return Tag("manual", None, banner, hidden, "Check by hand.")
+        return Tag("manual", None, banner, hidden, raw.quality.reason or "Check by hand.")
     if raw.score >= recipe.likely_threshold:
         return Tag("look_here", "likely", banner, hidden, "Check the marked area.")
     if raw.score >= recipe.threshold:
