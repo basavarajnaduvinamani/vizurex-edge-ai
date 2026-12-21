@@ -127,6 +127,14 @@
 {% else %}<p>{{ part[2] }}</p>{% endif %}{% endif %}
 {% elif screen=='station' %}
 <h1>Bench station</h1><dl class="records"><div><dt>Camera serial</dt><dd>Demo-CAM-01</dd></div><div><dt>Light and jig</dt><dd>Diffuse bench light, Jig 01</dd></div><div><dt>Golden pair</dt><dd>Passed today, {{ today }}, Sample data</dd></div><div><dt>Re-placement test</dt><dd>Passed, Sample data</dd></div><div><dt>Health</dt><dd>Sample profile ready</dd></div></dl>
+<a class="button btn-primary" href="/station/replacement">Run sample re-placement test</a>
+{% elif screen=='station-replacement' %}
+<h1>Sample re-placement test</h1>
+<p>Compare ten re-seats of the same good sample with ten of the same defective sample.</p>
+{% if sample_trial %}<p role="status">Passed</p>
+<meter min="0" max="{{ sample_trial.limit }}" value="{{ sample_trial.spread }}">Spread</meter>
+{% else %}<form method="get"><button class="btn-primary" name="run" value="1">Compare sample scores</button></form>{% endif %}
+<details><summary>View a failed sample trial</summary><p>{{ failed_trial.reason }}</p></details>
 {% elif screen=='ncr' %}
 <h1>Problem reports (NCR)</h1><table class="register"><thead><tr><th>Problem</th><th>Lot</th><th>Status</th></tr></thead><tbody>{% for id,item in state.ncrs.items() %}<tr data-row-link><td data-label="Problem"><a href="/record/{{ id }}">{{ id }}</a></td><td data-label="Lot">{{ item.lot }}</td><td data-label="Status">{{ pill(item.status) }}</td></tr>{% endfor %}</tbody></table>
 {% elif screen=='record' %}

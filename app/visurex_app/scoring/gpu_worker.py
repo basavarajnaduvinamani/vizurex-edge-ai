@@ -38,7 +38,9 @@ class GpuRuntime:
         with self.database.connection() as conn:
             row = conn.execute(
                 """SELECT model,artifact_sha256,threshold,likely_threshold FROM recipe
-                   WHERE plant_id=? AND id=? AND version=? AND view_id=? AND approved_at IS NOT NULL""",
+                   WHERE plant_id=? AND id=? AND version=? AND view_id=? AND approved_at IS NOT NULL
+                   AND NOT EXISTS(SELECT 1 FROM recipe_station_status s
+                       WHERE s.plant_id=recipe.plant_id AND s.recipe_id=recipe.id)""",
                 (self.plant_id, recipe_id, version, view_id),
             ).fetchone()
         if row is None:

@@ -75,4 +75,4 @@ def test_today_checklist_ticks(parts_plant):
     response = client.get("/today")
     assert "Import parts</a> <span>Done" in response.text
     assert "Add users</a> <span>Done" in response.text
-    assert "Station check <span>Comes later" in response.text
+    assert "Station check</a> <span>To do" in response.text

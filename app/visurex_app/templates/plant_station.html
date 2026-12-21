@@ -1,0 +1,38 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>{{ station.name }}</h1>
+<p>Camera {{ station.camera_serial }}, profile {{ station.profile_version }}</p>
+{% if person.role == 'setup' %}
+<details class="menu"><summary>More</summary><div class="menu-items"><a href="/station/{{ station.id }}/preview">Open camera preview</a></div></details>
+<details class="panel"><summary>Edit camera profile</summary>
+<form action="/station/{{ station.id }}/profile" method="post">
+  {% include "_station_profile.html" %}
+  <button>Save profile</button>
+</form>
+</details>
+{% endif %}
+<section class="panel">
+  <h2>Re-placement test</h2>
+  {% if trials %}
+    {% for attempt in trials %}
+    <p><strong>{{ 'Passed' if attempt.passed else 'Failed' }}</strong>, spread {{ attempt.spread|round(3) }}, limit {{ attempt.limit_value|round(3) }}</p>
+    {% if attempt.limit_value > 0 %}<meter min="0" max="{{ [attempt.spread,attempt.limit_value]|max }}" value="{{ attempt.spread }}" low="0" high="{{ attempt.limit_value }}" optimum="0">Spread</meter>{% endif %}
+    {% if not attempt.passed %}<p>The bench moves the score more than the defect does. Fix the jig or light first.</p>{% endif %}
+    {% endfor %}
+  {% else %}<p>No re-placement trial recorded.</p>{% endif %}
+  {% if person.role == 'setup' %}
+  <form action="/station/{{ station.id }}/replacement" method="post">
+    <label>Good piece scores, ten re-seats <textarea name="good" required></textarea></label>
+    <label>Defective piece scores, ten re-seats <textarea name="defective" required></textarea></label>
+    <button class="btn-primary">Record trial</button>
+  </form>
+  {% endif %}
+</section>
+<section class="panel">
+  <h2>Health</h2>
+  <p>Camera: {{ station.camera_fps if station.camera_fps is not none else 'Not measured' }}{% if station.camera_fps is not none %} fps{% endif %}</p>
+  <p>GPU memory and worker timing: available after a station run.</p>
+  <a href="/station/backups">Backup and restore status</a>
+</section>
+<section class="panel"><h2>Shift checks</h2><p>No shift checks recorded.</p></section>
+{% endblock %}

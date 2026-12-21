@@ -19,6 +19,7 @@ from .seed import PARTS, ROLE_HELP, USERS, seed
 from .visurex_app.demo.guards import DemoGuard
 from .visurex_app.demo.reset import demo_day
 from .visurex_app.demo.seed import PAPER_SAMPLE
+from .visurex_app.domain.replacement import replacement_result
 from .visurex_app.security import SecurityHeaders
 from .visurex_app import __version__
 from .visurex_app.scoring.browser_onnx import BrowserPayload, load_manifest, validate_browser_score
@@ -127,6 +128,15 @@ def sample_check(request: Request, engine: str = ""):
     return HTMLResponse(env.get_template("sample_scoring.html").render(
         mode="demo", screen="sample check", demo_manifest=manifest, scoring_stub=stub,
     ), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/station/replacement")
+def sample_station_replacement(request: Request, run: str = ""):
+    actor(request)
+    steady = replacement_result([0.1] * 10, [0.7] * 10)
+    moved = replacement_result([0.1, 0.6] * 5, [0.7] * 10)
+    return page(request, "station-replacement", sample_trial=steady if run else None,
+                failed_trial=moved)
 
 
 @app.post("/sample-score")

@@ -21,6 +21,12 @@ def today(request: Request, user=Depends(active_user)):
             (plant_id,),
         ).fetchone()
         lots = conn.execute("SELECT 1 FROM lot WHERE plant_id=? LIMIT 1", (plant_id,)).fetchone()
+        station = conn.execute(
+            """SELECT 1 FROM station s JOIN station_trial t ON s.id=t.station_id AND s.plant_id=t.plant_id
+               WHERE s.plant_id=? AND s.config_hash=t.config_hash AND t.passed=1 AND t.id=(
+                   SELECT max(id) FROM station_trial WHERE plant_id=s.plant_id
+                   AND station_id=s.id AND config_hash=s.config_hash) LIMIT 1""", (plant_id,),
+        ).fetchone()
         held = conn.execute("SELECT id,lot_no FROM lot WHERE plant_id=? AND status='held' ORDER BY id",
                             (plant_id,)).fetchall()
         waiting = conn.execute(
@@ -35,5 +41,5 @@ def today(request: Request, user=Depends(active_user)):
             (plant_id, start.isoformat()),
         ).fetchall()
     return render(request, "plant.html", person=user, lot_id=request.session.get("lot_id"),
-                  ready={"parts": bool(parts), "users": bool(people), "lots": bool(lots)},
+                  ready={"parts": bool(parts), "users": bool(people), "lots": bool(lots), "station": bool(station)},
                   held=held, waiting=waiting, cutover=cutover, today_lots=current)

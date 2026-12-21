@@ -54,13 +54,18 @@ def registered_view(tmp_path):
         conn.execute("INSERT INTO part (plant_id,name,part_no,plan_kind) VALUES ('p','Example','P1','all')")
         conn.execute("INSERT INTO part_check (plant_id,part_id,name,method) VALUES ('p',1,'Weld','eye')")
         conn.execute("INSERT INTO view (plant_id,part_check_id,name) VALUES ('p',1,'Top')")
+        conn.execute("INSERT INTO station (plant_id,name,config_hash) VALUES ('p','Fixture','fixture')")
+        conn.execute(
+            """INSERT INTO station_trial (plant_id,station_id,config_hash,passed,spread,gap,limit_value,
+               score_json,recorded_by) VALUES ('p',1,'fixture',1,0,1,0.33,'[]',?)""", (author,),
+        )
     return db, author, reviewer
 
 
 def _new(db, author, *, threshold=0.5):
     return create_recipe(db, "p", 1, author, model="dino-knn", reference_ids=[3, 4],
                          threshold=threshold, likely_threshold=0.7, artifact_sha256="0" * 64,
-                         station_profile="fixture")
+                         station_profile="fixture", station_id=1)
 
 
 def test_recipe_immutable(registered_view):

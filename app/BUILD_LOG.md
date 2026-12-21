@@ -123,3 +123,7 @@ Built and locally verified the generated ONNX pack and the browser-only sample c
 ## T-14
 
 Added the spawn-isolated plant scoring worker, manifest verification, device-aware nearest-neighbour evaluation and the replay command.
+
+## T-15
+
+Added plant station profiles, server-side preview, content-addressed JPEG storage, camera drift suspension and the re-placement rule and trial record.

@@ -6,7 +6,7 @@
   <p class="strip" data-progress aria-live="polite">{{ counts.checked }} of {{ counts.target }}, defects {{ counts.defects }} of {{ counts.allowed }} allowed</p>
   <p data-waiting>{{ counts.waiting }} in waiting tray</p>
   <div class="bench-layout">
-    <div class="panel bench-placeholder"><p>Camera comes later. Check by hand.</p></div>
+    <div class="panel bench-placeholder"><p>{{ manual_reason or 'Check this piece by hand.' }}</p></div>
     <div>
       <div class="decision-slip" data-advice="manual"><strong>Check by hand</strong></div>
       <div class="bench-actions">

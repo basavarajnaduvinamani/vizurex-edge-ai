@@ -114,7 +114,8 @@ def lot_bench(request: Request, lot_id: int, user=Depends(INSPECTOR)):
         counts = progress(conn, lot)
         labels = _label_options(conn, lot)
     request.session["lot_id"] = lot_id
-    return render(request, "bench_lot.html", person=user, lot=lot, counts=counts, labels=labels)
+    return render(request, "bench_lot.html", person=user, lot=lot, counts=counts, labels=labels,
+                  manual_reason=request.session.get("manual_reason", ""))
 
 
 @router.post("/bench/lot/{lot_id}/piece", include_in_schema=False)

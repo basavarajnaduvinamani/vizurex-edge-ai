@@ -135,6 +135,28 @@ MIGRATIONS = (
             FOREIGN KEY (plant_id,recipe_id) REFERENCES recipe (plant_id,id)
         )""",
     ),
+    (
+        "ALTER TABLE station ADD COLUMN camera_index INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE station ADD COLUMN exposure REAL",
+        "ALTER TABLE station ADD COLUMN wb REAL",
+        "ALTER TABLE station ADD COLUMN focus REAL",
+        "ALTER TABLE station ADD COLUMN light_id TEXT",
+        "ALTER TABLE station ADD COLUMN jig_ids TEXT NOT NULL DEFAULT '[]'",
+        "ALTER TABLE station ADD COLUMN camera_fps REAL",
+        "ALTER TABLE recipe ADD COLUMN station_id INTEGER REFERENCES station(id)",
+        """CREATE TABLE station_trial (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, station_id INTEGER NOT NULL, config_hash TEXT NOT NULL,
+            passed INTEGER NOT NULL CHECK (passed IN (0,1)), spread REAL NOT NULL, gap REAL NOT NULL,
+            limit_value REAL NOT NULL, score_json TEXT NOT NULL, recorded_by INTEGER NOT NULL,
+            FOREIGN KEY (plant_id,station_id) REFERENCES station (plant_id,id),
+            FOREIGN KEY (plant_id,recorded_by) REFERENCES user (plant_id,id)
+        )""",
+        """CREATE TABLE recipe_station_status (
+            plant_id TEXT NOT NULL, recipe_id INTEGER NOT NULL, reason TEXT NOT NULL,
+            PRIMARY KEY (plant_id,recipe_id),
+            FOREIGN KEY (plant_id,recipe_id) REFERENCES recipe (plant_id,id)
+        )""",
+    ),
 )
 
 
