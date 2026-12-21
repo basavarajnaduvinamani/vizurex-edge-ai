@@ -1,9 +1,12 @@
 """Plant Today page and persisted first-run checks."""
 
+from datetime import datetime, time, timezone
+
 from fastapi import APIRouter, Depends, Request
 
 from ..auth.routes import render
 from ..auth.session import active_user
+from .register import IST
 
 router = APIRouter()
 
@@ -24,6 +27,13 @@ def today(request: Request, user=Depends(active_user)):
             "SELECT COUNT(*) FROM piece WHERE plant_id=? AND call='unsure' AND undone_reason IS NULL",
             (plant_id,),
         ).fetchone()[0]
+        cutover = conn.execute("SELECT COUNT(*) FROM lot WHERE plant_id=? AND paper_matched=1",
+                               (plant_id,)).fetchone()[0]
+        start = datetime.combine(datetime.now(IST).date(), time.min, IST).astimezone(timezone.utc)
+        current = conn.execute(
+            "SELECT id,lot_no,paper_matched FROM lot WHERE plant_id=? AND opened_at>=? ORDER BY id",
+            (plant_id, start.isoformat()),
+        ).fetchall()
     return render(request, "plant.html", person=user, lot_id=request.session.get("lot_id"),
                   ready={"parts": bool(parts), "users": bool(people), "lots": bool(lots)},
-                  held=held, waiting=waiting)
+                  held=held, waiting=waiting, cutover=cutover, today_lots=current)

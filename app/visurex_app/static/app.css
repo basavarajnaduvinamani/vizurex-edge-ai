@@ -9,6 +9,8 @@
 .pin-pad button{min-height:var(--hit-bench-min)}
 .bench-placeholder{min-height:250px;background:var(--table)}
 .defect-choice{display:inline-grid;justify-items:center;min-height:64px;min-width:88px}
+.plant-register th{position:sticky;top:0}
+.plant-register td:first-child span{display:block;color:var(--muted)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}

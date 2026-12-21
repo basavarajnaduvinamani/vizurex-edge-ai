@@ -1,5 +1,6 @@
 """Persistent manual bench and append-only piece history."""
 
+from datetime import datetime, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
@@ -89,8 +90,10 @@ def open_lot(request: Request, lot_no: str = Form(min_length=1, max_length=100),
         if part is None:
             raise HTTPException(404, "Part not found.")
         cursor = conn.execute(
-            "INSERT INTO lot (plant_id,lot_no,part_id,qty,supplier,kind) VALUES (?,?,?,?,?,?)",
-            (plant_id, lot_no, part_id, qty, supplier.strip(), kind),
+            """INSERT INTO lot (plant_id,lot_no,part_id,qty,supplier,kind,opened_at,inspector_id)
+               VALUES (?,?,?,?,?,?,?,?)""",
+            (plant_id, lot_no, part_id, qty, supplier.strip(), kind,
+             datetime.now(timezone.utc).isoformat(), user["id"]),
         )
         lot_id = cursor.lastrowid
         conn.execute(

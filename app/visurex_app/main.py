@@ -41,6 +41,7 @@ def create_app(settings: Settings) -> FastAPI:
         from .routes.bench import router as bench_router
         from .routes.lot_decision import router as lot_decision_router
         from .routes.parts import router as parts_router
+        from .routes.register import router as register_router
         from .routes.today import router as today_router
 
         policy = NetworkPolicy(lan_ip=settings.public_host or None, access_key=settings.secret_key)
@@ -57,6 +58,7 @@ def create_app(settings: Settings) -> FastAPI:
         app.include_router(bench_router)
         app.include_router(lot_decision_router)
         app.include_router(parts_router)
+        app.include_router(register_router)
         app.include_router(today_router)
 
         @app.get("/", response_class=HTMLResponse)

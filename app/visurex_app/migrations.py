@@ -77,6 +77,15 @@ MIGRATIONS = (
             FOREIGN KEY (plant_id,part_id) REFERENCES part (plant_id,id)
         )""",
     ),
+    (
+        "ALTER TABLE lot ADD COLUMN opened_at TEXT",
+        "ALTER TABLE lot ADD COLUMN inspector_id INTEGER REFERENCES user(id)",
+        "ALTER TABLE lot ADD COLUMN paper_matched INTEGER NOT NULL DEFAULT 0 CHECK (paper_matched IN (0,1))",
+        """UPDATE lot SET opened_at=(SELECT at FROM audit WHERE audit.plant_id=lot.plant_id
+           AND entity='lot' AND entity_id=lot.id AND action='open' ORDER BY id LIMIT 1),
+           inspector_id=(SELECT user_id FROM audit WHERE audit.plant_id=lot.plant_id
+           AND entity='lot' AND entity_id=lot.id AND action='open' ORDER BY id LIMIT 1)""",
+    ),
 )
 
 

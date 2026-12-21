@@ -1,0 +1,44 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<div class="title-row">
+  <h1>Lot register</h1>
+  <details class="menu"><summary>More</summary><div class="menu-items">
+    {% if person.role == 'lead' %}<a href="/lots/entered-after/new">Enter paper lot</a>{% endif %}
+    <a href="/register.xlsx?{{ filters|urlencode }}">Export Excel</a>
+    <a href="/register.csv?{{ filters|urlencode }}">Export CSV</a>
+  </div></details>
+</div>
+<form method="get">
+  <label>Search lots <input name="q" value="{{ filters.get('q','') }}"></label>
+  <details class="menu"><summary>Filter</summary><div class="menu-items">
+    <label>From <input type="date" name="from" value="{{ filters.get('from','') }}"></label>
+    <label>To <input type="date" name="to" value="{{ filters.get('to','') }}"></label>
+    <label>Part code <input name="part" value="{{ filters.get('part','') }}"></label>
+    <label for="register-decision">Decision</label><select id="register-decision" name="decision">
+    {% for value,title in [('','Any'),('accept','Accepted'),('reject','Rejected'),('hold','Hold recorded'),('held','On hold'),('reopen','Reopened'),('open','Open')] %}
+      <option value="{{ value }}" {% if filters.get('decision','') == value %}selected{% endif %}>{{ title }}</option>
+    {% endfor %}</select>
+    <label for="register-inspector">Inspector</label><select id="register-inspector" name="inspector">
+      <option value="">Any</option>{% for item in inspectors %}<option value="{{ item.id }}" {% if filters.get('inspector') == item.id|string %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+    </select>
+  </div></details>
+  <button class="btn-primary">Search</button>
+</form>
+{% if rows %}
+<table class="register plant-register">
+<thead><tr>{% for label in ['Lot','Date','Part','Sampled','Defects','Decision'] %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+<tbody>{% for lot in rows %}
+<tr data-row-link>
+  <td data-label="Lot"><a href="/lot/{{ lot.id }}">{{ lot.lot_no }}</a>{% if lot.entered_after %}<span>Entered after</span>{% endif %}</td>
+  <td data-label="Date">{{ local_date(lot.opened_at)[:10] }}</td>
+  <td data-label="Part">{{ lot.part_no }}</td>
+  <td data-label="Sampled" class="num">{{ lot.checked }}</td>
+  <td data-label="Defects" class="num">{{ lot.defects }}</td>
+  <td data-label="Decision"><span class="status" data-state="{{ {'accept':'accepted','reject':'rejected','hold':'on-hold','held':'on-hold'}.get(lot.outcome or lot.status, 'open') }}">{{ {'accept':'Accepted','reject':'Rejected','hold':'On hold','held':'On hold','open':'Open','reopen':'Reopened','reopened':'Reopened'}.get(lot.outcome or lot.status, 'Decided') }}</span></td>
+</tr>
+{% endfor %}</tbody>
+</table>
+{% else %}
+<p>No lots match this view.</p>
+{% endif %}
+{% endblock %}

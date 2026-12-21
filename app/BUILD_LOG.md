@@ -95,3 +95,7 @@ Added the persistent plant bench, barcode-style lot scan, sample count, pedal in
 ## T-07
 
 Added the plant lot decision, lead PIN confirmation, recorded reopening and waiting-tray resolution.
+
+## T-08
+
+Added the plant register, Excel and CSV exports, paper-entry provenance and the paper reconciliation counter.
