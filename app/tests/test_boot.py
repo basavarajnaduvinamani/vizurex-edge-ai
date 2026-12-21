@@ -15,7 +15,8 @@ def test_healthz(mode, tmp_path):
         response = client.get("/healthz")
         assert response.status_code == 200
         assert response.json() == {"ok": True, "mode": mode, "version": __version__}
-        assert (tmp_path / "visurex.sqlite").is_file()
+        path = tmp_path / "demo" if mode == "demo" else tmp_path
+        assert (path / "visurex.sqlite").is_file()
         if mode == "demo":
             assert client.get("/").status_code == 200
 

@@ -92,7 +92,7 @@
 {% elif screen=='sort' %}
 <h1>Sort {{ key }}</h1><p>Account for {{ lot.qty }} pieces. Ask the lead to settle any Unsure pieces before drafting the record.</p><form method="post" action="/action/sort-finish/{{ key }}"><input type="hidden" name="return_to" value="/sort/{{ key }}">{% for field in ['good','defect','unsure'] %}<label>{{ field|capitalize }} <input required name="{{ field }}" type="number" min="0" value="0"></label>{% endfor %}<button class="btn-primary">Draft nonconformance record</button></form>
 {% elif screen=='register' %}
-<div class="title-row"><h1>Lot register</h1><details class="menu"><summary>More</summary><div class="menu-items"><a href="/register.xlsx?{{ filters }}">Export Excel</a>{% if user in ['owner','lead'] %}<a href="/audit">Audit pack</a>{% endif %}</div></details></div>
+<div class="title-row"><h1>Lot register</h1><details class="menu"><summary>More</summary><div class="menu-items"><a href="/register.xlsx?{{ filters }}">Export Excel</a>{% if user in ['owner','lead'] %}<a href="/audit">Audit pack</a>{% endif %}{% if user=='lead' %}{{ button('paper-sample','demo','Enter sample paper lot') }}{% endif %}</div></details></div>
 <form method="get" class="filters"><label>Search lots <input type="search" name="q" value="{{ filters.get('q','') }}" placeholder="Lot, part or inspector"></label><details class="menu"><summary>Filter</summary><div class="menu-items"><label>Part <input name="part" value="{{ filters.get('part','') }}"></label><label>Decision <select name="status"><option value="">All</option>{% for value in ['Accepted','On hold','Failed','Sorting','Ready','Checking'] %}<option {% if filters.get('status')==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label><label>From <input type="date" name="start" value="{{ filters.get('start','') }}"></label><label>To <input type="date" name="end" value="{{ filters.get('end','') }}"></label></div></details><button>Apply</button></form>
 {% include 'register.html' %}
 {% elif screen=='lot' %}
@@ -107,10 +107,7 @@
 <div class="title-row"><h1>Parts</h1>{% if user in ['lead','owner'] %}<details class="menu"><summary>More</summary><div class="menu-items"><a href="/import">Import part list</a></div></details>{% endif %}</div>
 <table class="register"><thead><tr><th>Part</th><th>Status</th><th>Check</th></tr></thead><tbody>{% for id,part in parts.items() %}<tr data-row-link><td data-label="Part"><a href="/part/{{ id }}">{{ id }}, {{ part[0] }}</a></td><td data-label="Status">{{ pill('Critical' if part[5] else part[1]) }}</td><td data-label="Check">{{ part[3] }}</td></tr>{% endfor %}{% for id,name in state.imported.items() %}<tr data-row-link><td data-label="Part"><a href="/part/{{ id }}">{{ id }}, {{ name }}</a></td><td data-label="Status">{{ pill('Manual') }}</td><td data-label="Check">Visual check</td></tr>{% endfor %}</tbody></table>
 {% elif screen=='import' %}
-<h1>Import part list</h1><p>Paste CSV with part_no and name columns. Imported parts start in Manual.</p><form method="post" action="/action/import/parts"><input type="hidden" name="return_to" value="/import"><label>Part list (CSV)<textarea name="csv" rows="6" required>part_no,name
-SP-101,Spacer
-PL-102,Lock plate
-WT-104,Wave washer</textarea></label><button class="btn-primary">Import sample parts as Manual</button></form>
+<h1>Import part list</h1><p>The demo imports its bundled sample parts. They start in Manual.</p><form method="post" action="/action/import/parts"><input type="hidden" name="return_to" value="/import"><label>Part list (CSV)<textarea name="csv" rows="6" readonly>{{ sample_csv }}</textarea></label><button class="btn-primary">Import sample parts as Manual</button></form>
 {% elif screen=='part' %}
 <div class="title-row"><h1>{{ part[0] }}, {{ key }}</h1>{{ pill('Critical' if part[5] else part[1]) }}</div><p>{{ part[2] }}</p>
 <div class="tabs" role="group" aria-label="Part card sections">{% for name in ['Checks','Views','Limit samples','Drawings','Evidence','Lots'] %}<a href="/part/{{ key }}?tab={{ name|urlencode }}" {% if tab==name %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</div>

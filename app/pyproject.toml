@@ -13,6 +13,7 @@ dependencies = [
     "itsdangerous>=2.2,<3",
     "python-multipart>=0.0.20,<1",
     "openpyxl>=3.1,<4",
+    "Pillow>=10,<13",
 ]
 
 [project.optional-dependencies]
@@ -23,7 +24,7 @@ plant = ["opencv-python>=4.10,<5"]
 visurex = "visurex_app.__main__:main"
 
 [tool.setuptools]
-packages = ["app", "visurex_app", "visurex_app.auth", "visurex_app.domain", "visurex_app.ops", "visurex_app.routes"]
+packages = ["app", "visurex_app", "visurex_app.auth", "visurex_app.demo", "visurex_app.domain", "visurex_app.ops", "visurex_app.routes"]
 package-dir = {app = ".", visurex_app = "visurex_app"}
 
 [tool.setuptools.package-data]

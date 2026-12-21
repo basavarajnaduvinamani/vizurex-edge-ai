@@ -14,13 +14,15 @@ from starlette.middleware.sessions import SessionMiddleware
 from . import __version__
 from ._repo import add_repo_root
 from .db import SQLiteDatabase
+from .demo.reset import demo_day, reset_if_due
 from .migrations import migrate
 from .ops.backup import server_lock
 from .settings import Settings
 
 
 def create_app(settings: Settings) -> FastAPI:
-    database = SQLiteDatabase(settings.data_dir / "visurex.sqlite")
+    data_dir = settings.data_dir / "demo" if settings.mode == "demo" else settings.data_dir
+    database = SQLiteDatabase(data_dir.resolve() / "visurex.sqlite")
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -29,7 +31,7 @@ def create_app(settings: Settings) -> FastAPI:
                 migrate(database)
                 yield
         else:
-            migrate(database)
+            reset_if_due(settings, database.path, demo_day())
             yield
 
     app = FastAPI(lifespan=lifespan)
@@ -75,6 +77,14 @@ def create_app(settings: Settings) -> FastAPI:
     else:
         from app.main import app as demo
 
+        @app.middleware("http")
+        async def refresh_demo(request, call_next):
+            from starlette.concurrency import run_in_threadpool
+
+            await run_in_threadpool(reset_if_due, settings, database.path, demo_day())
+            return await call_next(request)
+
+        app.mount("/demo-images", StaticFiles(directory=data_dir / "images", check_dir=False))
         app.mount("/", demo)
 
     return app

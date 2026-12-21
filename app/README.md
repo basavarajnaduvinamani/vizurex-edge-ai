@@ -18,6 +18,7 @@ artifacts/onboarding/dist by default, or the directory in VISUREX_CLASSIC.
 
 ```powershell
 python -m pytest app/test_demo.py -q
+# Start the local test server with VISUREX_DEMO_MAX_WRITES=180 before this walkthrough.
 $env:VISUREX_TEST_URL = 'http://127.0.0.1:8000'
 node app/walkthrough.mjs
 ```

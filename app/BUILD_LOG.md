@@ -103,3 +103,7 @@ Added the plant register, Excel and CSV exports, paper-entry provenance and the 
 ## T-09
 
 Added online backup snapshots, offline verified restore, a plant server lock, PowerShell operations helpers and a restore drill record.
+
+## T-10
+
+Added deterministic demo fixtures, generated sample images, daily demo epochs, sample-only imports and a write-rate guard.

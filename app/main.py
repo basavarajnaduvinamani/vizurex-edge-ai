@@ -15,11 +15,15 @@ from starlette.middleware.sessions import SessionMiddleware
 from .db import session
 from .domain import INSPECTORS, SETTLERS, RuleError, counts, decide, ncr_from_inspection, plan, record_ncr_status, require
 from .seed import PARTS, ROLE_HELP, USERS, seed
+from .visurex_app.demo.guards import DemoGuard
+from .visurex_app.demo.reset import demo_day
+from .visurex_app.demo.seed import PAPER_SAMPLE
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 HOSTED = bool(os.environ.get("VERCEL"))
 app = FastAPI()
+app.add_middleware(DemoGuard, writes=30 if HOSTED else int(os.environ.get("VISUREX_DEMO_MAX_WRITES", "30")))
 app.add_middleware(SessionMiddleware, secret_key=os.environ.get("VISUREX_SESSION_KEY", secrets.token_hex(32)),
                    same_site="lax", https_only=HOSTED)
 DEMO_ASSETS = HERE / "visurex_app"
@@ -43,10 +47,15 @@ if not HOSTED:
 
 
 def ident(request):
+    epoch = demo_day().isoformat()
+    if request.session.get("epoch") != epoch:
+        request.session.clear()
+        request.session["epoch"] = epoch
     return request.session.setdefault("id", secrets.token_urlsafe(24))
 
 
 def actor(request):
+    ident(request)
     user = request.session.get("user")
     if user not in USERS:
         raise HTTPException(403, "Choose a demo role first.")
@@ -54,9 +63,11 @@ def actor(request):
 
 
 def page(request, screen, state=None, **context):
+    ident(request)
     template = env.get_template("page.html")
     return HTMLResponse(template.render(screen=screen, state=state, parts=PARTS, users=USERS, role_help=ROLE_HELP,
-        user=request.session.get("user"), today=date.today().isoformat(), hosted=HOSTED, mode="demo",
+        user=request.session.get("user"), today=demo_day().isoformat(), hosted=HOSTED, mode="demo",
+        sample_csv=PAPER_SAMPLE,
         tab=request.query_params.get("tab", "Checks"), error=request.query_params.get("error"),
         message=request.query_params.get("message"), filters=request.query_params, **context),
         headers={"Cache-Control": "no-store"})
@@ -165,7 +176,10 @@ def mutate(state, user, action, key, form):
         return "/today"
     if action == "import":
         require(user, {"lead","owner"})
-        reader = csv.DictReader(io.StringIO(form.get("csv","")))
+        source = form.get("csv", "").replace("\r\n", "\n").strip()
+        if source != PAPER_SAMPLE:
+            raise RuleError("The demo imports only its bundled sample parts.")
+        reader = csv.DictReader(io.StringIO(source))
         incoming = {}
         for row in reader:
             code = (row.get("part_no") or "").strip()
@@ -179,6 +193,13 @@ def mutate(state, user, action, key, form):
             raise RuleError("Enter a CSV with 1 to 200 parts.")
         state["imported"].update(incoming)
         return "/parts"
+    if action == "paper-sample":
+        require(user, {"lead"})
+        original = state["lots"].get("L-110")
+        if not original:
+            raise RuleError("Reset the demo to restore its sample paper record.")
+        state["lots"].setdefault("L-117", dict(original, after=True))
+        return "/lot/L-117"
     if action in {"settle","waiting"}:
         require(user,SETTLERS)
         call = form.get("call")

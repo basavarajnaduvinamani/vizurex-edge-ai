@@ -1,4 +1,6 @@
-from datetime import date, timedelta
+from datetime import timedelta
+
+from .visurex_app.demo.reset import demo_day
 
 USERS = {
     "owner": ("Ananya", "Owner"),
@@ -32,15 +34,21 @@ PARTS = {
     "M8": ("Hex nut", "Suspended", "Golden check failed after light change", "Damaged thread", "camera", False, 13, 0),
     "P-3": ("Brake caliper pin", "Manual only", "Critical part. Check every piece fully.", "Surface crack", "by eye", True, None, 0),
     "C-2": ("Spring clip", "Manual", "Part not suitable for camera", "Clip shape", "by eye", False, 13, 0),
+    "FL-1": ("Flange", "Manual", "Manual sample part", "Edge damage", "by eye", False, 13, 0),
+    "AX-2": ("Axle spacer", "Manual", "Manual sample part", "Length", "gauge", False, 13, 0),
+    "CP-3": ("Cap plate", "Manual", "Manual sample part", "Missing hole", "by eye", False, 13, 0),
+    "SR-4": ("Seal retainer", "Manual", "Manual sample part", "Bore", "gauge", False, 13, 0),
+    "WH-5": ("Wheel shim", "Manual", "Manual sample part", "Flatness", "gauge", False, 13, 0),
+    "FK-6": ("Flat key", "Manual", "Manual sample part", "Surface crack", "by eye", False, 13, 0),
 }
 
 
 def seed():
-    today = date.today()
+    today = demo_day()
     lots = {}
     for i in range(1, 16):
         part = list(PARTS)[(i - 1) % len(PARTS)]
-        lots[f"L-{100+i}"] = dict(part=part, day=str(today-timedelta(days=(i-1)%7)),
+        lots[f"L-{100+i}"] = dict(part=part, day=str(today-timedelta(days=(i-1)%14)),
             qty=120, sampled=32, defects=0, flags=0, status="Accepted", actor="Kiran",
             minutes=6, supplier="Demo Metals", recipe="v3", after=i==10, pieces=[])
     lots["L-111"].update(status="On hold", part="W-12", defects=2, flags=2)
@@ -49,6 +57,7 @@ def seed():
     lots["L-113"].update(part="W-12", qty=4, sampled=4, ncr="NCR-01", reinspect="NCR-01")
     lots["L-114"].update(status="Failed", part="B-40", defects=2, flags=3, ncr="NCR-02")
     lots["L-115"].update(part="W-12", status="Ready", sampled=0, flags=0, minutes=None)
+    lots["L-116"] = dict(lots["L-111"], part="B-40")
     return {
         "lots": lots, "imported": {}, "audit": [], "recipe": "Signed by Meera and Ananya",
         "recipe_draft": None,
