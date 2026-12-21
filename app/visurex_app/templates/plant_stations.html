@@ -1,0 +1,14 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Station</h1>
+{% if rows %}
+<ul>{% for row in rows %}<li><a href="/station/{{ row.id }}">{{ row.name }}</a></li>{% endfor %}</ul>
+{% else %}<p>No station set up yet. Setup runs the re-placement test first.</p>{% endif %}
+{% if person.role == 'setup' %}
+<form method="post" class="panel">
+  <h2>Register a bench</h2>
+  {% include "_station_profile.html" %}
+  <button class="btn-primary">Register station</button>
+</form>
+{% endif %}
+{% endblock %}

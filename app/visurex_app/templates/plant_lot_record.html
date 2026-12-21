@@ -1,0 +1,17 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Lot {{ lot.lot_no }}</h1>
+<p>{{ lot.part_no }}, {{ lot.name }}{% if lot.entered_after %}. Entered after.{% endif %}</p>
+<p>{{ lot.qty }} pieces, {{ counts.checked }} checked, {{ counts.defects }} confirmed defects.</p>
+<p>{{ local_date(lot.opened_at) }}</p>
+<section class="panel"><h2>Pieces</h2>
+  {% if pieces %}<ul>{% for piece in pieces %}<li>Piece {{ piece.seq }}, {{ piece.call }}{% if piece.defect_type %}, {{ piece.defect_type }}{% endif %}{% if piece.undone_reason %}, undone: {{ piece.undone_reason }}{% endif %}</li>{% endfor %}</ul>
+  {% else %}<p>No pieces recorded.</p>{% endif %}
+</section>
+<section class="panel"><h2>Decision history</h2><ol>
+  {% for decision in history %}<li>{{ decision.outcome|capitalize }}, {{ decision.name }}, {{ decision.reason }}</li>{% else %}<li>No decision yet.</li>{% endfor %}
+</ol></section>
+<section class="panel"><h2>Audit trail</h2><ol>
+  {% for event in events %}<li>{{ local_date(event.at) }}, {{ event.action|replace('_',' ') }}, {{ event.entity }} {{ event.entity_id }}</li>{% else %}<li>No audit entries.</li>{% endfor %}
+</ol></section>
+{% endblock %}

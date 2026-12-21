@@ -1,0 +1,18 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Backups</h1>
+<section class="panel">
+  {% if manifest %}
+  {% if manifest.at %}<dl class="records">
+    <div><dt>Last backup</dt><dd>{{ manifest.at }}</dd></div>
+    <div><dt>Size</dt><dd>{{ manifest.bytes }} bytes</dd></div>
+    <div><dt>Backup disk</dt><dd>{{ manifest.disk_percent|round(1) }}% used</dd></div>
+  </dl>{% endif %}
+  {% if manifest.warning %}<p role="status">{{ manifest.warning }}</p>{% endif %}
+  {% else %}<p>No backup yet. Run one before the first lot.</p>{% endif %}
+  <p>Last restore drill: {{ drill or 'No drill recorded' }}</p>
+  <form action="/station/backups/drill" method="post">
+    <button class="btn-primary">Record restore drill</button>
+  </form>
+</section>
+{% endblock %}

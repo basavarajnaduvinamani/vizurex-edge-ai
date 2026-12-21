@@ -1,0 +1,15 @@
+{
+  "name": "visurex-app-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test static-tests/*.test.mjs",
+    "build:ort": "node scripts/copy_ort.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.21.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1"
+  }
+}

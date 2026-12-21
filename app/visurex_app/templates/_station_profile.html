@@ -1,0 +1,8 @@
+<label>Station name <input name="name" required value="{{ station.name if station else '' }}"></label>
+<label>Camera serial <input name="serial" required value="{{ station.camera_serial if station else '' }}"></label>
+<label>Camera index <input name="index" type="number" min="0" required value="{{ station.camera_index if station else 0 }}"></label>
+<label>Exposure <input name="exposure" type="number" step="any" required value="{{ station.exposure if station else '' }}"></label>
+<label>White balance <input name="wb" type="number" step="any" required value="{{ station.wb if station else '' }}"></label>
+<label>Focus <input name="focus" type="number" step="any" required value="{{ station.focus if station else '' }}"></label>
+<label>Light ID <input name="light" required value="{{ station.light_id if station else '' }}"></label>
+<label>Jig IDs, comma-separated <input name="jigs" required value="{{ jigs if station else '' }}"></label>

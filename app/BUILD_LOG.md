@@ -1,0 +1,133 @@
+# VisureX app build log
+
+## T-01
+
+Added the installable entry point and separate demo and plant boot modes. The demo delegates to the existing simulator, and plant mode starts with health and the shared private network policy. Plant routes will be added by later cards.
+
+## T-02
+
+Moved the application layout and local assets into the package. Demo and plant share a base template. The compact sample indicator follows UI_CLEANUP. Added Playwright 1.51.1 and an Ubuntu browser check.
+
+## T-03
+
+Schema version 1 as emitted from SQLite after running the migration CLI.
+
+```sql
+CREATE TABLE user (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, name TEXT NOT NULL,
+            photo_sha TEXT, role TEXT NOT NULL CHECK (role IN ('inspector','senior','lead','owner','setup')),
+            pin_hash TEXT NOT NULL, lead_pin_hash TEXT, failed_tries INTEGER NOT NULL DEFAULT 0,
+            locked_until TEXT, active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)),
+            UNIQUE (plant_id,id)
+        );
+CREATE TABLE part (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, part_no TEXT NOT NULL,
+            name TEXT NOT NULL, customer TEXT, drawing_rev TEXT,
+            critical INTEGER NOT NULL DEFAULT 0 CHECK (critical IN (0,1)),
+            plan_kind TEXT NOT NULL CHECK (plan_kind IN ('sample','all')),
+            sample_n INTEGER, accept_ac INTEGER,
+            status TEXT NOT NULL DEFAULT 'manual', status_reason TEXT,
+            UNIQUE (plant_id,part_no), UNIQUE (plant_id,id)
+        );
+CREATE TABLE part_check (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, part_id INTEGER NOT NULL,
+            name TEXT NOT NULL, defect_type TEXT, method TEXT NOT NULL CHECK (method IN ('camera','eye','gauge')),
+            critical INTEGER NOT NULL DEFAULT 0 CHECK (critical IN (0,1)),
+            FOREIGN KEY (plant_id,part_id) REFERENCES part (plant_id,id)
+        );
+CREATE TABLE lot (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, lot_no TEXT NOT NULL,
+            part_id INTEGER NOT NULL, qty INTEGER NOT NULL CHECK (qty > 0), supplier TEXT,
+            kind TEXT NOT NULL CHECK (kind IN ('incoming','production','reinspection')),
+            linked_ncr_id INTEGER, status TEXT NOT NULL DEFAULT 'open'
+                CHECK (status IN ('open','held','decided','reopened')),
+            entered_after INTEGER NOT NULL DEFAULT 0 CHECK (entered_after IN (0,1)),
+            UNIQUE (plant_id,lot_no), UNIQUE (plant_id,id),
+            FOREIGN KEY (plant_id,part_id) REFERENCES part (plant_id,id)
+        );
+CREATE TABLE piece (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, lot_id INTEGER NOT NULL,
+            seq INTEGER NOT NULL CHECK (seq > 0),
+            call TEXT NOT NULL CHECK (call IN ('okay','glanced','defect','unsure')),
+            defect_type TEXT, seconds REAL CHECK (seconds >= 0),
+            blind INTEGER NOT NULL DEFAULT 0 CHECK (blind IN (0,1)),
+            seed INTEGER NOT NULL DEFAULT 0 CHECK (seed IN (0,1)),
+            entered_after INTEGER NOT NULL DEFAULT 0 CHECK (entered_after IN (0,1)), undone_reason TEXT,
+            UNIQUE (plant_id,lot_id,seq),
+            FOREIGN KEY (plant_id,lot_id) REFERENCES lot (plant_id,id)
+        );
+CREATE TABLE lot_decision (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, lot_id INTEGER NOT NULL,
+            outcome TEXT NOT NULL CHECK (outcome IN ('accept','reject','hold','reopen')),
+            reason TEXT, decided_by INTEGER NOT NULL,
+            lead_pin_used INTEGER NOT NULL DEFAULT 0 CHECK (lead_pin_used IN (0,1)),
+            FOREIGN KEY (plant_id,lot_id) REFERENCES lot (plant_id,id),
+            FOREIGN KEY (plant_id,decided_by) REFERENCES user (plant_id,id)
+        );
+CREATE TABLE audit (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, at TEXT NOT NULL,
+            user_id INTEGER, action TEXT NOT NULL, entity TEXT NOT NULL,
+            entity_id INTEGER, detail_json TEXT NOT NULL,
+            FOREIGN KEY (plant_id,user_id) REFERENCES user (plant_id,id)
+        );
+CREATE TRIGGER audit_no_update BEFORE UPDATE ON audit
+            BEGIN SELECT RAISE(ABORT, 'audit is append-only'); END;
+CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit
+            BEGIN SELECT RAISE(ABORT, 'audit is append-only'); END;
+CREATE TABLE demo_meta (
+            plant_id TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL,
+            PRIMARY KEY (plant_id,key)
+        );
+```
+
+## T-04
+
+Added the plant PIN workflow, separately signed plant sessions, role gates, local user administration, and the idle switch. The public sample workspace retains its existing role chooser.
+
+## T-05
+
+Added the plant parts workspace, atomic CSV import, check editor, and the lead's first-run checklist. The CSV fixture contains fictional parts.
+
+## T-06
+
+Added the persistent plant bench, barcode-style lot scan, sample count, pedal input, defect cards and undo records. The browser run reopened a five-piece lot and completed the prescribed 32-piece sample.
+
+## T-07
+
+Added the plant lot decision, lead PIN confirmation, recorded reopening and waiting-tray resolution.
+
+## T-08
+
+Added the plant register, Excel and CSV exports, paper-entry provenance and the paper reconciliation counter.
+
+## T-09
+
+Added online backup snapshots, offline verified restore, a plant server lock, PowerShell operations helpers and a restore drill record.
+
+## T-10
+
+Added deterministic demo fixtures, generated sample images, daily demo epochs, sample-only imports and a write-rate guard.
+
+## T-11
+
+Prepared the existing Vercel project candidate with welcome, health, headers and a live check workflow. Production promotion is gated on the rest of the full run.
+
+## T-12
+
+Added the scoring protocol, deterministic fake engine, shared tag cases and immutable approved recipes.
+
+## T-13
+
+Built and locally verified the generated ONNX pack and the browser-only sample check. Kept the release URL empty pending the owner upload.
+
+## T-14
+
+Added the spawn-isolated plant scoring worker, manifest verification, device-aware nearest-neighbour evaluation and the replay command.
+
+## T-15
+
+Added plant station profiles, server-side preview, content-addressed JPEG storage, camera drift suspension and the re-placement rule and trial record.
+
+## T-16
+
+Added a plant capture and tag path, changeover checks, pedal enforcement and flagged-piece decision protection. Verified against stored fixture advice.

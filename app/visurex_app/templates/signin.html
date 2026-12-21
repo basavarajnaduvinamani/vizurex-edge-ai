@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Sign in</h1>
+<p>Choose your name and enter your PIN.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if not people %}<p>Ask the setup lead to add the first user.</p>{% endif %}
+{% for person in people %}
+<details class="plant-person panel" name="plant-pin" {% if person.id == failed_id %}open{% endif %}>
+  <summary><strong>{{ person.name }}</strong> <span>{{ person.role|capitalize }}</span></summary>
+  <form method="post" action="/signin" data-pin-form>
+    <input type="hidden" name="user_id" value="{{ person.id }}">
+    <label>PIN <input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+    <div class="pin-pad">
+      {% for key in [1,2,3,4,5,6,7,8,9,'Clear',0] %}<button type="button" data-digit="{{ key }}">{{ key }}</button>{% endfor %}
+    </div>
+    <button class="btn-primary">Sign in</button>
+  </form>
+</details>
+{% endfor %}
+{% endblock %}

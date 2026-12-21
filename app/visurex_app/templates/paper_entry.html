@@ -1,0 +1,22 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Enter a paper lot</h1>
+<form method="post" class="panel">
+  <label>Lot number <input name="lot_no" maxlength="100" required></label>
+  <label for="paper-part">Part</label><select id="paper-part" name="part_id" required>
+    {% for part in parts %}<option value="{{ part.id }}">{{ part.part_no }}, {{ part.name }}</option>{% endfor %}
+  </select>
+  <label for="paper-inspector">Inspector</label><select id="paper-inspector" name="inspector_id" required>
+    {% for inspector in inspectors %}<option value="{{ inspector.id }}">{{ inspector.name }}</option>{% endfor %}
+  </select>
+  <label>Original date and time (India) <input type="datetime-local" name="original_time" required></label>
+  <label>Quantity <input type="number" min="1" max="100000" name="qty" required></label>
+  <label>Sampled <input type="number" min="1" max="100000" name="sampled" required></label>
+  <label>Defect counts, one per line <textarea name="defect_rows" maxlength="5000" placeholder="Nick: 2"></textarea></label>
+  <label for="paper-outcome">Paper decision</label><select id="paper-outcome" name="outcome">
+    <option value="accept">Accepted</option><option value="reject">Rejected</option><option value="hold">On hold</option>
+  </select>
+  <label>Reason for entering after <input name="reason" maxlength="500" required></label>
+  <button class="btn-primary">Save paper lot</button>
+</form>
+{% endblock %}

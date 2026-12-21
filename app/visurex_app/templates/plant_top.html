@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block person %}
+{% if person %}
+<details class="menu person-menu">
+  <summary aria-label="Switch inspector">{{ person.name }}, {{ person.role }}</summary>
+  <div class="menu-items">
+    <form action="/switch" method="post" data-switch><button>Switch inspector</button></form>
+    <form action="/signout" method="post"><button>Sign out</button></form>
+  </div>
+</details>
+{% endif %}
+{% endblock %}

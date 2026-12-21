@@ -1,0 +1,34 @@
+{% extends "plant_top.html" %}
+{% macro check_fields(check=none) %}
+<label>Check name <input name="name" value="{{ check.name if check else '' }}" required></label>
+<label>Defect type <input name="defect_type" value="{{ check.defect_type if check else '' }}"></label>
+<label>Method <select name="method">{% for method in ['eye','camera','gauge'] %}<option {% if check and check.method==method %}selected{% endif %}>{{ method }}</option>{% endfor %}</select></label>
+<label><input name="critical" type="checkbox" value="true" {% if check and check.critical %}checked{% endif %}> Critical</label>
+{% endmacro %}
+{% block main %}
+<h1>{{ part.name }}</h1>
+<p>{{ part.part_no }} {% include "_status_tag.html" %}</p>
+<nav class="tabs" aria-label="Part sections">{% for name in tabs %}
+<a href="/parts/{{ part.id }}?tab={{ name|urlencode }}" {% if tab==name %}aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}</nav>
+{% if tab == 'Checks' %}
+<h2>Checks</h2>
+{% if not checks %}<p>No checks added.</p>{% endif %}
+{% for check in checks %}
+<details class="panel">
+  <summary>{{ check.name }}, {{ check.method }}{% if check.critical %}, Critical{% endif %}</summary>
+  {% if person.role == 'lead' %}
+  <form action="/parts/{{ part.id }}/checks/{{ check.id }}" method="post">
+    {{ check_fields(check) }}<button>Save check</button>
+  </form>
+  {% endif %}
+</details>
+{% endfor %}
+{% if person.role == 'lead' %}
+<form action="/parts/{{ part.id }}/checks" method="post" class="panel">
+  {{ check_fields() }}<button class="btn-primary">Add check</button>
+</form>
+{% endif %}
+{% elif tab == 'Lots' %}<p>No lots to show.</p>
+{% else %}<p>Comes later.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "washer-normal",
+    "expected": 0.09532687813043594,
+    "browser": 0.0953269824385643,
+    "elapsed_ms": 2600.400000035763
+  },
+  {
+    "id": "washer-scratch",
+    "expected": 0.6451076865196228,
+    "browser": 0.6451074481010437,
+    "elapsed_ms": 463.0999999642372
+  },
+  {
+    "id": "bracket-normal",
+    "expected": 0.0988970622420311,
+    "browser": 0.09889838844537735,
+    "elapsed_ms": 497.5
+  },
+  {
+    "id": "bracket-missing-hole",
+    "expected": 0.1020512580871582,
+    "browser": 0.10205167531967163,
+    "elapsed_ms": 453.80000001192093
+  },
+  {
+    "id": "bushing-normal",
+    "expected": 0.09666275978088379,
+    "browser": 0.09666264057159424,
+    "elapsed_ms": 564.3000000119209
+  },
+  {
+    "id": "bushing-chipped",
+    "expected": 0.5821964740753174,
+    "browser": 0.5821967124938965,
+    "elapsed_ms": 607.8999999761581
+  }
+]

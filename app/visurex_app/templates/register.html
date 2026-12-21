@@ -1,0 +1,7 @@
+<table class="register"><thead><tr>{% for name in ['Lot','Date','Part','Sampled','Defects','Decision'] %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
+<tbody>{% for key,lot in rows %}<tr data-row-link>
+<td data-label="Lot"><a href="/lot/{{ key }}">{{ key }}</a></td>
+<td data-label="Date">{{ lot.day }}</td><td data-label="Part">{{ lot.part }}</td>
+<td data-label="Sampled" class="num">{{ lot.sampled }}</td><td data-label="Defects" class="num">{{ lot.defects }}</td>
+<td data-label="Decision">{{ pill(lot.status) }}</td></tr>
+{% endfor %}</tbody></table>{% if not rows %}<p>No lots match these filters.</p>{% endif %}

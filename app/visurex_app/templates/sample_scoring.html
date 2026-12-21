@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block scripts %}<script type="module" src="/static/scorer.mjs"></script>{% endblock %}
+{% block main %}
+<h1>Check a generated part</h1>
+<p>Choose one sample and inspect the advice. A person makes the decision.</p>
+{% if demo_manifest %}
+<section class="panel" data-sample-scoring data-mode="{{ 'stub' if scoring_stub else 'pack' }}"
+  data-manifest="{{ demo_manifest|tojson|forceescape }}">
+  <label for="demo-sample">Generated sample</label>
+  <select id="demo-sample" data-demo-sample>
+    {% for view, details in demo_manifest.views.items() %}
+      {% for key,sample in details.samples.items() %}
+      <option value="{{ view }}/{{ key }}">{{ key|replace('-',' ')|capitalize }}</option>
+      {% endfor %}
+    {% endfor %}
+  </select>
+  <img class="generated-preview" data-demo-preview alt="Generated sample">
+  <button type="button" class="btn-primary" data-demo-run>Run check</button>
+  <p role="status" data-demo-progress>{{ 'Fixed test scores' if scoring_stub else '' }}</p>
+  <div class="decision-slip" data-demo-tag hidden><strong data-demo-kind></strong><p data-demo-reason></p></div>
+</section>
+{% else %}
+<p>The generated-part model pack is not installed.</p>
+<a class="button btn-primary" href="/classic">Open single-photo demo</a>
+{% endif %}
+{% endblock %}

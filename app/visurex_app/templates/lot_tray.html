@@ -1,0 +1,16 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Waiting tray</h1>
+<p>{{ lot.lot_no }}, {{ lot.name }}</p>
+{% for piece in pending %}
+{% if piece.kind == 'flag' %}<p>Piece {{ piece.seq }} still has an inspection flag. Ask the inspector to confirm it at the bench.</p>
+{% else %}
+<form action="/lot/{{ lot.id }}/tray/{{ piece.id }}" method="post" class="panel">
+  <h2>Piece {{ piece.seq }}</h2>
+  <button name="call" value="okay">Okay</button>
+  <button name="call" value="defect">Defect</button>
+</form>
+{% endif %}
+{% else %}<p>No pieces waiting for a decision.</p>{% endfor %}
+<a class="button btn-primary" href="/lot/{{ lot.id }}/decision">Back to decision</a>
+{% endblock %}
