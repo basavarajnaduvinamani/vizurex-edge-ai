@@ -1,5 +1,6 @@
 """Persistent manual bench and append-only piece history."""
 
+import json
 from datetime import datetime, timezone
 from typing import Literal
 
@@ -18,9 +19,10 @@ INSPECTOR = require_role("inspector", "senior")
 
 class PieceInput(BaseModel):
     seq: int = Field(gt=0)
-    call: Literal["okay", "defect", "unsure"]
+    call: Literal["okay", "glanced", "defect", "unsure"]
     defect_type: str = Field(default="", max_length=150)
     seconds: float = Field(ge=0, allow_inf_nan=False)
+    flag_override: bool = False
 
 
 class UndoInput(BaseModel):
@@ -113,9 +115,21 @@ def lot_bench(request: Request, lot_id: int, user=Depends(INSPECTOR)):
         lot = get_lot(conn, plant_id, lot_id)
         counts = progress(conn, lot)
         labels = _label_options(conn, lot)
+        pending = conn.execute(
+            "SELECT details FROM bench_advice WHERE plant_id=? AND lot_id=? AND seq=?",
+            (plant_id, lot_id, counts["next_seq"]),
+        ).fetchone()
+        camera_enabled = conn.execute(
+            """SELECT 1 FROM part p JOIN part_check c ON c.part_id=p.id AND c.plant_id=p.plant_id
+               JOIN view v ON v.part_check_id=c.id AND v.plant_id=c.plant_id
+               JOIN recipe r ON r.view_id=v.id AND r.plant_id=v.plant_id
+               WHERE p.plant_id=? AND p.id=? AND p.status='assisting' AND r.approved_at IS NOT NULL LIMIT 1""",
+            (plant_id, lot["part_id"]),
+        ).fetchone()
     request.session["lot_id"] = lot_id
     return render(request, "bench_lot.html", person=user, lot=lot, counts=counts, labels=labels,
-                  manual_reason=request.session.get("manual_reason", ""))
+                  manual_reason=request.session.get("manual_reason", ""), camera_enabled=bool(camera_enabled),
+                  advice=json.loads(pending["details"]) if pending else None)
 
 
 @router.post("/bench/lot/{lot_id}/piece", include_in_schema=False)
@@ -138,13 +152,38 @@ def record_piece(request: Request, lot_id: int, piece: PieceInput, user=Depends(
             raise HTTPException(409, "This piece changed. Refresh the lot.")
         if piece.seq != counts["next_seq"] or counts["checked"] >= counts["target"]:
             raise HTTPException(409, "This lot moved to a different piece. Refresh the lot.")
+        advice = conn.execute(
+            "SELECT * FROM bench_advice WHERE plant_id=? AND lot_id=? AND seq=?",
+            (plant_id, lot_id, piece.seq),
+        ).fetchone()
+        view = json.loads(advice["details"]) if advice else {}
+        if view.get("kind") == "retake":
+            raise HTTPException(409, "Take the photo again.")
+        if piece.call == "glanced" and not view.get("pass_cue"):
+            raise HTTPException(409, "Check the circled spot first." if view.get("kind") == "look_here"
+                                else "Record your inspection first.")
+        if view.get("kind") == "look_here" and piece.call == "okay" and not piece.flag_override:
+            raise HTTPException(409, "Confirm the flag override.")
         if piece.call == "defect" and label not in {"Other", *(row["label"] for row in _label_options(conn, lot))}:
             raise HTTPException(400, "Choose a defect type.")
         cursor = conn.execute(
             """INSERT INTO piece (plant_id,lot_id,seq,call,defect_type,seconds)
                VALUES (?,?,?,?,?,?)""", (plant_id, lot_id, piece.seq, piece.call, label, piece.seconds),
         )
-        audit.record(conn, plant_id, user["id"], "record", "piece", cursor.lastrowid, {"call": piece.call})
+        piece_id = cursor.lastrowid
+        if advice:
+            conn.execute(
+                "INSERT INTO capture (plant_id,piece_id,view_id,image_sha256,captured_at) VALUES (?,?,?,?,?)",
+                (plant_id, piece_id, advice["view_id"], advice["image_sha"], advice["created_at"]),
+            )
+            conn.execute(
+                """INSERT INTO piece_tag (plant_id,piece_id,view_id,tag,hidden,recipe_id,recipe_version,
+                   engine,trust,latency_ms,score) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                (plant_id, piece_id, advice["view_id"], advice["tag"], bool(view.get("hidden")), advice["recipe_id"],
+                 advice["recipe_version"], advice["engine"], advice["trust"], advice["latency_ms"], advice["score"]),
+            )
+        audit.record(conn, plant_id, user["id"], "record", "piece", piece_id,
+                     {"call": piece.call, "flag_override": bool(piece.flag_override and view.get("kind") == "look_here")})
         return progress(conn, lot)
 
 

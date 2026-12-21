@@ -51,7 +51,7 @@ def test_entered_after_marked(register):
     assert "Entered after" in client.get("/register").text
     workbook = load_workbook(BytesIO(client.get("/register.xlsx?q=LOT-PAPER").content), read_only=True)
     entry = list(workbook.active.values)[1]
-    assert entry[3:8] == (12, 9, 0, None, 3)
+    assert entry[3:8] == (12, 9, 0, 0, 3)
     assert entry[-1] == "Yes"
     with db.connection() as conn:
         assert conn.execute("SELECT count(*) FROM piece WHERE entered_after=1").fetchone()[0] == 12

@@ -1,5 +1,24 @@
 # RESUME_FACTS_VisureX
 
+## December build checkpoint
+
+| Fact | Number or status | Source |
+| --- | --- | --- |
+| Generated browser score parity with Python ONNX | Six of six within 0.001. One normal bracket was flagged by both runtimes. | build/reports/shots/T-13/onnx-parity.json and build/reports/T-13.md |
+| Local workflow verification | 126 Python passes, two optional research skips and 11 Playwright passes | build/reports/T-16.md |
+| Plant validation | Hardware timing, camera settings and two-metre usability checks are pending | build/reports/T-14.md, build/reports/T-15.md and build/reports/T-16.md |
+
+- APM. Built and exercised a sample lot workflow from bench checks to QA decisions and the register.
+- Pre-doc. Verified browser versus Python ONNX scores on six generated examples and recorded the normal bracket false alarm.
+- SDE. Built a PIN-gated plant bench and audited lot register, with local Python and browser regression tests.
+- Do not claim a field pilot, hardware latency, inspector approval, or production rollout from this checkpoint.
+
+**How did you verify the browser port?** I compared both runtimes on the same generated examples and saved the scores.
+
+**What is the limit of that result?** It establishes agreement on these examples. The normal bracket still crossed the threshold.
+
+**Who makes the lot decision?** A person does. An unresolved flag blocks the action and a QA lead must sign a rejection.
+
 Updated 2026-11-04. Step 1 facts; generated examples are not a factory benchmark.
 
 | Fact | Number / status | Source file |

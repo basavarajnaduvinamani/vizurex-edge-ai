@@ -39,6 +39,8 @@ def _data(request, lot_id):
 def _complete(conn, lot):
     waiting = pending_items(conn, lot)
     if waiting:
+        if any(item["kind"] == "flag" for item in waiting):
+            raise HTTPException(409, "Confirm each flagged piece before deciding.")
         raise HTTPException(409, pending_message(len(waiting)))
     counts = progress(conn, lot)
     if counts["checked"] < counts["target"]:

@@ -1,14 +1,19 @@
 {% extends "base.html" %}
-{% block scripts %}<script type="module" src="/static/bench.mjs"></script>{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="/static/hang-tag.css"><script type="module" src="/static/bench.mjs"></script>{% endblock %}
 {% block main %}
 <h1>Lot {{ lot.lot_no }}, {{ lot.name }} {{ lot.part_no }}</h1>
-<div data-manual-bench data-lot="{{ lot.id }}" data-seq="{{ counts.next_seq }}" data-target="{{ counts.target }}" data-checked="{{ counts.checked }}" data-open="{{ 'yes' if lot.status in ['open','reopened'] else 'no' }}">
+<div data-manual-bench data-lot="{{ lot.id }}" data-seq="{{ counts.next_seq }}" data-target="{{ counts.target }}" data-checked="{{ counts.checked }}" data-open="{{ 'yes' if lot.status in ['open','reopened'] else 'no' }}" data-initial-advice="{{ advice|tojson|forceescape }}">
   <p class="strip" data-progress aria-live="polite">{{ counts.checked }} of {{ counts.target }}, defects {{ counts.defects }} of {{ counts.allowed }} allowed</p>
   <p data-waiting>{{ counts.waiting }} in waiting tray</p>
   <div class="bench-layout">
-    <div class="panel bench-placeholder"><p>{{ manual_reason or 'Check this piece by hand.' }}</p></div>
+    <div class="panel bench-placeholder">
+      <img data-plant-image alt="Current piece" hidden>
+      <p data-plant-guidance>{{ manual_reason or 'Check this piece by hand.' }}</p>
+      {% if camera_enabled %}<label>Jig barcode <input data-jig maxlength="100"></label>
+      <button data-camera-capture type="button">Capture this piece</button>{% endif %}
+    </div>
     <div>
-      <div class="decision-slip" data-advice="manual"><strong>Check by hand</strong></div>
+      {% include "_hang_tag.html" %}
       <div class="bench-actions">
         <button data-flag type="button" disabled>Defect</button>
         <button class="btn-primary" data-call="okay" type="button" disabled>Okay</button>
@@ -27,6 +32,16 @@
       {% endfor %}
       <button value="Other">Other</button><button value="">Cancel</button>
     </form>
+  </dialog>
+  <dialog data-plant-flag>
+    <h2>Check the marked area</h2>
+    <div class="advice-photos"><figure><canvas width="224" height="224" data-flag-photo></canvas><figcaption>This piece</figcaption></figure>
+    <figure><canvas width="224" height="224" data-flag-reference></canvas><figcaption>Good reference</figcaption></figure></div>
+    <p>Limit samples come later.</p>
+    <button type="button" data-flag-defect>Defect</button>
+    <button type="button" data-flag-okay>Okay</button>
+    <button type="button" data-flag-unsure>Not sure</button>
+    <button type="button" data-flag-close>Back</button>
   </dialog>
   <dialog data-undo-dialog>
     <form method="dialog">

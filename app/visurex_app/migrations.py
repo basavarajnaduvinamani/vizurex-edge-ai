@@ -157,6 +157,19 @@ MIGRATIONS = (
             FOREIGN KEY (plant_id,recipe_id) REFERENCES recipe (plant_id,id)
         )""",
     ),
+    (
+        """CREATE TABLE bench_advice (
+            plant_id TEXT NOT NULL, lot_id INTEGER NOT NULL, seq INTEGER NOT NULL,
+            view_id INTEGER NOT NULL, recipe_id INTEGER NOT NULL, recipe_version INTEGER NOT NULL,
+            created_at TEXT NOT NULL, tag TEXT NOT NULL, image_sha TEXT, reference_sha TEXT,
+            retakes INTEGER NOT NULL DEFAULT 0, details TEXT NOT NULL,
+            engine TEXT NOT NULL, trust TEXT NOT NULL, latency_ms REAL, score REAL,
+            PRIMARY KEY (plant_id,lot_id,seq),
+            FOREIGN KEY (plant_id,lot_id) REFERENCES lot (plant_id,id),
+            FOREIGN KEY (plant_id,view_id) REFERENCES view (plant_id,id),
+            FOREIGN KEY (plant_id,recipe_id) REFERENCES recipe (plant_id,id)
+        )""",
+    ),
 )
 
 

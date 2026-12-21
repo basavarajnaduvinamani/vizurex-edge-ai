@@ -127,3 +127,7 @@ Added the spawn-isolated plant scoring worker, manifest verification, device-awa
 ## T-15
 
 Added plant station profiles, server-side preview, content-addressed JPEG storage, camera drift suspension and the re-placement rule and trial record.
+
+## T-16
+
+Added a plant capture and tag path, changeover checks, pedal enforcement and flagged-piece decision protection. Verified against stored fixture advice.

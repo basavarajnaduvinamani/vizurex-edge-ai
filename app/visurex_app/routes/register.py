@@ -58,7 +58,9 @@ def register_rows(conn, plant_id, filters):
         f"""SELECT lot.*,part.part_no,part.name,who.name AS inspector,dec.outcome,
             count(piece.id) AS checked, count(CASE WHEN piece.call='okay' THEN 1 END) AS okay,
             count(CASE WHEN piece.call='glanced' THEN 1 END) AS glanced,
-            count(CASE WHEN piece.call='defect' THEN 1 END) AS defects, sum(piece.seconds)/60 AS minutes
+            count(CASE WHEN piece.call='defect' THEN 1 END) AS defects, sum(piece.seconds)/60 AS minutes,
+            count(CASE WHEN EXISTS(SELECT 1 FROM piece_tag pt WHERE pt.plant_id=piece.plant_id
+                AND pt.piece_id=piece.id AND pt.tag='look_here') THEN 1 END) AS flags
             FROM lot JOIN part ON part.id=lot.part_id AND part.plant_id=lot.plant_id
             LEFT JOIN user who ON who.id=lot.inspector_id AND who.plant_id=lot.plant_id
             LEFT JOIN piece ON piece.lot_id=lot.id AND piece.plant_id=lot.plant_id AND piece.undone_reason IS NULL
@@ -71,7 +73,7 @@ def register_rows(conn, plant_id, filters):
 def _export_values(row):
     return (
         _timezone_display(row["opened_at"]), row["part_no"], row["qty"], row["checked"], row["okay"],
-        row["glanced"], "", row["defects"], row["outcome"] or row["status"], row["inspector"],
+        row["glanced"], row["flags"], row["defects"], row["outcome"] or row["status"], row["inspector"],
         row["minutes"], "", "", "Yes" if row["entered_after"] else "",
     )
 
