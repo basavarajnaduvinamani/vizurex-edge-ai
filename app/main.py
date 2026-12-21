@@ -16,6 +16,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from .db import session
 from .domain import INSPECTORS, SETTLERS, RuleError, counts, decide, ncr_from_inspection, plan, record_ncr_status, require
 from .seed import PARTS, ROLE_HELP, USERS, seed
+from .quick_inspection import build_router as quick_inspection_router
 from .visurex_app.demo.guards import DemoGuard
 from .visurex_app.demo.reset import demo_day
 from .visurex_app.demo.seed import PAPER_SAMPLE
@@ -84,6 +85,9 @@ def page(request, screen, state=None, **context):
 
 def redirect(path):
     return RedirectResponse(path, 303)
+
+
+app.include_router(quick_inspection_router(ident, page, redirect))
 
 
 @app.get("/")

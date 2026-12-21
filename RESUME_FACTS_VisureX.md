@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Generated browser score parity with Python ONNX | Six of six within 0.001. One normal bracket was flagged by both runtimes. | build/reports/shots/T-13/onnx-parity.json and build/reports/T-13.md |
 | Local workflow verification | 126 Python passes, two optional research skips and 11 Playwright passes | build/reports/T-16.md |
+| Short demo | Three generated products. The Chromium smoke covers a dark-photo retake, a human call, and a lot record after reload. | app/quick_inspection.py and app/e2e/quick_inspection.spec.mjs |
 | Plant validation | Hardware timing, camera settings and two-metre usability checks are pending | build/reports/T-14.md, build/reports/T-15.md and build/reports/T-16.md |
 
 - APM. Built and exercised a sample lot workflow from bench checks to QA decisions and the register.

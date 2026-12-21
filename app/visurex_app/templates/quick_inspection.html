@@ -1,0 +1,52 @@
+<h1>Sample inspection</h1>
+<p>Check a generated part, record your call and review the lot history. Sample data only.</p>
+{% if not check %}
+<form method="post" action="/quick-inspection/start" class="panel quick-form">
+  <label for="quick-product">Product</label>
+  <select name="product" id="quick-product">{% for id, product in products.items() %}<option value="{{ id }}">{{ product.name }}, {{ product.code }}</option>{% endfor %}</select>
+  <label for="quick-photo">Sample photo</label>
+  <select name="scenario" id="quick-photo">
+    <option value="normal">Normal part</option><option value="defect">Part with a defect</option><option value="dark">Dark photo</option>
+  </select>
+  <button class="btn-primary">Run sample check</button>
+</form>
+{% else %}
+{% set product = products[check.product] %}
+<section class="panel quick-result">
+ <figure class="sample"><img src="/quick-inspection/image/{{ check.product }}/{{ check.scenario }}" width="224" height="224" alt="Generated {{ product.name|lower }}"><span class="sample-badge">Sample</span></figure>
+ <div>
+   <p>Lot {{ check.lot }}, {{ product.name }} {{ product.code }}</p>
+   <div class="quick-tag" data-quick-advice="{{ check.scenario }}">
+     <h2>{{ advice[check.scenario][0] }}</h2>
+     <p>{{ advice[check.scenario][1] }}{% if check.scenario == 'defect' %} Possible finding: {{ product.defect_name|lower }}.{% endif %}</p>
+   </div>
+   {% if check.scenario == 'dark' %}
+   <form action="/quick-inspection/retake" method="post">
+      <input type="hidden" name="lot" value="{{ check.lot }}"><button class="btn-primary">Retake sample photo</button>
+   </form>
+   {% else %}
+   <form action="/quick-inspection/confirm" method="post" class="quick-form">
+      <input type="hidden" name="lot" value="{{ check.lot }}">
+      <label for="quick-call">Your decision</label>
+      <select name="verdict" id="quick-call" required>
+        <option value="">Choose your call</option><option>Okay</option><option>Defect</option><option>Not sure</option>
+      </select>
+      <button class="btn-primary">Save to lot history</button>
+   </form>
+   {% endif %}
+ </div>
+</section>
+{% endif %}
+<section class="quick-history">
+  <h2>Lot history</h2>
+  {% if history %}
+  <table class="register">
+    <thead><tr>{% for label in ['Lot','Product','Sample advice','Your decision','Photos'] %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for item in history %}<tr>
+      <td data-label="Lot">{{ item.lot }}</td><td data-label="Product">{{ products[item.product].name }}</td>
+      <td data-label="Sample advice">{{ advice[item.scenario][0] }}</td><td data-label="Your decision">{{ item.verdict }}</td>
+      <td data-label="Photos" class="num">{{ item.captures }}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p>Recorded decisions will appear here.</p>{% endif %}
+</section>

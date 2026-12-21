@@ -1,6 +1,8 @@
 # Full run checkpoint
 
-Work is on `build/v1`. This is an interim checkpoint. UI cleanup is documented in [UI_CLEANUP.md](UI_CLEANUP.md). Its visual acceptance gate has open items.
+The owner narrowed the release to the short sample inspection. UI cleanup is documented in [UI_CLEANUP.md](UI_CLEANUP.md). Its original visual acceptance gate has open items.
+
+The scoped demo lets a visitor choose a generated washer, bracket or bushing, see fixed sample advice, retake a dark photo, record a human decision, and reload the lot history. [Short flow tests](../../app/e2e/quick_inspection.spec.mjs).
 
 | Card | Scope | Status |
 | --- | --- | --- |
@@ -20,22 +22,22 @@ Work is on `build/v1`. This is an interim checkpoint. UI cleanup is documented i
 | [T-14](T-14.md) | Plant worker | Owner step |
 | [T-15](T-15.md) | Station setup | Partial |
 | [T-16](T-16.md) | Bench tags and changeover | Partial |
-| T-17 | Collect mode and fixed splits | Not started |
-| T-18 | Shadow and settling | Not started |
-| T-19 | Qualification and sign-off | Not started |
-| T-20 | Sort and NCR | Not started |
-| T-21 | Re-inspection and closure | Not started |
-| T-22 | Critical controls and evidence | Not started |
-| T-23 | Golden check, seed and practice | Not started |
-| T-24 | Operational reports | Not started |
-| T-25 | Audit pack | Not started |
-| T-26 | Handover and evidence management | Not started |
-| T-27 | Local language review | Not started |
-| T-28 | Operational drills | Not started |
+| T-17 | Collect mode, items, fixed splits and frozen threshold | Deferred |
+| T-18 | Shadow mode, Settle queue and replay | Deferred |
+| T-19 | Evidence, qualification, sign-off and seeds | Deferred |
+| T-20 | Manual sort mode | Deferred |
+| T-21 | NCR draft, re-inspection, closure and evidence photos | Deferred |
+| T-22 | Shift handover and end-of-shift card | Deferred |
+| T-23 | Golden check, suspension and re-qualification | Deferred |
+| T-24 | Owner weekly page and reports | Deferred |
+| T-25 | Audit pack | Deferred |
+| T-26 | Practice, sign-off and first-week mode | Deferred |
+| T-27 | Kannada, Hindi and icon-first copy | Deferred |
+| T-28 | Install, updates, rollback, retention and full hardening | Deferred |
 
 ## Verification
 
-The latest local run passed 126 Python tests and skipped two optional research checks in the default environment. Those two passed separately under the research environment during T-14. Eleven Playwright checks and the desktop and mobile fixed walkthroughs passed. Hosted CI passed after the Ubuntu pin at T-12. Later pushes have their own CI runs.
+The short-flow smoke passed in Chromium and kept the history after a reload. Ruff and eight targeted Python checks passed. The preceding T-16 run passed 126 Python tests and 11 Playwright checks. Two optional research checks passed separately in the research environment during T-14.
 
 The existing Vercel root and classic scorer returned HTTP 200. Production has not been promoted. The full-run gate and presentation window still apply.
 
