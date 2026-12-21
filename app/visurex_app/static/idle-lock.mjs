@@ -19,7 +19,7 @@ for (const form of document.querySelectorAll('[data-pin-form]')) {
     if (digit === 'Clear') field.value = '';
     else if (field.value.length < field.maxLength) field.value += digit;
   });
-  form.closest('details').addEventListener('toggle', (event) => {
+  form.closest('details')?.addEventListener('toggle', (event) => {
     if (event.target.open) field.focus();
   });
 }

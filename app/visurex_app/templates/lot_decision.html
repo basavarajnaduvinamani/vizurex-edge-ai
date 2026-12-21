@@ -1,0 +1,30 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Lot decision</h1>
+<p>{{ lot.lot_no }}, {{ lot.name }}</p>
+<section class="panel">
+  {% if lot.status == 'decided' and last %}
+  {% if last.outcome == 'accept' %}
+  <p class="status confirmed" data-confirmed="true">Lot accepted by {{ last.name }}</p>
+  {% else %}
+  <p class="status" data-state="rejected" data-confirmed="true">Lot rejected by {{ last.name }}</p>
+  {% endif %}
+  {% elif lot.status == 'held' %}
+  <p class="status" data-state="on-hold">On hold</p>
+  {% endif %}
+  <p>{{ summary }}</p>
+  {% if pending %}<p>{{ pending_text }}</p>{% endif %}
+  {% if counts.checked < counts.target %}<p>Finish checking the sample before deciding.</p>{% endif %}
+  {% if person.role == 'lead' %}
+  {% if pending %}<a class="button btn-primary" href="/lot/{{ lot.id }}/tray">Open waiting tray</a>
+  {% else %}<a class="button btn-primary" href="/lot/{{ lot.id }}/lead">Lead decision</a>{% endif %}
+  {% elif lot.status in ['open','reopened'] %}
+    {% if counts.checked >= counts.target or pending %}
+    <form method="post"><button class="btn-primary" name="action"
+      value="{{ 'accept' if outcome == 'within_plan' and not pending else 'request-hold' }}">
+      {{ 'Accept lot' if outcome == 'within_plan' and not pending else 'Hold for lead' }}
+    </button></form>
+    {% else %}<a class="button btn-primary" href="/bench/lot/{{ lot.id }}">Back to bench</a>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

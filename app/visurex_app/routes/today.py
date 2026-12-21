@@ -18,5 +18,12 @@ def today(request: Request, user=Depends(active_user)):
             (plant_id,),
         ).fetchone()
         lots = conn.execute("SELECT 1 FROM lot WHERE plant_id=? LIMIT 1", (plant_id,)).fetchone()
+        held = conn.execute("SELECT id,lot_no FROM lot WHERE plant_id=? AND status='held' ORDER BY id",
+                            (plant_id,)).fetchall()
+        waiting = conn.execute(
+            "SELECT COUNT(*) FROM piece WHERE plant_id=? AND call='unsure' AND undone_reason IS NULL",
+            (plant_id,),
+        ).fetchone()[0]
     return render(request, "plant.html", person=user, lot_id=request.session.get("lot_id"),
-                  ready={"parts": bool(parts), "users": bool(people), "lots": bool(lots)})
+                  ready={"parts": bool(parts), "users": bool(people), "lots": bool(lots)},
+                  held=held, waiting=waiting)

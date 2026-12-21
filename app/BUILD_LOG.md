@@ -91,3 +91,7 @@ Added the plant parts workspace, atomic CSV import, check editor, and the lead's
 ## T-06
 
 Added the persistent plant bench, barcode-style lot scan, sample count, pedal input, defect cards and undo records. The browser run reopened a five-piece lot and completed the prescribed 32-piece sample.
+
+## T-07
+
+Added the plant lot decision, lead PIN confirmation, recorded reopening and waiting-tray resolution.

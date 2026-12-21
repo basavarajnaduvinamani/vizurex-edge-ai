@@ -39,6 +39,7 @@ def create_app(settings: Settings) -> FastAPI:
         from backend.network import ApiAccess, NetworkPolicy
         from .auth.routes import router as auth_router
         from .routes.bench import router as bench_router
+        from .routes.lot_decision import router as lot_decision_router
         from .routes.parts import router as parts_router
         from .routes.today import router as today_router
 
@@ -54,6 +55,7 @@ def create_app(settings: Settings) -> FastAPI:
         )
         app.include_router(auth_router)
         app.include_router(bench_router)
+        app.include_router(lot_decision_router)
         app.include_router(parts_router)
         app.include_router(today_router)
 

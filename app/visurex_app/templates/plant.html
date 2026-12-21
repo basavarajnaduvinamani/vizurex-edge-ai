@@ -5,6 +5,11 @@
 {% if lot_id %}<p>Open lot {{ lot_id }}</p>{% endif %}
 {% if person.role == 'lead' %}
 <section class="panel">
+  <h2>Lots on hold</h2>
+  <p>{{ held|length }} on hold, {{ waiting }} pieces waiting</p>
+  {% for lot in held %}<p><a href="/lot/{{ lot.id }}/decision">{{ lot.lot_no }}</a></p>{% endfor %}
+</section>
+<section class="panel">
   <h2>First run</h2>
   <ol>
     <li><a href="/parts/import">Import parts</a> <span>{{ 'Done' if ready.parts else 'To do' }}</span></li>

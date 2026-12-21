@@ -1,0 +1,18 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Lead decision</h1>
+<p>{{ lot.lot_no }}, {{ summary }}</p>
+<form method="post" class="panel" data-pin-form>
+  <label>Decision <select name="action">
+    {% if lot.status != 'decided' and not pending and counts.checked >= counts.target %}<option value="reject">Reject and send to sort</option>{% endif %}
+    {% if lot.status != 'decided' %}<option value="hold">Hold</option>{% endif %}
+    {% if lot.status in ['held','decided'] %}<option value="reopen">Re-open</option>{% endif %}
+  </select></label>
+  <label>Reason <input name="reason" required maxlength="500"></label>
+  <label>Lead PIN <input name="pin" type="password" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></label>
+  <div class="pin-pad">
+    {% for key in [1,2,3,4,5,6,7,8,9,'Clear',0] %}<button type="button" data-digit="{{ key }}">{{ key }}</button>{% endfor %}
+  </div>
+  <button class="btn-primary">Record decision</button>
+</form>
+{% endblock %}
