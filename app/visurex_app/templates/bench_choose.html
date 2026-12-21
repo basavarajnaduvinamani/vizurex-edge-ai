@@ -1,0 +1,23 @@
+{% extends "plant_top.html" %}
+{% block main %}
+<h1>Scan a lot card</h1>
+{% if lot_no %}
+<form method="post" class="panel">
+  <input type="hidden" name="lot_no" value="{{ lot_no }}">
+  <p>New lot {{ lot_no }}</p>
+  {% if parts %}
+  <label for="lot-part">Part</label>
+  <select id="lot-part" name="part_id" required>{% for part in parts %}<option value="{{ part.id }}">{{ part.part_no }}, {{ part.name }}</option>{% endfor %}</select>
+  <label>Quantity <input name="qty" type="number" min="1" required></label>
+  <label>Supplier <input name="supplier"></label>
+  <label>Kind <select name="kind"><option value="incoming">Incoming</option><option value="production">Production</option><option value="reinspection">Re-inspection</option></select></label>
+  <button class="btn-primary">Start lot</button>
+  {% else %}<p>Ask the QA lead to import this part.</p>{% endif %}
+</form>
+{% else %}
+<form method="get" data-lot-scan>
+  <label>Lot card <input name="lot_no" maxlength="100" required></label>
+  <button class="btn-primary">Open lot</button>
+</form>
+{% endif %}
+{% endblock %}

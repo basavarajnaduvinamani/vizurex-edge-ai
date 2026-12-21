@@ -70,6 +70,13 @@ MIGRATIONS = (
             PRIMARY KEY (plant_id,key)
         )""",
     ),
+    (
+        """CREATE TABLE defect_type (
+            id INTEGER PRIMARY KEY, plant_id TEXT NOT NULL, part_id INTEGER NOT NULL,
+            label TEXT NOT NULL, icon_key TEXT NOT NULL, UNIQUE (plant_id,part_id,label),
+            FOREIGN KEY (plant_id,part_id) REFERENCES part (plant_id,id)
+        )""",
+    ),
 )
 
 

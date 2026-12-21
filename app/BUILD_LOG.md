@@ -87,3 +87,7 @@ Added the plant PIN workflow, separately signed plant sessions, role gates, loca
 ## T-05
 
 Added the plant parts workspace, atomic CSV import, check editor, and the lead's first-run checklist. The CSV fixture contains fictional parts.
+
+## T-06
+
+Added the persistent plant bench, barcode-style lot scan, sample count, pedal input, defect cards and undo records. The browser run reopened a five-piece lot and completed the prescribed 32-piece sample.

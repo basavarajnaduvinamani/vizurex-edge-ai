@@ -16,6 +16,7 @@
 </section>
 {% elif person.role == 'setup' %}<a class="button btn-primary" href="/station/users">Manage users</a>
 {% elif person.role == 'owner' %}<a class="button btn-primary" href="/parts">Open parts</a>
+{% elif person.role in ['inspector','senior'] %}<a class="button btn-primary" href="/bench">Open bench</a>
 {% endif %}
 {% else %}
 <h1>Plant workspace</h1>

@@ -7,6 +7,8 @@
 .plant-person summary{cursor:pointer;min-height:44px;align-content:center}
 .pin-pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;margin-block:12px}
 .pin-pad button{min-height:var(--hit-bench-min)}
+.bench-placeholder{min-height:250px;background:var(--table)}
+.defect-choice{display:inline-grid;justify-items:center;min-height:64px;min-width:88px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}

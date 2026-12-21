@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block scripts %}<script type="module" src="/static/bench.mjs"></script>{% endblock %}
+{% block main %}
+<h1>Lot {{ lot.lot_no }}, {{ lot.name }} {{ lot.part_no }}</h1>
+<div data-manual-bench data-lot="{{ lot.id }}" data-seq="{{ counts.next_seq }}" data-target="{{ counts.target }}" data-checked="{{ counts.checked }}" data-open="{{ 'yes' if lot.status in ['open','reopened'] else 'no' }}">
+  <p class="strip" data-progress aria-live="polite">{{ counts.checked }} of {{ counts.target }}, defects {{ counts.defects }} of {{ counts.allowed }} allowed</p>
+  <p data-waiting>{{ counts.waiting }} in waiting tray</p>
+  <div class="bench-layout">
+    <div class="panel bench-placeholder"><p>Camera comes later. Check by hand.</p></div>
+    <div>
+      <div class="decision-slip" data-advice="manual"><strong>Check by hand</strong></div>
+      <div class="bench-actions">
+        <button data-flag type="button" disabled>Defect</button>
+        <button class="btn-primary" data-call="okay" type="button" disabled>Okay</button>
+        <button data-call="unsure" type="button" disabled>Not sure</button>
+      </div>
+    </div>
+  </div>
+  <p class="error" role="alert" data-error hidden></p>
+  <details class="menu"><summary>More</summary><div class="menu-items"><button type="button" data-undo>Undo last piece</button></div></details>
+  <dialog data-defect>
+    <form method="dialog">
+      <h2>Choose the defect</h2>
+      {% for option in labels %}
+      <button class="defect-choice" value="{{ option.label }}"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor"/><circle cx="21" cy="12" r="4" fill="currentColor"/></svg>{{ option.label }}</button>
+      {% endfor %}
+      <button value="Other">Other</button><button value="">Cancel</button>
+    </form>
+  </dialog>
+  <dialog data-undo-dialog>
+    <form method="dialog">
+      <h2>Undo last piece</h2>
+      <label>Reason <input name="reason" maxlength="250" required></label>
+      <button value="undo">Undo piece</button><button value="" formnovalidate>Cancel</button>
+    </form>
+  </dialog>
+</div>
+{% endblock %}
