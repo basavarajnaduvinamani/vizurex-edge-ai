@@ -10,4 +10,6 @@
 .advice-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .advice-photos canvas{width:100%;height:auto;background:var(--table)}
 [data-plant-flag]{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(660px,100vw);padding:24px;overflow-y:auto}
+.plant-tag{clip-path:polygon(0 0,calc(100% - var(--tag-notch)) 0,100% var(--tag-notch),100% 100%,0 100%);}
+.plant-tag .tag-facts{grid-column:2;color:inherit;}
 @media(max-width:600px){.plant-tag{grid-template-columns:52px 1fr;padding:10px;gap:4px 8px}.plant-tag svg{width:52px;height:52px}}
