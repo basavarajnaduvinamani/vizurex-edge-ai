@@ -2,6 +2,7 @@ import csv
 import io
 import os
 import secrets
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +21,9 @@ from .visurex_app.demo.reset import demo_day
 from .visurex_app.demo.seed import PAPER_SAMPLE
 from .visurex_app.security import SecurityHeaders
 from .visurex_app import __version__
+from .visurex_app.scoring.browser_onnx import BrowserPayload, load_manifest, validate_browser_score
+from .visurex_app.scoring.tags import Part, tag_for
+from .visurex_app.settings import Settings
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -102,6 +106,44 @@ def signout(request: Request):
 @app.get("/about")
 def about(request: Request):
     return page(request, "about")
+
+
+@app.get("/sample-check")
+def sample_check(request: Request, engine: str = ""):
+    stub = not HOSTED and engine == "stub"
+    manifest = load_manifest(stub=stub)
+    if manifest and not stub:
+        manifest = {
+            "model_sha256": manifest["model_sha256"], "encoder": manifest["encoder"], "scorer": manifest["scorer"],
+            "views": {
+                name: {
+                    "version": view["version"], "bank": view["bank"], "samples": {
+                        key: {"file": item["file"]} for key, item in view["samples"].items()
+                    },
+                } for name, view in manifest["views"].items()
+            },
+        }
+    ident(request)
+    return HTMLResponse(env.get_template("sample_scoring.html").render(
+        mode="demo", screen="sample check", demo_manifest=manifest, scoring_stub=stub,
+    ), headers={"Cache-Control": "no-store"})
+
+
+@app.post("/sample-score")
+def sample_score(request: Request, payload: BrowserPayload):
+    stub = not HOSTED and payload.stub
+    manifest = load_manifest(stub=stub)
+    try:
+        raw, recipe = validate_browser_score(payload, manifest, Settings(mode="demo"))
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    tag = tag_for(raw, recipe, Part())
+    with session(ident(request), write=True) as state:
+        state["sample_result"] = {
+            "sample": payload.sample, "recipe_version": recipe.version, "kind": tag.kind,
+            "trust": raw.trust, "score": raw.score, "stub": stub,
+        }
+    return asdict(tag)
 
 
 @app.post("/signin/{role}")

@@ -5,7 +5,7 @@ from pathlib import Path
 from secrets import token_urlsafe
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -80,6 +80,10 @@ def create_app(settings: Settings) -> FastAPI:
         @app.get("/", response_class=HTMLResponse)
         def plant_home():
             return app.state.templates.get_template("plant.html").render(mode=settings.mode)
+
+        @app.post("/sample-score")
+        def refuse_browser_score():
+            raise HTTPException(403, "Plant mode does not accept browser scores.")
     else:
         from app.main import app as demo
 

@@ -22,7 +22,9 @@ def test_demo_band_only_in_demo(tmp_path):
 
 def test_static_has_no_external_urls():
     for path in ASSETS.rglob("*"):
-        if path.suffix not in {".css", ".js", ".html"} or path.name == "htmx.min.js":
+        if path.suffix not in {".css", ".js", ".mjs", ".html"}:
+            continue
+        if path.name == "htmx.min.js" or path.parent.name == "ort":
             continue
         text = path.read_text(encoding="utf-8")
         if path.name == "demo_about.html":

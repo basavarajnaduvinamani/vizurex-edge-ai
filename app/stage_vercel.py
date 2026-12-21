@@ -21,9 +21,15 @@ stage.mkdir(parents=True, exist_ok=False)
 shutil.copytree(root / "app", stage / "app", ignore=shutil.ignore_patterns(
     "__pycache__", "test_*.py", "walkthrough.mjs", "stage_vercel.py", "node_modules",
     "data", "*.sqlite*", "*.egg-info", "e2e", "tests", "static-tests",
-    "test-results", "playwright-report"))
+    "test-results", "playwright-report", "demo-pack", "ort"))
 shutil.copyfile(root / "app/requirements.txt", stage / "requirements.txt")
 (stage / "index.py").write_text("from app.main import app\n", encoding="utf-8")
+pack = root / "app/visurex_app/static/demo-pack"
+runtime = root / "app/visurex_app/static/ort"
+if (pack / "manifest.json").is_file() and (runtime / "ort.min.js").is_file():
+    shutil.copytree(pack, stage / "public/static/demo-pack")
+    shutil.copytree(runtime, stage / "public/static/ort")
+    shutil.copyfile(pack / "manifest.json", stage / "app/visurex_app/demo_pack_manifest.json")
 shutil.copytree(classic, stage / "public/classic", ignore=shutil.ignore_patterns(
     "vercel.json", "README.md", "node_modules", ".vercel"))
 source = root / "deploy/onboarding"

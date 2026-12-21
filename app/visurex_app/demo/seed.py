@@ -1,6 +1,7 @@
 """Stable, fictional demo records for the normalized sample workspace."""
 
 import hashlib
+import json
 from datetime import date, datetime, time, timedelta, timezone
 
 from ..db import SQLiteDatabase
@@ -31,7 +32,7 @@ DEMO_PARTS = (
 PAPER_SAMPLE = "part_no,name\nSP-101,Spacer\nPL-102,Lock plate\nWT-104,Wave washer"
 
 
-def seed_demo(db: SQLiteDatabase, settings: Settings, day: date) -> None:
+def seed_demo(db: SQLiteDatabase, settings: Settings, day: date, manifest: dict | None = None) -> None:
     if settings.mode != "demo":
         raise ValueError("Only demo databases can be seeded.")
     migrate(db)
@@ -64,6 +65,28 @@ def seed_demo(db: SQLiteDatabase, settings: Settings, day: date) -> None:
                 )
         conn.execute("INSERT INTO demo_meta (plant_id,key,value) VALUES (?,'seeded_on',?)",
                      (plant, day.isoformat()))
+        if manifest:
+            for name, view in manifest["views"].items():
+                part_id = {"washer": 1, "bracket": 2, "bushing": 3}[name]
+                check_id = conn.execute(
+                    "INSERT INTO part_check (plant_id,part_id,name,method) VALUES (?,?,?,'camera')",
+                    (plant, part_id, "Surface"),
+                ).lastrowid
+                view_id = conn.execute(
+                    "INSERT INTO view (id,plant_id,part_check_id,name) VALUES (?,?,?,'Top')",
+                    (view["id"], plant, check_id),
+                ).lastrowid
+                conn.execute(
+                    """INSERT INTO recipe (plant_id,view_id,version,model,reference_ids_json,threshold,
+                       likely_threshold,artifact_sha256,station_profile,created_by,approved_by,approved_at)
+                       VALUES (?,?,?,'dino-knn',?,?,?,?,?,4,5,?)""",
+                    (plant, view_id, view["version"], json.dumps(list(range(1, view["reference_n"] + 1))), view["threshold"],
+                     view["likely_threshold"], manifest["model_sha256"], "generated-demo", day.isoformat()),
+                )
+                if name in {"washer", "bracket"}:
+                    conn.execute("UPDATE part SET status='assisting' WHERE plant_id=? AND id=?", (plant, part_id))
+            conn.execute("INSERT INTO demo_meta (plant_id,key,value) VALUES (?,'pack_model',?)",
+                         (plant, manifest["model_sha256"]))
 
 
 def seed_fingerprint(db: SQLiteDatabase) -> str:

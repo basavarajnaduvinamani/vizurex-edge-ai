@@ -85,4 +85,8 @@ def engine_for(settings: Settings) -> ScoringEngine:
         from .fake import FakeEngine
 
         return FakeEngine()
-    return UnavailableEngine("browser-onnx" if settings.mode == "demo" else "gpu-worker")
+    if settings.mode == "demo":
+        from .browser_onnx import BrowserOnnxEngine
+
+        return BrowserOnnxEngine(settings)
+    return UnavailableEngine("gpu-worker")

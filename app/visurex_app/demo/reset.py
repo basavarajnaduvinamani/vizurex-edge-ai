@@ -8,6 +8,7 @@ from threading import RLock
 from uuid import uuid4
 
 from ..db import SQLiteDatabase
+from ..scoring.browser_onnx import load_manifest
 from ..settings import Settings
 from .images import write_images
 from .seed import seed_demo
@@ -26,15 +27,17 @@ def reset_if_due(settings: Settings, db_path: Path, day: date) -> bool:
     db_path = db_path.resolve()
     db_path.parent.mkdir(parents=True, exist_ok=True)
     with DEMO_LOCK:
+        manifest = load_manifest()
+        current_model = manifest.get("model_sha256")
         if db_path.exists():
             with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)) as previous:
-                row = previous.execute("SELECT value FROM demo_meta WHERE plant_id=? AND key='seeded_on'",
-                                       (settings.plant_id,)).fetchone()
-            if row and row[0] == day.isoformat():
+                meta = dict(previous.execute("SELECT key,value FROM demo_meta WHERE plant_id=?",
+                                             (settings.plant_id,)))
+            if meta.get("seeded_on") == day.isoformat() and meta.get("pack_model") == current_model:
                 return False
         scratch = db_path.with_name(f".demo-{uuid4().hex}.sqlite")
         try:
-            seed_demo(SQLiteDatabase(scratch), settings, day)
+            seed_demo(SQLiteDatabase(scratch), settings, day, manifest=manifest)
             with closing(sqlite3.connect(scratch)) as conn:
                 conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
                 conn.execute("PRAGMA journal_mode=DELETE")

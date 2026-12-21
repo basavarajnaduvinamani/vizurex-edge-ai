@@ -115,3 +115,7 @@ Prepared the existing Vercel project candidate with welcome, health, headers and
 ## T-12
 
 Added the scoring protocol, deterministic fake engine, shared tag cases and immutable approved recipes.
+
+## T-13
+
+Built and locally verified the generated ONNX pack and the browser-only sample check. Kept the release URL empty pending the owner upload.
