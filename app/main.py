@@ -18,14 +18,18 @@ from .seed import PARTS, ROLE_HELP, USERS, seed
 from .visurex_app.demo.guards import DemoGuard
 from .visurex_app.demo.reset import demo_day
 from .visurex_app.demo.seed import PAPER_SAMPLE
+from .visurex_app.security import SecurityHeaders
+from .visurex_app import __version__
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 HOSTED = bool(os.environ.get("VERCEL"))
+BEHIND_PROXY = HOSTED or os.environ.get("VISUREX_BEHIND_PROXY") == "1"
 app = FastAPI()
 app.add_middleware(DemoGuard, writes=30 if HOSTED else int(os.environ.get("VISUREX_DEMO_MAX_WRITES", "30")))
 app.add_middleware(SessionMiddleware, secret_key=os.environ.get("VISUREX_SESSION_KEY", secrets.token_hex(32)),
-                   same_site="lax", https_only=HOSTED)
+                   same_site="lax", https_only=BEHIND_PROXY)
+app.add_middleware(SecurityHeaders, demo=True)
 DEMO_ASSETS = HERE / "visurex_app"
 env = Environment(loader=FileSystemLoader(DEMO_ASSETS / "templates"), autoescape=select_autoescape())
 app.mount("/static", StaticFiles(directory=DEMO_ASSETS / "static"), name="demo-static")
@@ -78,9 +82,21 @@ def redirect(path):
 
 
 @app.get("/")
+@app.get("/welcome")
 def home(request: Request):
     ident(request)
     return page(request, "home")
+
+
+@app.get("/healthz")
+def health():
+    return {"ok": True, "mode": "demo", "version": __version__}
+
+
+@app.post("/signout")
+def signout(request: Request):
+    request.session.pop("user", None)
+    return redirect("/")
 
 
 @app.get("/about")
@@ -146,6 +162,8 @@ def dashboard(request: Request, screen: str):
 @app.get("/{screen}/{key}")
 def detail(request: Request, screen: str, key: str):
     user = actor(request)
+    if screen == "bench" and key == "LOT-DEMO-01":
+        return redirect("/bench/L-115")
     with session(ident(request)) as state:
         if screen == "lot":
             lot = get_lot(state, key)

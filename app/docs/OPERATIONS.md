@@ -32,3 +32,16 @@ SQLite's online backup API and records a checksum, migration version, and table 
 For the private LAN use `start_plant.ps1` with the plant PC's RFC1918 IPv4 address,
 and set VISUREX_SECRET_KEY in the startup process. This LAN mode does not expose
 the app through Vercel. Use the plant network under its local access controls.
+
+## Public demo on Vercel
+
+Use the existing VisureX project and `visurex-demo.vercel.app` domain. Stage
+the candidate with `app/stage_vercel.py` as described in the app README.
+Check the linked project, then publish only once the full-run deployment gate
+has passed and after the presentation window. The generated candidate serves
+the factory demo from the ASGI entry point and the original scorer at `/classic`.
+
+Open the live root, `/welcome`, `/healthz` and `/classic/`. Run **Live demo
+check** manually from GitHub Actions. Enable the scheduled check by setting
+the repository variable `VISUREX_LIVE_CHECK_ENABLED` to `true` after the
+new endpoints are live. The repository does not need a new domain or DNS entry.

@@ -2,7 +2,6 @@
 from pathlib import Path
 import shutil
 import argparse
-import json
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
@@ -45,7 +44,5 @@ for source_file in (source / "platform").glob("*.mjs"):
         shutil.copyfile(source_file, stage / "public/classic/platform" / source_file.name)
 (stage / ".vercel").mkdir()
 shutil.copyfile(link, stage / ".vercel/project.json")
-(stage / "vercel.json").write_text(json.dumps({
-    "framework": "fastapi", "buildCommand": None, "outputDirectory": None, "installCommand": None,
-}), encoding="utf-8")
+shutil.copyfile(root / "app/vercel.json", stage / "vercel.json")
 print(stage)

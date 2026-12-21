@@ -3,6 +3,7 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 from secrets import token_urlsafe
+import os
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
@@ -17,6 +18,7 @@ from .db import SQLiteDatabase
 from .demo.reset import demo_day, reset_if_due
 from .migrations import migrate
 from .ops.backup import server_lock
+from .security import SecurityHeaders
 from .settings import Settings
 
 
@@ -35,6 +37,7 @@ def create_app(settings: Settings) -> FastAPI:
             yield
 
     app = FastAPI(lifespan=lifespan)
+    app.add_middleware(SecurityHeaders, demo=settings.mode == "demo")
     app.state.settings = settings
     app.state.database = database
 
@@ -56,7 +59,8 @@ def create_app(settings: Settings) -> FastAPI:
         policy = NetworkPolicy(lan_ip=settings.public_host or None, access_key=settings.secret_key)
         app.add_middleware(ApiAccess, policy=policy)
         app.add_middleware(SessionMiddleware, secret_key=settings.secret_key or token_urlsafe(),
-                           session_cookie="visurex_plant", same_site="strict", max_age=28800)
+                           session_cookie="visurex_plant", same_site="strict", max_age=28800,
+                           https_only=os.environ.get("VISUREX_BEHIND_PROXY") == "1")
         app.add_middleware(TrustedHostMiddleware, allowed_hosts=policy.hosts)
         assets = Path(__file__).resolve().parent
         app.mount("/static", StaticFiles(directory=assets / "static"))

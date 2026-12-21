@@ -107,3 +107,7 @@ Added online backup snapshots, offline verified restore, a plant server lock, Po
 ## T-10
 
 Added deterministic demo fixtures, generated sample images, daily demo epochs, sample-only imports and a write-rate guard.
+
+## T-11
+
+Prepared the existing Vercel project candidate with welcome, health, headers and a live check workflow. Production promotion is gated on the rest of the full run.

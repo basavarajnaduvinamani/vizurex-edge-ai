@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from getpass import getpass
 from pathlib import Path
 
@@ -68,7 +69,8 @@ def main() -> None:
         parser.error(str(exc))
     import uvicorn
 
-    uvicorn.run(app, host=args.host, port=args.port)
+    uvicorn.run(app, host=args.host, port=args.port,
+                proxy_headers=os.environ.get("VISUREX_BEHIND_PROXY") == "1")
 
 
 if __name__ == "__main__":

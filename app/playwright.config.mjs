@@ -13,6 +13,7 @@ const decisionDir = mkdtempSync(join(tmpdir(), 'visurex-decision-e2e-'));
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: '**/live/**',
   use: {
     baseURL,
     browserName: 'chromium',

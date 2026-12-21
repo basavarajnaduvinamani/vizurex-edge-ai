@@ -1,0 +1,21 @@
+name: Live demo check
+
+on:
+  schedule:
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  demo-live:
+    if: github.event_name == 'workflow_dispatch' || vars.VISUREX_LIVE_CHECK_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --prefix app
+      - run: npx --prefix app playwright install --with-deps chromium
+      - run: npm --prefix app run e2e -- --config playwright.live.config.mjs
+        env:
+          BASE_URL: https://visurex-demo.vercel.app

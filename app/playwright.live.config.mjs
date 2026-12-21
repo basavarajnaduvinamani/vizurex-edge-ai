@@ -1,0 +1,10 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './e2e/live',
+  timeout: 120_000,
+  use: {
+    baseURL: process.env.BASE_URL || 'https://visurex-demo.vercel.app',
+    browserName: 'chromium',
+  },
+});
