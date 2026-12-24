@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   /* Record */
-  --paper:#f3f5f6; --surface:#fff; --ink:#16212b; --muted:#5d6b76;
-  --rule:#d9dfe3; --field:#7d8c96;
-  --table:#edf1f2; --grid:#e8ecee;
-  --accent:#1f4e8c; --accent-strong:#173d6e; --accent-tint:#eaf0f7;
+  --paper:#f4f6f6; --surface:#fff; --ink:#1a2630; --muted:#52626d;
+  --rule:#d8dfe3; --field:#7d8c96; /* field darkened from #8c9ba5 to pass 3:1 */
+  --table:#edf1f2; --grid:#dde4e7;
+  --accent:#1f4e8c; --accent-strong:#183f72; --accent-tint:#eaf0f7;
   --disabled-bg:#e6eaed; --disabled-ink:#5e6e79;
   /* Detector advice (hang tag only) */
   --tag-normal-band:#52626d; --tag-normal-body:#eef1f3; --tag-normal-mark:#1a2630;
@@ -14,12 +14,9 @@
   --ok:#1e6b3f;  --ok-tint:#e3f1e8;
   --bad:#b3261e; --bad-tint:#fbe7e5;
   --hold:#7a4600; --hold-tint:#fff3df;
-  --stamp-ok:#1e6b3f; --stamp-hold:#8a5a00; --stamp-bad:#b3261e; --stamp-closed:#16212b;
   /* Type */
   --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --narrow:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",sans-serif;
-  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
-  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
   --fs-fine:.875rem;  /* 14px, desk only */
   --fs-table:.9375rem;/* 15px */
   --fs-body:1rem;     /* 16px */
@@ -38,8 +35,7 @@
   --hit-desk:44px; --hit-bench:88px; --hit-bench-min:64px;
   /* Focus */
   --focus:0 0 0 2px #fff, 0 0 0 5px var(--accent);
-  --tag-shadow:0 1px 2px #16212b14,0 14px 28px -16px #16212b40;
   font:16px/1.55 var(--sans); accent-color:var(--accent);
 }
-:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+:focus-visible { outline:none; box-shadow:var(--focus); }
 .num, td.num { font-variant-numeric:tabular-nums; text-align:right; }
