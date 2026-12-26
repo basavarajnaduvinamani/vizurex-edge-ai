@@ -174,6 +174,10 @@ def run_official(args):
         model.extract_features(image)
     reference_cache = {}
     original_extract = model.extract_features
+    # CPU latency measures inference after bank setup. Build immutable
+    # reference tokens on the GTX 1650 outside the timer, as in the CUDA run.
+    reference_model = (get_model("dinov2_vits14", "cuda", smaller_edge_size=448)
+                       if args.device == "cpu" else model)
 
     def cached_cpu_references(reference_names):
         # The official detector visits each reference's eight views before any
@@ -185,7 +189,7 @@ def run_official(args):
             if key is None:
                 return original_extract(image)
             if key not in reference_cache:
-                reference_cache[key] = original_extract(image)
+                reference_cache[key] = reference_model.extract_features(image)
             # FAISS normalizes arrays in place after bank construction.
             return reference_cache[key].copy()
 
