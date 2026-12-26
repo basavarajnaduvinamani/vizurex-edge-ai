@@ -1,7 +1,7 @@
 # Queue (Claude edits; Codex updates status only)
 | ID | Task file | Status |
 |---|---|---|
-| T-B1 | ops/tasks/T-B1.md | DOING |
+| T-B1 | ops/tasks/T-B1.md | DONE |
 | T-ASSETS | ops/tasks/T-ASSETS.md | TODO |
 | T-B2 | ops/tasks/T-B2.md | TODO |
 | T-B3 | ops/tasks/T-B3.md | TODO |
