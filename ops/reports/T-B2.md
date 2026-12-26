@@ -1,11 +1,13 @@
-# T-B2 — BLOCKED pending font clarification
+# T-B2 — DONE
 
-The shell is claimed, but its two supplied specifications disagree on the required font.
+Branch build/reviewer-v1, shell commit c05d35d. The evidence generator was updated at e245707 to ingest the newly published fixed evaluation; its status is now miss rather than pending.
 
-- BUILD_INDEX.md Common rules says to keep Barlow, decode the base64 fonts into barlow-*.woff2, include Barlow's SIL OFL text, and never substitute another family.
-- T-B2.md step 1 says to replace the base64 fonts with /static/fonts/ibm-plex-*.woff2. Step 2 preloads Plex 400.
-- The supplied HTML uses anonymized family aliases VX and VXC.
+Built the Barlow reviewer frame, four-item navigation, accessible tour navigation, explicit seeded inspector/lead entry routes, and reviewer banner. Existing role checks remain active. The scripts capture local desktop/mobile screenshots and measure the landing performance budget.
 
-Please state which font instruction governs and amend the card or common rule accordingly. The six generated demo assets are merged into build/reviewer-v1. T-B1 is done. No shell styling has been committed while this explicit conflict remains.
+Acceptance: 135 Python tests passed, 4 skipped (two optional existing checks and two reviewer routes still served by existing demo pages). All 25 Node static checks passed.
 
-Cards T-B3 through T-B7 depend on this shell. Continue with the independent T-PUSH task while awaiting clarification.
+Read-only production baseline: LCP 1234.674 ms, transferred 65542 bytes. Both requested budget limits pass. Saved build/reports/lighthouse/T-B2-baseline-landing.json.
+
+Screenshots committed under build/reports/shots/T-B2/: results, evidence, bench, each at 1440x900 and 390x844 plus mobile full-page. Source-key checks pass for the built reviewer stubs. No deployment was performed for this card.
+
+No scope cut. Fonts follow the corrected Barlow instruction in the mailbox.
