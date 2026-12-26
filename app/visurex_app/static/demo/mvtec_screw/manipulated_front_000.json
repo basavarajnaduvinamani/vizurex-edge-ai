@@ -1,0 +1,17 @@
+{
+  "file": "data/raw/mvtec_ad/screw/test/manipulated_front/000.png",
+  "defect_type": "manipulated_front",
+  "image_score": 0.17129845917224884,
+  "threshold": 0.2156924307346344,
+  "flagged": false,
+  "encoder_sha8": "11058928",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": 16,
+  "seed": 0,
+  "date": "2026-12-27T00:34:33.237606+05:30",
+  "label": "exploratory model",
+  "encoder_sha8_note": "Release-manifest browser export identifier; scoring uses timm PyTorch weights.",
+  "original": "manipulated_front_000.jpg",
+  "overlay": "manipulated_front_000_overlay.png"
+}
