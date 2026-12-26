@@ -1,0 +1,186 @@
+{
+  "evidence.assist_defective": {
+    "display": "29",
+    "label": "rule",
+    "n": "",
+    "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 29
+  },
+  "evidence.assist_good": {
+    "display": "59",
+    "label": "rule",
+    "n": "",
+    "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 59
+  },
+  "fa.0_of_41_observed": {
+    "display": "0.0%",
+    "inputs": {
+      "n": 41,
+      "x": 0
+    },
+    "label": "computed",
+    "n": "41 good images",
+    "source": "computed:observed_rate",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.0
+  },
+  "fa.0_of_41_upper95": {
+    "display": "7.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 41,
+      "x": 0
+    },
+    "label": "computed",
+    "n": "41 good images",
+    "source": "computed:clopper_pearson_upper_one_sided_95",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.07046111727016408
+  },
+  "fa.1_of_41_observed": {
+    "display": "2.4%",
+    "inputs": {
+      "n": 41,
+      "x": 1
+    },
+    "label": "computed",
+    "n": "41 good images",
+    "source": "computed:observed_rate",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.024390243902439025
+  },
+  "fa.1_of_41_upper95": {
+    "display": "11.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 41,
+      "x": 1
+    },
+    "label": "computed",
+    "n": "41 good images",
+    "source": "computed:clopper_pearson_upper_one_sided_95",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.11055312897984332
+  },
+  "fa.2_of_41_observed": {
+    "display": "4.9%",
+    "inputs": {
+      "n": 41,
+      "x": 2
+    },
+    "label": "computed",
+    "n": "41 good images",
+    "source": "computed:observed_rate",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.04878048780487805
+  },
+  "fa.2_of_41_upper95": {
+    "display": "14.6%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 41,
+      "x": 2
+    },
+    "label": "computed",
+    "n": "41 good images",
+    "source": "computed:clopper_pearson_upper_one_sided_95",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.1457055033914299
+  },
+  "model.encoder_bytes": {
+    "display": "86619987",
+    "label": "published",
+    "n": "",
+    "source": "docs/platform/release_manifest.json",
+    "source_commit": "aff9c0acf3525faeb2d2927e6926994b46803a39",
+    "value": 86619987
+  },
+  "model.encoder_sha8": {
+    "display": "11058928",
+    "label": "published",
+    "n": "",
+    "source": "docs/platform/release_manifest.json",
+    "source_commit": "aff9c0acf3525faeb2d2927e6926994b46803a39",
+    "value": "11058928"
+  },
+  "mvtec.macro_auroc_k8": {
+    "ci95": [
+      0.9267271214489124,
+      0.9814284315802512
+    ],
+    "display": "0.956",
+    "label": "published",
+    "n": "15 categories, 3 seeds",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "value": 0.9559548864755482
+  },
+  "prereg.commit": {
+    "display": "bf4c170",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-27-probe/PREREG.md",
+    "source_commit": "bf4c170e710c612a015c5bbd699783e401987e2d",
+    "value": "bf4c170e710c612a015c5bbd699783e401987e2d"
+  },
+  "prereg.committed_utc": {
+    "display": "2026-12-26T18:02:16Z",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-27-probe/PREREG.md",
+    "source_commit": "bf4c170e710c612a015c5bbd699783e401987e2d",
+    "value": "2026-12-26T18:02:16Z"
+  },
+  "prereg.status": {
+    "display": "Pending",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-27-probe/PREREG.md",
+    "source_commit": "bf4c170e710c612a015c5bbd699783e401987e2d",
+    "value": "pending"
+  },
+  "probe.screw_auroc_vits448_k16": {
+    "caveat": "exploratory, post-hoc threshold",
+    "display": "0.94",
+    "label": "exploratory",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-probe/per_seed.csv",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 0.9370772699323632
+  },
+  "screw.auroc_k8": {
+    "display": "0.83",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "value": 0.8296782127485139
+  },
+  "screw.patchcore_auroc_k8": {
+    "display": "0.63",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "value": 0.6271093803375009
+  },
+  "screw.test_defective": {
+    "display": "119",
+    "label": "exploratory",
+    "n": "test images",
+    "source": "experiments/2026-12-27-probe/per_seed.csv",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 119
+  },
+  "screw.test_good": {
+    "display": "41",
+    "label": "exploratory",
+    "n": "test images",
+    "source": "experiments/2026-12-27-probe/per_seed.csv",
+    "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
+    "value": 41
+  }
+}
