@@ -113,27 +113,102 @@ h1{font-size:46px;line-height:1.05;letter-spacing:-.018em;margin-top:14px}.phead
 .view{padding:12px 12px 14px}.res{padding:18px 16px 20px}.verdict{font-size:26px}.rd .v{font-size:20px}.rd .k{white-space:nowrap;font-size:12px}.rd .p{font-size:11px;white-space:nowrap;padding:1px 4px}.rd>div{padding:10px 10px 12px}.ph .pin b{font-size:15px}.view .foot{flex-direction:column;gap:6px}.hm{display:none}.mrow{flex-direction:column;gap:2px}.stamp .id{font-size:13px}}
 @media (max-width:760px){.ph .pfoot span:first-child{display:none}.ph .pfoot{justify-content:flex-end}.ph .meta{font-size:10px}}.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--line);margin-top:10px}.rd>.fld{padding:12px 14px 14px;border-top:1px solid var(--rule)}.rd>.fld:nth-child(-n+2){border-top:0}.rd>.fld:nth-child(even){border-left:1px solid var(--rule)}.rd .k{display:block;font-size:13px;color:var(--muted)}.rd .slot{display:block;height:30px;margin:8px 0 6px;background:repeating-linear-gradient(90deg,var(--m0) 0 6px,#fff 6px 8px);border-bottom:1.5px solid var(--m2);max-width:132px}.rd .v{display:block;font:600 24px/30px var(--sans);margin:8px 0 6px;color:var(--ink);letter-spacing:-.01em}.rd .p{display:block;font-size:12px;line-height:1.35;color:var(--faint);border:0;padding:0}.rd .p code{font:11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}.stamp .id{white-space:normal}
 @media (max-width:760px){.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin:0;padding:0 0 16px}.smp{height:48px;width:100%;font-size:14px}.rd>.fld{padding:10px 10px 12px}.rd .k{font-size:12px}.rd .p{white-space:normal;font-size:11.5px;padding:0;border:0}}
+
+.sq.miss{border:1.5px solid var(--ink);background:linear-gradient(to top right,transparent 42%,var(--ink) 42% 58%,transparent 58%)}
+.mm{position:relative;height:4px;background:var(--m0);box-shadow:inset 0 0 0 1px var(--rule)}
+.mm b{position:absolute;left:0;top:0;bottom:0;background:var(--m4)}.mm.look b{background:var(--acc)}.mm.miss b{background:var(--ink)}
+.mm i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.ph.real{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:36px minmax(0,1fr) 36px;justify-content:stretch;align-content:stretch;align-items:center;justify-items:stretch;background:#16191b}
+.ph.real img{display:block;width:100%;height:100%;object-fit:cover;min-height:0;background:#cfd1d1}
+.ph.real .meta,.ph.real .pfoot{position:static}
+.ph.real .meta{padding:0 16px 0 34px}.ph.real .pfoot{padding:0 34px 0 16px}
+.heatkey{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.heatkey i{display:block;width:40px;height:6px;background:linear-gradient(90deg,#dd513a,#fca50a,#fcffa4)}
+.honest{margin:0;font-size:14px;line-height:1.45;color:var(--ink2);border-left:3px solid var(--ink);padding:2px 0 2px 12px}
+
+.sbar{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px}.sbar b{color:var(--ink);font-weight:600}
+.samples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:14px;flex-wrap:initial}
+.smp{display:flex;align-items:center;gap:10px;height:auto;min-height:66px;padding:8px 10px 8px 8px;text-align:left;border:1.5px solid var(--rule);background:#fff;width:auto}
+.smp img.th{width:44px;height:44px;flex:none;object-fit:cover;background:#cfd1d1;display:block}
+.smp img.th::before,.smp img.th::after{display:none}
+.smp .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.smp .nm{font:600 14px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smp .sc{font:400 12.5px/1.2 var(--sans);color:var(--muted);white-space:nowrap}.smp .sc .sq{width:8px;height:8px;margin-right:5px;vertical-align:0}
+.smp .mm{margin-top:4px}
+.smp[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tnote{margin:0 0 20px}
+.view .foot{display:block}
+.work>div{min-width:0}.view .h .cl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.verdict.calm{color:var(--ink)}.verdict.calm i{background:#fff;border:2px solid var(--ink)}
+.truth{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:10px 12px;background:var(--frame);font-size:15px}
+.truth .k{color:var(--muted);font-size:13px}.truth b{font-weight:600}
+.out{margin-left:auto;font:600 13px/1 var(--sans);height:24px;display:inline-flex;align-items:center;padding:0 8px;border:1px solid #b7bec2;background:#fff;color:var(--ink2)}
+.out.miss{border:1.5px solid var(--ink);color:var(--ink)}
+.lrow{display:flex;justify-content:space-between}
+.strip{position:relative;height:96px;margin-top:6px}
+.strip .tr{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--rule)}
+.strip .thl{position:absolute;left:61.21%;top:22px;width:2px;height:30px;margin-left:-1px;background:var(--ink)}
+.strip .thl span{position:absolute;top:-20px;left:8px;font-size:13px;color:var(--muted);white-space:nowrap}.strip .thl b{color:var(--ink);font-weight:600}
+.strip .dot{position:absolute;top:40px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:1.5px solid var(--m2)}
+.strip .dot.on{opacity:0}
+.strip .cur{position:absolute;top:36px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px #fff}
+.strip .cur.look{background:var(--acc)}
+.strip .cur span{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap}
+.strip .ax{position:absolute;left:0;right:0;top:78px;display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+.gap{margin:4px 0 0;font-size:15px;color:var(--ink2)}.gap b{font-weight:600;color:var(--ink)}.gap.near{color:var(--ink)}
+.stamp dd .src{white-space:nowrap}
+@media (max-width:1180px){.samples{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0 0 12px;overflow:visible}.smp{min-height:62px;width:auto;padding:7px 8px 7px 7px;gap:8px}.smp img.th{width:36px;height:36px}.smp .nm{font-size:13.5px}.smp .sc{font-size:12px}
+.ph.real{grid-template-rows:32px minmax(0,1fr) 32px}.ph.real .meta{font-size:10px}.ph.real .pfoot span:first-child{display:inline}.ph.real .pfoot{justify-content:space-between}
+.truth{font-size:14px}.out{margin-left:0}.view .h .cl{white-space:normal;line-height:1.35}.sbar .lab{font-size:13px}}
 </style></head><body><header class="top"><div class="wrap"><a class="word" href="B2_landing.html" aria-label="VisureX home"><i></i>VisureX</a>
 <nav class="main" aria-label="Reviewer tour"><a href="B2_landing.html">Overview</a><a href="B2_results.html">Results &amp; method</a><a href="B2_tryit.html" aria-current="page">Try it</a><a href="B2_evidence.html">Evidence</a></nav><div class="hr"><span class="lab">Reviewer tour · 3 of 4</span><a class="btn sm" href="B2_evidence.html">Next: Evidence</a></div></div></header>
 <main class="wrap"><div class="phead"><div><span class="tag">Demo · precomputed MVTec sample</span><h1>Try it</h1></div>
-<p>Pick a sample from the public MVTec AD screw set. The precomputed result opens at once. Running the model live in your browser is optional.</p></div>
-<div class="samples" role="group" aria-label="Sample images"><span class="lab">Sample</span><button class="smp" aria-pressed="true"><i class="th f" aria-hidden="true"></i>Thread side</button><button class="smp" aria-pressed="false"><i class="th" aria-hidden="true"></i>Good</button><button class="smp" aria-pressed="false"><i class="th" aria-hidden="true"></i>Scratch head</button><button class="smp" aria-pressed="false"><i class="th" aria-hidden="true"></i>Scratch neck</button></div>
+<p>Pick one of six real images from the public MVTec AD screw test set. The precomputed result opens at once, misses included. Running the model live in your browser is optional.</p></div>
+<div class="sbar"><span class="lab"><b>6 samples</b> · MVTec AD screw test set · same threshold <span class="num">0.2157</span> for all</span></div>
+<div class="samples" role="group" aria-label="Sample images"><button class="smp" type="button" data-id="thread_top_000" aria-pressed="true"><img class="th" src="assets/thread_top_000.jpg" alt="" width="44" height="44"><span class="tx"><span class="nm">Thread top</span><span class="sc num"><i class="sq look"></i>0.2576 · Flagged</span><span class="mm look" aria-hidden="true"><b style="width:78.8%"></b><i style="left:57.8%"></i></span></span></button><button class="smp" type="button" data-id="scratch_head_000" aria-pressed="false"><img class="th" src="assets/scratch_head_000.jpg" alt="" width="44" height="44"><span class="tx"><span class="nm">Scratch head</span><span class="sc num"><i class="sq miss"></i>0.2125 · Missed</span><span class="mm miss" aria-hidden="true"><b style="width:56.2%"></b><i style="left:57.8%"></i></span></span></button><button class="smp" type="button" data-id="thread_side_000" aria-pressed="false"><img class="th" src="assets/thread_side_000.jpg" alt="" width="44" height="44"><span class="tx"><span class="nm">Thread side</span><span class="sc num"><i class="sq miss"></i>0.1724 · Missed</span><span class="mm miss" aria-hidden="true"><b style="width:36.2%"></b><i style="left:57.8%"></i></span></span></button><button class="smp" type="button" data-id="manipulated_front_000" aria-pressed="false"><img class="th" src="assets/manipulated_front_000.jpg" alt="" width="44" height="44"><span class="tx"><span class="nm">Manipulated front</span><span class="sc num"><i class="sq miss"></i>0.1713 · Missed</span><span class="mm miss" aria-hidden="true"><b style="width:35.6%"></b><i style="left:57.8%"></i></span></span></button><button class="smp" type="button" data-id="good_000" aria-pressed="false"><img class="th" src="assets/good_000.jpg" alt="" width="44" height="44"><span class="tx"><span class="nm">Good 000</span><span class="sc num"><i class="sq ok"></i>0.1500 · Not flagged</span><span class="mm ok" aria-hidden="true"><b style="width:25.0%"></b><i style="left:57.8%"></i></span></span></button><button class="smp" type="button" data-id="good_001" aria-pressed="false"><img class="th" src="assets/good_001.jpg" alt="" width="44" height="44"><span class="tx"><span class="nm">Good 001</span><span class="sc num"><i class="sq ok"></i>0.1564 · Not flagged</span><span class="mm ok" aria-hidden="true"><b style="width:28.2%"></b><i style="left:57.8%"></i></span></span></button></div>
+<p class="honest tnote">Samples are the first file of each MVTec folder, not picked by score. This model misses 3 of these 4 defects at the current threshold.</p>
 <div class="work">
-<div class="view"><div class="h"><span class="cl"><span class="hm">MVTec screw · </span>sample 1 · thread side</span><span class="seg" role="group" aria-label="Display"><button aria-pressed="false">Image</button><button aria-pressed="true">Heatmap</button></span></div>
-<div class="ph"><div class="meta"><span>Photo slot · <em>original 1200 px</em></span><span>1:1</span></div>
-<div class="pin"><i></i><b>Real MVTec image goes here</b><span>Original photo, and its inferno heatmap when Heatmap is on.</span><code>static/demo/mvtec_screw/</code></div>
-<div class="pfoot"><span>Placeholder · filled from the demo pack</span></div></div>
-<div class="foot"><span>MVTec AD (CC BY-NC-SA 4.0). Heatmap: patch distance from good, inferno scale.</span><span class="legend inferno">Low <i></i> High</span></div></div>
-<div class="res"><span class="lab">Result for this image</span>
-<div class="verdict"><i></i>Look here: thread</div>
-<p>Check the marked area. VisureX advises; the inspector decides.</p>
-<div class="blkr"><span class="lab">Evidence for this result</span>
-<div class="rd num"><div class="fld"><span class="k">Score</span><span class="slot" data-field="score" aria-label="Score: not loaded yet"></span><span class="p">Loads from demo pack · <code>score</code></span></div><div class="fld"><span class="k">Threshold</span><span class="slot" data-field="threshold" aria-label="Threshold: not loaded yet"></span><span class="p">Loads from demo pack · <code>threshold</code></span></div><div class="fld"><span class="k">Flagged</span><span class="slot" data-field="flagged" aria-label="Flagged: not loaded yet"></span><span class="p">Loads from demo pack · <code>flagged</code></span></div><div class="fld kn"><span class="k">n (references)</span><span class="v">16</span><span class="p">From model stamp · k=16</span></div></div>
-<p class="note" style="margin-top:12px">"Look here" means score above threshold. The threshold is set on train-good images only.</p></div>
+<div class="view"><div class="h"><span class="cl"><span class="hm">MVTec screw · </span><span id="vname">test/thread_top/000.png</span></span><span class="seg" role="group" aria-label="Display"><button type="button" data-mode="img" aria-pressed="false">Image</button><button type="button" data-mode="heat" aria-pressed="true">Heatmap</button></span></div>
+<div class="ph real"><div class="meta"><span id="vmeta">Defective · <em>thread top</em></span><span>1024 px</span></div>
+<img id="vimg" src="assets/thread_top_000_overlay.png" width="1024" height="1024" alt="">
+<div class="pfoot"><span id="vfoot">Heatmap on</span><span class="heatkey">Above threshold <i></i></span></div></div>
+<div class="foot"><span>MVTec AD (CC BY-NC-SA 4.0). Coloured: image patches whose distance from good is above the threshold. Nothing coloured means no patch crossed it.</span></div></div>
+<div class="res"><span class="lab">VisureX says</span>
+<div class="verdict" id="verdict"><i></i><span id="vt">Look here: thread top</span></div>
+<p id="vp"></p>
+<div class="truth"><span class="k">MVTec label</span><b id="tl">Defective · thread top</b><span class="out" id="to">True catch</span></div>
+<div class="blkr"><div class="lrow"><span class="lab">Score vs threshold</span><span class="lab">All 6 samples shown</span></div>
+<div class="strip" aria-hidden="true"><div class="tr"></div><div class="thl"><span>Threshold <b class="num">0.2157</b></span></div><i class="dot" data-id="thread_top_000" style="left:91.12%"></i><i class="dot" data-id="scratch_head_000" style="left:58.92%"></i><i class="dot" data-id="thread_side_000" style="left:30.31%"></i><i class="dot" data-id="manipulated_front_000" style="left:29.50%"></i><i class="dot" data-id="good_000" style="left:14.27%"></i><i class="dot" data-id="good_001" style="left:18.87%"></i><div class="cur" id="cur"><span class="num" id="curv"></span></div><div class="ax"><span>0.13</span><span>0.27</span></div></div>
+<p class="gap num" id="gap"></p>
+<div class="rd num"><div class="fld"><span class="k">Score</span><span class="v" id="fs"></span><span class="p"><code id="fsrc">thread_top_000.json</code> · image_score</span></div><div class="fld"><span class="k">Threshold</span><span class="v">0.2157</span><span class="p">296th of 304 train-good scores (3% rank)</span></div><div class="fld"><span class="k">Flagged</span><span class="v" id="ff"></span><span class="p">Score &gt; threshold · <code>flagged</code></span></div><div class="fld kn"><span class="k">n (references)</span><span class="v">16</span><span class="p">Train-good images · k=16 · seed 0</span></div></div>
+<p class="note" style="margin-top:12px">"Look here" means score above threshold. The threshold is set on train-good images only, never on test images.</p></div>
 <div class="blkr"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab">Model stamp</span><span class="tag dash">Exploratory</span></div>
 <div class="stamp"><div class="top"><span class="id">Exploratory&nbsp;model: ViT-S/14&nbsp;· 448&nbsp;px&nbsp;· k=16&nbsp;· encoder&nbsp;11058928</span></div>
-<dl><dt>Encoder</dt><dd>DINOv2 ViT-S/14, ONNX</dd><dt>sha8</dt><dd><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/platform/release_manifest.json">11058928 (release manifest)</a></dd><dt>Recipe</dt><dd>k = 16 good references, 448 px</dd><dt>Probe run</dt><dd>Dec 26 2026 · <a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/9fcfcff14df28fcd83bb8ea1c8f37e56283eb5f3">commit 9fcfcff</a></dd><dt>Baseline</dt><dd>Not this model. Claimed AUROC numbers use the published k=8, 224&nbsp;px recipe.</dd></dl></div></div>
+<dl><dt>Encoder</dt><dd>DINOv2 ViT-S/14. Scores computed with timm PyTorch weights</dd><dt>sha8</dt><dd><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/platform/release_manifest.json">11058928 (release manifest)</a> · the browser export, not the scoring weights</dd><dt>Recipe</dt><dd>k = 16 good references, 448 px</dd><dt>Probe run</dt><dd>Dec 26 2026 · <a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/9fcfcff14df28fcd83bb8ea1c8f37e56283eb5f3">commit 9fcfcff</a></dd><dt>Baseline</dt><dd>Not this model. Claimed AUROC numbers use the published k=8, 224&nbsp;px recipe.</dd></dl></div></div>
 <div class="live"><button class="btn">Run live in your browser (87 MB)</button><p>Downloads the 86,619,987-byte encoder once and runs on WebGPU, or WASM if needed. If it fails, the precomputed result stays. Latency: not yet measured.</p></div>
 </div></div>
 <div class="next"><span class="t">Step 4 of 4<b>What a check must pass before it assists</b></span><a class="btn pri" href="B2_evidence.html">Next: Evidence <span class="ar">→</span></a></div>
-</main><footer><div class="wrap"><span>Sample images: MVTec AD (CC BY-NC-SA 4.0), non-commercial benchmark use.</span><span>VisureX · reviewer preview</span></div></footer></body></html>
+</main><footer><div class="wrap"><span>Sample images: MVTec AD (CC BY-NC-SA 4.0), non-commercial benchmark use.</span><span>VisureX · reviewer preview</span></div></footer><script>(()=>{const TH=0.2156924307346344,S=[{"id": "thread_top_000", "name": "Thread top", "label": "thread top", "score": 0.2575720548629761, "flagged": true, "defect": true, "outcome": "catch", "folder": "test/thread_top/000.png", "vt": "Look here: thread top", "vp": "Score above threshold. The heatmap marks the damaged thread near the tip, plus a smaller spot near the head. The inspector decides.", "out": "True catch"}, {"id": "scratch_head_000", "name": "Scratch head", "label": "scratch head", "score": 0.21249175071716309, "flagged": false, "defect": true, "outcome": "miss", "folder": "test/scratch_head/000.png", "vt": "Looks normal", "vp": "VisureX would not ask the inspector to look. The heatmap does touch the scratch on the head, but the image score stays just under the threshold.", "out": "Missed"}, {"id": "thread_side_000", "name": "Thread side", "label": "thread side", "score": 0.17242811620235443, "flagged": false, "defect": true, "outcome": "miss", "folder": "test/thread_side/000.png", "vt": "Looks normal", "vp": "No patch crosses the threshold, so the heatmap is empty. This model does not see the damaged thread on the side.", "out": "Missed"}, {"id": "manipulated_front_000", "name": "Manipulated front", "label": "manipulated front", "score": 0.17129845917224884, "flagged": false, "defect": true, "outcome": "miss", "folder": "test/manipulated_front/000.png", "vt": "Looks normal", "vp": "Score well under threshold. One small patch at one end is coloured, but not enough to flag the image.", "out": "Missed"}, {"id": "good_000", "name": "Good 000", "label": "good", "score": 0.14997798204421997, "flagged": false, "defect": false, "outcome": "pass", "folder": "test/good/000.png", "vt": "Looks normal", "vp": "A good screw. Score under threshold and no patch coloured. Correct.", "out": "Correct pass"}, {"id": "good_001", "name": "Good 001", "label": "good", "score": 0.15642274916172028, "flagged": false, "defect": false, "outcome": "pass", "folder": "test/good/001.png", "vt": "Looks normal", "vp": "A good screw. Score under threshold and no patch coloured. Correct.", "out": "Correct pass"}];
+const $=i=>document.getElementById(i);let mode='heat',cur=S[0];
+function render(){const x=cur,miss=x.outcome==='miss';
+document.querySelectorAll('.smp').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===x.id));
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+$('vimg').src='assets/'+x.id+(mode==='heat'?'_overlay.png':'.jpg');
+$('vimg').alt=x.defect?('Screw from the MVTec '+x.label+' test folder'+(mode==='heat'?', with heatmap':'')):('Good screw from the MVTec test set'+(mode==='heat'?', with heatmap':''));
+$('vname').innerHTML=x.folder.replace(/\//g,'/<wbr>');
+$('vmeta').innerHTML=(x.defect?'Defective · <em>'+x.label+'</em>':'Good · <em>no defect</em>');
+$('vfoot').textContent=mode==='heat'?'Heatmap on':'Original photo';
+const v=$('verdict');v.className='verdict '+(x.flagged?'look':'calm');$('vt').textContent=x.vt;$('vp').textContent=x.vp;
+$('tl').textContent=x.defect?'Defective · '+x.label:'Good';
+const o=$('to');o.textContent=x.out;o.className='out '+x.outcome;
+const g=x.score-TH;
+$('gap').innerHTML=x.flagged?'<b>'+g.toFixed(4)+'</b> above the threshold':(miss&&Math.abs(g)<0.01?'<b>Near miss:</b> '+Math.abs(g).toFixed(4)+' under the threshold ('+(Math.abs(g)/TH*100).toFixed(1)+'%). Not flagged.':'<b>'+Math.abs(g).toFixed(4)+'</b> under the threshold');
+$('gap').className='gap num'+(miss&&Math.abs(g)<0.01?' near':'');
+$('fs').textContent=x.score.toFixed(4);$('ff').textContent=x.flagged?'Yes':'No';$('fsrc').textContent=x.id+'.json';
+document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.id===x.id));
+const c=$('cur');c.style.left=((x.score-0.13)/0.14*100)+'%';c.className='cur '+(x.flagged?'look':'');$('curv').textContent=x.score.toFixed(4);
+if(location.hash!=='#'+x.id)history.replaceState(null,'','#'+x.id);}
+document.querySelectorAll('.smp').forEach(b=>b.onclick=()=>{cur=S.find(x=>x.id===b.dataset.id);render()});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
+const h=location.hash.slice(1);cur=S.find(x=>x.id===h)||S[0];render();})();</script></body></html>
