@@ -121,6 +121,41 @@ def generate():
     for key, value in (("evidence.assist_defective", 29), ("evidence.assist_good", 59)):
         add(key, value, str(value), "rule:REVAMP_PLAN v7.2 §8b (1F-16, 1F-17)",
             label="rule", commit=code_sha)
+
+    asset_root = ROOT / "app/visurex_app/static/demo/mvtec_screw"
+    samples = []
+    for asset in sorted(asset_root.glob("*.json")):
+        if asset.name == "calibration.json":
+            continue
+        sample = json.loads(asset.read_text())
+        samples.append(sample)
+        stem = asset.stem
+        for field in ("image_score", "threshold"):
+            add(f"tryit.{stem}.{field}", sample[field], f"{sample[field]:.4f}",
+                asset.relative_to(ROOT).as_posix(), label="exploratory")
+    if samples:
+        asset = asset_root / "thread_top_000.json"
+        sample = json.loads(asset.read_text())
+        for field in ("k", "img_size"):
+            add(f"model.pack_{field}", sample[field], str(sample[field]),
+                asset.relative_to(ROOT).as_posix(), label="exploratory")
+        for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
+                           ("samples.caught", sum(s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.missed", sum(not s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.good", sum(s["defect_type"] == "good" for s in samples))):
+            add(key, value, str(value), "computed:demo_pack_counts", label="computed",
+                commit=source_commit(asset.relative_to(ROOT).as_posix()))
+
+    # Presentation constants from the approved task and fixed protocol.
+    constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
+                 "0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5,
+                 "8": 8, "14": 14, "16": 16, "224": 224, "448": 448,
+                 "26": 26, "2026": 2026, "000": "000", "001": "001"}
+    for display, value in constants.items():
+        add("text." + display.replace(".", "_").replace("%", "pct"),
+            value, display, "rule:T-B3 approved mockup presentation and fixed method",
+            label="rule", commit=code_sha)
+    add("probe.commit_short", source_commit(probe), source_commit(probe)[:7], probe)
     return values
 
 
