@@ -10,5 +10,6 @@
 | T-KSDD2 | ops/tasks/T-KSDD2.md (after T-PUSH; uses the GPU) | TODO |
 | T-B4 | ops/tasks/T-B4.md | TODO |
 | T-B5 | ops/tasks/T-B5.md | TODO |
+| T-B8 | ops/tasks/T-B8.md (sync to final mock-ups; do before T-B6) | TODO |
 | T-B6 | ops/tasks/T-B6.md | TODO |
 | T-B7 | ops/tasks/T-B7.md | TODO |
