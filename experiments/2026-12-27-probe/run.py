@@ -172,19 +172,41 @@ def run_official(args):
     for _ in range(3):
         image, _ = model.prepare_image(sample)
         model.extract_features(image)
+    reference_cache = {}
+    original_extract = model.extract_features
+
+    def cached_cpu_references(reference_names):
+        # The official detector visits each reference's eight views before any
+        # test image. Cache just that setup phase. Test features remain timed.
+        keys = iter((name, angle) for name in reference_names for angle in range(8))
+
+        def extract(image):
+            key = next(keys, None)
+            if key is None:
+                return original_extract(image)
+            if key not in reference_cache:
+                reference_cache[key] = original_extract(image)
+            # FAISS normalizes arrays in place after bank construction.
+            return reference_cache[key].copy()
+
+        return extract
+
     np.random.seed(0)
     for shots in (8, 16):
         for seed in range(3):
             if (args.out / f"AnomalyDINO-{shots}-{seed}-{args.device}.json").exists():
                 continue
             np.random.seed(seed)
+            references = names[seed * shots:(seed + 1) * shots]
+            if args.device == "cpu":
+                model.extract_features = cached_cpu_references(references)
             scores, _, times = detection.run_anomaly_detection(
                 model, "screw", str(args.data), shots, anomalies, str(args.out),
                 masking=mask["screw"], rotation=rotation["screw"],
                 faiss_on_cpu=True, seed=seed, save_patch_dists=False,
             )
             labels = np.array([not name.startswith("good/") for name in scores])
-            record(args, "AnomalyDINO", shots, seed, names[seed * shots:(seed + 1) * shots],
+            record(args, "AnomalyDINO", shots, seed, references,
                    np.asarray(list(scores.values())) if args.device == "cuda" else None,
                    labels, np.array([times[name] for name in sorted(timing_files)]) * 1000)
 
