@@ -1,13 +1,9 @@
-# T-PUSH — BLOCKED
+# T-PUSH — DOING
 
-The task branch is exp/2026-12-27-push at 2fc6a43.
+Part 1 is complete and pushed to exp/2026-12-27-push at e38f1c6, with the harness at 58e215e.
 
-No new experiment was run.
+Primary criterion: MISS. Zero of three primary seeds pass. Defects caught at the fixed alpha 3% threshold: 56/119, 67/119, 48/119. False alarms: 0/41 for each. Every row, AUROC interval, threshold and exact one-sided binomial bound is in experiments/2026-12-27-push/CONFIRMATORY.md and confirmatory.csv.
 
-The task requires a locked confirmatory run and pass/fail reporting. PREREG.md sections 1 and 5 expressly prohibit confirmatory status or a pass/fail claim if the probe results were read before registration. The preceding probe was executed, published and discussed in this chat before this task arrived. PREREG.md still calls itself a draft and requires its hash to be logged in DECISIONS.md before the probe results are read. That condition cannot be satisfied retrospectively. No DECISIONS.md or referenced PROCESS_PLAN was found in the task branch.
+The report includes the required caveat about prior public test-set use. The reference set comes from all 320 train-good images, and the remaining images calibrate the conformal threshold.
 
-Please resolve the reporting instruction explicitly. Should Part 1 run with the fixed configuration and train-good conformal threshold, labelled exploratory with descriptive comparisons against the stated targets? The preregistration itself permits the exploratory label, while TASK.md requires confirmatory pass/fail.
-
-Part 2 also needs its frozen candidate interpretation supplied before running it exactly. Candidate 5 and 6 say "best of 1-4" without specifying whether selection uses dev AUROC or dev pAUC. The rank-average ensemble needs the ranking population specified so the held-out evaluation procedure is reproducible.
-
-Once those instructions are resolved, continue on the task branch, preserving the existing probe results. The model-selection stage must exclude all screw test images.
+Part 2 is pending. No dev winner has been selected or tested on screw test images.
