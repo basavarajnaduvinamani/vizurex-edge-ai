@@ -1,11 +1,11 @@
 # Queue (Claude edits; Codex updates status only)
 | ID | Task file | Status |
 |---|---|---|
-| T-PUSH | experiments/2026-12-27-push/TASK.md on branch exp/2026-12-27-push | BLOCKED |
-| T-ASSETS | ops/tasks/T-ASSETS.md | BLOCKED |
 | T-B1 | ops/tasks/T-B1.md | DOING |
+| T-ASSETS | ops/tasks/T-ASSETS.md | TODO |
 | T-B2 | ops/tasks/T-B2.md | TODO |
 | T-B3 | ops/tasks/T-B3.md | TODO |
+| T-PUSH | experiments/2026-12-27-push/TASK.md on branch exp/2026-12-27-push, with clarifications in ops/tasks/T-PUSH-CLARIFY.md | TODO |
 | T-B4 | ops/tasks/T-B4.md | TODO |
 | T-B5 | ops/tasks/T-B5.md | TODO |
 | T-B6 | ops/tasks/T-B6.md | TODO |
