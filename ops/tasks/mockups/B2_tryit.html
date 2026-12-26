@@ -161,6 +161,25 @@ h1{font-size:46px;line-height:1.05;letter-spacing:-.018em;margin-top:14px}.phead
 @media (max-width:760px){.samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0 0 12px;overflow:visible}.smp{min-height:62px;width:auto;padding:7px 8px 7px 7px;gap:8px}.smp img.th{width:36px;height:36px}.smp .nm{font-size:13.5px}.smp .sc{font-size:12px}
 .ph.real{grid-template-rows:32px minmax(0,1fr) 32px}.ph.real .meta{font-size:10px}.ph.real .pfoot span:first-child{display:inline}.ph.real .pfoot{justify-content:space-between}
 .truth{font-size:14px}.out{margin-left:0}.view .h .cl{white-space:normal;line-height:1.35}.sbar .lab{font-size:13px}}
+
+.strip{height:116px}
+.strip .tr{top:50px}
+.strip .thl{top:24px;height:54px}.strip .thl span{top:-22px}
+.strip .dot{top:46px;padding:0;cursor:pointer;z-index:1}
+.strip .dot[data-row=up]{top:36px}.strip .dot[data-row=dn]{top:56px}
+.strip .dot[data-row]:not([data-row=""])::before{content:"";position:absolute;left:50%;width:1px;margin-left:-.5px;background:var(--rule);z-index:-1}
+.strip .dot[data-row=up]::before{top:8px;height:6px}.strip .dot[data-row=dn]::before{bottom:8px;height:6px}
+.strip .dot::after{content:attr(data-n) " · " attr(data-v);position:absolute;left:50%;top:16px;transform:translateX(-50%);font:400 12.5px/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--rule);padding:4px 6px;white-space:nowrap;opacity:0;pointer-events:none;z-index:3}
+.strip .dot[data-row=up]::after{top:auto;bottom:16px}
+.strip .dot:hover,.strip .dot:focus-visible{border-color:var(--ink)}
+.strip .dot:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.strip .dot:hover::after,.strip .dot:focus-visible::after{opacity:1}
+.strip .dot.on{opacity:0;pointer-events:none}
+.strip .cur{top:42px;z-index:2;pointer-events:none}.strip .cur[data-row=up]{top:32px}.strip .cur[data-row=dn]{top:52px}
+.strip .cur span{top:26px}.strip .cur[data-row=up] span{top:auto;bottom:26px}
+.strip .ax{top:98px}
+.stamp .id{font:400 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:0}
+.strip .cur span{transition:opacity .12s}.strip:has(.dot:hover) .cur span,.strip:has(.dot:focus-visible) .cur span{opacity:0}
 </style></head><body><header class="top"><div class="wrap"><a class="word" href="B2_landing.html" aria-label="VisureX home"><i></i>VisureX</a>
 <nav class="main" aria-label="Reviewer tour"><a href="B2_landing.html">Overview</a><a href="B2_results.html">Results &amp; method</a><a href="B2_tryit.html" aria-current="page">Try it</a><a href="B2_evidence.html">Evidence</a></nav><div class="hr"><span class="lab">Reviewer tour · 3 of 4</span><a class="btn sm" href="B2_evidence.html">Next: Evidence</a></div></div></header>
 <main class="wrap"><div class="phead"><div><span class="tag">Demo · precomputed MVTec sample</span><h1>Try it</h1></div>
@@ -179,7 +198,7 @@ h1{font-size:46px;line-height:1.05;letter-spacing:-.018em;margin-top:14px}.phead
 <p id="vp"></p>
 <div class="truth"><span class="k">MVTec label</span><b id="tl">Defective · thread top</b><span class="out" id="to">True catch</span></div>
 <div class="blkr"><div class="lrow"><span class="lab">Score vs threshold</span><span class="lab">All 6 samples shown</span></div>
-<div class="strip" aria-hidden="true"><div class="tr"></div><div class="thl"><span>Threshold <b class="num">0.2157</b></span></div><i class="dot" data-id="thread_top_000" style="left:91.12%"></i><i class="dot" data-id="scratch_head_000" style="left:58.92%"></i><i class="dot" data-id="thread_side_000" style="left:30.31%"></i><i class="dot" data-id="manipulated_front_000" style="left:29.50%"></i><i class="dot" data-id="good_000" style="left:14.27%"></i><i class="dot" data-id="good_001" style="left:18.87%"></i><div class="cur" id="cur"><span class="num" id="curv"></span></div><div class="ax"><span>0.13</span><span>0.27</span></div></div>
+<div class="strip" role="group" aria-label="Scores of all 6 samples against the threshold"><div class="tr"></div><div class="thl"><span>Threshold <b class="num">0.2157</b></span></div><button type="button" class="dot" data-id="thread_top_000" data-row="" data-n="Thread top" data-v="0.2576" aria-label="Thread top, score 0.2576" style="left:91.12%"></button><button type="button" class="dot" data-id="scratch_head_000" data-row="" data-n="Scratch head" data-v="0.2125" aria-label="Scratch head, score 0.2125" style="left:58.92%"></button><button type="button" class="dot" data-id="thread_side_000" data-row="dn" data-n="Thread side" data-v="0.1724" aria-label="Thread side, score 0.1724" style="left:30.31%"></button><button type="button" class="dot" data-id="manipulated_front_000" data-row="up" data-n="Manipulated front" data-v="0.1713" aria-label="Manipulated front, score 0.1713" style="left:29.50%"></button><button type="button" class="dot" data-id="good_000" data-row="up" data-n="Good 000" data-v="0.1500" aria-label="Good 000, score 0.1500" style="left:14.27%"></button><button type="button" class="dot" data-id="good_001" data-row="dn" data-n="Good 001" data-v="0.1564" aria-label="Good 001, score 0.1564" style="left:18.87%"></button><div class="cur" id="cur"><span class="num" id="curv"></span></div><div class="ax"><span>0.13</span><span>0.27</span></div></div>
 <p class="gap num" id="gap"></p>
 <div class="rd num"><div class="fld"><span class="k">Score</span><span class="v" id="fs"></span><span class="p"><code id="fsrc">thread_top_000.json</code> · image_score</span></div><div class="fld"><span class="k">Threshold</span><span class="v">0.2157</span><span class="p">296th of 304 train-good scores (3% rank)</span></div><div class="fld"><span class="k">Flagged</span><span class="v" id="ff"></span><span class="p">Score &gt; threshold · <code>flagged</code></span></div><div class="fld kn"><span class="k">n (references)</span><span class="v">16</span><span class="p">Train-good images · k=16 · seed 0</span></div></div>
 <p class="note" style="margin-top:12px">"Look here" means score above threshold. The threshold is set on train-good images only, never on test images.</p></div>
@@ -207,8 +226,9 @@ $('gap').innerHTML=x.flagged?'<b>'+g.toFixed(4)+'</b> above the threshold':(miss
 $('gap').className='gap num'+(miss&&Math.abs(g)<0.01?' near':'');
 $('fs').textContent=x.score.toFixed(4);$('ff').textContent=x.flagged?'Yes':'No';$('fsrc').textContent=x.id+'.json';
 document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.id===x.id));
-const c=$('cur');c.style.left=((x.score-0.13)/0.14*100)+'%';c.className='cur '+(x.flagged?'look':'');$('curv').textContent=x.score.toFixed(4);
+const c=$('cur');c.style.left=((x.score-0.13)/0.14*100)+'%';c.className='cur '+(x.flagged?'look':'');c.dataset.row=document.querySelector('.dot[data-id="'+x.id+'"]').dataset.row;$('curv').textContent=x.score.toFixed(4);
 if(location.hash!=='#'+x.id)history.replaceState(null,'','#'+x.id);}
 document.querySelectorAll('.smp').forEach(b=>b.onclick=()=>{cur=S.find(x=>x.id===b.dataset.id);render()});
+document.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{cur=S.find(x=>x.id===b.dataset.id);render()});
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
 const h=location.hash.slice(1);cur=S.find(x=>x.id===h)||S[0];render();})();</script></body></html>

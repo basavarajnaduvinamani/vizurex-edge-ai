@@ -117,6 +117,8 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}
 .mrule{margin:18px 0 0;font-size:15px;color:var(--ink2);max-width:60ch}.mrule b{color:var(--ink);font-weight:600}
 @media (max-width:900px){.miss1{grid-template-columns:1fr;gap:20px}.mfig .ph{max-width:none}}
 @media (max-width:760px){.ph.real{grid-template-rows:32px minmax(0,1fr) 32px}.ph.real .pfoot span:first-child{display:none}.ph.real .pfoot{justify-content:flex-end}.ph.real .meta{font-size:10px}.mnum dd{font-size:22px}}
+.bar .big{color:var(--muted);-webkit-text-stroke:0}.bar .big span{color:var(--m3);-webkit-text-stroke:0;font-weight:400}
+.bar .req{outline:0;padding:18px 22px 22px}
 </style></head><body><header class="top"><div class="wrap"><a class="word" href="B2_landing.html" aria-label="VisureX home"><i></i>VisureX</a>
 <nav class="main" aria-label="Reviewer tour"><a href="B2_landing.html">Overview</a><a href="B2_results.html">Results &amp; method</a><a href="B2_tryit.html">Try it</a><a href="B2_evidence.html" aria-current="page">Evidence</a></nav><div class="hr"><span class="lab">Reviewer tour · 4 of 4</span><a class="btn sm" href="B2_landing.html">Back to overview</a></div></div></header>
 <main class="wrap"><div class="phead"><div><span class="tag">No real part is Assisting yet</span><h1>Evidence</h1></div>
@@ -136,7 +138,7 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}
 <tr class="grp"><td colspan="5"><b>Public benchmark</b> · not a part check</td></tr>
 <tr><td>MVTec AD screw</td><td><span class="st bench">Benchmark only</span></td><td><a class="src" href="B2_results.html">See Results &amp; method</a></td><td class="r dim hide">—</td><td class="r dim hide">—</td></tr>
 </tbody></table></section>
-<section class="blk miss1"><figure class="mfig"><div class="ph real"><div class="meta"><span>MVTec AD · screw · <em>test/scratch_head/000.png</em></span><span>Defective</span></div><img src="assets/scratch_head_000_overlay.png" width="1024" height="1024" alt="Screw with a scratch on the head. A small orange heatmap patch sits on the head." loading="lazy"><div class="pfoot"><span>Real image · exploratory model</span><span class="heatkey">Above threshold <i></i></span></div></div></figure>
+<section class="blk miss1"><figure class="mfig"><div class="ph real"><div class="meta"><span>MVTec AD · screw · <em>test/scratch_head/000.png</em></span><span>Defective</span></div><img src="assets/scratch_head_000_overlay.png" width="1024" height="1024" alt="Screw with a scratch on the head. A small orange heatmap patch sits on the head."><div class="pfoot"><span>Real image · exploratory model</span><span class="heatkey">Above threshold <i></i></span></div></div></figure>
 <div class="mtx"><span class="tag dash">MVTec sample, not a part check</span><h2>What one miss looks like</h2><p class="sub">This screw has a scratch on its head. The heatmap touches it, but the image score stays under the threshold, so VisureX would say "Looks normal".</p>
 <dl class="mnum num"><div><dt>Score</dt><dd>0.2125</dd></div><div><dt>Threshold</dt><dd>0.2157</dd></div><div><dt>Under by</dt><dd>0.0032</dd></div></dl>
 <div class="mm miss mbig" aria-hidden="true"><b style="width:56.2%"></b><i style="left:57.8%"></i></div>
