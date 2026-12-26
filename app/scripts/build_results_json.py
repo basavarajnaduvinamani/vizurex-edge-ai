@@ -67,8 +67,9 @@ def generate():
     prereg = "experiments/2026-12-27-probe/PREREG.md"
     sha = git("rev-parse", "bf4c170")
     add("prereg.commit", sha, sha[:7], prereg, label="rule", commit=sha)
-    date = git("show", "-s", "--format=%cI", sha)
-    add("prereg.committed_utc", date, date, prereg, label="rule", commit=sha)
+    date = git("show", "-s", "--format=%cI", sha).replace("+00:00", "Z")
+    shown = date[:10] + " " + date[11:16] + " UTC"
+    add("prereg.committed_utc", date, shown, prereg, label="rule", commit=sha)
     refs = git("for-each-ref", "--format=%(refname:short)",
                "refs/remotes/origin/exp", "refs/remotes/origin/prereg").splitlines()
     found = []
