@@ -1,4 +1,4 @@
 {% macro num(key) -%}
-{% set r = results[key] %}
+{% set r = results[key] -%}
 <data value="{{ r.value }}" data-src="{{ key }}">{{ r.display }}</data>
 {%- endmacro %}

@@ -10,14 +10,19 @@ ROUTES = [("/", "Overview"), ("/results", "Results & method"),
 def build_router(ident, env):
     router = APIRouter()
 
-    def render(step, title):
-        return HTMLResponse(env.get_template("reviewer/stub.html").render(
+    def render(step, title, template="reviewer/stub.html"):
+        return HTMLResponse(env.get_template(template).render(
             step=step, title=title, routes=ROUTES, results=load_results(),
-            repository_url="https://github.com/basavarajnaduvinamani/vizurex-edge-ai"))
+            repository_url="https://github.com/basavarajnaduvinamani/vizurex-edge-ai",
+            evidence_url=lambda key: "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/" + load_results()[key]["source_commit"] + "/" + load_results()[key]["source"]))
+
+    @router.get("/")
+    def landing():
+        return render(1, "Overview", "reviewer/landing.html")
 
     @router.get("/results")
     def results():
-        return render(2, "Results & method")
+        return render(2, "Results & method", "reviewer/results.html")
 
     @router.get("/evidence")
     def evidence():

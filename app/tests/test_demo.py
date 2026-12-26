@@ -1,3 +1,4 @@
+# The original demo sign-in remains at /welcome.
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from sqlite3 import connect
@@ -100,7 +101,7 @@ def test_reset_is_atomic(tmp_path):
 def test_demo_limits_write_requests(tmp_path, monkeypatch):
     monkeypatch.setenv("VISUREX_DB", str(tmp_path / "sessions.sqlite"))
     with TestClient(sample_app.app) as client:
-        assert client.get("/").status_code == 200
+        assert client.get("/welcome").status_code == 200
         initial = [client.post("/signin/owner", follow_redirects=False).status_code for _ in range(30)]
         assert set(initial) == {303}
         assert client.post("/signin/owner").status_code == 429

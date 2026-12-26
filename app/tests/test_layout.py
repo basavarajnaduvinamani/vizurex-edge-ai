@@ -1,3 +1,4 @@
+# The original demo sign-in remains at /welcome.
 import re
 from pathlib import Path
 
@@ -12,7 +13,7 @@ ASSETS = Path(__file__).resolve().parents[1] / "visurex_app"
 def test_demo_band_only_in_demo(tmp_path):
     for mode in ("demo", "plant"):
         with TestClient(create_app(Settings(mode=mode, data_dir=tmp_path / mode)), base_url="http://localhost") as client:
-            response = client.get("/")
+            response = client.get("/welcome" if mode == "demo" else "/")
             assert response.status_code == 200
             assert ("data-demo-band" in response.text) == (mode == "demo")
             assert 'href="#main-content"' in response.text
