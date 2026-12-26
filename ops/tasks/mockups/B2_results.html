@@ -131,6 +131,9 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}.t th
 @media (max-width:760px){.shead{flex-direction:column;align-items:flex-start;gap:8px}}
 @media (min-width:761px){.claims{grid-template-rows:auto repeat(5,auto) auto}.claims>div:not(.pre){display:grid;grid-row:1/7;grid-template-rows:subgrid;align-content:start}.claims ul{display:contents}.claims h2{margin-bottom:14px}.claims li{align-items:start}.claims .pre{grid-row:7}}.claims li small{color:var(--muted);font-size:14px;display:block;margin-top:2px}
 @media (max-width:760px){.claims li{padding:9px 0}}
+
+/* fold fix: MVTec card numbers above 1440x900 fold */
+@media (min-width:761px){.claims>div:not(.pre){padding:18px 28px 14px}.claims li{padding:6px 0}.claims h2{margin-bottom:10px}.pre{padding:11px 28px!important}section.blk.resn{padding-top:40px}.resn .shead{margin-bottom:14px}.resn .sub{max-width:none}.resn .nf .big{margin:12px 0 8px}.resn .nf .n{margin-top:10px}.resn .stampln{display:block;margin-bottom:22px}}
 </style></head><body><header class="top"><div class="wrap"><a class="word" href="B2_landing.html" aria-label="VisureX home"><i></i>VisureX</a>
 <nav class="main" aria-label="Reviewer tour"><a href="B2_landing.html">Overview</a><a href="B2_results.html" aria-current="page">Results &amp; method</a><a href="B2_tryit.html">Try it</a><a href="B2_evidence.html">Evidence</a></nav><div class="hr"><span class="lab">Reviewer tour · 2 of 4</span><a class="btn sm" href="B2_tryit.html">Next: Try it</a></div></div></header>
 <main class="wrap"><div class="phead"><div><span class="tag">Public benchmark, not plant parts</span><h1>Results &amp; method</h1></div>
@@ -150,7 +153,7 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}.t th
 <li><span>That the conveyor exists</span></li></ul></div>
 <div class="pre"><b class="run"><i></i>Pre-registered screw run: running</b><span>The result will be published whether it passes or fails.</span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/bf4c170">bf4c170 · committed 2026-12-26 18:02 UTC</a></div></div>
 
-<section class="blk"><div class="shead"><div><h2>Results on MVTec AD</h2><p class="sub">Image AUROC: 1.0 is perfect, 0.5 is chance. Two published numbers, one exploratory.</p></div></div>
+<section class="blk resn"><div class="shead"><div><h2>Results on MVTec AD</h2><p class="sub">Image AUROC: 1.0 is perfect, 0.5 is chance. Two published numbers, one exploratory.</p></div></div>
 <div class="sheet num">
 <div class="nf look"><div class="h"><b>Screw · published baseline</b><span class="lab">ViT-S/14 · 224 px · k=8</span></div><div class="big">0.83</div><div class="d">Image AUROC on MVTec screw. Source: <a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/sprint/S2_RESULTS.md">S2_RESULTS</a></div><div class="n"><span>n = 41 good</span><span>119 defective</span></div><div class="cmpline">PatchCore on the same images, k=8: 0.63 (<a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/sprint/S2_RESULTS.md">S2_RESULTS</a>)</div><div class="flag"><i class="sq look"></i>Our weakest part type</div></div>
 <div class="nf"><div class="h"><b>MVTec AD · macro, published</b><span class="lab">all categories · k=8</span></div><div class="big">0.956</div><div class="d">AUROC averaged over all MVTec AD categories. Source: <a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/sprint/S2_RESULTS.md">S2_RESULTS</a></div></div>
