@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ title }} | VisureX{% endblock %}</title>
+<link rel="preload" href="/static/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/reviewer.css">
+{% block scripts %}{% endblock %}
+</head>
+<body class="rv">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+{% include "reviewer/_nav.html" %}
+<div class="wrap">{% include "reviewer/_tour.html" %}</div>
+<main id="main-content" class="wrap">{% block main %}{% endblock %}</main>
+<div class="wrap reviewer-bottom">{% with bottom=true %}{% include "reviewer/_tour.html" %}{% endwith %}</div>
+<footer><div class="wrap"><span>VisureX · Reviewer preview</span><a href="{{ repository_url }}">Source &amp; evidence</a></div></footer>
+</body></html>

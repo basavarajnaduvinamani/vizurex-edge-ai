@@ -1,0 +1,6 @@
+{% if bottom|default(false) %}
+<div class="next"><span class="t" data-ui-ordinal>Step {{ step }} of {{ routes|length }}<b>{{ title }}</b></span>
+{% if step < routes|length %}<a class="btn pri" href="{{ routes[step][0] }}">Next: {{ routes[step][1] }}</a>{% else %}<a class="btn" href="/">Back to overview</a>{% endif %}</div>
+{% else %}
+<nav class="reviewer-tour" aria-label="Reviewer tour"><span aria-current="step" data-ui-ordinal>Reviewer tour · {{ step }} of {{ routes|length }}</span>{% if step < routes|length %}<a href="{{ routes[step][0] }}">Next: {{ routes[step][1] }}</a>{% endif %}</nav>
+{% endif %}

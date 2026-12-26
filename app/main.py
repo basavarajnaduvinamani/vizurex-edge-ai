@@ -76,7 +76,7 @@ def page(request, screen, state=None, **context):
     ident(request)
     template = env.get_template("page.html")
     return HTMLResponse(template.render(screen=screen, state=state, parts=PARTS, users=USERS, role_help=ROLE_HELP,
-        user=request.session.get("user"), today=demo_day().isoformat(), hosted=HOSTED, mode="demo",
+        reviewer_session=request.session.get("reviewer", False), user=request.session.get("user"), today=demo_day().isoformat(), hosted=HOSTED, mode="demo",
         sample_csv=PAPER_SAMPLE,
         tab=request.query_params.get("tab", "Checks"), error=request.query_params.get("error"),
         message=request.query_params.get("message"), filters=request.query_params, **context),
@@ -88,6 +88,10 @@ def redirect(path):
 
 
 app.include_router(quick_inspection_router(ident, page, redirect))
+
+
+from .visurex_app.routes.reviewer import build_router as reviewer_router
+app.include_router(reviewer_router(ident, env))
 
 
 @app.get("/")

@@ -23,7 +23,11 @@
 {% if user=='owner' %}<a href="/import">Import</a>{{ button('reset','demo','Reset demo') }}{% endif %}</div></details>{% endif %}
 </nav>{% endif %}
 {% endblock %}
+
+{% block scripts %}{% if reviewer_session %}<link rel="stylesheet" href="/static/reviewer.css">{% endif %}{% endblock %}
 {% block main %}
+{% if reviewer_session %}<div class="rv"><div class="reviewer-banner">Demo data, fictional factory | <a href="/evidence">Back to the review</a>{% if screen=='bench' %}<form method="post" action="/reviewer/lot-book"><button>Open the Lot book (switches to the demo QA lead)</button></form>{% endif %}</div></div>{% endif %}
+
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 {% if screen=='home' %}
 {% macro role_tile(id) %}{% set person=users[id] %}<form method="post" action="/signin/{{ id }}"><button aria-label="Sign in as {{ person[0] }}, {{ person[1] }}" aria-describedby="role-{{ id }}"><strong>{{ person[0] }}</strong><span>{{ person[1] }}</span><span class="role-help" id="role-{{ id }}">{{ role_help[id] }}</span></button></form>{% endmacro %}

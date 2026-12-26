@@ -1,0 +1,6 @@
+<header class="top"><div class="wrap">
+<a class="word" href="/"><i aria-hidden="true"></i>VisureX</a>
+<nav class="main" aria-label="Reviewer pages">
+{% for url,label in routes %}<a href="{{ url }}" {% if loop.index==step %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav><div class="hr"><span class="tag dash">Reviewer preview</span></div>
+</div></header>

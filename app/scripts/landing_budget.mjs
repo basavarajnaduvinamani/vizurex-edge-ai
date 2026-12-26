@@ -1,0 +1,16 @@
+import {readFileSync,mkdirSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+const [card,url]=process.argv.slice(2);
+if (!card || !url) throw Error('Usage: landing_budget.mjs CARD URL');
+const directory=resolve('../build/reports/lighthouse');
+mkdirSync(directory,{recursive:true});
+const output=resolve(directory,card+'-landing.json');
+const args=['-y','lighthouse@12',url,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--output=json','--output-path='+output,'--chrome-flags=--headless --no-sandbox'];
+const result=spawnSync(process.platform==='win32'?'npx.cmd':'npx',args,{stdio:'inherit',shell:process.platform==='win32',env:process.env});
+if (result.status) process.exit(result.status);
+const report=JSON.parse(readFileSync(output,'utf8'));
+const lcp=report.audits['largest-contentful-paint'].numericValue;
+const bytes=report.audits['total-byte-weight'].numericValue;
+console.log(JSON.stringify({lcp_ms:lcp,bytes,pass:lcp<=3000 && bytes<=153600}));
+if (lcp>3000 || bytes>153600) process.exitCode=1;
