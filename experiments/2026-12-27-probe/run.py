@@ -134,8 +134,8 @@ def run_visurex(args, size, model, requests):
 
 
 def run_official(args):
+    from src import detection
     from src.backbones import get_model
-    from src.detection import run_anomaly_detection
     from src.utils import get_dataset_info, limit_cpu_threads, list_images
 
     # Same official Torch Hub model and weights, loaded from a pinned local clone.
@@ -152,6 +152,21 @@ def run_official(args):
     folder = args.data / "screw/train/good"
     names = list_images(folder)
     assert 48 <= int(len(names) * .8)
+    test_root = args.data / "screw/test"
+    test_types = sorted(["good", *anomalies["screw"]])
+    test_rows = [(None, kind, filename) for kind in test_types
+                 for filename in list_images(test_root / kind)]
+    timing_files = {f"{test_rows[i][1]}/{test_rows[i][2]}" for i in choices(test_rows)}
+
+    def timing_images(folder):
+        filenames = list_images(folder)
+        directory = Path(folder)
+        if directory.parent == test_root:
+            return [name for name in filenames if f"{directory.name}/{name}" in timing_files]
+        return filenames
+
+    if args.device == "cpu":
+        detection.list_images = timing_images
     import cv2
     sample = cv2.cvtColor(cv2.imread(str(folder / names[0])), cv2.COLOR_BGR2RGB)
     for _ in range(3):
@@ -163,7 +178,7 @@ def run_official(args):
             if (args.out / f"AnomalyDINO-{shots}-{seed}-{args.device}.json").exists():
                 continue
             np.random.seed(seed)
-            scores, _, times = run_anomaly_detection(
+            scores, _, times = detection.run_anomaly_detection(
                 model, "screw", str(args.data), shots, anomalies, str(args.out),
                 masking=mask["screw"], rotation=rotation["screw"],
                 faiss_on_cpu=True, seed=seed, save_patch_dists=False,
@@ -171,7 +186,7 @@ def run_official(args):
             labels = np.array([not name.startswith("good/") for name in scores])
             record(args, "AnomalyDINO", shots, seed, names[seed * shots:(seed + 1) * shots],
                    np.asarray(list(scores.values())) if args.device == "cuda" else None,
-                   labels, np.array(list(times.values())) * 1000)
+                   labels, np.array([times[name] for name in sorted(timing_files)]) * 1000)
 
 
 def main():
