@@ -10,7 +10,7 @@ const folder = resolve('../build/reports/shots',card);
 await mkdir(folder,{recursive:true});
 try {
   for (const route of routes) {
-    for (const [width,height,scale] of [[1440,900,1],[390,844,3]]) {
+    for (const [width,height,scale] of [[1440,900,1],[390,844,1]]) {
       const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:width===390,reducedMotion:'no-preference'});
       const page = await context.newPage();
       if (route==='/bench') await context.request.post(new URL('/reviewer/enter',base).href);

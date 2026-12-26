@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 const [card,url]=process.argv.slice(2);
@@ -9,7 +9,8 @@ const output=resolve(directory,card+'-landing.json');
 const args=['-y','lighthouse@12',url,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--output=json','--output-path='+output,'--chrome-flags=--headless --no-sandbox'];
 const token=process.env.VERCEL_OIDC_TOKEN;
 if(token) args.push('--extra-headers='+JSON.stringify({'x-vercel-trusted-oidc-idp-token':token}));
-const npm=resolve(dirname(process.execPath),'node_modules/npm/bin/npx-cli.js');
+const local=resolve(dirname(process.execPath),'node_modules/npm/bin/npx-cli.js');
+const npm=existsSync(local)?local:resolve(dirname(process.execPath),'../lib/node_modules/npm/bin/npx-cli.js');
 const result=spawnSync(process.execPath,[npm,...args],{stdio:'inherit',env:process.env});
 if (result.status) process.exit(result.status);
 const raw=readFileSync(output,'utf8');

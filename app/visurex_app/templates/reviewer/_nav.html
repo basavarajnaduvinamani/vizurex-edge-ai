@@ -1,6 +1,3 @@
-<header class="top"><div class="wrap">
-<a class="word" href="/"><i aria-hidden="true"></i>VisureX</a>
-<nav class="main" aria-label="Reviewer pages">
-{% for url,label in routes %}<a href="{{ url }}" {% if loop.index==step %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
-</nav><div class="hr"><span class="tag dash">Reviewer preview</span></div>
-</div></header>
+<header class="top"><div class="wrap"><a class="word" href="/" aria-label="VisureX home"><i></i>VisureX</a>
+<nav class="main" aria-label="Reviewer tour">{% for url,label in routes %}<a href="{{ url }}"{% if loop.index==step %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<div class="hr">{% if step == 1 %}<a class="btn sm" href="/results">Start review</a>{% else %}<span class="lab" data-ui-ordinal>Reviewer tour · {{ step }} of {{ routes|length }}</span>{% if step < routes|length %}<a class="btn sm" href="{{ routes[step][0] }}">Next: {{ routes[step][1] }}</a>{% else %}<a class="btn sm" href="/">Back to overview</a>{% endif %}{% endif %}</div></div></header>

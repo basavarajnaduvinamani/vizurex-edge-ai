@@ -2,3 +2,7 @@
 {% set r = results[key] -%}
 <data value="{{ r.value }}" data-src="{{ key }}">{{ r.display }}</data>
 {%- endmacro %}
+{% macro snum(key) -%}
+{% set r = results[key] -%}
+<tspan data-value="{{ r.value }}" data-src="{{ key }}">{{ r.display }}</tspan>
+{%- endmacro %}

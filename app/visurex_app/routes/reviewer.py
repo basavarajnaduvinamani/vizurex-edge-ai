@@ -2,7 +2,9 @@
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from ..reviewer import load_results
+from ..reviewer.demo_pack import load_pack
 
+PAPER_URL = "https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_Detection_CVPR_2019_paper.html"
 ROUTES = [("/", "Overview"), ("/results", "Results & method"),
           ("/sample-check", "Try it"), ("/evidence", "Evidence")]
 
@@ -10,19 +12,19 @@ ROUTES = [("/", "Overview"), ("/results", "Results & method"),
 def build_router(ident, env):
     router = APIRouter()
 
-    def render(step, title, template="reviewer/stub.html"):
+    def render(step, title, template="reviewer/stub.html", page="stub", **extra):
         return HTMLResponse(env.get_template(template).render(
-            step=step, title=title, routes=ROUTES, results=load_results(),
+            step=step, title=title, page=page, routes=ROUTES, results=load_results(), pack=load_pack(), paper_url=PAPER_URL, **extra,
             repository_url="https://github.com/basavarajnaduvinamani/vizurex-edge-ai",
             evidence_url=lambda key: "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/" + load_results()[key]["source_commit"] + "/" + load_results()[key]["source"]))
 
     @router.get("/")
     def landing():
-        return render(1, "Overview", "reviewer/landing.html")
+        return render(1, "Overview", "reviewer/landing.html", "landing")
 
     @router.get("/results")
     def results():
-        return render(2, "Results & method", "reviewer/results.html")
+        return render(2, "Results & method", "reviewer/results.html", "results")
 
     @router.get("/evidence")
     def evidence():

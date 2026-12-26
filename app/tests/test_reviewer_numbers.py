@@ -57,10 +57,11 @@ class VisibleNumbers(HTMLParser):
         attrs = dict(attributes)
         ignored = bool(self.stack and self.stack[-1][1])
         ignored |= tag in ("script", "style") or "data-ui-ordinal" in attrs
-        key = attrs.get("data-src") if tag == "data" else None
+        key = attrs.get("data-src") if tag in ("data", "tspan") else None
         if key is not None:
             assert key in self.values, key
-            assert attrs.get("value") == str(self.values[key]["value"]), key
+            value = attrs.get("value") if tag == "data" else attrs.get("data-value")
+            assert value == str(self.values[key]["value"]), key
         if tag not in ("area", "base", "br", "col", "embed", "hr", "img",
                        "input", "link", "meta", "param", "source", "track", "wbr"):
             self.stack.append((tag, ignored or key is not None, key, []))
