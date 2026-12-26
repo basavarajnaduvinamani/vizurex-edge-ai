@@ -75,11 +75,28 @@ def generate():
     for ref in refs:
         for path in git("ls-tree", "-r", "--name-only", ref).splitlines():
             name = Path(path).name.lower()
-            if "confirm" in name or "prereg_result" in name:
+            if ("confirm" in name or "prereg_result" in name) and name.endswith((".md", ".csv", ".json")):
                 found.append(dict(branch=ref, path=path))
-    if found:
-        raise ValueError(f"Confirmatory files require explicit schema parsing: {found}")
-    add("prereg.status", "pending", "Pending", prereg, label="rule", commit=sha)
+    result_path = "experiments/2026-12-27-push/confirmatory.csv"
+    if found and (ROOT / result_path).is_file():
+        with (ROOT / result_path).open(encoding="utf-8") as handle:
+            primary = [r for r in csv.DictReader(handle)
+                       if r["size"] == "448" and r["k"] == "8"]
+        assert sorted(int(r["seed"]) for r in primary) == [0, 1, 2]
+        passed = sum(r["passed"] == "True" for r in primary) >= 2
+        status = "pass" if passed else "miss"
+        add("prereg.status", status, status.capitalize(), result_path, label="published")
+        median = sorted(primary, key=lambda r: float(r["recall"]))[1]
+        for key, field, count in (("prereg.recall", "recall", 119),
+                                  ("prereg.false_alarm_rate", "false_alarm_rate", 41)):
+            value = float(median[field])
+            add(key, value, f"{value*100:.1f}%", result_path, n=f"{count} test images",
+                bounds=dict(recall_lb95=float(median["recall_lb95"]),
+                            fa_ub95=float(median["fa_ub95"])))
+    elif found:
+        raise ValueError(f"Copy the discovered confirmatory evidence first: {found}")
+    else:
+        add("prereg.status", "pending", "Pending", prereg, label="rule", commit=sha)
 
     manifest_path = "docs/platform/release_manifest.json"
     manifest = json.loads((ROOT / manifest_path).read_text())
