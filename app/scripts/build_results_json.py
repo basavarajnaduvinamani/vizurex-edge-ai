@@ -87,6 +87,11 @@ def generate():
         status = "pass" if passed else "miss"
         add("prereg.status", status, status.capitalize(), result_path, label="published")
         median = sorted(primary, key=lambda r: float(r["recall"]))[1]
+        for key, field in (("prereg.caught", "caught"), ("prereg.false_alarms", "false_alarms"),
+                           ("prereg.recall_lb95", "recall_lb95"), ("prereg.fa_ub95", "fa_ub95")):
+            value = float(median[field]) if "95" in key else int(median[field])
+            display = f"{value*100:.1f}%" if "95" in key else str(value)
+            add(key, value, display, result_path, label="published")
         for key, field, count in (("prereg.recall", "recall", 119),
                                   ("prereg.false_alarm_rate", "false_alarm_rate", 41)):
             value = float(median[field])
