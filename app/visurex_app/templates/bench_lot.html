@@ -1,13 +1,10 @@
 {% extends "base.html" %}
-{% block body_class %}bench-page{% endblock %}
 {% block scripts %}<link rel="stylesheet" href="/static/hang-tag.css"><script type="module" src="/static/bench.mjs"></script>{% endblock %}
 {% block main %}
-<div class="bench-heading"><h1>Lot {{ lot.lot_no }} | {{ lot.name }} {{ lot.part_no }}</h1><span class="bench-shift">{{ person.name }}</span></div>
+<h1>Lot {{ lot.lot_no }}, {{ lot.name }} {{ lot.part_no }}</h1>
 <div data-manual-bench data-lot="{{ lot.id }}" data-seq="{{ counts.next_seq }}" data-target="{{ counts.target }}" data-checked="{{ counts.checked }}" data-open="{{ 'yes' if lot.status in ['open','reopened'] else 'no' }}" data-initial-advice="{{ advice|tojson|forceescape }}">
-  <div class="bench-context">
-    <p class="strip" data-progress aria-live="polite">{{ counts.checked }} of {{ counts.target }}, defects {{ counts.defects }} of {{ counts.allowed }} allowed</p>
-    <p class="bench-tally" data-waiting>{{ counts.waiting }} in waiting tray</p>
-  </div>
+  <p class="strip" data-progress aria-live="polite">{{ counts.checked }} of {{ counts.target }}, defects {{ counts.defects }} of {{ counts.allowed }} allowed</p>
+  <p data-waiting>{{ counts.waiting }} in waiting tray</p>
   <div class="bench-layout">
     <div class="panel bench-placeholder">
       <img data-plant-image alt="Current piece" hidden>
@@ -16,13 +13,13 @@
       <button data-camera-capture type="button">Capture this piece</button>{% endif %}
     </div>
     <div>
-      <div class="tag-frame">{% include "_hang_tag.html" %}</div>
+      {% include "_hang_tag.html" %}
+      <div class="bench-actions">
+        <button data-flag type="button" disabled>Defect</button>
+        <button class="btn-primary" data-call="okay" type="button" disabled>Okay</button>
+        <button data-call="unsure" type="button" disabled>Not sure</button>
+      </div>
     </div>
-  </div>
-  <div class="bench-actions">
-    <button data-flag type="button" disabled>Defect</button>
-    <button class="btn-primary" data-call="okay" type="button" disabled>Okay</button>
-    <button data-call="unsure" type="button" disabled>Not sure</button>
   </div>
   <p class="error" role="alert" data-error hidden></p>
   <p><a href="/lot/{{ lot.id }}/decision">Open lot decision</a></p>

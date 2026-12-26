@@ -1,12 +1,7 @@
 {% extends "plant_top.html" %}
 {% block main %}
-<div class="title-row"><h1>Lead decision</h1></div>
-<dl class="title-block">
-  <div><dt>Lot</dt><dd>{{ lot.lot_no }}</dd></div>
-  <div><dt>Part</dt><dd>{{ lot.part_no }}</dd></div>
-  <div><dt>Quantity</dt><dd>{{ lot.qty }} pcs</dd></div>
-</dl>
-<p>{{ summary }}</p>
+<h1>Lead decision</h1>
+<p>{{ lot.lot_no }}, {{ summary }}</p>
 <form method="post" class="panel" data-pin-form>
   <label>Decision <select name="action">
     {% if lot.status != 'decided' and not pending and counts.checked >= counts.target %}<option value="reject">Reject and send to sort</option>{% endif %}

@@ -12,7 +12,7 @@
   {% if mode == 'plant' %}<script type="module" src="/static/idle-lock.mjs"></script>{% endif %}
   {% block scripts %}{% endblock %}
 </head>
-<body class="{% block body_class %}{{ 'bench-page' if screen=='bench' else '' }}{% endblock %}">
+<body class="{{ 'bench-page' if screen=='bench' else '' }}">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-head">
   <a class="brand" href="/">VisureX</a>

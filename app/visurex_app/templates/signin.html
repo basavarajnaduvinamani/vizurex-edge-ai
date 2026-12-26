@@ -1,11 +1,9 @@
 {% extends "base.html" %}
 {% block main %}
-<div class="signin-desk">
 <h1>Sign in</h1>
 <p>Choose your name and enter your PIN.</p>
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 {% if not people %}<p>Ask the setup lead to add the first user.</p>{% endif %}
-{% if people %}<div class="plant-people">
 {% for person in people %}
 <details class="plant-person panel" name="plant-pin" {% if person.id == failed_id %}open{% endif %}>
   <summary><strong>{{ person.name }}</strong> <span>{{ person.role|capitalize }}</span></summary>
@@ -19,6 +17,4 @@
   </form>
 </details>
 {% endfor %}
-</div>{% endif %}
-</div>
 {% endblock %}
