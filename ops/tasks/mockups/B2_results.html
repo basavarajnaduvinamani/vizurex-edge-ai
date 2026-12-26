@@ -129,6 +129,7 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}.t th
 .nf.exp{border-right:1px solid var(--rule);background:#fafbfb}
 .shead .src{white-space:nowrap}
 @media (max-width:760px){.shead{flex-direction:column;align-items:flex-start;gap:8px}}
+@media (min-width:761px){.claims{grid-template-rows:auto repeat(5,auto) auto}.claims>div:not(.pre){display:grid;grid-row:1/7;grid-template-rows:subgrid;align-content:start}.claims ul{display:contents}.claims h2{margin-bottom:14px}.claims li{align-items:start}.claims .pre{grid-row:7}}.claims li small{color:var(--muted);font-size:14px;display:block;margin-top:2px}
 </style></head><body><header class="top"><div class="wrap"><a class="word" href="B2_landing.html" aria-label="VisureX home"><i></i>VisureX</a>
 <nav class="main" aria-label="Reviewer tour"><a href="B2_landing.html">Overview</a><a href="B2_results.html" aria-current="page">Results &amp; method</a><a href="B2_tryit.html">Try it</a><a href="B2_evidence.html">Evidence</a></nav><div class="hr"><span class="lab">Reviewer tour · 2 of 4</span><a class="btn sm" href="B2_tryit.html">Next: Try it</a></div></div></header>
 <main class="wrap"><div class="phead"><div><span class="tag">Public benchmark, not plant parts</span><h1>Results &amp; method</h1></div>
@@ -136,9 +137,10 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:20px}.t th
 <div class="claims" aria-label="What we claim and do not claim">
 <div><h2><i></i>We claim</h2><ul>
 <li><span>MVTec AD macro AUROC 0.956 at k=8</span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/sprint/S2_RESULTS.md">S2_RESULTS</a></li>
-<li><span>MVTec screw AUROC 0.83</span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/sprint/S2_RESULTS.md">S2_RESULTS</a></li>
+<li><span>MVTec screw AUROC 0.83<small>Published run; PatchCore comparator scored 0.63</small></span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/main/docs/sprint/S2_RESULTS.md">S2_RESULTS</a></li>
 <li><span>Threshold set on train-good images only</span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai">REPO eval code</a></li>
-<li><span>Screw run pre-registered before the run</span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/bf4c170">commit bf4c170</a></li></ul></div>
+<li><span>Screw run pre-registered before the run<small>Result published whether it passes or fails</small></span><a class="src" href="https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/bf4c170">commit bf4c170</a></li>
+<li><span>Try-it results are real MVTec test images, misses included</span><a class="src" href="B2_tryit.html">Try it</a></li></ul></div>
 <div class="no"><h2><i></i>We do not claim</h2><ul>
 <li><span>Any result on real plant parts</span></li>
 <li><span>Any false-alarm rate proven at ≤ 5% on screw<small>41 good test images: 0/41 still has a 7.0% upper bound</small></span></li>
