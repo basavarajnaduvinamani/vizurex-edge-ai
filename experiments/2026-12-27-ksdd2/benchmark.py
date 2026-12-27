@@ -232,6 +232,8 @@ def summarize():
     rows = [json.loads(p.read_text()) for p in sorted((EXP / 'rows').glob('*.json'))]
     if not rows:
         return
+    for row in rows:
+        row['auroc_ci_lower95'], row['auroc_ci_upper95'] = row['auroc_ci']
     fields = [k for k, v in rows[0].items() if not isinstance(v, (list, dict))]
     with (EXP / 'results.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')

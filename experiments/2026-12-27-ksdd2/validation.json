@@ -1,0 +1,10 @@
+{
+  "conditions": 12,
+  "source_score_arrays": 12,
+  "calibration_n": 417,
+  "reference_pool_n": 1668,
+  "test_n": 1004,
+  "disjoint": true,
+  "auc_threshold_counts_match": true,
+  "timing_n_each": 20
+}
