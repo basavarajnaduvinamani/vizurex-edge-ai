@@ -1,0 +1,72 @@
+{
+  "auroc": 0.98016357421875,
+  "pauc": 0.9485426682692307,
+  "recall": 0.9375,
+  "tau": 0.8046875,
+  "fa": 0.046875,
+  "config": {
+    "name": "c7_rank_ensemble",
+    "family": "ensemble",
+    "components": [
+      {
+        "name": "c6_tiles",
+        "family": "patchcore",
+        "size": 512,
+        "k": "all",
+        "coreset": true,
+        "tile": true
+      },
+      {
+        "name": "c3_dino448_full",
+        "family": "dino",
+        "size": 448,
+        "k": "all"
+      }
+    ]
+  },
+  "seed": 0,
+  "gpu_ms_median": 2054.64445000689,
+  "hybrid_cpu_search_ms_median": null,
+  "timing_n": 20,
+  "timing_ms": [
+    1972.7888999914285,
+    2087.476799992146,
+    2019.3250000011176,
+    2368.4256999986246,
+    2001.5788000018802,
+    2048.1416000111494,
+    1959.1544000140857,
+    2015.9228999982588,
+    2108.72289998224,
+    2056.004000012763,
+    2005.8338000089861,
+    2040.685099986149,
+    2118.5254999727476,
+    2073.1509999895934,
+    2133.0189000000246,
+    2079.143400012981,
+    2053.2849000010174,
+    2141.74030002323,
+    2142.7336999913678,
+    2020.4626000195276
+  ],
+  "timing_scope": "Warm sequential decode/transform, both GPU encoders, both searches and rank aggregation; not camera/app capture latency",
+  "peak_gpu_mb": 1210.0009765625,
+  "cpu_search_fallback": false,
+  "n_good": 64,
+  "n_synthetic_defects": 128,
+  "execution_commit": "5c38cdc8da4691d7ae4fea8bd394ea23c6dae213",
+  "command": "experiments/2026-12-27-push/dev_finalize.py ensemble --seed 0",
+  "ood_sanity": {
+    "metal_nut": {
+      "n": 93,
+      "above_dev_threshold": 93
+    },
+    "grid": {
+      "n": 57,
+      "above_dev_threshold": 57
+    }
+  },
+  "ood_caveat": "Cross-category defects compared against screw references, not transfer accuracy.",
+  "rank_rule": "Mean of component empirical CDF ranks against each component's 64 dev-good scores; same dev set used for selection and threshold, exploratory only"
+}
