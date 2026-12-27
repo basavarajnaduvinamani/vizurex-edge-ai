@@ -212,6 +212,150 @@ def ksdd2(add, code_sha):
             add(f"ksdd2.{c}.{field}", int(row[field]), str(int(row[field])), source, caveat=label)
 
 
+# ---- T-B11: per-image scores (threshold explorer) and per-defect-type recall ----
+BREAKDOWN_DIR = "experiments/2026-12-27-breakdown"
+EXPLORER = ROOT / "app/visurex_app/reviewer/explorer.json"
+BD_COLUMNS = {
+    "score": ("image_score", "score", "anomaly_score", "s"),
+    "label": ("label", "is_defect", "is_defective", "defective", "y_true", "gt", "target", "anomaly"),
+    "type": ("defect_type", "type", "defect", "category", "folder"),
+    "threshold": ("threshold", "tau", "calibrated_threshold", "thr"),
+    "dataset": ("dataset", "part", "data"),
+    "model": ("model", "method", "recipe", "condition", "config"),
+    "seed": ("seed",),
+    "file": ("file", "path", "image", "filename", "name"),
+    "recall": ("recall", "defect_recall"),
+    "caught": ("caught", "tp", "n_caught", "flagged"),
+    "n": ("n", "n_defect", "n_defective", "count", "total"),
+}
+TRUE = {"1", "true", "yes", "defect", "defective", "bad", "ng", "anomaly", "anomalous"}
+FALSE = {"0", "false", "no", "good", "ok", "normal"}
+
+
+def bd_columns(header):
+    return {k: next((c for c in names if c in header), None) for k, names in BD_COLUMNS.items()}
+
+
+def bd_dataset(path, row, columns):
+    text = (row[columns["dataset"]] if columns["dataset"] else path.stem).lower()
+    if "ksdd" in text or "kolektor" in text:
+        return "ksdd2"
+    if "screw" in text:
+        return "screw"
+    return None
+
+
+def bd_model(text):
+    """exp: the exploratory 448 px, k=16 model behind Try it; base: the published 224 px, k=8 baseline."""
+    t = str(text).lower()
+    if any(w in t for w in ("baseline", "published", "l0", "224")):
+        return "base"
+    if any(w in t for w in ("explor", "448")):
+        return "exp"
+    return None
+
+
+def bd_label(row, columns):
+    if columns["label"]:
+        raw = str(row[columns["label"]]).strip().lower()
+        if raw in TRUE:
+            return 1
+        if raw in FALSE:
+            return 0
+        raise ValueError(f"Unreadable label {raw!r}")
+    return int(str(row[columns["type"]]).strip().lower() not in ("good", "ok", "normal"))
+
+
+def pick_group(groups, dataset):
+    """One score set per dataset: the Try-it model (448 px, k=16, seed 0) for screw, the full pool seed 1 for KSDD2."""
+    def rank(key):
+        model, seed = (str(x).lower() for x in key)
+        if dataset == "screw":
+            return (bd_model(model) != "exp", "16" not in model, seed not in ("0", ""), key)
+        return (not model.startswith(("full", "all")) and model != "", seed not in ("1", ""), key)
+    return sorted(groups, key=rank)[0]
+
+
+def breakdown(add, folder=None):
+    """Read the breakdown CSVs when present. Returns explorer data (or None) and adds results keys."""
+    folder = ROOT / (folder or BREAKDOWN_DIR)
+    explorer = {}
+    per_type = {}
+    for path in sorted(folder.glob("*.csv")) if folder.is_dir() else []:
+        with path.open(encoding="utf-8") as handle:
+            table = list(csv.DictReader(handle))
+        if not table:
+            continue
+        columns = bd_columns(set(table[0]))
+        rel = path.relative_to(ROOT).as_posix()
+        if columns["score"] and (columns["label"] or columns["type"]):
+            if not columns["threshold"]:
+                raise ValueError(f"{path.name}: add a threshold column or map it in BD_COLUMNS")
+            groups = {}
+            for row in table:
+                dataset = bd_dataset(path, row, columns)
+                if dataset is None:
+                    raise ValueError(f"{path.name}: cannot tell screw from KolektorSDD2; add a dataset column")
+                key = (row[columns["model"]] if columns["model"] else "", row[columns["seed"]] if columns["seed"] else "")
+                groups.setdefault(dataset, {}).setdefault(key, []).append(row)
+            for dataset, by_group in groups.items():
+                if dataset in explorer:
+                    continue
+                key = pick_group(by_group, dataset)
+                rows = by_group[key]
+                thresholds = {round(float(r[columns["threshold"]]), 9) for r in rows}
+                assert len(thresholds) == 1, f"{path.name}: one calibrated threshold per score set, got {len(thresholds)}"
+                tau = float(rows[0][columns["threshold"]])
+                points = sorted((round(float(r[columns["score"]]), 6), bd_label(r, columns)) for r in rows)
+                explorer[dataset] = dict(source=rel, source_commit=source_commit(rel), model=key[0], seed=key[1],
+                                         threshold=tau, scores=[list(p) for p in points])
+                label = "exploratory" if dataset == "screw" else "published"
+                P = f"explore.{dataset}."
+                n_good = sum(1 for _, y in points if y == 0)
+                n_def = len(points) - n_good
+                caught = sum(1 for s, y in points if y == 1 and s > tau)
+                fa = sum(1 for s, y in points if y == 0 and s > tau)
+                add(P + "threshold", tau, f"{tau:.4f}", rel, label=label)
+                for name, value in (("n_good", n_good), ("n_defect", n_def), ("caught", caught), ("false_alarms", fa)):
+                    add(P + name, value, str(value), rel, label=label)
+                add(P + "recall", caught / n_def, f"{caught / n_def * 100:.1f}%", rel, label=label, n=f"{n_def} defective")
+                add(P + "fa_rate", fa / n_good, f"{fa / n_good * 100:.1f}%", rel, label=label, n=f"{n_good} good")
+                lo, hi = points[0][0], points[-1][0]
+                add(P + "min", lo, f"{lo:.4f}", rel, label=label)
+                add(P + "max", hi, f"{hi:.4f}", rel, label=label)
+                desc = " · ".join(x for x in (key[0], f"seed {key[1]}" if key[1] else "") if x)
+                if desc:
+                    add(P + "model", desc, desc, rel, label=label)
+        elif columns["type"] and (columns["recall"] or (columns["caught"] and columns["n"])):
+            for row in table:
+                if columns["dataset"] and bd_dataset(path, row, columns) != "screw":
+                    continue
+                model = bd_model(row[columns["model"]]) if columns["model"] else "exp"
+                kind = str(row[columns["type"]]).strip().lower().replace(" ", "_")
+                if model is None or kind in ("good", "all", "total", "overall"):
+                    continue
+                caught = int(float(row[columns["caught"]])) if columns["caught"] else None
+                n = int(float(row[columns["n"]])) if columns["n"] else None
+                recall = float(row[columns["recall"]]) if columns["recall"] else caught / n
+                per_type.setdefault((model, kind), []).append(dict(recall=recall, caught=caught, n=n, src=rel))
+    for (model, kind), seeds in sorted(per_type.items()):
+        rel = seeds[0]["src"]
+        P = f"breakdown.{model}.{kind}."
+        mean = sum(s["recall"] for s in seeds) / len(seeds)
+        label = "exploratory" if model == "exp" else "published"
+        add(P + "recall", mean, f"{mean * 100:.0f}%", rel, label=label, n=f"{len(seeds)} seeds" if len(seeds) > 1 else "")
+        add(P + "seeds", len(seeds), str(len(seeds)), rel, label=label)
+        if len(seeds) > 1:
+            lo, hi = min(s["recall"] for s in seeds), max(s["recall"] for s in seeds)
+            add(P + "recall_lo", lo, f"{lo * 100:.0f}%", rel, label=label)
+            add(P + "recall_hi", hi, f"{hi * 100:.0f}%", rel, label=label)
+        if seeds[0]["n"] is not None:
+            add(P + "n", seeds[0]["n"], str(seeds[0]["n"]), rel, label=label)
+        if all(s["caught"] is not None for s in seeds) and len(seeds) == 1:
+            add(P + "caught", seeds[0]["caught"], str(seeds[0]["caught"]), rel, label=label)
+    return explorer or None
+
+
 def generate():
     values = {}
 
@@ -331,6 +475,7 @@ def generate():
     demo_part(add, "app/visurex_app/static/demo/mvtec_bottle", "bottle.", None)
     mvtec_categories(add, summary, s2)
     ksdd2(add, code_sha)
+    generate.explorer = breakdown(add)
 
     # Presentation constants from the approved task and fixed protocol.
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
@@ -347,6 +492,10 @@ def generate():
 
 if __name__ == "__main__":
     values = generate()
+    if generate.explorer:
+        EXPLORER.write_text(json.dumps(generate.explorer, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+    elif EXPLORER.is_file():
+        EXPLORER.unlink()
     DEST.write_text(json.dumps(values, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for key, row in sorted(values.items()):
         print(f'{key} | {row["display"]} | {row["source"]}')
