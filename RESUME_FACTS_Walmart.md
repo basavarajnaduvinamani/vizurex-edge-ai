@@ -1,0 +1,31 @@
+# VisureX mailbox checkpoint — 27 December 2026
+
+This supplements the historical RESUME_FACTS_VisureX.md; it does not replace earlier results. KSDD2 is still in progress. Experiment sources below are on exp/2026-12-27-ksdd2; asset sources are on assets/2026-12-27. No factory deployment is established by this work.
+
+| Fact | Number or status | Source file |
+|---|---|---|
+| Fixed bottle demonstration cases | 2 normal images pass; 3 defective images flagged; n=5 deterministic examples, no population accuracy estimate | app/visurex_app/static/demo/mvtec_bottle/*.json; ops/reports/T-BOTTLE.md |
+| Exact screw reference images exported | 16, each below 80 KB; fixed seed 0 | app/visurex_app/static/demo/mvtec_screw/refs/refs.json; ops/reports/T-REFS.md |
+| Guided preview verification | 10 route checks; six screenshots across 1440 and 390 widths; no browser errors | build/reports/shots/T-PREVIEW3/checks.json; ops/reports/T-PREVIEW3.md |
+| Preview landing budget | LCP 1658.513 ms, 66704 bytes; one cold mobile audit, no uncertainty interval | build/reports/shots/T-PREVIEW3/lighthouse.json |
+| KSDD2 split | 417 calibration normals; 1668 reference-pool normals; 110 defective and 894 good test images | experiments/2026-12-27-ksdd2/split.json; dataset_inventory.json |
+| First full-reference KSDD2 seed | AUROC 0.9667988610941631, bootstrap 95% CI [0.9391811572096808, 0.986150345739272]; 88/110 defects caught and 18/894 false alarms | experiments/2026-12-27-ksdd2/rows/kfull_seed0.json |
+| Remaining KSDD2 conditions | IN PROGRESS; no overall full-reference mean or winner claimed | ops/reports/T-KSDD2.md |
+
+APM: Built an inspection reviewer flow that exposes fixed examples, misses and an unmet assistance-readiness gate; user validation remains pending.
+
+Pre-doc: Evaluated an AnomalyDINO-style DINOv2 nearest-neighbour baseline on a fixed KolektorSDD2 split, retaining uncertainty bounds and missed defects; the full benchmark is still running.
+
+SDE: Published a protected guided-demo preview and verified its routes, reference images, mobile screenshots and landing budget without changing production.
+
+## Do not say
+- Factory-ready, 100% accurate, or no missed defects.
+- Validated on partner parts, real Meta glasses, or a field pilot from these results.
+- Novel DINOv2/PatchCore method or exact reproduction of AnomalyDINO.
+- The component timing sum is fresh capture-to-answer latency.
+- All KSDD2 or dev-search conditions are complete.
+
+## Interview questions
+1. Why keep the missed defects visible? They show the limitation that determines whether inspection assistance is appropriate.
+2. How was leakage controlled? References and calibration were split before inference; defective training images were excluded and official test labels did not set the threshold.
+3. What is the weakest gap? Public benchmark results do not establish performance on the partner's parts or smart-glasses captures.
