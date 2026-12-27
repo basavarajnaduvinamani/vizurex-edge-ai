@@ -127,14 +127,14 @@ KSDD2_COLUMNS = {
     "condition": ("condition", "config", "k"),
     "seed": ("seed",),
     "auroc": ("auroc", "image_auroc"),
-    "auroc_ci_lo": ("auroc_ci_lo", "auroc_ci95_lo", "auroc_lo", "ci_lo"),
-    "auroc_ci_hi": ("auroc_ci_hi", "auroc_ci95_hi", "auroc_hi", "ci_hi"),
+    "auroc_ci_lo": ("auroc_ci_lower95", "auroc_ci_lo", "auroc_ci95_lo", "auroc_lo", "ci_lo"),
+    "auroc_ci_hi": ("auroc_ci_upper95", "auroc_ci_hi", "auroc_ci95_hi", "auroc_hi", "ci_hi"),
     "recall": ("recall", "defect_recall"),
     "recall_lb95": ("recall_lb95", "recall_lower95", "recall_cp_lb95"),
     "false_alarm_rate": ("false_alarm_rate", "fa_rate", "far"),
-    "fa_ub95": ("fa_ub95", "false_alarm_ub95", "fa_upper95", "fa_cp_ub95"),
-    "n_good": ("n_good", "test_good"),
-    "n_defect": ("n_defect", "n_defective", "test_defective"),
+    "fa_ub95": ("fa_ub95", "false_alarm_ub95", "fa_upper95", "fa_cp_ub95", "far_upper95"),
+    "n_good": ("n_good", "test_good", "good"),
+    "n_defect": ("n_defect", "n_defective", "test_defective", "defects"),
 }
 
 

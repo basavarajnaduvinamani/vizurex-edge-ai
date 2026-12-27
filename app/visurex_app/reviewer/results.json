@@ -582,13 +582,402 @@
     "source_commit": "bf109a268023cd625f0900a8305ff579d978bd88",
     "value": 0.1457055033914299
   },
-  "ksdd2.status": {
-    "display": "Running",
-    "label": "rule",
+  "ksdd2.full.auroc": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.968",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9677140532845231
+  },
+  "ksdd2.full.auroc_ci_hi": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.986",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9863862619483424
+  },
+  "ksdd2.full.auroc_ci_lo": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.941",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9411894956274153
+  },
+  "ksdd2.full.fa_ub95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "2.7%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.027056199987566
+  },
+  "ksdd2.full.false_alarm_rate": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "1.8%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.017897091722595078
+  },
+  "ksdd2.full.n_defect": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "110",
+    "label": "published",
     "n": "",
-    "source": "rule:T-KSDD2 dispatched; no results merged yet",
-    "source_commit": "bf109a268023cd625f0900a8305ff579d978bd88",
-    "value": "running"
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 110
+  },
+  "ksdd2.full.n_good": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "894",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 894
+  },
+  "ksdd2.full.recall": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "80.0%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.8
+  },
+  "ksdd2.full.recall_lb95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "72.7%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.7268895741372267
+  },
+  "ksdd2.full.seeds": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 3
+  },
+  "ksdd2.k16.auroc": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.959",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9589282082570674
+  },
+  "ksdd2.k16.auroc_ci_hi": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.979",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9794338519422413
+  },
+  "ksdd2.k16.auroc_ci_lo": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.931",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9310644193613992
+  },
+  "ksdd2.k16.fa_ub95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "2.8%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.028386879426612804
+  },
+  "ksdd2.k16.false_alarm_rate": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "1.9%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.01901565995525727
+  },
+  "ksdd2.k16.n_defect": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "110",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 110
+  },
+  "ksdd2.k16.n_good": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "894",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 894
+  },
+  "ksdd2.k16.recall": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "66.4%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.6636363636363637
+  },
+  "ksdd2.k16.recall_lb95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "58.2%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.5822764663636208
+  },
+  "ksdd2.k16.seeds": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 3
+  },
+  "ksdd2.k64.auroc": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.962",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9620296929021762
+  },
+  "ksdd2.k64.auroc_ci_hi": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.981",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9810494203782795
+  },
+  "ksdd2.k64.auroc_ci_lo": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.936",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9358084197681512
+  },
+  "ksdd2.k64.fa_ub95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "2.6%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.025718616960117208
+  },
+  "ksdd2.k64.false_alarm_rate": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "1.7%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.016778523489932886
+  },
+  "ksdd2.k64.n_defect": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "110",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 110
+  },
+  "ksdd2.k64.n_good": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "894",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 894
+  },
+  "ksdd2.k64.recall": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "68.2%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.6818181818181818
+  },
+  "ksdd2.k64.recall_lb95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "60.1%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.6011091219804199
+  },
+  "ksdd2.k64.seeds": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 3
+  },
+  "ksdd2.k8.auroc": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.961",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9609924750864348
+  },
+  "ksdd2.k8.auroc_ci_hi": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.978",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.9778935326418547
+  },
+  "ksdd2.k8.auroc_ci_lo": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "0.938",
+    "label": "published",
+    "n": "894 good, 110 defective",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.937824384787472
+  },
+  "ksdd2.k8.fa_ub95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "3.2%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.03234279087344231
+  },
+  "ksdd2.k8.false_alarm_rate": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "2.2%",
+    "label": "published",
+    "n": "894 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.02237136465324385
+  },
+  "ksdd2.k8.n_defect": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "110",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 110
+  },
+  "ksdd2.k8.n_good": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "894",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 894
+  },
+  "ksdd2.k8.recall": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "70.9%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.7090909090909091
+  },
+  "ksdd2.k8.recall_lb95": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "63.0%",
+    "label": "published",
+    "n": "110 test images",
+    "seeds": 3,
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 0.6295932614855166
+  },
+  "ksdd2.k8.seeds": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": 3
+  },
+  "ksdd2.status": {
+    "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+    "display": "Done",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-ksdd2/results.csv",
+    "source_commit": "",
+    "value": "done"
   },
   "model.encoder_bytes": {
     "display": "86619987",
