@@ -43,3 +43,13 @@ Protected preview at c79jrp0go, snapshot78c1af5; draftPR12, no merge. 340Python 
 |Data provenance|Official VisA1cls split,10,821 images; CC BY4.0|experiments/2026-12-27-visa/1cls.csv; download_receipt.json; LICENSE-DATASET|
 
 Pre-doc extension: Ran a labelled exploratory external-data smoke across all VisA categories, preserving misses, false alarms, exact splits and confidence bounds. Do not say factory-ready, novel method, partner validation, or independent confirmatory study.
+
+## Final preview checkpoint 2026-12-27T19:43:00.754586+00:00
+
+|Fact|Number|Source|
+|---|---|---|
+|Raw WASM parity maximum, n=6|3.020871769399136e-7|build/reports/T-LIVE-parity.json on assets/2026-12-27|
+|Final cold mobile LCP,n=1|1410.421ms|build/reports/lighthouse/T-B7b-final-landing.json|
+|Final hosted tour|3 passed|ops/reports/T-B7b.md|
+
+SDE: verified a protected browser inspection preview with SHA-checked downloads and numerical parity guard. APM/pre-doc: no new impact or novelty claim. Do not say physical glasses, pilot, partner validation or production promotion completed. Interview: Does parity imply accuracy? No. Is single-run timing a benchmark? No. What remains? Physical capture validation and known missed defects.
