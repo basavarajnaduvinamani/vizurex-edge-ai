@@ -2,7 +2,7 @@
 // Shown only when the server found the model pack and its parity check passed. Nothing large
 // loads until the visitor confirms the download. onnxruntime-web is self-hosted under
 // /static/ort/ (CSP: no CDN). WebGPU first, WASM if WebGPU is missing or fails.
-import { aggregate, aggregation, distances, heatOverlay, liveReport, normalizeRows, preprocessSpec, toTensor, uploadProblem } from './live-core.mjs';
+import { aggregate, aggregation, distances, heatOverlay, liveReport, normalizeRows, prepare, uploadProblem } from './live-core.mjs';
 
 const ORT = '/static/ort/ort.webgpu.min.mjs';
 const KNN = '/static/reviewer/knn_min.onnx';
@@ -11,6 +11,9 @@ const LIVE_CHIP = 'Live run in your browser';
 let model; // { ort, ep, encoder, knn, meta, bank, bn, n, dim } once loaded
 
 const $ = (root, sel) => root.querySelector(sel);
+// The model folder and download size sit in <head> (meta vx-live-model / vx-live-bytes), outside the
+// blind-check markup, so no file path appears inside #flow.
+const meta = (name) => (document.querySelector(`meta[name="${name}"]`) || {}).content || '';
 
 async function sha256(bytes) {
   if (!crypto.subtle) return null; // not a secure context: skip, sizes are still checked
@@ -77,12 +80,15 @@ async function webgpuReady() {
   try { return Boolean(navigator.gpu && (await navigator.gpu.requestAdapter())); } catch { return false; }
 }
 
-async function load(panel, say, bar) {
-  const base = panel.dataset.model;
+/** Load the runtime, encoder, bank and search graph. base: the model folder (bank.json beside it).
+ *  hooks: {say(text), bar (a <progress>, optional), total (bytes, optional), ep ('webgpu' | 'wasm', optional)}. */
+export async function loadModel(base, hooks = {}) {
+  const say = hooks.say || (() => {});
+  const bar = hooks.bar || { hidden: true, value: 0, removeAttribute() {} };
   const metaResponse = await fetch(base + 'bank.json');
   if (!metaResponse.ok) throw Error('bank.json is missing');
   const meta = await metaResponse.json();
-  const total = Number(panel.dataset.bytes) || 0;
+  const total = Number(hooks.total) || 0;
   let got = 0;
   const progress = (n) => {
     got += n;
@@ -107,44 +113,53 @@ async function load(panel, say, bar) {
   if (!dim || bank.length % dim) throw Error('bank.bin does not match its shape');
   const n = bank.length / dim;
   const cosine = String(meta.metric || 'cosine').toLowerCase().startsWith('cos');
-  bank = cosine ? normalizeRows(bank, dim) : bank.slice();
+  // bank.json "normalized_bank": the rows are already unit length (as the recorded run scored them).
+  bank = cosine && !meta.normalized_bank ? normalizeRows(bank, dim) : bank.slice();
   const bn = new Float32Array(n);
-  if (!cosine) for (let i = 0; i < n; i++) { let s = 0; for (let d = 0; d < dim; d++) s += bank[i * dim + d] ** 2; bn[i] = s; }
+  // Squared row norms; for a unit-length cosine bank they are 1, as in the recorded |q|^2 + |b|^2 - 2 q.b.
+  for (let i = 0; i < n; i++) { let s = 0; for (let d = 0; d < dim; d++) s += bank[i * dim + d] ** 2; bn[i] = s; }
   const tryEp = async (ep) => ({
     ep,
     encoder: await ort.InferenceSession.create(encoderBytes, { executionProviders: [ep], graphOptimizationLevel: 'all' }),
     knn: await ort.InferenceSession.create(knnBytes, { executionProviders: [ep] }),
   });
   let sessions;
-  if (await webgpuReady()) {
+  if (hooks.ep !== 'wasm' && await webgpuReady()) {
     try { sessions = await tryEp('webgpu'); } catch { sessions = undefined; }
   }
-  if (!sessions) sessions = await tryEp('wasm');
+  if (!sessions) {
+    if (hooks.ep === 'webgpu') throw Error('WebGPU is not available');
+    sessions = await tryEp('wasm');
+  }
   bar.hidden = true;
   return { ort, ...sessions, meta, bank, bn, n, dim, cosine };
 }
 
-async function imageFrom(src) {
+export async function imageFrom(src) {
   // A chosen file is decoded directly (CSP connect-src does not allow fetching blob: URLs).
-  if (src instanceof Blob) return createImageBitmap(src);
+  // No colour conversion: the recorded run read the file's own pixel values (PIL).
+  const opts = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
+  if (src instanceof Blob) return createImageBitmap(src, opts);
   const response = await fetch(src);
   if (!response.ok) throw Error('the image did not load');
-  return createImageBitmap(await response.blob());
+  return createImageBitmap(await response.blob(), opts);
 }
 
-/** Score one image. Returns {score, patch, grid}. */
-async function score(bitmap) {
-  const { ort, encoder, knn, meta, bank, bn, n, dim, cosine } = model;
-  const spec = preprocessSpec(meta, encoder);
-  const canvas = new OffscreenCanvas(spec.width, spec.height);
+/** The bitmap's own pixels at full size (no canvas scaling). */
+function pixels(bitmap) {
+  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  const { sx, sy, sw, sh } = spec.source(bitmap.width, bitmap.height);
-  ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, spec.width, spec.height);
-  const rgba = ctx.getImageData(0, 0, spec.width, spec.height).data;
-  const input = toTensor(rgba, spec);
-  const feeds = { [encoder.inputNames[0]]: new ort.Tensor('float32', input, [1, 3, spec.height, spec.width]) };
+  ctx.drawImage(bitmap, 0, 0);
+  return ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+}
+
+/** Score one image with a loaded model. Returns {score, patch, grid, box}. */
+export async function scoreBitmap(m, bitmap) {
+  const { ort, encoder, knn, meta, bank, bn, n, dim, cosine } = m;
+  const rgba = pixels(bitmap);
+  // Pillow-exact Resize + CenterCrop + ToTensor + Normalize (live-core.mjs prepare).
+  const { input, width, height, box } = prepare(rgba, bitmap.width, bitmap.height, meta);
+  const feeds = { [encoder.inputNames[0]]: new ort.Tensor('float32', input, [1, 3, height, width]) };
   const outName = encoder.outputNames.includes(meta.output) ? meta.output : encoder.outputNames[0];
   const out = (await encoder.run(feeds))[outName];
   const tokens = out.data.length / dim;
@@ -155,22 +170,22 @@ async function score(bitmap) {
   if (cosine) q = normalizeRows(q, dim);
   const mins = new Float32Array(p).fill(Infinity);
   for (let start = 0; start < n; start += CHUNK) {
-    const m = Math.min(CHUNK, n - start);
+    const c = Math.min(CHUNK, n - start);
     const result = await knn.run({
       q: new ort.Tensor('float32', q, [p, dim]),
-      b: new ort.Tensor('float32', bank.subarray(start * dim, (start + m) * dim), [m, dim]),
-      bn: new ort.Tensor('float32', model.bn.subarray(start, start + m), [m]),
+      b: new ort.Tensor('float32', bank.subarray(start * dim, (start + c) * dim), [c, dim]),
+      bn: new ort.Tensor('float32', bn.subarray(start, start + c), [c]),
     });
     const part = result.min.data;
     for (let i = 0; i < p; i++) if (part[i] < mins[i]) mins[i] = part[i];
   }
   const patch = distances(mins, q, dim, cosine);
-  return { score: aggregate(patch, aggregation(meta.aggregation)), patch, grid };
+  return { score: aggregate(patch, aggregation(meta.aggregation)), patch, grid, box };
 }
 
 /** The photo with the live patch map over the scored region: bilinear upsample, inferno colours, 45% alpha
  *  above the threshold (as the recorded overlays). Returns a blob URL for #vimg. */
-async function heatmap(bitmap, patch, grid, threshold) {
+async function heatmap(bitmap, patch, grid, threshold, box) {
   const size = Math.min(1024, Math.max(bitmap.width, bitmap.height));
   const scale = size / Math.max(bitmap.width, bitmap.height);
   const w = Math.round(bitmap.width * scale), h = Math.round(bitmap.height * scale);
@@ -178,8 +193,7 @@ async function heatmap(bitmap, patch, grid, threshold) {
   const ctx = canvas.getContext('2d');
   ctx.drawImage(bitmap, 0, 0, w, h);
   // The scored region (centre crop, or the whole image), in canvas pixels.
-  const src = preprocessSpec(model.meta).source(bitmap.width, bitmap.height);
-  const rx = src.sx * scale, ry = src.sy * scale, rw = src.sw * scale, rh = src.sh * scale;
+  const rx = box.sx * scale, ry = box.sy * scale, rw = box.sw * scale, rh = box.sh * scale;
   const ow = Math.max(1, Math.min(512, Math.round(rw))), oh = Math.max(1, Math.min(512, Math.round(rh)));
   const layer = new OffscreenCanvas(ow, oh);
   layer.getContext('2d').putImageData(new ImageData(heatOverlay(patch, grid, ow, oh, threshold), ow, oh), 0, 0);
@@ -224,7 +238,7 @@ function setup(panel) {
     say('Running on ' + (model.ep === 'webgpu' ? 'WebGPU' : 'WASM') + '…');
     const started = performance.now();
     const bitmap = await imageFrom(src);
-    const result = await score(bitmap);
+    const result = await scoreBitmap(model, bitmap);
     const ms = performance.now() - started;
     const report = liveReport({ kind, score: result.score, threshold, recorded: kind === 'sample' ? panel.dataset.recorded : null,
       ep: model.ep, ms, name });
@@ -236,16 +250,16 @@ function setup(panel) {
       if (foot) foot.textContent = recordedFoot;
       chip.textContent = REPLAY_CHIP;
       chip.classList.remove('is-live');
-      delete chip.dataset.live;
+      delete chip.dataset.liveKind;
       panel.dataset.fallback = 'true';
     } else {
-      img.src = await heatmap(bitmap, result.patch, result.grid, threshold);
+      img.src = await heatmap(bitmap, result.patch, result.grid, threshold, result.box);
       img.alt = (kind === 'upload' ? 'Your photo' : recordedAlt.replace(/, with heatmap$/, '')) + ', with live heatmap';
       if (foot) foot.textContent = 'Live heatmap: patches above the threshold';
       bitmap.close();
       chip.textContent = LIVE_CHIP;
       chip.classList.add('is-live');
-      chip.dataset.live = kind;
+      chip.dataset.liveKind = kind;
       delete panel.dataset.fallback;
     }
     show(report.lines);
@@ -268,7 +282,7 @@ function setup(panel) {
     run.disabled = true;
     file.disabled = true;
     try {
-      if (!model) model = await load(panel, say, bar);
+      if (!model) model = await loadModel(meta('vx-live-model'), { say, bar, total: meta('vx-live-bytes') });
       await runOn(...task);
     } catch (error) {
       bar.hidden = true;
@@ -303,7 +317,7 @@ function setup(panel) {
   }
 }
 
-const scan = () => document.querySelectorAll('[data-live]').forEach(setup);
-scan();
+const scan = () => document.querySelectorAll('div[data-live]').forEach(setup);
+if (typeof document !== 'undefined') scan();
 // Try it swaps #flow with htmx; bind the new panel after each swap.
-document.addEventListener('htmx:afterSettle', scan);
+if (typeof document !== 'undefined') document.addEventListener('htmx:afterSettle', scan);

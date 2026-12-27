@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import re
 from pathlib import Path
 import subprocess
 
@@ -327,7 +328,7 @@ def breakdown(add, folder=None):
                 assert len(thresholds) == 1, f"{path.name}: one calibrated threshold per score set, got {len(thresholds)}"
                 tau = float(rows[0][columns["threshold"]])
                 points = sorted((round(float(r[columns["score"]]), 6), bd_label(r, columns)) for r in rows)
-                explorer[dataset] = dict(source=rel, source_commit=source_commit(rel), model=key[0], seed=key[1],
+                explorer[dataset] = dict(source=rel, source_commit=source_commit(rel), model=plain_label(key[0]), seed=plain_label(key[1]),
                                          threshold=tau, scores=[list(p) for p in points])
                 label = "exploratory" if dataset == "screw" else "published"
                 P = f"explore.{dataset}."
@@ -343,7 +344,7 @@ def breakdown(add, folder=None):
                 lo, hi = points[0][0], points[-1][0]
                 add(P + "min", lo, f"{lo:.4f}", rel, label=label)
                 add(P + "max", hi, f"{hi:.4f}", rel, label=label)
-                desc = " · ".join(x for x in (key[0], f"seed {key[1]}" if key[1] else "") if x)
+                desc = " · ".join(x for x in (plain_label(key[0]), f"seed {plain_label(key[1])}" if plain_label(key[1]) else "") if x)
                 if desc:
                     add(P + "model", desc, desc, rel, label=label)
         elif columns["type"] and (columns["recall"] or (columns["caught"] and columns["n"])):
@@ -389,6 +390,16 @@ LAT_COLUMNS = {
 }
 
 
+def plain_label(text):
+    """A short text label from a data file (runtime, hardware, model name), or "" when it looks like a path,
+    an address or a command line: those can carry a person's name (C:\\Users\\<name>, /home/<name>) and are
+    never shown. Only numbers and these short labels are read from the latency and breakdown files."""
+    t = str(text or "").strip()
+    if not t or len(t) > 80 or re.search(r"[\\/@]|^[A-Za-z]:|\.(py|exe|json|csv)\b|--", t):
+        return ""
+    return t
+
+
 def slug(text):
     return "".join(c if c.isalnum() else "_" for c in str(text).lower()).strip("_") or "x"
 
@@ -410,7 +421,7 @@ def latency(add, path=None):
     for row in table:
         text = " ".join(str(row[columns[k]]) for k in ("device", "runtime", "hardware") if columns[k]).lower()
         kind = "gpu" if any(w in text for w in ("gpu", "cuda", "nvidia", "gtx", "rtx", "tensorrt")) else "cpu"
-        runtime = str(row[columns["runtime"]]).strip() if columns["runtime"] else ""
+        runtime = plain_label(row[columns["runtime"]]) if columns["runtime"] else ""
         key = kind + ("_" + slug(runtime) if runtime else "")
         while key in seen:
             key += "_2"
@@ -423,8 +434,8 @@ def latency(add, path=None):
                 caveat="dev laptop, scoring only, not end-to-end capture")
         if runtime:
             add(P + "runtime", runtime, runtime, rel, label="exploratory")
-        if columns["hardware"] and row[columns["hardware"]].strip():
-            hw = row[columns["hardware"]].strip()
+        hw = plain_label(row[columns["hardware"]]) if columns["hardware"] else ""
+        if hw:
             add(P + "hardware", hw, hw, rel, label="exploratory")
         for field in ("runs", "warmup"):
             if columns[field] and str(row[columns[field]]).strip():
@@ -504,6 +515,21 @@ def live(add, folder=None):
             raise ValueError(f"{brel}: listed files are missing: {missing}")
         total += sum(p.stat().st_size for p in paths)
     add("live.model_bytes", total, str(total), brel, label="exploratory")
+    # T-B16: the browser run itself, in headless Chromium (scripts/live_parity.mjs), on the served images.
+    # The button shows only when every recorded image matches its recorded score within the bar there too.
+    browser = root / "browser_parity.json"
+    if browser.is_file():
+        bp = json.loads(browser.read_text(encoding="utf-8"))
+        brel_p = browser.relative_to(ROOT).as_posix()
+        bdiffs = [abs(float(r["live"]) - float(r["recorded"])) for r in bp.get("rows", []) if r.get("recorded") is not None]
+        bworst = max(bdiffs) if bdiffs else float("inf")
+        bok = ok and len(bdiffs) >= 6 and bworst <= PARITY_LIMIT
+        add("live.browser_parity_ok", "true" if bok else "false", "Yes" if bok else "No", brel_p, label="exploratory")
+        add("live.browser_n", len(bdiffs), str(len(bdiffs)), brel_p, label="exploratory")
+        if bdiffs:
+            add("live.browser_max_diff", bworst, f"{bworst:.4f}", brel_p, label="exploratory")
+        if bp.get("ep"):
+            add("live.browser_ep", bp["ep"], {"wasm": "WASM", "webgpu": "WebGPU"}.get(bp["ep"], bp["ep"]), brel_p, label="exploratory")
     add("live.runtime_bytes", RUNTIME_BYTES, str(RUNTIME_BYTES),
         "rule:onnxruntime-web 1.21.0 dist sizes (ort.webgpu.min.mjs + jsep .mjs/.wasm), pinned in app/package.json",
         label="rule", commit=source_commit(brel))

@@ -2,6 +2,7 @@
 {% block scripts %}<meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"scrollIntoViewOnBoost":false}'>
 <script src="/static/htmx.min.js?v={{ asset_v }}" defer></script>
 <script type="module" src="/static/reviewer/try.mjs?v={{ asset_v }}"></script>{% if live %}
+<meta name="vx-live-model" content="{{ live.model }}"><meta name="vx-live-bytes" content="{{ live.bytes }}">
 <script type="module" src="/static/reviewer/live.mjs?v={{ asset_v }}"></script>{% endif %}{% endblock %}
 {% block main %}
 <main id="main-content" class="wrap tryflow"><div class="phead"><div><span class="tag">Demo · MVTec AD sample</span><h1>Try it</h1></div>

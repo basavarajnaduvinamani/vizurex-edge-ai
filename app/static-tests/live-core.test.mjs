@@ -20,12 +20,13 @@ test('mean of the top 1% of 1024 patches uses 10 patches (int rounding)', () => 
 test('distances from the knn graph output', () => {
   const q = normalizeRows(Float32Array.from([3, 4, 1, 0]), 2);
   const b = normalizeRows(Float32Array.from([1, 0]), 2);
-  const mins = Float32Array.from([0, 1].map((r) => -2 * (q[r * 2] * b[0] + q[r * 2 + 1] * b[1])));
+  // bn = |b|^2 = 1 for a unit-length bank row.
+  const mins = Float32Array.from([0, 1].map((r) => 1 - 2 * (q[r * 2] * b[0] + q[r * 2 + 1] * b[1])));
   const cos = distances(mins, q, 2, true);
   assert.ok(Math.abs(cos[0] - (1 - 0.6)) < 1e-6 && Math.abs(cos[1]) < 1e-6);
   const raw = Float32Array.from([3, 4]);
   const bank = Float32Array.from([0, 0]);
-  const l2 = distances(Float32Array.from([0 - 0]), raw, 2, false);
+  const l2 = distances(Float32Array.from([0]), raw, 2, false);
   assert.ok(Math.abs(l2[0] - 5) < 1e-6 && bank.length === 2);
 });
 

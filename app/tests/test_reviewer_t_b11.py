@@ -108,7 +108,9 @@ def breakdown(monkeypatch):
 
 
 def test_breakdown_absent_hides_explorer_and_table(monkeypatch):
+    # Isolated from the merged breakdown data: no explorer.json and no explore./breakdown. keys.
     monkeypatch.setattr(routes.reviewer_data, "load_explorer", lambda: None)
+    values = with_results(monkeypatch, {}, drop=("explore.", "breakdown."))
     text = get("/results")
     assert "data-explorer" not in text and "explorer.mjs" not in text and "data-breakdown" not in text
     assert TestClient(app).get("/results/explorer.json").status_code == 404
@@ -116,7 +118,7 @@ def test_breakdown_absent_hides_explorer_and_table(monkeypatch):
     block = section(text, "miss")
     assert block and "Per-defect-type recall appears here once its source file is merged." in block
     assert re.findall(r'data-miss="(\w+)"', block) == ["scratch_head_000", "thread_side_000", "manipulated_front_000"]
-    check_numbers(text, load_results())
+    check_numbers(text, values)
 
 
 def test_breakdown_reader_picks_try_it_model_and_full_pool(breakdown):
@@ -222,7 +224,7 @@ def test_latency_present_shows_gpu_then_cpu(monkeypatch):
     assert values["latency.gpu_torch.p50_ms"]["display"] == "41.3"
     text = get("/results")
     block = section(text, "lat")
-    assert "Dev laptop, scoring only, not end-to-end capture" in block
+    assert "Development laptop, scoring only, not end-to-end capture" in block
     assert re.findall(r'data-lat="(\w+)"', block) == ["gpu_torch", "cpu_onnxruntime_cpu_ep", "cpu_torch"]
     for key in ("latency.gpu_torch.p50_ms", "latency.gpu_torch.p95_ms", "latency.cpu_torch.p95_ms"):
         assert f'data-src="{key}">{values[key]["display"]}<' in block
@@ -266,7 +268,7 @@ def test_live_present_and_parity_passed_shows_the_runner(live_pack, monkeypatch)
     text = get("/try?step=5")
     assert [s.split("?v=")[0] for s in re.findall(r'<script[^>]*src="([^"]+)"', text)] == ["/static/htmx.min.js", "/static/reviewer/try.mjs", "/static/reviewer/live.mjs"]
     panel = re.search(r'<div class="live" data-live.*?Runs on WebGPU', text, re.S).group()
-    assert 'data-model="/static/demo/mvtec_screw/model/"' in panel and " hidden>" in panel
+    assert '<meta name="vx-live-model" content="/static/demo/mvtec_screw/model/">' in text and " hidden>" in panel
     assert "Run the model in your browser" in panel
     assert re.search(r'About <data value="[^"]+" data-src="live.download_mb">\d+</data> MB download, use Wi-Fi\.', panel)
     assert "Out of distribution: this model only knows MVTec screws." in panel

@@ -21,12 +21,16 @@ spec.loader.exec_module(gen)
 out = Path(sys.argv[1])
 shutil.rmtree(out, ignore_errors=True)
 demo, reviewer = out / "demo", out / "reviewer"
-shutil.copytree(APP / "visurex_app/static/demo", demo)
-shutil.copytree(APP / "tests/fixtures/live_model", demo / "mvtec_screw/model", dirs_exist_ok=True)
-shutil.copytree(APP / "tests/fixtures/ksdd2_pack", demo / "ksdd2", dirs_exist_ok=True)
+# The real packs are copied without the parts the fixtures replace, so no merged real file (the real
+# model, the real KolektorSDD2 cases or test sets) mixes into the fixture site (T-B16).
+shutil.copytree(APP / "visurex_app/static/demo", demo,
+                ignore=lambda d, names: [n for n in names if (Path(d).name, n) in
+                                         {("mvtec_screw", "model"), ("mvtec_screw", "testset"), ("demo", "ksdd2")}])
+shutil.copytree(APP / "tests/fixtures/live_model", demo / "mvtec_screw/model")
+shutil.copytree(APP / "tests/fixtures/ksdd2_pack", demo / "ksdd2")
 # T-B14: the "Pick any test image" browser for both parts.
-shutil.copytree(APP / "tests/fixtures/testset_screw", demo / "mvtec_screw/testset", dirs_exist_ok=True)
-shutil.copytree(APP / "tests/fixtures/testset_ksdd2", demo / "ksdd2/testset", dirs_exist_ok=True)
+shutil.copytree(APP / "tests/fixtures/testset_screw", demo / "mvtec_screw/testset")
+shutil.copytree(APP / "tests/fixtures/testset_ksdd2", demo / "ksdd2/testset")
 reviewer.mkdir(parents=True)
 values = json.loads((APP / "visurex_app/reviewer/results.json").read_text(encoding="utf-8"))
 

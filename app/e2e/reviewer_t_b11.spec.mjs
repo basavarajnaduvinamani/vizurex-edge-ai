@@ -60,7 +60,7 @@ test.describe('data present (fixture site)', () => {
     await expect(page.locator('.thx-panel[data-ds="ksdd2"]')).toBeVisible();
     await expect(panel).toBeHidden();
     await expect(page.locator('[data-breakdown] tbody tr')).toHaveCount(5);
-    await expect(page.locator('section.lat')).toContainText('Dev laptop, scoring only, not end-to-end capture');
+    await expect(page.locator('section.lat')).toContainText('Development laptop, scoring only, not end-to-end capture');
   });
 
   test('KolektorSDD2 tab with licence label', async ({ page }) => {
@@ -82,23 +82,24 @@ test.describe('data present (fixture site)', () => {
     await expect(panel.locator('[data-live-warn]')).toContainText(/About .* MB download, use Wi-Fi\./);
     expect(seen.heavy).toEqual([]); // nothing large before the visitor confirms
     await panel.getByRole('button', { name: 'Download and run' }).click();
-    // T-B14: the fixture browser run differs from the recorded score by more than the 0.001 parity bar
-    // (browser and Python resize differently), so the card warns and the replay stays.
+    // T-B16: the browser resamples exactly as Pillow, so the fixture run matches the score Python recorded
+    // for this image within the 0.001 bar: the live verdict and the live heatmap show.
+    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 90000 });
+    await expect(panel.locator('[data-live-out]')).toContainText('Matches the recorded score');
+    await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
+    const verdict = panel.locator('[data-live-out] .verdict-live');
+    const live = Number((await verdict.textContent()).match(/live score (\d\.\d{4})/)[1]);
+    expect(Math.abs(live - expected.thread_top_000)).toBeLessThanOrEqual(0.0001);
+    expect(seen.heavy.some((u) => u.includes('/static/ort/'))).toBe(true);
+    expect(seen.heavy.some((u) => u.includes('bank.bin.part1'))).toBe(true);
+    // Held to a recorded score it misses by more than the bar: the card warns and the replay stays.
+    await panel.evaluate((el, v) => { el.dataset.recorded = String(v + 0.01); }, live);
+    await panel.getByRole('button', { name: 'Run the model in your browser' }).click();
     const warn = panel.locator('[data-live-out] .warn');
-    await expect(warn).toContainText('Showing the recorded replay instead', { timeout: 90000 });
+    await expect(warn).toContainText('Showing the recorded replay instead', { timeout: 30000 });
     await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
     await expect(page.locator('#vimg')).not.toHaveAttribute('src', /^blob:/);
     await expect(panel.locator('[data-live-out] .verdict-live')).toHaveCount(0);
-    const live = Number((await warn.textContent()).match(/Live score (\d\.\d{4})/)[1]);
-    expect(Math.abs(live - expected.thread_top_000)).toBeLessThan(0.05);
-    expect(seen.heavy.some((u) => u.includes('/static/ort/'))).toBe(true);
-    expect(seen.heavy.some((u) => u.includes('bank.bin.part1'))).toBe(true);
-    // Same image held to a recorded score it matches: the live verdict and live heatmap show.
-    await panel.evaluate((el, v) => { el.dataset.recorded = String(v); }, live);
-    await panel.getByRole('button', { name: 'Run the model in your browser' }).click();
-    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 30000 });
-    await expect(panel.locator('[data-live-out]')).toContainText('Matches the recorded score');
-    await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
     // Own photo through the drop zone's input: out of distribution, no recorded comparison, still the live chip.
     await panel.locator('[data-live-file]').setInputFiles(new URL('../visurex_app/static/demo/mvtec_screw/good_000.jpg', import.meta.url).pathname);
     await expect(panel.locator('[data-live-out]')).toContainText('Out of distribution: this model only knows MVTec screws');
@@ -111,9 +112,9 @@ test.describe('data present (fixture site)', () => {
     await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
     await page.locator('[data-live]').getByRole('button', { name: 'Run the model in your browser' }).click();
     await expect(page.locator('[data-live-warn]')).toBeHidden();
-    const second = page.locator('[data-live] [data-live-out] .warn');
-    await expect(second).toContainText('parity bar', { timeout: 30000 });
-    expect(Math.abs(Number((await second.textContent()).match(/Live score (\d\.\d{4})/)[1]) - expected.scratch_head_000)).toBeLessThan(0.05);
+    const second = page.locator('[data-live] [data-live-out]');
+    await expect(second).toContainText('Matches the recorded score', { timeout: 30000 });
+    expect(Math.abs(Number((await second.textContent()).match(/live score (\d\.\d{4})/)[1]) - expected.scratch_head_000)).toBeLessThanOrEqual(0.0001);
     expect(seen.external).toEqual([]);
   });
 });

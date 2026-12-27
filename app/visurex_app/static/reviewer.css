@@ -1376,3 +1376,5 @@
 .rv a.src[data-ext]{white-space:nowrap}
 .rv.pg-sources a.src[data-ext]{white-space:normal}
 .rv.pg-sources .srct a[data-ext]::after{content:none}
+/* T-B16: the latency caveat tag wraps on a phone (it is a sentence, not a label) */
+.rv.pg-results .lat .tag{white-space:normal;height:auto;min-height:24px;padding:2px 8px;line-height:1.35}

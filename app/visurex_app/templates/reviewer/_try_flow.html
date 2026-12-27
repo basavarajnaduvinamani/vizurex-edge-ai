@@ -80,7 +80,7 @@
 <span class="call">{% if not choice %}Shown from a link; pick a decision to compare your call.{% elif choice == 'retake' %}A retake photographs the piece again; the label is shown anyway.{% elif yours == 'right' %}Your call matches the label.{% elif choice == 'accept' %}Your call would pass a defective {{ noun }}.{% else %}Your call would reject a good {{ noun }}.{% endif %}</span>
 {% if choice and next_piece %}<a class="btn pri nextp" href="{{ link(piece=next_piece) }}" hx-swap="outerHTML show:none">Next piece <span class="ar">→</span></a>{% elif choice and tally %}<span class="call done" data-ui-ordinal>All {{ rows|length }} pieces decided. Your tally is above the image.</span>{% endif %}</div>
 {% else %}<div class="truth hidden" data-truth="hidden"><span class="k"{% if pack.part == 'ksdd2' %} data-ui-ordinal{% endif %}>{{ pack.info.short }} label</span><b>Hidden until you choose Accept, Retake or Reject</b></div>{% endif %}
-{% if live and pack.part == 'screw' %}{% set rec = live.parity.get(sel.id) %}<div class="live" data-live data-model="{{ live.model }}" data-bytes="{{ live.bytes }}" data-src="{{ img(pid, 'full') }}"{% if rec is not none %} data-recorded="{{ rec }}"{% endif %} data-threshold="{{ sel.threshold }}" hidden>
+{% if live and pack.part == 'screw' %}{% set rec = live.parity.get(sel.id) %}<div class="live" data-live data-src="{{ img(pid, 'full') }}"{% if rec is not none %} data-recorded="{{ rec }}"{% endif %} data-threshold="{{ sel.threshold }}" hidden>
 {% include 'reviewer/_live_card.html' %}</div>{% endif %}
 </div></div>
 {% endif %}

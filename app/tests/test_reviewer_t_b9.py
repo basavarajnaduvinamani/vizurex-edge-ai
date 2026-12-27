@@ -162,14 +162,22 @@ def test_ksdd2_present_state_renders_table(monkeypatch):
 
 # ---- try it: part switcher ------------------------------------------------
 
+def isolate(monkeypatch, tmp_path):
+    """These checks predate the KolektorSDD2 tab and the live run: keep the merged KSDD2 pack and the
+    live-run keys out, so only the screw and (fixture) bottle packs are in play."""
+    monkeypatch.setattr(demo_pack, "KSDD2_DIR", tmp_path / "no-ksdd2")
+
+
 @pytest.fixture
-def bottle(monkeypatch):
+def bottle(monkeypatch, tmp_path):
+    isolate(monkeypatch, tmp_path)
     monkeypatch.setattr(demo_pack, "BOTTLE_DIR", FIXTURES / "mvtec_bottle")
     keys = collect(gen.demo_part, "app/tests/fixtures/mvtec_bottle", "bottle.", None)
-    return with_results(monkeypatch, keys)
+    return with_results(monkeypatch, keys, drop=("live.",))
 
 
 def test_bottle_tab_hidden_without_pack(tmp_path, monkeypatch):
+    isolate(monkeypatch, tmp_path)
     monkeypatch.setattr(demo_pack, "BOTTLE_DIR", tmp_path / "missing")
     text = TestClient(app).get("/try?step=5").text
     assert 'class="parts"' not in text and "Bottle" not in text

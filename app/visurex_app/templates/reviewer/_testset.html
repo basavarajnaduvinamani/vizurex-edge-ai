@@ -28,6 +28,6 @@
 <div class="calls"><span class="out {{ s.result_class }}" data-vx-call="{{ s.result_class }}"><span class="who">VisureX:</span> {{ s.result|lower }}</span><span class="out you {{ yours }}" data-you-call="{{ yours }}"><span class="who">You:</span> {{ {'right': 'right call', 'wrong': 'wrong call', 'retake': 'retake, no call'}[yours] }}</span></div>
 {% if ts_next %}<a class="btn pri nextp" href="{{ ts_link(t=ts_next.id, pg='') }}" hx-swap="outerHTML show:none">Next undecided image <span class="ar">→</span></a>{% else %}<span class="call done">Every test image decided.</span>{% endif %}</div>
 {% else %}<div class="truth hidden" data-truth="hidden"><span class="k" data-ui-ordinal>{{ pack.info.short }} label</span><b>Hidden until you choose Accept, Retake or Reject</b></div>{% endif %}
-{% if live and pack.part == 'screw' %}<div class="live" data-live data-model="{{ live.model }}" data-bytes="{{ live.bytes }}" data-src="{{ ts_img(s.id, 'full') }}" data-recorded="{{ s.score }}" data-threshold="{{ s.threshold }}" hidden>
+{% if live and pack.part == 'screw' %}<div class="live" data-live data-src="{{ ts_img(s.id, 'full') }}" data-recorded="{{ s.score }}" data-threshold="{{ s.threshold }}" hidden>
 {% include 'reviewer/_live_card.html' %}</div>{% endif %}
 </div></div>

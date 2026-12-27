@@ -50,16 +50,15 @@ export function normalizeRows(x, dim) {
   return out;
 }
 
-/** knn_min.onnx gives min_n(|b|^2 - 2 q.b); turn it into the patch distance. */
+/** knn_min.onnx gives min_n(|b|^2 - 2 q.b) (bn = |b|^2 per bank row); add |q|^2 for the squared distance.
+ *  Cosine (unit rows): patch = max(d^2, 0) / 2 = 1 - cos, as export_live.py scores it. L2: sqrt(max(d^2, 0)). */
 export function distances(mins, q, dim, cosine) {
   const out = new Float32Array(mins.length);
   for (let i = 0; i < mins.length; i++) {
-    if (cosine) out[i] = 1 + mins[i] / 2;
-    else {
-      let s = 0;
-      for (let d = 0; d < dim; d++) s += q[i * dim + d] ** 2;
-      out[i] = Math.sqrt(Math.max(0, s + mins[i]));
-    }
+    let s = 0;
+    for (let d = 0; d < dim; d++) s += q[i * dim + d] ** 2;
+    const d2 = Math.max(0, Math.fround(Math.fround(s) + mins[i]));
+    out[i] = cosine ? d2 / 2 : Math.sqrt(d2);
   }
   return out;
 }
@@ -83,6 +82,137 @@ export function aggregate(patch, rule) {
   let s = 0;
   for (let i = 0; i < Math.min(k, sorted.length); i++) s += sorted[i];
   return s / Math.min(k, sorted.length);
+}
+
+// ---- T-B16: exact preprocessing, as the recorded run (torchvision on a PIL image) ----
+// export_live.py: Resize(512) -> CenterCrop(448) -> ToTensor -> Normalize, on PIL.Image.convert('RGB').
+// Canvas drawImage scaling differs from Pillow's antialiased bilinear resample, so the browser decodes
+// the image at full size and resamples here with Pillow's own algorithm (Resample.c, 8 bpc fixed point:
+// horizontal pass, uint8 rounding, then vertical pass).
+
+/** torchvision Resize(int) output size: the short side becomes `size`, the long side int(size * long / short). */
+export function resizedSize(w, h, size) {
+  if (Array.isArray(size)) return [Number(size[1]), Number(size[0])];
+  const s = Number(size);
+  if (w <= h) return [s, Math.trunc((s * h) / w)];
+  return [Math.trunc((s * w) / h), s];
+}
+
+/** Python's round() (half to even), as torchvision's CenterCrop uses it. */
+export function roundHalfEven(x) {
+  const r = Math.round(x);
+  return Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r;
+}
+
+/** torchvision CenterCrop box (left, top) on a w x h image. */
+export function centerCropBox(w, h, cw, ch) {
+  return { left: roundHalfEven((w - cw) / 2), top: roundHalfEven((h - ch) / 2) };
+}
+
+const PRECISION_BITS = 22;
+
+function pilCoeffs(inSize, outSize) {
+  // Pillow precompute_coeffs + normalize_coeffs_8bpc, bilinear (triangle) filter, support 1.
+  const scale = inSize / outSize;
+  const filterscale = Math.max(1, scale);
+  const support = 1 * filterscale;
+  const ksize = Math.ceil(support) * 2 + 1;
+  const bounds = new Int32Array(outSize * 2);
+  const kk = new Int32Array(outSize * ksize);
+  const tmp = new Float64Array(ksize);
+  for (let xx = 0; xx < outSize; xx++) {
+    const center = (xx + 0.5) * scale;
+    const ss = 1 / filterscale;
+    let xmin = Math.trunc(center - support + 0.5);
+    if (xmin < 0) xmin = 0;
+    let xmax = Math.trunc(center + support + 0.5);
+    if (xmax > inSize) xmax = inSize;
+    xmax -= xmin;
+    let ww = 0;
+    for (let x = 0; x < xmax; x++) {
+      let t = Math.abs((x + xmin - center + 0.5) * ss);
+      const w = t < 1 ? 1 - t : 0;
+      tmp[x] = w;
+      ww += w;
+    }
+    for (let x = 0; x < ksize; x++) {
+      const k = x < xmax && ww !== 0 ? tmp[x] / ww : 0;
+      kk[xx * ksize + x] = k < 0 ? Math.trunc(-0.5 + k * (1 << PRECISION_BITS)) : Math.trunc(0.5 + k * (1 << PRECISION_BITS));
+    }
+    bounds[xx * 2] = xmin;
+    bounds[xx * 2 + 1] = xmax;
+  }
+  return { ksize, bounds, kk };
+}
+
+const clip8 = (ss) => {
+  const v = Math.floor(ss / (1 << PRECISION_BITS));
+  return v < 0 ? 0 : v > 255 ? 255 : v;
+};
+
+/** Pillow Image.resize((dw, dh), BILINEAR) on 4-channel 8-bit pixels (RGBA / RGBX). */
+export function pilResize(src, sw, sh, dw, dh) {
+  let data = src, w = sw;
+  const half = 1 << (PRECISION_BITS - 1);
+  if (dw !== sw) {
+    const { ksize, bounds, kk } = pilCoeffs(sw, dw);
+    const out = new Uint8ClampedArray(dw * sh * 4);
+    for (let y = 0; y < sh; y++) {
+      for (let xx = 0; xx < dw; xx++) {
+        const xmin = bounds[xx * 2], xmax = bounds[xx * 2 + 1], k = xx * ksize;
+        for (let c = 0; c < 4; c++) {
+          let ss = half;
+          for (let x = 0; x < xmax; x++) ss += data[(y * w + x + xmin) * 4 + c] * kk[k + x];
+          out[(y * dw + xx) * 4 + c] = clip8(ss);
+        }
+      }
+    }
+    data = out; w = dw;
+  }
+  if (dh !== sh) {
+    const { ksize, bounds, kk } = pilCoeffs(sh, dh);
+    const out = new Uint8ClampedArray(w * dh * 4);
+    for (let yy = 0; yy < dh; yy++) {
+      const ymin = bounds[yy * 2], ymax = bounds[yy * 2 + 1], k = yy * ksize;
+      for (let x = 0; x < w; x++) {
+        for (let c = 0; c < 4; c++) {
+          let ss = half;
+          for (let y = 0; y < ymax; y++) ss += data[((y + ymin) * w + x) * 4 + c] * kk[k + y];
+          out[(yy * w + x) * 4 + c] = clip8(ss);
+        }
+      }
+    }
+    data = out;
+  }
+  return data === src ? Uint8ClampedArray.from(src) : data;
+}
+
+/** Full-size RGBA pixels -> the encoder input, exactly as the recorded run made it.
+ *  Returns {input (CHW float32), width, height, box: {sx, sy, sw, sh} of the scored region in source pixels}. */
+export function prepare(rgba, w, h, meta) {
+  const p = meta.preprocess || meta.preprocessing || {};
+  const resize = p.resize ?? p.size ?? p.image_size ?? meta.img_size ?? 448;
+  const crop = pair(p.crop ?? p.center_crop ?? null);
+  const [rw, rh] = resizedSize(w, h, resize);
+  const resized = pilResize(rgba, w, h, rw, rh);
+  const [ch, cw] = crop || [rh, rw];
+  const { left, top } = crop ? centerCropBox(rw, rh, cw, ch) : { left: 0, top: 0 };
+  const mean = (p.mean || IMAGENET.mean).map(Math.fround);
+  const std = (p.std || IMAGENET.std).map(Math.fround);
+  const n = cw * ch;
+  const input = new Float32Array(3 * n);
+  for (let y = 0; y < ch; y++) {
+    for (let x = 0; x < cw; x++) {
+      const i = y * cw + x, o = ((y + top) * rw + x + left) * 4;
+      for (let c = 0; c < 3; c++) {
+        // ToTensor: float32 x / 255; Normalize: (x - mean) / std in float32.
+        const v = Math.fround(Math.fround(resized[o + c] / 255) - mean[c]);
+        input[c * n + i] = Math.fround(v / std[c]);
+      }
+    }
+  }
+  const sx = w / rw, sy = h / rh;
+  return { input, width: cw, height: ch, box: { sx: left * sx, sy: top * sy, sw: cw * sx, sh: ch * sy } };
 }
 
 // ---- T-B14: the live result card and the live heatmap ----

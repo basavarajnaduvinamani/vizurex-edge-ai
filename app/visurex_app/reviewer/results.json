@@ -2355,6 +2355,38 @@
     "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
     "value": 20
   },
+  "live.browser_ep": {
+    "display": "WASM",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
+    "source_commit": "",
+    "value": "wasm"
+  },
+  "live.browser_max_diff": {
+    "display": "0.0076",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
+    "source_commit": "",
+    "value": 0.007645245302807191
+  },
+  "live.browser_n": {
+    "display": "6",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
+    "source_commit": "",
+    "value": 6
+  },
+  "live.browser_parity_ok": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
+    "source_commit": "",
+    "value": "false"
+  },
   "live.download_mb": {
     "display": "137",
     "inputs": {

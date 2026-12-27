@@ -141,14 +141,8 @@ test.describe('fixture site', () => {
     const panel = page.locator('[data-live]');
     await panel.getByRole('button', { name: 'Run the model in your browser' }).click();
     await panel.getByRole('button', { name: 'Download and run' }).click();
-    const warn = panel.locator('[data-live-out] .warn');
-    await expect(warn).toBeVisible({ timeout: 90000 });
-    await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
-    const live = Number((await warn.textContent()).match(/Live score (\d\.\d{4})/)[1]);
-    // Hold it to a matching score (the fixture model differs from the recorded run) so the live map shows.
-    await panel.evaluate((el, v) => { el.dataset.recorded = String(v); }, live);
-    await panel.getByRole('button', { name: 'Run the model in your browser' }).click();
-    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 30000 });
+    // T-B16: the fixture run matches its recorded score (Pillow-exact resize), so the live map shows directly.
+    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 90000 });
     await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
     const colours = await page.locator('#vimg').evaluate(async (img) => {
       await img.decode();

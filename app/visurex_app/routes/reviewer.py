@@ -122,8 +122,12 @@ def source_rows(values):
 
 
 def live_run(values):
-    """The in-browser run, only when the model pack is on disk and parity.json passed on every sample."""
+    """The in-browser run, only when the model pack is on disk, parity.json passed on every sample and the
+    browser run (browser_parity.json, scripts/live_parity.mjs) matched every recorded score within the bar."""
     if values.get("live.parity_ok", {}).get("value") != "true" or "live.download_mb" not in values:
+        return None
+    # T-B16: the exported model passing on CPU is not enough; the browser run must match on the served images.
+    if values.get("live.browser_parity_ok", {}).get("value") != "true":
         return None
     if not (demo_pack.PACK_DIR / "model" / "bank.json").is_file():
         return None
