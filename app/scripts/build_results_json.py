@@ -38,6 +38,8 @@ def demo_part(add, folder, prefix, stamp_id):
         if asset.name == "calibration.json":
             continue
         sample = json.loads(asset.read_text())
+        if not isinstance(sample, dict) or "image_score" not in sample:
+            continue  # a manifest or notes file beside the samples
         samples.append(sample)
         stem = asset.stem
         rel = asset.relative_to(ROOT).as_posix()
@@ -55,9 +57,10 @@ def demo_part(add, folder, prefix, stamp_id):
     if samples:
         if stamp_id is None:
             # First defective sample in file order (the page default), else the first file.
-            stamp_id = next((a.stem for a in sorted(asset_root.glob("*.json")) if a.name != "calibration.json"
-                             and json.loads(a.read_text())["defect_type"] != "good"),
-                            sorted(a.stem for a in asset_root.glob("*.json") if a.name != "calibration.json")[0])
+            stems = [a.stem for a in sorted(asset_root.glob("*.json")) if a.name != "calibration.json"
+                     and "image_score" in json.loads(a.read_text())]
+            stamp_id = next((a for a in stems if json.loads((asset_root / (a + ".json")).read_text())["defect_type"]
+                             != "good"), stems[0])
         asset = asset_root / (stamp_id + ".json")
         sample = json.loads(asset.read_text())
         for field in ("k", "img_size"):
@@ -72,13 +75,14 @@ def demo_part(add, folder, prefix, stamp_id):
         pack_commit = source_commit(rel)
         add(P + "model.pack_commit", pack_commit, pack_commit[:7], rel, label="exploratory")
         calib_path = asset_root / "calibration.json"
-        calib = json.loads(calib_path.read_text())
+        calib = json.loads(calib_path.read_text()) if calib_path.is_file() else None
         crel = calib_path.relative_to(ROOT).as_posix()
-        add(P + "calib.n", len(calib["calibration"]), str(len(calib["calibration"])), crel, label="exploratory")
-        add(P + "calib.rank", calib["rank"], str(calib["rank"]), crel, label="exploratory")
-        add(P + "calib.alpha", calib["alpha"], f"{calib['alpha'] * 100:.0f}%", crel, label="exploratory")
-        add(P + "calib.references", len(calib["references"]), str(len(calib["references"])), crel, label="exploratory")
-        add(P + "calib.seed", calib["seed"], str(calib["seed"]), crel, label="exploratory")
+        if calib is not None:
+            add(P + "calib.n", len(calib["calibration"]), str(len(calib["calibration"])), crel, label="exploratory")
+            add(P + "calib.rank", calib["rank"], str(calib["rank"]), crel, label="exploratory")
+            add(P + "calib.alpha", calib["alpha"], f"{calib['alpha'] * 100:.0f}%", crel, label="exploratory")
+            add(P + "calib.references", len(calib["references"]), str(len(calib["references"])), crel, label="exploratory")
+            add(P + "calib.seed", calib["seed"], str(calib["seed"]), crel, label="exploratory")
         add(P + "samples.total", len(samples), str(len(samples)), "computed:demo_pack_counts", label="computed",
             commit=pack_commit)
         for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
@@ -120,6 +124,7 @@ def mvtec_categories(add, summary, s2):
 
 
 KSDD2_DIR = "experiments/2026-12-27-ksdd2"
+KSDD2_DEMO = "app/visurex_app/static/demo/ksdd2"
 KSDD2_JSON = "app/visurex_app/data/ksdd2_results.json"
 KSDD2_CONDITIONS = ("k8", "k16", "k64", "full")
 # Accepted column names in the experiment CSV (first match wins).
@@ -473,6 +478,8 @@ def generate():
 
     demo_part(add, "app/visurex_app/static/demo/mvtec_screw", "", "thread_top_000")
     demo_part(add, "app/visurex_app/static/demo/mvtec_bottle", "bottle.", None)
+    # KolektorSDD2 Try-it tab (T-B11 D): only when T-INDUSTRY-3 has exported static/demo/ksdd2/.
+    demo_part(add, KSDD2_DEMO, "kdemo.", None)
     mvtec_categories(add, summary, s2)
     ksdd2(add, code_sha)
     generate.explorer = breakdown(add)
