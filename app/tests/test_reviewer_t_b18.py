@@ -82,8 +82,8 @@ def test_home_footer_names_the_three_benchmarks_with_sources():
 def test_sampling_says_100_percent_not_one_in_one():
     text = get("/sampling")
     assert " in </span>" not in text and '<span class="u"> in </span>' not in text
-    assert 'data-src="text.100pct">100%</data>' in text
-    assert load_results()["text.100pct"]["value"] == 1.0
+    assert 'data-src="text.100_0pct">100.0%</data>' in text  # T-B19: one percentage format on the page
+    assert load_results()["text.100_0pct"]["value"] == 1.0
 
 
 def test_table_ii_a_scrolls_sideways_with_a_hint():
@@ -177,7 +177,7 @@ def test_prereg_card_shows_all_seeds_beside_the_median():
 def test_takeaway_only_below_one_percent():
     measured = [(0.727, 0.027)]
     assert rv.ladder_takeaway(0.0009, 0.727, 0.027, measured) == (
-        "At today’s measured bounds, reaching Assisting is effectively out of reach; that is intended.")
+        "At today’s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose.")
     assert rv.ladder_takeaway(0.0009, 0.5, 0.1, measured).startswith("At these rates, ")
     assert rv.ladder_takeaway(0.01, 0.727, 0.027, measured) == ""
     assert rv.ladder_takeaway(0.5, 0.99, 0.001, measured) == ""
@@ -187,7 +187,7 @@ def test_evidence_default_shows_the_takeaway_and_a_good_check_does_not():
     text = get("/evidence")
     tk = re.search(r'<p class="simtk" data-out="takeaway"[^>]*>(.*?)</p>', text, re.S)
     assert tk and "hidden" not in tk.group() .split(">")[0]
-    assert tk.group(1) == "At today’s measured bounds, reaching Assisting is effectively out of reach; that is intended."
+    assert tk.group(1) == "At today’s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose."
     good = get("/evidence?p=2&r=99.9&f=0.1")
     tk = re.search(r'<p class="simtk" data-out="takeaway"[^>]*>', good).group()
     assert "hidden" in tk

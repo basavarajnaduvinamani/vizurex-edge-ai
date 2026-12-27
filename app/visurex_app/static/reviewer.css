@@ -1581,3 +1581,24 @@
 .rv.pg-results nav.toc ol a span{white-space:nowrap}
 @media (min-width:1200px){.rv.pg-results nav.toc ol a span{white-space:normal}}
 .rv .planr .plan3 dd{white-space:nowrap}
+/* ==== T-B19 round-4 panel fixes ==== */
+/* Results contents (desktop): the whole nav is sticky, so the "On this page" label stays with its list. */
+@media (min-width:1200px){
+  .rv.pg-results main.wrap:has(>nav.toc)>nav.toc{align-self:start;position:sticky;top:24px;margin-top:64px;padding:0;max-height:calc(100vh - 48px);overflow:auto}
+  .rv.pg-results nav.toc ol{position:static}
+}
+/* Overview: the best result so far, one plain line under the intro. */
+.rv.pg-landing .hero .side p.best{margin-top:14px;padding:8px 0 8px 12px;border-left:3px solid var(--acc);font-size:15px;line-height:1.5;color:var(--ink2)}
+.rv.pg-landing .hero .side p.best b{color:var(--ink)}
+.rv.pg-landing .hero .side p.best a:not(.src){color:var(--ink);text-underline-offset:2px}
+/* Footer: a page's own note, then the shared benchmark and licence line. */
+.rv footer .ft-n{display:block;margin-bottom:4px}
+/* Print: no contents rail, one column, and long source links wrap instead of squeezing the heading. */
+@media print{
+  .rv nav.toc{display:none}
+  .rv.pg-results main.wrap:has(>nav.toc){display:block}
+  .rv .shead{flex-wrap:wrap}
+  .rv a.src{white-space:normal!important}
+  .rv .shead .srcs{min-width:0;max-width:100%}
+  .rv a.src::after{white-space:normal;word-break:break-all}
+}

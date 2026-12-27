@@ -20,7 +20,7 @@ test('takeaway only below 1%, "today’s measured bounds" only at a sourced boun
   const measured = [[0.727, 0.027]];
   const t = trustLadder(0.01, 0.727, 0.027);
   assert.ok(t.joint < 0.01);
-  assert.equal(ladderTakeaway(t.joint, 0.727, 0.027, measured), 'At today\u2019s measured bounds, reaching Assisting is effectively out of reach; that is intended.');
+  assert.equal(ladderTakeaway(t.joint, 0.727, 0.027, measured), 'At today\u2019s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose.');
   assert.match(ladderTakeaway(t.joint, 0.5, 0.1, measured), /^At these rates, /);
   assert.equal(ladderTakeaway(0.01, 0.727, 0.027, measured), '');
   assert.equal(ladderTakeaway(trustLadder(0.02, 0.999, 0.001).joint, 0.999, 0.001, measured), '');

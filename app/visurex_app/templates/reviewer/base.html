@@ -37,5 +37,5 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 {% include "reviewer/_nav.html" %}
 {% block main %}{% endblock %}
-<footer><div class="wrap"><span class="ft-l">{% block footer %}{% endblock %}</span><span class="ft-r"><a class="src" href="/sources">Sources</a> · VisureX · reviewer preview</span></div></footer>
+<footer><div class="wrap"><span class="ft-l">{% if self.footer()|trim %}<span class="ft-n">{% block footer %}{% endblock %}</span> {% endif %}{% include "reviewer/_footer.html" %}</span><span class="ft-r"><a class="src" href="/sources">Sources</a> · VisureX · reviewer preview</span></div></footer>
 </body></html>

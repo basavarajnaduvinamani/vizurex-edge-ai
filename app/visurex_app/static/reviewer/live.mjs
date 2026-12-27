@@ -2,7 +2,7 @@
 // Shown only when the server found the model pack and its parity check passed. Nothing large
 // loads until the visitor confirms the download. onnxruntime-web is self-hosted under
 // /static/ort/ (CSP: no CDN). WebGPU first, WASM if WebGPU is missing or fails.
-import { aggregate, aggregation, distances, heatOverlay, liveReport, normalizeRows, prepare, uploadProblem } from './live-core.mjs';
+import { PARITY_LIMIT, aggregate, aggregation, distances, heatOverlay, liveReport, normalizeRows, prepare, uploadProblem } from './live-core.mjs';
 
 const ORT = '/static/ort/ort.webgpu.min.mjs';
 const KNN = '/static/reviewer/knn_min.onnx';
@@ -219,6 +219,39 @@ function setup(panel) {
   const foot = flow.querySelector('.ph.real .pfoot > span');
   const recordedSrc = img.getAttribute('src'), recordedAlt = img.alt, recordedFoot = foot ? foot.textContent : '';
   const REPLAY_CHIP = chip.textContent;
+  // T-B19: the honesty chip, the parity line and the EXP model stamp say one state together:
+  // replay (the recorded run) or live (this browser's run, parity passed or no recorded score).
+  const parity = $(panel, '[data-parity]');
+  const stamp = flow.querySelector('[data-model-stamp]');
+  const recordedParity = parity ? parity.innerHTML : '', recordedStamp = stamp ? stamp.innerHTML : '';
+  const setState = (live, info = {}) => {
+    flow.dataset.run = live ? 'live' : 'replay';
+    chip.textContent = live ? LIVE_CHIP : REPLAY_CHIP;
+    chip.classList.toggle('is-live', live);
+    if (live) chip.dataset.liveKind = info.kind; else delete chip.dataset.liveKind;
+    if (parity) {
+      parity.dataset.state = live ? 'live' : 'replay';
+      if (!live) parity.innerHTML = recordedParity;
+      else parity.textContent = info.diff === null || info.diff === undefined
+        ? 'No recorded score exists for this photo, so parity cannot be checked. The live result is a demonstration, not an inspection.'
+        : `Parity passed for this run: the live score differs from the recorded score by ${info.diff.toFixed(4)} (bar ${info.limit}), so the live result is shown.`;
+    }
+    if (stamp) {
+      stamp.dataset.state = live ? 'live' : 'replay';
+      stamp.innerHTML = recordedStamp;
+      if (live) {
+        const b = stamp.querySelector('b');
+        if (b) b.textContent = 'Exploratory model, run live in this browser, not a claim.';
+        const src = stamp.querySelector('a.src');
+        if (src) {
+          const run = document.createElement('span');
+          run.dataset.liveRuntime = info.runtime;
+          run.textContent = 'live run on ' + info.runtime;
+          src.replaceWith(run);
+        }
+      }
+    }
+  };
   const drop = $(panel, '[data-live-drop]');
   const say = (text) => { status.hidden = false; status.textContent = text; };
   let pending = null; // what to run once the model is loaded
@@ -248,18 +281,14 @@ function setup(panel) {
       img.src = recordedSrc;
       img.alt = recordedAlt;
       if (foot) foot.textContent = recordedFoot;
-      chip.textContent = REPLAY_CHIP;
-      chip.classList.remove('is-live');
-      delete chip.dataset.liveKind;
+      setState(false);
       panel.dataset.fallback = 'true';
     } else {
       img.src = await heatmap(bitmap, result.patch, result.grid, threshold, result.box);
       img.alt = (kind === 'upload' ? 'Your photo' : recordedAlt.replace(/, with heatmap$/, '')) + ', with live heatmap';
       if (foot) foot.textContent = 'Live heatmap: patches above the threshold';
       bitmap.close();
-      chip.textContent = LIVE_CHIP;
-      chip.classList.add('is-live');
-      chip.dataset.liveKind = kind;
+      setState(true, { kind, diff: report.diff, limit: PARITY_LIMIT, runtime: model.ep === 'webgpu' ? 'WebGPU' : 'WASM' });
       delete panel.dataset.fallback;
     }
     show(report.lines);

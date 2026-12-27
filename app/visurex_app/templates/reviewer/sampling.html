@@ -10,7 +10,7 @@
 <div class="planw"><form class="simf" method="get" action="/sampling" aria-label="Lot and AQL">
 <div class="simin"><label for="lot"><b>Lot size</b> <span class="dim">pieces in the lot or batch</span></label><input class="box" type="number" id="lot" name="lot" min="2" max="10000000" step="1" value="{{ s.lot }}" inputmode="numeric"></div>
 <div class="simin"><label for="aql"><b>AQL</b> <span class="dim">acceptance quality limit, percent defective</span></label><select class="box" id="aql" name="aql" data-calc="t-source">{% for a in s.aqls %}<option value="{{ a }}"{% if a == s.aql %} selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
-<fieldset class="simin"><legend><b>VisureX’s bounds for the two VisureX curves</b></legend>{% for o in s.options %}<label class="rad"><input type="radio" name="bounds" value="{{ o.key }}" data-r="{{ o.r }}" data-f="{{ o.f }}" data-name="{{ o.name }}"{% if o.key == s.chosen.key %} checked{% endif %}> <span data-ui-ordinal>{{ o.name }}</span>: catch {{ num(o.rk) }}, false alarms {{ num(o.fk) }} {{ src(o.rk, 'Source') }}</label>{% endfor %}</fieldset>
+<fieldset class="simin"><legend><b>Bounds for the two VisureX curves</b></legend>{% for o in s.options %}<label class="rad"><input type="radio" name="bounds" value="{{ o.key }}" data-r="{{ o.r }}" data-f="{{ o.f }}" data-name="{{ o.name }}"{% if o.key == s.chosen.key %} checked{% endif %}> <span data-ui-ordinal>{{ o.name }}</span>: catch {{ num(o.rk) }}, false alarms {{ num(o.fk) }} {{ src(o.rk, 'Source') }}</label>{% endfor %}</fieldset>
 <p class="dim">Defaults are example inputs, not a plant’s lot ({{ src('tools.example_lot', 'rule') }}). One-sided {{ num('text.95pct') }} bounds: the lowest catch rate and the highest false-alarm rate the data allow.</p>
 <noscript><button class="btn pri sm" type="submit">Update</button></noscript></form>
 <div class="planr num" aria-live="polite"><p class="dim" data-plan-error hidden>Enter a lot of at least two pieces.</p>
@@ -22,7 +22,7 @@
 <p class="arrow"><output data-out="arrow" data-calc="t-source">{% if P.arrow %}Arrow in Table II-A ({{ P.arrow }}): the plan of code letter <span data-ui-ordinal>{{ P.letter }}</span> is used.{% else %}Read straight from Table II-A.{% endif %}</output></p>
 <p class="full" data-out="full"{% if not P.full %} hidden{% endif %}>The plan’s sample is as large as the lot: inspect every piece.</p>
 <dl class="plan3">
-<div><dt>A good lot is accepted, perfect inspection</dt><dd>{{ num('text.100pct') }}</dd></div>
+<div><dt>A good lot is accepted, perfect inspection</dt><dd>{{ num('text.100_0pct') }}</dd></div>
 <div><dt>A good lot is accepted, every flag a reject (<output data-out="bounds" data-ui-ordinal>{{ s.chosen.name }}</output>)</dt><dd><output data-out="good_lot" data-calc="f-oc">{{ s.shown.good_lot }}</output></dd></div>
 <div><dt>A good lot is accepted, inspector reviews flags</dt><dd><output data-out="good_lot_review" data-calc="f-oc">{{ s.shown.good_lot_review }}</output></dd></div>
 <div><dt>A lot at the AQL (<output data-out="aql_shown" data-calc="f-oc">{{ s.aql }}%</output>) is accepted: perfect / every flag a reject / inspector reviews flags</dt><dd><output data-out="aql_perfect" data-calc="f-oc">{{ s.shown.aql_perfect }}</output><span class="u"> / </span><output data-out="aql_seen" data-calc="f-oc">{{ s.shown.aql_seen }}</output><span class="u"> / </span><output data-out="aql_review" data-calc="f-oc">{{ s.shown.aql_review }}</output></dd></div></dl></div></div></div></section>
@@ -53,4 +53,4 @@
 <script type="application/json" data-table>{{ s.table_json|safe }}</script>
 </main>
 {% endblock %}
-{% block footer %}Tables: <span data-ui-ordinal>MIL-STD-105E</span> (public domain), cited, not ISO text. Bounds: {{ src('ksdd2.full.recall_lb95', 'results.csv') }} · {{ src('explore.screw.recall_lb95', 'screw breakdown') }}. <a class="src" href="/sources">All sources</a>.{% endblock %}
+{% block footer %}Tables: <span data-ui-ordinal>MIL-STD-105E</span> (public domain), cited, not ISO text. Bounds: {{ src('ksdd2.full.recall_lb95', 'results.csv') }} · {{ src('explore.screw.recall_lb95', 'screw breakdown') }}.{% endblock %}

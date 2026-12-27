@@ -13,7 +13,7 @@ test('planner: three curves redraw live; the reviewed curve accepts bad lots at 
   await expect(page.locator('[data-out=good_lot_review]')).toHaveText('100.0%');
   const [perfect, review] = await Promise.all(['aql_perfect', 'aql_review'].map((k) => page.locator(`[data-out=${k}]`).textContent()));
   expect(parseFloat(review)).toBeGreaterThanOrEqual(parseFloat(perfect));
-  await expect(page.locator('.plan3')).toContainText('100%');
+  await expect(page.locator('.plan3')).toContainText('100.0%'); // T-B19: one percentage format
   await expect(page.locator('.plan3')).not.toContainText(/\b1\s+in\s+1\b/);
 });
 
@@ -87,7 +87,7 @@ test('Results: table of contents jumps to sections and folds open with their hea
 test('Evidence: takeaway under a pass chance below 1%, gone for a near-perfect check', async ({ page }) => {
   await page.goto('/evidence#sim');
   const tk = page.locator('[data-out=takeaway]');
-  await expect(tk).toHaveText('At today\u2019s measured bounds, reaching Assisting is effectively out of reach; that is intended.');
+  await expect(tk).toHaveText('At today\u2019s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose.');
   await page.locator('input[type=number][data-for=r]').fill('60');
   await expect(tk).toHaveText(/^At these rates, /);
   await page.locator('input[type=number][data-for=r]').fill('99.9');

@@ -17,3 +17,10 @@ if (nav) {
   nav.addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
 }
+
+// T-B19 print: lazy images below the fold would print as empty boxes, so load every one before printing.
+const eager = () => {
+  for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
+};
+addEventListener('beforeprint', eager);
+matchMedia('print').addEventListener?.('change', (e) => { if (e.matches) eager(); });

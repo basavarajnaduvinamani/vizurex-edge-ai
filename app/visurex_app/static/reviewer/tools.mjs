@@ -44,7 +44,7 @@ export function trustLadder(p, r, f, defects = 29, good = 59) {
 export function ladderTakeaway(joint, r, f, measured = []) {
   if (!(joint < 0.01)) return '';
   const near = measured.some(([a, b]) => Math.abs(r - a) < 0.0006 && Math.abs(f - b) < 0.0006);
-  return `${near ? 'At today\u2019s measured bounds' : 'At these rates'}, reaching Assisting is effectively out of reach; that is intended.`;
+  return `${near ? 'At today\u2019s measured bounds' : 'At these rates'}, reaching Assisting is effectively out of reach. The bar is strict on purpose.`;
 }
 
 /** Table I + Table II-A lookup with arrows followed (table: the JSON the server embeds from sampling.py). */
@@ -153,7 +153,7 @@ function drawOC(svg, plan, bounds) {
     const t = ticks[i];
     t.setAttribute('x', X(p).toFixed(1)); t.setAttribute('y', String(H - B + 20));
     t.setAttribute('text-anchor', i === 0 ? 'start' : i === 4 ? 'end' : 'middle');
-    t.textContent = pct(p, top < 0.05 ? 1 : 0);
+    t.textContent = pct(p);
   }
   svg.setAttribute('aria-label', `Operating characteristic of n ${plan.n}, Ac ${plan.ac}: probability of accepting a lot against its defect rate; perfect inspection, every VisureX flag counted as a reject (catch rate ${pct(bounds.r)}, false-alarm rate ${pct(bounds.f)}), and VisureX flags reviewed by the inspector (false alarms cleared, misses escape).`);
 }

@@ -233,7 +233,7 @@ def ladder_takeaway(joint, r, f, measured):
         return ""
     near = any(abs(r - a) < 0.0006 and abs(f - b) < 0.0006 for a, b in measured)
     lead = "At today’s measured bounds" if near else "At these rates"
-    return f"{lead}, reaching Assisting is effectively out of reach; that is intended."
+    return f"{lead}, reaching Assisting is effectively out of reach. The bar is strict on purpose."
 
 
 def sampling_state(values, lot, aql, bounds):
@@ -261,7 +261,7 @@ def sampling_state(values, lot, aql, bounds):
                  aql_review=sampling.pct(pa(sampling.observed_rate_reviewed(a, r))))
     oc = sampling.oc_svg(plan["n"], plan["ac"], r, f)
     oc_sm = sampling.oc_svg(plan["n"], plan["ac"], r, f, sampling.OC_BOX_SM)
-    rows = [dict(p=sampling.pct(p, 2), perfect=sampling.pct(x), seen=sampling.pct(y), review=sampling.pct(z))
+    rows = [dict(p=sampling.pct(p), perfect=sampling.pct(x), seen=sampling.pct(y), review=sampling.pct(z))
             for (p, x), (_, y), (_, z) in list(zip(oc["points"], oc["seen_points"], oc["review_points"]))[::6]]
     return dict(lot=lot_n, aql=aql_s, aqls=sampling.AQLS, plan=plan, options=options, chosen=chosen, shown=shown,
                 oc=oc, oc_sm=oc_sm, oc_rows=rows, box=sampling.OC_BOX, table=sampling.TABLE_II_A,
