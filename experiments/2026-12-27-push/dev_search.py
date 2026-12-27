@@ -1,0 +1,310 @@
+"""Dev-only model search. Never open an MVTec screw test image."""
+import argparse
+import csv
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+import numpy as np
+from PIL import Image, ImageDraw
+from sklearn.metrics import roc_auc_score
+import torch
+from torchvision import transforms
+
+ROOT=Path(__file__).resolve().parents[2]
+EXP=Path(__file__).resolve().parent
+CACHE=ROOT/"artifacts/2026-12-27-push/dev"
+sys.path.insert(0,str(ROOT/"src"))
+from visurex_fewshot.backbones import DinoV2Backbone, PatchCoreBackbone
+from visurex_fewshot.detector import DetectorConfig,KShotPatchNN
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temporary=path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value,indent=2)+"\n",encoding="utf8")
+    temporary.replace(path)
+
+
+def safe_path(path):
+    path=Path(path).resolve()
+    forbidden=ROOT/"data/raw/mvtec_ad/screw/test"
+    if path==forbidden or forbidden in path.parents:
+        raise ValueError("Part 2 cannot read screw test images")
+    return path
+
+
+def setup():
+    manifest=EXP/"dev_split.json"
+    if manifest.exists():
+        return json.loads(manifest.read_text())
+    train=sorted((ROOT/"data/raw/mvtec_ad/screw/train/good").glob("*.png"))
+    assert len(train)==320
+    rng=np.random.default_rng(0)
+    held=set(rng.choice(len(train),size=64,replace=False))
+    pool=[str(p.relative_to(ROOT)) for i,p in enumerate(train) if i not in held]
+    good=[p for i,p in enumerate(train) if i in held]
+    images=[]
+    for base,path in enumerate(good):
+        images.append(dict(path=str(path.relative_to(ROOT)),label=0,cluster=base,kind="good"))
+    for base,path in enumerate(good):
+        with Image.open(safe_path(path)) as source:
+            image=source.convert("RGB")
+        array=np.asarray(image)
+        luminance=array.mean(axis=2)
+        # Dark foreground locations provide a reproducible heuristic for where
+        # thread scratches are placed. These are synthetic labels, not annotations.
+        ys,xs=np.where(luminance<=np.quantile(luminance,.12))
+        point=int(rng.integers(len(xs)))
+        x,y=int(xs[point]),int(ys[point])
+        for kind in ("cutpaste","scratch"):
+            changed=image.copy()
+            if kind=="cutpaste":
+                side=int(rng.integers(16,49))
+                sx=int(rng.integers(max(1,image.width-side)))
+                sy=int(rng.integers(max(1,image.height-side)))
+                patch=image.crop((sx,sy,sx+side,sy+side))
+                changed.paste(patch,(min(x,image.width-side),min(y,image.height-side)))
+            else:
+                draw=ImageDraw.Draw(changed)
+                dx,dy=int(rng.integers(10,35)),int(rng.integers(-30,31))
+                draw.line((x,y,x+dx,y+dy),fill=(245,245,245),width=2)
+            output=CACHE/"synthetic"/f"{base:03d}_{kind}.png"
+            output.parent.mkdir(parents=True,exist_ok=True)
+            changed.save(output)
+            images.append(dict(path=str(output.relative_to(ROOT)),label=1,cluster=base,kind=kind))
+    cross=[]
+    for category in ("metal_nut","grid"):
+        for path in sorted((ROOT/"data/raw/mvtec_ad"/category/"test").glob("*/*.png")):
+            if path.parent.name!="good":
+                cross.append(dict(path=str(path.relative_to(ROOT)),category=category))
+    result=dict(seed=0,pool=pool,images=images,cross_category_defects=cross,
+                caveat="Synthetic scratch placement uses a dark-foreground heuristic; no thread annotation is available.")
+    assert len(pool)==256 and len(images)==192
+    assert not set(pool)&{r["path"] for r in images}
+    write_json(manifest,result)
+    return result
+
+
+def backbone(config,device):
+    if config["family"]=="patchcore":
+        return PatchCoreBackbone(image_size=config["size"],device=torch.device(device))
+    model=DinoV2Backbone(image_size=448,device=torch.device(device))
+    if config.get("multi"):
+        activation={}
+        model.model.blocks[7].register_forward_hook(lambda module,inputs,output:activation.update(eighth=output))
+        original=model.embed
+        def embed(images):
+            last,grid=original(images)
+            early=model.model.norm(activation["eighth"])[:,model.model.num_prefix_tokens:]
+            return np.concatenate((early.detach().cpu().numpy(),last),axis=-1).astype(np.float32),grid
+        model.embed=embed
+    return model
+
+
+def transform_for(size):
+    return transforms.Compose([transforms.Resize(round(size*256/224)),transforms.CenterCrop(size),
+        transforms.ToTensor(),transforms.Normalize((.485,.456,.406),(.229,.224,.225))])
+
+
+def extract(config, rows, group, device="cuda",tile=False):
+    size=config["size"]
+    signature=f'{config["family"]}-{size}-multi{config.get("multi",False)}-{group}-tile{tile}'
+    path=CACHE/"features"/(signature+".npy")
+    meta=path.with_suffix(".json")
+    if path.exists() and meta.exists():
+        return np.load(path,mmap_mode="r"),json.loads(meta.read_text())
+    model=backbone(config,device)
+    transform=transform_for(size)
+    def embed(row):
+        with Image.open(safe_path(ROOT/row["path"])) as source:
+            image=source.convert("RGB")
+        if tile:
+            pixels=np.asarray(image)
+            h,w=pixels.shape[:2]
+            pixels=np.pad(pixels,((max(0,(896-h)//2),max(0,896-h-(896-h)//2)),
+                                  (max(0,(896-w)//2),max(0,896-w-(896-w)//2)),(0,0)),mode="edge")
+            h,w=pixels.shape[:2]
+            image=Image.fromarray(pixels).crop(((w-896)//2,(h-896)//2,(w+896)//2,(h+896)//2))
+            views=[image.crop((x,y,x+448,y+448)) for y in (0,448) for x in (0,448)]
+            pipeline=transforms.Compose([transforms.ToTensor(),transforms.Normalize((.485,.456,.406),(.229,.224,.225))])
+        else:
+            views=[image]
+            pipeline=transform
+        return np.concatenate([model.embed(pipeline(view).unsqueeze(0))[0] for view in views])
+    for _ in range(3):
+        embed(rows[0])
+    path.parent.mkdir(parents=True,exist_ok=True)
+    times=[]
+    array=None
+    for i,row in enumerate(rows):
+        start=time.perf_counter()
+        tokens=embed(row)
+        times.append(1000*(time.perf_counter()-start))
+        if array is None:
+            array=np.lib.format.open_memmap(path,mode="w+",dtype="float32",shape=(len(rows),*tokens.shape))
+        array[i]=tokens
+        if i%10==0:
+            array.flush()
+            print("EXTRACT",signature,i,len(rows),flush=True)
+    array.flush()
+    metadata=dict(grid=model.grid,ms=times,device=device,peak_mb=torch.cuda.max_memory_allocated()/1024**2)
+    write_json(meta,metadata)
+    del array,model
+    torch.cuda.empty_cache()
+    return np.load(path,mmap_mode="r"),metadata
+
+
+def metrics(scores,labels):
+    good=np.sort(scores[labels==0])
+    tau=float(good[-math.floor(.05*len(good))-1])
+    return dict(auroc=float(roc_auc_score(labels,scores)),
+                pauc=float(roc_auc_score(labels,scores,max_fpr=.05)),
+                recall=float(np.mean(scores[labels==1]>tau)),tau=tau,
+                fa=float(np.mean(scores[labels==0]>tau)))
+
+
+def work(config,seed):
+    manifest=setup()
+    output=EXP/"dev_rows"/f'{config["name"]}-{seed}.json'
+    if output.exists():return
+    torch.set_num_threads(4)
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    torch.cuda.reset_peak_memory_stats()
+    pool,pm=extract(config,[dict(path=p) for p in manifest["pool"]],"pool")
+    query,qm=extract(config,manifest["images"],"dev",tile=config.get("tile",False))
+    cross,cm=extract(config,manifest["cross_category_defects"],"cross",tile=config.get("tile",False))
+    if config["k"]=="all":
+        indices=np.arange(len(pool))
+    else:
+        indices=np.sort(np.random.default_rng(seed).choice(len(pool),config["k"],replace=False))
+    bank=np.concatenate([pool[i] for i in indices])
+    settings=DetectorConfig(metric="l2" if config["family"]=="patchcore" else "cosine",
+        aggregation="max" if config["family"]=="patchcore" else "mean_top",
+        coreset_fraction=.1 if config.get("coreset") else None)
+    detector=KShotPatchNN(settings,seed=seed,device=torch.device("cuda"),num_workers=4)
+    print("FIT",config["name"],seed,bank.shape,flush=True)
+    fallback=False
+    try:
+        detector.fit(bank,tuple(pm["grid"]))
+    except torch.cuda.OutOfMemoryError:
+        torch.cuda.empty_cache()
+        detector=KShotPatchNN(settings,seed=seed,device=torch.device("cpu"),num_workers=4)
+        detector.fit(bank,tuple(pm["grid"]))
+        fallback=True
+    del bank
+    if config.get("mask"):
+        sys.path.insert(0,str(ROOT/"artifacts/anomalydino-probe"))
+        from src.backbones import DINOv2Wrapper
+        mask_model=object.__new__(DINOv2Wrapper)
+        mask_model.layers=None
+    def score(features):
+        results=[]
+        for tokens in features:
+            patch=detector.patch_scores(tokens[None])
+            if config.get("mask"):
+                keep=mask_model.compute_background_mask(tokens,tuple(pm["grid"]),masking_type=True)
+                patch[:,~keep]=0
+            results.append(detector.image_scores(patch)[0])
+        return max(results)
+    detector.predict(query[0,:1])
+    scores=[]
+    timings=[]
+    labels=np.array([r["label"] for r in manifest["images"]])
+    timing_ids=set([*range(10),*range(64,74)])
+    for i,tokens in enumerate(query):
+        start=time.perf_counter()
+        scores.append(score(tokens))
+        if i in timing_ids:
+            timings.append(qm["ms"][i]+1000*(time.perf_counter()-start))
+        if i%10==0: print("SCORE",config["name"],seed,i,len(query),flush=True)
+    scores=np.asarray(scores)
+    row=dict(config=config,seed=seed,**metrics(scores,labels),
+             gpu_ms_median=float(np.median(timings)) if not fallback else None,
+             hybrid_cpu_search_ms_median=float(np.median(timings)) if fallback else None,
+             timing_n=len(timings),peak_gpu_mb=max(pm["peak_mb"],qm["peak_mb"],torch.cuda.max_memory_allocated()/1024**2),
+             cpu_search_fallback=fallback,n_good=64,n_synthetic_defects=128,
+             command=subprocess.list2cmdline(sys.argv),
+             execution_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
+    sanity={}
+    for i,tokens in enumerate(cross):
+        category=manifest["cross_category_defects"][i]["category"]
+        sanity.setdefault(category,[]).append(score(tokens))
+    row["ood_sanity"]={cat:dict(n=len(values),above_dev_threshold=int(np.sum(np.array(values)>row["tau"])))
+                       for cat,values in sanity.items()}
+    row["ood_caveat"]="Cross-category defects compared against screw references; this is an OOD sanity check, not transfer accuracy."
+    prediction=EXP/"dev_scores"/f'{config["name"]}-{seed}.npz'
+    prediction.parent.mkdir(exist_ok=True)
+    np.savez_compressed(prediction,scores=scores,labels=labels,clusters=np.array([r["cluster"] for r in manifest["images"]]))
+    write_json(output,row)
+    print("COMPLETE",config["name"],seed,row["pauc"],flush=True)
+
+
+CONFIGS=[
+ dict(name="c1_dino448_k16",family="dino",size=448,k=16),
+ dict(name="c2_patchcore320",family="patchcore",size=320,k="all",coreset=True),
+ dict(name="c2_patchcore512",family="patchcore",size=512,k="all",coreset=True),
+ dict(name="c3_dino448_full",family="dino",size=448,k="all"),
+ dict(name="c4_multi448_k16",family="dino",size=448,k=16,multi=True),
+ dict(name="c4_multi448_full",family="dino",size=448,k="all",multi=True),
+]
+
+
+def run(config,seed,deadline):
+    config_file=CACHE/"configs"/(config["name"]+".json")
+    write_json(config_file,config)
+    log=CACHE/"logs"/f'{config["name"]}-{seed}.log'
+    log.parent.mkdir(exist_ok=True)
+    remaining=deadline-time.monotonic()
+    if remaining<30:return False
+    command=[sys.executable,"-B",str(Path(__file__).resolve()),"--worker",str(config_file),"--seed",str(seed)]
+    try:
+        with log.open("w") as stream:
+            result=subprocess.run(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=min(600,remaining))
+        status=dict(returncode=result.returncode,command=command)
+    except subprocess.TimeoutExpired:
+        status=dict(error="TIMEOUT",limit_seconds=min(600,remaining),command=command)
+    write_json(log.with_suffix(".status.json"),status)
+    return (EXP/"dev_rows"/f'{config["name"]}-{seed}.json').exists()
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--worker",type=Path)
+    parser.add_argument("--seed",type=int)
+    args=parser.parse_args()
+    if args.worker:
+        work(json.loads(args.worker.read_text()),args.seed)
+        return
+    setup()
+    deadline=time.monotonic()+7200
+    for config in CONFIGS:
+        for seed in (0,1,2):
+            run(config,seed,deadline)
+            if time.monotonic()>=deadline:
+                print("Global two-hour budget exhausted",flush=True)
+                return
+    rows=[json.loads(p.read_text()) for p in (EXP/"dev_rows").glob("*.json")]
+    complete=[c for c in CONFIGS if len([r for r in rows if r["config"]["name"]==c["name"]])==3]
+    if len(complete)!=len(CONFIGS):
+        print("INCOMPLETE base candidates; no selected best or ensemble",flush=True)
+        return
+    def ranking(c):
+        selected=[r for r in rows if r["config"]["name"]==c["name"]]
+        return (float(np.mean([r["pauc"] for r in selected])),
+                -float(np.mean([r["gpu_ms_median"] or float("inf") for r in selected])))
+    best=max(complete,key=ranking)
+    write_json(EXP/"dev_base_selection.json",dict(best=best,criterion="mean standardized pAUC to 5% FPR; lower GPU median breaks ties"))
+    for name,addition in (("c5_mask",dict(mask=True)),("c6_tiles",dict(tile=True))):
+        for seed in (0,1,2):
+            run(dict(best,name=name,**addition),seed,deadline)
+
+
+if __name__=="__main__":
+    main()
