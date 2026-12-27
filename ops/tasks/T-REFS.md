@@ -1,0 +1,3 @@
+# T-REFS: reference images for the guided Try-it flow (about 10 min; do right after T-BOTTLE)
+Branch: assets/2026-12-27, then merge into build/reviewer-v1 (check ops/lock first; if Claude holds it, push only assets/2026-12-27 and report).
+Export, from MVTec AD screw, the exact 16 TRAIN-good images used as references by the T-ASSETS model (k=16, seed 0; same file list), as WebP, long side 480 px, quality 80 (each under 80 KB), to app/visurex_app/static/demo/mvtec_screw/refs/ref_00.webp..ref_15.webp, plus refs/refs.json listing source file names, seed, k. Also WebP copies (long side 960, q80) of the 6 existing demo images and overlays as *.webp beside the jpg/png. Report sizes.

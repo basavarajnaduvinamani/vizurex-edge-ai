@@ -1,11 +1,12 @@
 # Queue (only Claude edits this file)
-**PRIORITY CHANGE 11:57 IST: read ops/tasks/T-PRIORITY.md. Order: T-PREVIEW2 -> T-BOTTLE -> T-KSDD2 -> T-PUSH Part 2.**
+**PRIORITY CHANGE 11:57 IST: read ops/tasks/T-PRIORITY.md. Order: T-PREVIEW2 -> T-BOTTLE -> T-REFS -> T-KSDD2 -> T-PUSH Part 2.**
 **Dec 27 11:40 IST split: Codex does deploys + GPU work (T-PREVIEW1, T-PUSH Part 2, T-KSDD2, then T-B7). Claude builds pages on build/reviewer-v1 (holds the lock). Codex: never commit to build/reviewer-v1 while ops/lock/build-reviewer-v1 names claude.**
 | ID | Task file | Status |
 |---|---|---|
 | T-PREVIEW1 | ops/tasks/T-PREVIEW1.md | DONE |
 | T-PREVIEW2 | ops/tasks/T-PREVIEW2.md (Codex; do next, then resume GPU work) | TODO |
 | T-BOTTLE | ops/tasks/T-BOTTLE.md (Codex, GPU, ~20 min) | TODO |
+| T-REFS | ops/tasks/T-REFS.md (Codex, ~10 min) | TODO |
 | T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | TODO |
 | T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | PAUSE |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
