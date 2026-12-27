@@ -645,7 +645,9 @@ def generate():
 
     # Try it step 1: the simulated part setup (nothing is saved; owner-approved T-B10 copy).
     add("try.setup.views", 4, "4", "rule:T-B10 simulated part setup (owner-approved)", label="rule", commit=code_sha)
-    add("try.setup.checks", 3, "3", "rule:T-B10 simulated part setup (owner-approved)", label="rule", commit=code_sha)
+    # The checks are the five MVTec AD screw defect types (SCREW_CHECKS in app/visurex_app/routes/reviewer.py, T-B13).
+    add("try.setup.checks", 5, "5", "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
+        label="rule", commit=code_sha)
 
     demo_part(add, "app/visurex_app/static/demo/mvtec_screw", "", "thread_top_000")
     demo_part(add, "app/visurex_app/static/demo/mvtec_bottle", "bottle.", None)
