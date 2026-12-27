@@ -183,12 +183,38 @@ def test_step5_inspector_check(pack):
         ("false", "Accept"), ("false", "Retake"), ("false", "Reject")]
     assert "Nothing is saved" in text
     # Honest misses: the miss count is shown and missed samples stay in the picker.
-    assert text.count(">Missed<") >= 3 and 'data-src="samples.missed">3<' in text
+    assert 'data-src="samples.missed">3<' in text
+    # Blind check: no ground-truth label or defect name until the inspector decides.
+    assert re.findall(r'<b data-ui-ordinal>(Piece \d)</b>', text) == [f"Piece {i}" for i in range(1, 7)]
+    assert "Defective · " not in text and "True catch" not in text and ">Miss<" not in text
+    assert "Label hidden until you decide" in text and 'data-truth="hidden"' in text
+    alt = re.search(r'id="vimg"[^>]*alt="([^"]*)"', text).group(1)
+    assert "test/thread_top/000.png" not in text and "thread" not in alt.lower() and "label hidden" in alt
+
+
+@pytest.mark.parametrize("choice,call", [("accept", "Your call would pass a defective screw."),
+                                         ("reject", "Your call matches the label."),
+                                         ("retake", "A retake photographs the piece again")])
+def test_step5_reveals_label_and_outcome_after_a_decision(pack, choice, call):
+    text = flow(get(f"/try?step=5&sample=scratch_head_000&choice={choice}").text)
+    truth = re.search(r'<div class="truth" data-truth.*?</div>', text, re.S).group()
+    assert "Defective · scratch head" in truth and '>Miss<' in truth and call in truth
+    assert "Defective · <em>scratch head</em>" in text and "test/scratch_head/000.png" in text
+    assert re.search(r'aria-current="true"><img[^>]*><span><b>Scratch head</b>', text)
+
+
+@pytest.mark.parametrize("sample,outcome", [("thread_top_000", "True catch"), ("scratch_head_000", "Miss"),
+                                            ("good_000", "Correct pass")])
+def test_step5_outcome_names(pack, sample, outcome):
+    text = flow(get(f"/try?step=5&sample={sample}&reveal=1").text)
+    assert f'>{outcome}</span>' in text and "Shown from a link" in text
+    hidden = flow(get(f"/try?step=5&sample={sample}").text)
+    assert f'>{outcome}</span>' not in hidden
 
 
 def test_step5_choice_and_image_view_without_js(pack):
     text = flow(get("/try?step=5&sample=scratch_head_000&view=img&choice=reject").text)
-    assert "Looks normal" in text and "Near miss:" in text and ">Missed<" in text
+    assert "Looks normal" in text and "Near miss:" in text and ">Miss<" in text
     assert 'id="vimg" src="/static/demo/mvtec_screw/scratch_head_000_768.webp"' in text
     assert 'aria-pressed="true">Reject<' in text and "You chose <b>Reject</b>" in text
     assert "shown here only; nothing is saved" in text.lower()

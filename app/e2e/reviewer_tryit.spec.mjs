@@ -34,13 +34,19 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       if (n === 4) await expect(page.locator('.status')).toHaveText(/Shadowing — requirements not met/);
     }
     await expect(page.locator('.verdict')).toHaveText('Look here: thread top');
-    await page.locator('.pick', { hasText: 'Scratch head' }).click();
+    await page.locator('.pick[data-id="scratch_head_000"]').click();
     await expect(page.locator('.verdict')).toHaveText('Looks normal');
-    await expect(page.locator('.truth .out')).toHaveText('Missed');
+    // Blind until the inspector decides: no label, no outcome.
+    await expect(page.locator('[data-truth="hidden"]')).toContainText('Hidden until you choose');
+    await expect(page.locator('.truth .out')).toHaveCount(0);
     await page.getByRole('button', { name: 'Image' }).click();
     await expect(page.locator('#vimg')).toHaveAttribute('src', /scratch_head_000_768\.webp$/);
     await page.getByRole('button', { name: 'Reject' }).click();
     await expect(page.getByRole('button', { name: 'Reject' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.truth .out')).toHaveText('Miss');
+    await expect(page.locator('.truth')).toContainText('Defective · scratch head');
+    await expect(page.locator('.truth')).toContainText('Your call matches the label.');
+    await expect(page.locator('#vimg')).toHaveAttribute('src', /scratch_head_000_768\.webp$/);
     await expect(page.locator('.chosen')).toContainText('nothing is saved');
     // Still the same document: every step was an htmx swap.
     expect(await page.evaluate(() => window.__noReload)).toBe(true);
@@ -63,8 +69,10 @@ test('try-it works without JavaScript', async ({ browser, baseURL }) => {
   await expect(page).toHaveURL(/\/try\?step=2$/);
   await page.locator('.dots').getByRole('link', { name: /Inspector check/ }).click();
   await expect(page).toHaveURL(/\/try\?step=5$/);
+  await expect(page.locator('[data-truth="hidden"]')).toBeVisible();
   await page.getByRole('button', { name: 'Accept' }).click();
   await expect(page.getByRole('button', { name: 'Accept' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.truth .out')).toHaveText('True catch');
   await page.goto('/sample-check');
   await expect(page).toHaveURL(/\/try$/);
   await context.close();

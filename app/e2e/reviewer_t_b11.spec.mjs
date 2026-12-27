@@ -93,7 +93,7 @@ test.describe('data present (fixture site)', () => {
     await panel.locator('[data-live-file]').setInputFiles(new URL('../visurex_app/static/demo/mvtec_screw/good_000.jpg', import.meta.url).pathname);
     await expect(panel.locator('[data-live-out]')).toContainText('Out of distribution: this model only knows MVTec screws');
     // Another sample (htmx swap): back to replay; the model is loaded, so no second warning.
-    await page.locator('.pick', { hasText: 'Scratch head' }).click();
+    await page.locator('.pick[data-id="scratch_head_000"]').click();
     await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
     await page.locator('[data-live]').getByRole('button', { name: 'Run the model in your browser' }).click();
     await expect(page.locator('[data-live-warn]')).toBeHidden();
