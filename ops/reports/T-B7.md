@@ -18,3 +18,5 @@ CUT: none newly taken. Data-gated live pack, latency, breakdown and KSDD2 sample
 Strongest result: tested protected reviewer preview and draft PR, without production changes.
 Weakest gap: live model/data-gated additions remain queued.
 Next upgrade: complete T-INDUSTRY assets and re-verify the final preview.
+
+Follow-up final preview: T-B15 has released build at58af997, but latest assets baf2c46 is not an ancestor of build/reviewer-v1. Waiting for the named asset merger (Claude) before the final candidate gate/deploy; initial c79jrp0go preview remains verified.
