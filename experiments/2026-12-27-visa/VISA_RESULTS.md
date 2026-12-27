@@ -33,3 +33,5 @@ Official 1cls split. Floor(20% train normals), RNG seed 0, held out for calibrat
 CI: 1000 stratified bootstrap resamples, seed 20261227. Recall lower and false-alarm upper bounds are one-sided 95% Clopper-Pearson. These do not include reference-seed variability. Incomplete categories have no result. Timing sums separately measured encoder and warm search; n and scope are in CSV/JSON. Scores, exact splits, reference filenames and execution commits are retained.
 
 Dataset: Zou et al., Spot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation (ECCV 2022); official amazon-science/spot-diff archive, CC BY 4.0. Method follows AnomalyDINO (Damm et al., WACV 2025); this is an external-data smoke, not a novel method.
+
+Memory scope: results.csv peak_cuda_bytes is the detector/search phase after releasing the encoder. Encoder extraction peaks and all measured forward times are in feature_extraction/<category>.json. Neither is a whole-app memory measurement.
