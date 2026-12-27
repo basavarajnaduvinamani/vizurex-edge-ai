@@ -3,8 +3,9 @@
 | ID | Task file | Status |
 |---|---|---|
 | T-PREVIEW1 | ops/tasks/T-PREVIEW1.md (Codex; do first) | TODO |
+| T-PREVIEW2 | ops/tasks/T-PREVIEW2.md (Codex; do next, then resume GPU work) | TODO |
 | T-PUSH | experiments/2026-12-27-push/TASK.md, Part 2 only (Part 1 done), with ops/tasks/T-PUSH-CLARIFY.md (Codex, GPU) | TODO |
-| T-KSDD2 | ops/tasks/T-KSDD2.md (Codex, GPU) | TODO |
+| T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU) | TODO |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B5 | ops/tasks/T-B5.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B6 | ops/tasks/T-B6.md (CLAUDE builds; Codex skip) | CLAUDE |

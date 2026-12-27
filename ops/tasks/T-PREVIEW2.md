@@ -1,0 +1,2 @@
+# T-PREVIEW2: redeploy the PREVIEW with all four pages (do this next, before resuming GPU work)
+Same steps as T-PREVIEW1, but deploy the current origin/build/reviewer-v1 head (includes Try it, Evidence, checks; commit cfb840d or later). NEVER --prod/promote/alias. Check /, /results, /sample-check (Try it), /evidence load; run landing budget; screenshots of all four at 1440x900 to ops/reports/shots/T-PREVIEW2/; report the preview URL and commit.
