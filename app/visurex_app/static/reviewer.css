@@ -1232,3 +1232,25 @@
 .rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .cav.plain{margin:0 0 16px}
 .rv.pg-tryit .mstamp5.cav{margin-top:12px;font-size:13px}
 .rv.pg-landing .mstamp .xm{margin:0 4px 0 0;vertical-align:baseline;color:inherit;border-color:currentColor}
+/* T-B14 phone: secondary tables fold behind "Show table" (checkbox toggle, no script); step-5 pieces in 3 columns. */
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t,.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-l{display:none}
+@media (max-width:760px){
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mcol{position:relative;margin-top:12px}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t{display:block;position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;margin:0}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-l{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1.5px solid var(--line);font-size:15px;font-weight:600;cursor:pointer;background:#fff}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-l::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t:checked+.mc-l::after{transform:translateY(2px) rotate(-135deg)}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t:focus-visible+.mc-l{outline:2px solid var(--acc);outline-offset:3px}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-l .h{display:none}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t:checked+.mc-l .s{display:none}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t:checked+.mc-l .h{display:inline}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-t:not(:checked)~.mc-b{display:none}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .mc-b{margin-top:8px}
+.rv.pg-tryit .picks,.rv.pg-tryit .picks.n5,.rv.pg-tryit .picks.n4{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rv.pg-tryit .pick{flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:4px 4px 8px}
+.rv.pg-tryit .pick img{width:100%;height:auto;aspect-ratio:4/3}
+.rv.pg-tryit .pick>span{padding:0 4px;min-width:0}
+.rv.pg-tryit .pick b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.rv.pg-tryit .pick .o{font-size:12px;white-space:normal;line-height:1.25}
+.rv.pg-tryit .pick .yc{font-size:11px}
+}

@@ -25,3 +25,7 @@
 {% macro caveat() -%}
 <p class="cav" data-caveat><abbr class="xm" title="Exploratory: settings chosen after the published run, not a claim">EXP</abbr><span><b>Exploratory, not a claim.</b> {{ caller() }}</span></p>
 {%- endmacro %}
+{# T-B14: a secondary table; on a phone it folds behind "Show table" (CSS only). #}
+{% macro mtable(id) -%}
+<div class="mcol"><input class="mc-t" type="checkbox" id="mc-{{ id }}"><label class="mc-l" for="mc-{{ id }}"><span class="s">Show table</span><span class="h">Hide table</span></label><div class="mc-b">{{ caller() }}</div></div>
+{%- endmacro %}
