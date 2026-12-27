@@ -1,10 +1,13 @@
 """Read-only reviewer pages and explicit entry into the seeded demo."""
+import json
+from pathlib import Path
 from urllib.parse import quote
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from ..reviewer import load_results
 from ..reviewer.demo_pack import load_pack
 
+CHECKS = Path(__file__).resolve().parents[1] / "reviewer/checks.json"
 PAPER_URL = "https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_Detection_CVPR_2019_paper.html"
 ROUTES = [("/", "Overview"), ("/results", "Results & method"),
           ("/sample-check", "Try it"), ("/evidence", "Evidence")]
@@ -40,7 +43,8 @@ def build_router(ident, env):
 
     @router.get("/evidence")
     def evidence():
-        return render(4, "Evidence")
+        checks = json.loads(CHECKS.read_text(encoding="utf-8"))
+        return render(4, "Evidence", "reviewer/evidence.html", "evidence", checks=checks)
 
     @router.post("/reviewer/enter")
     def enter(request: Request):

@@ -1,0 +1,14 @@
+{
+  "note": "Per-check status on real parts. Status and counts are words, not numbers; any number added later must come through results.json.",
+  "group": "All real plant parts",
+  "group_note": "bench rig from January",
+  "checks": [
+    {"name": "Scratch", "status": "Manual", "test": "Not started", "caught": "—", "good_flagged": "—"},
+    {"name": "Dent", "status": "Manual", "test": "Not started", "caught": "—", "good_flagged": "—"},
+    {"name": "Rust", "status": "Manual", "test": "Not started", "caught": "—", "good_flagged": "—"},
+    {"name": "Burr", "status": "Manual", "test": "Not started", "caught": "—", "good_flagged": "—"},
+    {"name": "Missing plating", "status": "Manual", "test": "Not started", "caught": "—", "good_flagged": "—"},
+    {"name": "Missing thread", "status": "Manual", "test": "Not started", "caught": "—", "good_flagged": "—"}
+  ],
+  "benchmark": {"name": "MVTec AD screw", "status": "Benchmark only", "link": "/results"}
+}

@@ -862,3 +862,16 @@
 .rv.pg-tryit .live-status{color:var(--ink2);font-size:14px}
 .rv.pg-tryit .live-status b{font-weight:600}
 @media (max-width:760px){.rv.pg-tryit .seg a{min-height:44px;height:44px}}
+/* Evidence (T-B5) */
+.rv.pg-evidence .evreq{padding-top:16px}
+.rv.pg-evidence .tscroll{overflow-x:auto}
+.rv.pg-evidence .ext{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 20px;border:1px solid var(--rule)}
+.rv.pg-evidence .ext .t{font-size:15px;color:var(--ink2)}
+@media (max-width:760px){.rv.pg-evidence .ext{flex-direction:column;align-items:stretch}.rv.pg-evidence .ext .btn{width:100%}}
+/* Phone pass (T-B5): 44 px tap targets in the collapsed header. */
+@media (max-width:760px){
+.rv header.top .word{min-height:44px}
+.rv header.top nav.main{height:44px}
+.rv header.top nav.main a{min-height:44px}
+.rv header.top .hr .btn{min-height:44px}
+}

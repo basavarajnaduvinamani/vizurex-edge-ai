@@ -47,3 +47,31 @@ def test_landing_is_light():
         assert (STATIC / src.removeprefix("/static/")).stat().st_size < 10_000
     assert not re.search(r"<script(?![^>]*src)",text)
     assert "Play sequence" in text
+
+
+def test_evidence_requirements_and_manual_checks():
+    import json
+    from app.visurex_app.reviewer import load_results
+    text=TestClient(app).get("/evidence").text
+    values=load_results()
+    assert f'data-src="evidence.assist_defective">{values["evidence.assist_defective"]["display"]}<' in text
+    assert f'data-src="evidence.assist_good">{values["evidence.assist_good"]["display"]}<' in text
+    assert ">29</data><span class=\"sl\"> / </span><data value=\"29\"" in text
+    assert "No real part is Assisting yet" in text and "One miss or one false alarm" in text
+    rows=re.findall(r'<tr data-check="real">(.*?)</tr>',text,re.S)
+    checks=json.loads((STATIC.parent/"reviewer/checks.json").read_text())["checks"]
+    assert len(rows)==len(checks)==6
+    for row,check in zip(rows,checks):
+        assert check["name"] in row and "Manual" in row and "Assisting" not in row
+    bench=re.search(r'<tr data-check="benchmark">(.*?)</tr>',text,re.S).group(1)
+    assert "Benchmark only" in bench and 'href="/results"' in bench
+    assert 'action="/reviewer/enter"' in text and "fictional factory" in text
+    assert "You have finished the review" in text
+
+
+def test_reviewer_css_respects_reduced_motion():
+    css=(STATIC/"reviewer.css").read_text()
+    assert "@media (prefers-reduced-motion:reduce)" in css
+    # Keyframes exist only for visitors who did not ask for reduced motion.
+    first=css.index("@keyframes")
+    assert css.rfind("prefers-reduced-motion:no-preference)",0,first)>css.rfind("}\n}",0,first)
