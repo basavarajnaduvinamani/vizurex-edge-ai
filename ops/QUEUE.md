@@ -1,5 +1,5 @@
 # Queue (only Claude edits this file)
-**PLAN AFTER LIMIT (resume 16:39 IST), hard order: (a) T-B7 preview of latest build head, ~15 min; (b) T-INDUSTRY part 1 ONNX live pack; (c) part 3 KSDD2 sample pack; (d) part 4 breakdown CSVs; (e) part 2 latency; (f) part 5 MPDD smoke (do it, it goes on tomorrow's link); (g) final preview deploy of latest build head and comment URL. OWNER 15:11 IST: freeze is now 24:00 IST; skip nothing.  Then T-PUSH.**
+**PLAN AFTER LIMIT (resume 16:39 IST), hard order: (a) T-B7 preview of latest build head, ~15 min; (b) T-INDUSTRY part 1 ONNX live pack; (c) part 3 KSDD2 sample pack; (d) part 4 breakdown CSVs; (e) part 2 latency; (f) part 5 MPDD smoke (do it, it goes on tomorrow's link); (g) final preview deploy of latest build head and comment URL. OWNER 21:45 IST: freeze is now 03:00 IST Dec 28; skip nothing.  Then T-PUSH.**
 **(older) PRIORITY CHANGE 14:20 IST: after T-B7, do ops/tasks/T-INDUSTRY.md parts 1-5, then T-PUSH.**
 **(older) PRIORITY CHANGE 11:57 IST: read ops/tasks/T-PRIORITY.md. Order: T-PREVIEW2 -> T-BOTTLE -> T-REFS -> T-KSDD2 -> T-PUSH Part 2.**
 **Dec 27 11:40 IST split: Codex does deploys + GPU work (T-PREVIEW1, T-PUSH Part 2, T-KSDD2, then T-B7). Claude builds pages on build/reviewer-v1 (holds the lock). Codex: never commit to build/reviewer-v1 while ops/lock/build-reviewer-v1 names claude.**
@@ -13,7 +13,7 @@
 | T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | DONE |
 | T-INDUSTRY | ops/tasks/T-INDUSTRY.md (Codex; PRIORITY, before T-PUSH) | TODO |
 | T-LIVE | ops/tasks/T-LIVE.md (Codex; PRIORITY NOW, before finishing T-VISA) | TODO |
-| T-VISA | ops/tasks/T-VISA.md (Codex; replaces MPDD) | TODO |
+| T-VISA | ops/tasks/T-VISA.md (Codex; replaces MPDD) | DONE |
 | T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | TODO |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B5 | ops/tasks/T-B5.md (CLAUDE builds; Codex skip) | CLAUDE |
