@@ -142,6 +142,7 @@ def summary():
     winner=max(table,key=lambda r:r['mean_pauc'])
     all_complete=len(complete)==9
     record=dict(complete=all_complete,conditions=len(rows()),groups=table,winner=winner['config'] if all_complete else None,
+        command=subprocess.list2cmdline(sys.argv),execution_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=d.ROOT,text=True).strip(),
         bootstrap=dict(draws=1000,seed=20261227,clusters=64,rule='paired resampling of source-image clusters; each cluster has one good and two synthetic images; average over fixed seeds0/1/2'),
         limits='Exploratory dev selection, not multiplicity-adjusted or confirmatory. No prospective power target was registered. Synthetic defects are not real screw defects; no screw test images were opened.')
     d.write_json(d.EXP/'dev_summary.json',record)
