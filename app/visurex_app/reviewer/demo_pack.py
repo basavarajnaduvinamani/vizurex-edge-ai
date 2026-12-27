@@ -5,6 +5,7 @@ score, threshold, tag and region. A pack that lists sha256 hashes is checked;
 a mismatch marks the whole pack failed so the page shows no result.
 """
 from dataclasses import dataclass, field
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -56,6 +57,22 @@ class Pack:
 
     def get(self, sample_id):
         return next((s for s in self.samples if s["id"] == sample_id), None)
+
+
+@lru_cache(maxsize=512)
+def _size(path, mtime):
+    from PIL import Image
+    with Image.open(path) as image:
+        return image.size
+
+
+def image_size(folder, url_path):
+    """(width, height) of a served pack file, so every <img> carries its real size (no layout shift)."""
+    path = Path(folder) / url_path.rsplit("/", 1)[-1]
+    try:
+        return _size(str(path), path.stat().st_mtime_ns)
+    except (OSError, ValueError):
+        return (768, 768)
 
 
 def _sha256(path):
@@ -130,14 +147,15 @@ def load_pack(folder=None, part="screw", axis=None):
         good = kind == "good"
         flagged = bool(row["flagged"])
         number = sample_id.rsplit("_", 1)[-1]
+        image, heatmap = asset_url(folder, url, row["original"]), asset_url(folder, url, row["overlay"])
+        (w, h) = image_size(folder, image)
         samples.append(dict(
-            id=sample_id, kind=kind, good=good, flagged=flagged,
+            w=w, h=h, id=sample_id, kind=kind, good=good, flagged=flagged,
             label="Good" if good else "Defective",
             name=("Good " + number) if good else NAME.get(kind, kind.replace("_", " ").capitalize()),
             region=REGION.get(kind, kind.replace("_", " ")),
             file=row.get("file", "").replace("data/raw/mvtec_ad/", ""),
-            image=asset_url(folder, url, row["original"]),
-            heatmap=asset_url(folder, url, row["overlay"]),
+            image=image, heatmap=heatmap,
             image_full=url + row["original"], heatmap_full=url + row["overlay"],
             score=row["image_score"], threshold=row["threshold"],
             outcome=("Flagged" if flagged else ("Not flagged" if good else "Missed")),

@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 from urllib.parse import quote, urlencode
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from .. import reviewer as reviewer_data
 from ..reviewer import load_results
 from ..reviewer import demo_pack
 from ..reviewer.demo_pack import load_pack
@@ -17,6 +18,14 @@ ROUTES = [("/", "Overview"), ("/results", "Results & method"),
 TRY_STEPS = [(1, "Register part"), (2, "Good pieces"), (3, "Defect examples"), (4, "Earn trust"), (5, "Inspector check")]
 CHOICES = {"accept": "Accept", "retake": "Retake", "reject": "Reject"}
 LADDER = ["Manual", "Collecting", "Shadowing", "Assisting"]
+EXPLORE = {"screw": "MVTec screw", "ksdd2": "KolektorSDD2"}
+TYPE_NAMES = {"manipulated_front": "Manipulated front", "scratch_head": "Scratch head", "scratch_neck": "Scratch neck",
+              "thread_side": "Thread side", "thread_top": "Thread top"}
+
+
+def latency_rows(values):
+    """Latency rows present in results.json (latency.<slug>.p50_ms), in generator order."""
+    return [k.split(".")[1] for k in values if k.startswith("latency.") and k.endswith(".p50_ms")]
 
 
 def trust_status(values):
@@ -54,7 +63,23 @@ def build_router(ident, env):
         # Hardest of 15: every MVTec category, lowest AUROC first.
         cats = sorted((k for k in values if k.startswith("mvtec.cat.")), key=lambda k: (values[k]["value"], k))
         ksdd2 = [c for c in ("k8", "k16", "k64", "full") if f"ksdd2.{c}.auroc" in values]
-        return render(2, "Results & method", "reviewer/results.html", "results", cats=cats, ksdd2=ksdd2)
+        # Threshold explorer: only datasets whose per-image scores are merged (results.json and explorer.json).
+        explorer = reviewer_data.load_explorer() or {}
+        explore = [d for d in EXPLORE if f"explore.{d}.threshold" in values and d in explorer]
+        types = sorted({k.split(".")[2] for k in values if k.startswith("breakdown.") and k.endswith(".recall")})
+        pack = load_pack()
+        misses = [s for s in pack.samples if not s["good"] and not s["flagged"]] if pack.state == "ok" else []
+        latency = latency_rows(values)
+        return render(2, "Results & method", "reviewer/results.html", "results", cats=cats, ksdd2=ksdd2,
+                      explore=explore, explore_names=EXPLORE, types=types, type_names=TYPE_NAMES, misses=misses,
+                      latency=latency, pack=pack)
+
+    @router.get("/results/explorer.json")
+    def explorer_data():
+        data = reviewer_data.load_explorer()
+        if not data:
+            return Response(status_code=404)
+        return JSONResponse(data, headers={"Cache-Control": "public, max-age=300"})
 
     def demo_parts(values):
         """Screw pack, plus the bottle pack only when its files and results.json keys are both present."""
