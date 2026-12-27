@@ -1,8 +1,18 @@
 import { expect, test } from '@playwright/test';
 
+async function previewAccess(context, baseURL) {
+  const token = process.env.VERCEL_OIDC_TOKEN;
+  if (!token || !process.env.BASE_URL) return;
+  const origin = new URL(baseURL).origin;
+  await context.route(origin + '/**', (route) => route.continue({
+    headers: { ...route.request().headers(), 'x-vercel-trusted-oidc-idp-token': token },
+  }));
+}
+
 for (const [width, height] of [[390, 844], [1440, 900]]) {
   test(`reviewer tour, cold context ${width}x${height}`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, viewport: { width, height } });
+    await previewAccess(context, baseURL);
     const page = await context.newPage();
     const heavy = [];
     page.on('request', (r) => { if (/\.onnx(\?|$)/.test(r.url())) heavy.push(r.url()); });
@@ -37,7 +47,8 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
   });
 }
 
-test('reviewer tour with the keyboard only', async ({ page }) => {
+test('reviewer tour with the keyboard only', async ({ page, baseURL }) => {
+  await previewAccess(page.context(), baseURL);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const go = async (name) => {

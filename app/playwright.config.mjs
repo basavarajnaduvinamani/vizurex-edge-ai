@@ -6,7 +6,8 @@ import { defineConfig } from '@playwright/test';
 const dataDir = mkdtempSync(join(tmpdir(), 'visurex-e2e-'));
 const port = Number(process.env.VISUREX_E2E_PORT || 8765);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid VISUREX_E2E_PORT');
-const baseURL = `http://127.0.0.1:${port}`;
+const remoteBaseURL = process.env.BASE_URL;
+const baseURL = remoteBaseURL || `http://127.0.0.1:${port}`;
 const plantDir = mkdtempSync(join(tmpdir(), 'visurex-plant-e2e-'));
 const benchDir = mkdtempSync(join(tmpdir(), 'visurex-bench-e2e-'));
 const decisionDir = mkdtempSync(join(tmpdir(), 'visurex-decision-e2e-'));
@@ -23,7 +24,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     viewport: { width: 1920, height: 1080 },
   },
-  webServer: [{
+  webServer: remoteBaseURL ? undefined : [{
     command: `python -m visurex_app serve --mode demo --port ${port}`,
     url: `${baseURL}/healthz`,
     env: {
