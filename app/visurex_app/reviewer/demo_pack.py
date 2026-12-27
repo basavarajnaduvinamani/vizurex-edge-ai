@@ -48,7 +48,7 @@ NOTE = {
     "thread_side_000": "No patch crosses the threshold, so the heatmap is empty. This model does not see the damaged thread on the side.",
     "manipulated_front_000": "Score well under threshold. One small patch at one end is coloured, but not enough to flag the image.",
     "good_000": "A good screw. Score under threshold and no patch coloured. Correct.",
-    "good_001": "A good screw. Score under threshold and no patch coloured. Correct.",
+    "good_001": "A good screw. Score under threshold. One small patch on the shank is coloured, but not enough to flag the image. Correct.",
 }
 # Label rows on the score strip so that close dots do not overlap (as drawn in the mock-up).
 ROW = {"thread_side_000": "dn", "manipulated_front_000": "up", "good_000": "up", "good_001": "dn"}
@@ -128,6 +128,31 @@ def image_size(folder, url_path):
         return (768, 768)
 
 
+# T-B19: does the heatmap colour any patch? The overlays colour only patches above the threshold (README of each
+# pack), in orange on a grey part. A sliver under HOT_MIN pixels is resampling edge, not a patch.
+HOT_MIN = 50
+
+
+@lru_cache(maxsize=512)
+def _hot(overlay, original, mtime):
+    from PIL import Image, ImageChops
+    with Image.open(overlay) as o, Image.open(original) as a:
+        o = o.convert("RGB")
+        a = a.convert("RGB").resize(o.size)
+        warm = ImageChops.subtract(o.getchannel("R"), o.getchannel("B")).point(lambda v: 255 if v > 60 else 0)
+        grey = ImageChops.subtract(a.getchannel("R"), a.getchannel("B")).point(lambda v: 255 if v < 20 else 0)
+        return sum(ImageChops.multiply(warm, grey).histogram()[255:]) >= HOT_MIN
+
+
+def heat_coloured(folder, overlay, original):
+    """True when the overlay colours at least one patch; True when it cannot be read (keep the default line)."""
+    o, a = Path(folder) / overlay, Path(folder) / original
+    try:
+        return _hot(str(o), str(a), (o.stat().st_mtime_ns, a.stat().st_mtime_ns))
+    except (OSError, ValueError):
+        return True
+
+
 def _sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -185,10 +210,11 @@ def ref_thumbs(images):
     return out
 
 
-def generic_note(noun, good, flagged):
+def generic_note(noun, good, flagged, hot=False):
     if good:
         return (f"A good {noun} flagged: a false alarm. The inspector decides." if flagged else
-                f"A good {noun}. Score under threshold and no patch coloured. Correct.")
+                f"A good {noun}. Score under threshold; a few small patches are coloured, but not enough to flag the image. Correct."
+                if hot else f"A good {noun}. Score under threshold and no patch coloured. Correct.")
     return ("Score above threshold. The heatmap marks the patches furthest from the good references. The inspector decides."
             if flagged else "Score under threshold, so VisureX would not ask the inspector to look. This model misses this defect.")
 
@@ -248,13 +274,14 @@ def load_pack(folder=None, part="screw", axis=None):
             result=("True catch" if flagged and not good else "False alarm" if flagged else "Miss" if not good else "Correct pass"),
             result_class=("catch" if flagged and not good else "miss" if not good and not flagged else "pass" if good and not flagged else "fa"),
             near=(not good and not flagged and abs(row["image_score"] - row["threshold"]) < .01),
+            hot=heat_coloured(folder, row["overlay"], row["original"]),
         ))
     if part != "screw":
         lo, hi = axis
         for sample in samples:
             for key, value in (("bar", sample["score"]), ("mark", sample["threshold"]), ("strip", sample["score"])):
                 sample[key] = max(0, min(100, round((value - lo) / (hi - lo) * 100)))
-            sample["note"] = generic_note(noun, sample["good"], sample["flagged"])
+            sample["note"] = generic_note(noun, sample["good"], sample["flagged"], sample["hot"])
             sample["row"] = ""
             if part == "ksdd2":
                 # KolektorSDD2 labels say defective or not, no defect type.

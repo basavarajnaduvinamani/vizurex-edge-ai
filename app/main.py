@@ -110,6 +110,8 @@ async def close_old_demo(request, call_next):
     return await call_next(request)
 
 
+from .visurex_app.reviewer import load_results  # noqa: E402
+
 ERRORS = {
     404: ("Page not found", "This page is not part of the VisureX reviewer preview. The review has four pages; pick one below."),
     403: ("This page is closed", "The reviewer preview does not open this page. Everything a reviewer needs is on the four pages below."),
@@ -124,6 +126,7 @@ def error_page(code):
     heading, text = ERRORS.get(code, ("Something went wrong", "This page could not be shown. The four review pages below still work."))
     return HTMLResponse(env.get_template("reviewer/error.html").render(
         code=code, heading=heading, text=text, title=heading, page="evidence pg-error", step=0,
+        results=load_results(),  # T-B19: the shared reviewer footer (benchmarks, licences, sources)
         description="This page is not part of the VisureX reviewer preview. The review has four pages: "
                     "Overview, Results & method, Try it and Evidence.",
         routes=[("/", "Overview"), ("/results", "Results & method"), ("/try", "Try it"), ("/evidence", "Evidence")]),

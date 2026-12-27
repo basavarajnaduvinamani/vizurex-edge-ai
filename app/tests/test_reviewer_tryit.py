@@ -86,7 +86,7 @@ def test_old_links_and_live_button_are_gone(pack, step):
     for gone in ("data-live-run", "Run live", ".onnx", "scorer.mjs", "/bench", "/register", "/reviewer/enter",
                  "/reviewer/lot-book", "Lot book", "/classic", "/sample-check"):
         assert gone not in text, gone
-    assert [s.split("?v=")[0] for s in re.findall(r'<script[^>]*src="([^"]+)"', text)] == ["/static/htmx.min.js", "/static/reviewer/try.mjs"]
+    assert [s.split("?v=")[0] for s in re.findall(r'<script[^>]*src="([^"]+)"', text)] == ["/static/reviewer/nav.mjs", "/static/htmx.min.js", "/static/reviewer/try.mjs"]
     assert not re.search(r"<style|style\s*=|<script(?![^>]*src)", text)
 
 

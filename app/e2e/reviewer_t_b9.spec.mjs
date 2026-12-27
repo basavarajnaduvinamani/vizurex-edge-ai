@@ -21,8 +21,12 @@ test('phone results uses the stacked chart', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto('/results');
-  await expect(page.locator('svg.hplot.sm')).toBeVisible();
-  await expect(page.locator('svg.hplot.lg')).toBeHidden();
+  // Every sorted-bar chart (Hardest of 15, and VisA when merged) swaps to its stacked phone form.
+  for (const block of ['section.hard', 'section.visa']) {
+    if (await page.locator(block).count() === 0) continue;
+    await expect(page.locator(`${block} svg.hplot.sm`)).toBeVisible();
+    await expect(page.locator(`${block} svg.hplot.lg`)).toBeHidden();
+  }
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(390);
   await context.close();

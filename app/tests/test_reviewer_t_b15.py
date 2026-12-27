@@ -184,7 +184,8 @@ def test_error_page_links_follow_the_nav_and_no_duplicate_footer():
     labels = re.findall(r'<li><a href="[^"]+"><b>([^<]+)</b>', text)
     assert labels == ["Overview", "Results &amp; method", "Try it", "Evidence"]
     assert text.count("reviewer preview") == 1 + text.count("VisureX reviewer preview. The")
-    assert '<span class="ft-l"></span>' in text
+    foot = re.search(r"<footer.*?</footer>", text, re.S).group()  # T-B19: the one shared footer, once
+    assert text.count("<footer") == 1 and "data-bench-footer" in foot and 'class="ft-n"' not in foot
 
 
 def test_css_rules_present():
