@@ -6,3 +6,4 @@ At 06:00 IST Dec 28 (not before), promote the latest green protected preview of 
 Claude may push small fixes until 03:00 IST; after that only critical fixes.
 
 STATUS: ON HOLD (owner changed mind 00:44 IST). Do NOT promote until this file says CONFIRMED.
+OWNER 02:20 IST: ONE launch only, after T-ACC results are on the site and owner clicks through (~08:30 IST). Not at 06:00.
