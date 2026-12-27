@@ -71,3 +71,40 @@ def test_no_exit_links_on_reviewer_pages(tmp_path, monkeypatch):
         links = re.findall(r'(?:href|action)="([^"]+)"', text)
         assert not [l for l in links if old_route(l.split("?")[0].split("#")[0]) and l.startswith("/")], route
         assert "Single-photo demo" not in text and "Enter as reviewer" not in text
+
+
+# ---- 2. live-run card: parity line names the six recorded images; comparison only against parity scores ----
+from test_reviewer_t_b11 import LIVE_FIX, check_numbers, collect, gen, live_pack, with_results  # noqa: E402,F401
+
+
+def test_live_card_parity_line_and_recorded_reference(live_pack, monkeypatch):
+    values = with_results(monkeypatch, collect(gen.live, "app/tests/fixtures/live_model"))
+    import json as _json
+    parity = {r["sample"]: r["recorded"] for r in _json.loads((LIVE_FIX / "parity.json").read_text())["rows"]}
+    client = TestClient(app)
+    from app.visurex_app.reviewer import demo_pack
+    pack = demo_pack.load_pack()
+    for piece, sample in pack.pieces:
+        text = client.get(f"/try?step=5&piece={piece}").text
+        panel = re.search(r'<div class="live" data-live[^>]*>', text).group()
+        # The live result is held to the score the exported model recorded for this image (parity.json),
+        # not to another model's number.
+        assert f'data-recorded="{parity[sample["id"]]}"' in panel, piece
+        line = re.search(r'<p class="note" data-parity>(.*?)</p>', text, re.S).group(1)
+        assert re.match(r'Parity on the <data value="6" data-src="live.parity_n">6</data> recorded images: largest difference '
+                        r'<data value="[^"]+" data-src="live.parity_max_diff">0\.000000</data>', line)
+        assert "the replay stays" in line
+        check_numbers(text, values)
+    # Drop zone in place of the raw file input, with a type and size hint.
+    assert 'class="drop" data-live-drop' in text and 'type="file"' in text and "JPG, PNG or WebP" in text
+
+
+def test_live_card_has_no_recorded_reference_without_a_parity_row(live_pack, monkeypatch):
+    with_results(monkeypatch, collect(gen.live, "app/tests/fixtures/live_model"))
+    rows = {"rows": [{"sample": "good_000", "recorded": 0.1, "onnx": 0.1, "abs_diff": 0.0}]}
+    import json as _json
+    (live_pack / "model" / "parity.json").write_text(_json.dumps(rows))
+    from app.visurex_app.reviewer import demo_pack
+    other = next(p for p, s in demo_pack.load_pack().pieces if s["id"] != "good_000")
+    panel = re.search(r'<div class="live" data-live[^>]*>', TestClient(app).get(f"/try?step=5&piece={other}").text).group()
+    assert "data-recorded" not in panel

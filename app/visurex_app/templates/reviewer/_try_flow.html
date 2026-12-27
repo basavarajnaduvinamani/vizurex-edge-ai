@@ -77,16 +77,8 @@
 <span class="call">{% if not choice %}Shown from a link; pick a decision to compare your call.{% elif choice == 'retake' %}A retake photographs the piece again; the label is shown anyway.{% elif yours == 'right' %}Your call matches the label.{% elif choice == 'accept' %}Your call would pass a defective {{ noun }}.{% else %}Your call would reject a good {{ noun }}.{% endif %}</span>
 {% if choice and next_piece %}<a class="btn pri nextp" href="{{ link(piece=next_piece) }}" hx-swap="outerHTML show:none">Next piece <span class="ar">→</span></a>{% elif choice and tally %}<span class="call done" data-ui-ordinal>All {{ rows|length }} pieces decided. Your tally is above the image.</span>{% endif %}</div>
 {% else %}<div class="truth hidden" data-truth="hidden"><span class="k"{% if pack.part == 'ksdd2' %} data-ui-ordinal{% endif %}>{{ pack.info.short }} label</span><b>Hidden until you choose Accept, Retake or Reject</b></div>{% endif %}
-{% if live and pack.part == 'screw' %}<div class="live" data-live data-model="{{ live.model }}" data-bytes="{{ live.bytes }}" data-src="{{ img(pid, 'full') }}" data-recorded="{{ sel.score }}" data-threshold="{{ sel.threshold }}" hidden>
-<div class="lrow"><span class="lab">Live run</span><span class="lab">Optional</span></div>
-<button class="btn" type="button" data-live-run>Run the model in your browser</button>
-<div class="live-warn" data-live-warn role="group" aria-label="Download warning" hidden><p><b>About {{ num('live.download_mb') }} MB download, use Wi-Fi.</b> The model and runtime download once into this browser. Nothing is uploaded.</p><div class="acts"><button class="btn pri" type="button" data-live-go>Download and run</button><button class="btn" type="button" data-live-cancel>Cancel</button></div></div>
-<progress class="live-bar" data-live-bar max="1" value="0" hidden></progress>
-<p class="live-status" data-live-status aria-live="polite" hidden></p>
-<div class="live-out" data-live-out aria-live="polite" hidden></div>
-<label class="live-up"><span>Or try your own photo</span><input type="file" accept="image/*" data-live-file></label>
-<p class="note ood">Out of distribution: this model only knows MVTec screws. Your photo stays in this browser.</p>
-<p class="note">The exported model matched the recorded score on all {{ num('live.parity_n') }} samples (largest difference {{ num('live.parity_max_diff') }}, bar {{ num('live.parity_limit') }}). Runs on WebGPU, or WASM where WebGPU is missing.</p></div>{% endif %}
+{% if live and pack.part == 'screw' %}{% set rec = live.parity.get(sel.id) %}<div class="live" data-live data-model="{{ live.model }}" data-bytes="{{ live.bytes }}" data-src="{{ img(pid, 'full') }}"{% if rec is not none %} data-recorded="{{ rec }}"{% endif %} data-threshold="{{ sel.threshold }}" hidden>
+{% include 'reviewer/_live_card.html' %}</div>{% endif %}
 </div></div>
 {% endif %}
 {% endif %}

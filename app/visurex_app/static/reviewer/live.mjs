@@ -2,7 +2,7 @@
 // Shown only when the server found the model pack and its parity check passed. Nothing large
 // loads until the visitor confirms the download. onnxruntime-web is self-hosted under
 // /static/ort/ (CSP: no CDN). WebGPU first, WASM if WebGPU is missing or fails.
-import { aggregate, aggregation, distances, normalizeRows, preprocessSpec, toTensor } from './live-core.mjs';
+import { aggregate, aggregation, distances, heatOverlay, liveReport, normalizeRows, preprocessSpec, toTensor, uploadProblem } from './live-core.mjs';
 
 const ORT = '/static/ort/ort.webgpu.min.mjs';
 const KNN = '/static/reviewer/knn_min.onnx';
@@ -168,7 +168,8 @@ async function score(bitmap) {
   return { score: aggregate(patch, aggregation(meta.aggregation)), patch, grid };
 }
 
-/** The photo with patches above the threshold coloured, as a blob URL for #vimg. */
+/** The photo with the live patch map over the scored region: bilinear upsample, inferno colours, 45% alpha
+ *  above the threshold (as the recorded overlays). Returns a blob URL for #vimg. */
 async function heatmap(bitmap, patch, grid, threshold) {
   const size = Math.min(1024, Math.max(bitmap.width, bitmap.height));
   const scale = size / Math.max(bitmap.width, bitmap.height);
@@ -176,13 +177,15 @@ async function heatmap(bitmap, patch, grid, threshold) {
   const canvas = new OffscreenCanvas(w, h);
   const ctx = canvas.getContext('2d');
   ctx.drawImage(bitmap, 0, 0, w, h);
-  const accent = getComputedStyle(document.body).getPropertyValue('--acc').trim() || 'orangered';
-  ctx.fillStyle = accent;
-  ctx.globalAlpha = 0.55;
-  const [gy, gx] = grid;
-  for (let i = 0; i < patch.length; i++) {
-    if (patch[i] > threshold) ctx.fillRect((i % gx) * (w / gx), Math.floor(i / gx) * (h / gy), w / gx + 0.5, h / gy + 0.5);
-  }
+  // The scored region (centre crop, or the whole image), in canvas pixels.
+  const src = preprocessSpec(model.meta).source(bitmap.width, bitmap.height);
+  const rx = src.sx * scale, ry = src.sy * scale, rw = src.sw * scale, rh = src.sh * scale;
+  const ow = Math.max(1, Math.min(512, Math.round(rw))), oh = Math.max(1, Math.min(512, Math.round(rh)));
+  const layer = new OffscreenCanvas(ow, oh);
+  layer.getContext('2d').putImageData(new ImageData(heatOverlay(patch, grid, ow, oh, threshold), ow, oh), 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(layer, rx, ry, rw, rh);
   return URL.createObjectURL(await canvas.convertToBlob({ type: 'image/png' }));
 }
 
@@ -200,6 +203,9 @@ function setup(panel) {
   const img = flow.querySelector('#vimg');
   const chip = flow.querySelector('[data-honesty]');
   const foot = flow.querySelector('.ph.real .pfoot > span');
+  const recordedSrc = img.getAttribute('src'), recordedAlt = img.alt, recordedFoot = foot ? foot.textContent : '';
+  const REPLAY_CHIP = chip.textContent;
+  const drop = $(panel, '[data-live-drop]');
   const say = (text) => { status.hidden = false; status.textContent = text; };
   let pending = null; // what to run once the model is loaded
 
@@ -220,27 +226,29 @@ function setup(panel) {
     const bitmap = await imageFrom(src);
     const result = await score(bitmap);
     const ms = performance.now() - started;
-    img.src = await heatmap(bitmap, result.patch, result.grid, threshold);
-    img.alt = (kind === 'upload' ? 'Your photo' : img.alt.replace(/, with heatmap$/, '')) + ', with live heatmap';
-    if (foot) foot.textContent = 'Live heatmap: patches above the threshold';
-    bitmap.close();
-    const flagged = result.score > threshold;
-    const lines = [['verdict-live ' + (flagged ? 'look' : 'calm'), (flagged ? 'Look here' : 'Looks normal') +
-      ` · live score ${result.score.toFixed(4)} vs threshold ${threshold.toFixed(4)}`]];
-    if (kind === 'sample') {
-      const recorded = Number(panel.dataset.recorded);
-      const diff = Math.abs(result.score - recorded);
-      lines.push(['', diff <= 0.001
-        ? `Matches the recorded score ${recorded.toFixed(4)} (difference ${diff.toFixed(4)}).`
-        : `Recorded score ${recorded.toFixed(4)}; this browser run differs by ${diff.toFixed(4)} (image decoding and resizing differ between browsers and Python).`]);
+    const report = liveReport({ kind, score: result.score, threshold, recorded: kind === 'sample' ? panel.dataset.recorded : null,
+      ep: model.ep, ms, name });
+    if (report.fallback) {
+      // A recorded image that does not match its recorded score: keep the replay, say why.
+      bitmap.close();
+      img.src = recordedSrc;
+      img.alt = recordedAlt;
+      if (foot) foot.textContent = recordedFoot;
+      chip.textContent = REPLAY_CHIP;
+      chip.classList.remove('live');
+      delete chip.dataset.live;
+      panel.dataset.fallback = 'true';
     } else {
-      lines.push(['ood', `Out of distribution: this model only knows MVTec screws. ${name ? name + ': ' : ''}treat the result as a demonstration, not an inspection.`]);
+      img.src = await heatmap(bitmap, result.patch, result.grid, threshold);
+      img.alt = (kind === 'upload' ? 'Your photo' : recordedAlt.replace(/, with heatmap$/, '')) + ', with live heatmap';
+      if (foot) foot.textContent = 'Live heatmap: patches above the threshold';
+      bitmap.close();
+      chip.textContent = LIVE_CHIP;
+      chip.classList.add('live');
+      chip.dataset.live = kind;
+      delete panel.dataset.fallback;
     }
-    lines.push(['note', `${model.ep === 'webgpu' ? 'WebGPU' : 'WASM'} · ${ms.toFixed(0)} ms in this browser, including image decode.`]);
-    show(lines);
-    chip.textContent = LIVE_CHIP;
-    chip.classList.add('live');
-    chip.dataset.live = kind;
+    show(report.lines);
     status.hidden = true;
   }
 
@@ -274,12 +282,25 @@ function setup(panel) {
   run.addEventListener('click', () => go(['sample', panel.dataset.src]));
   $(warn, '[data-live-go]').addEventListener('click', () => { warn.hidden = true; execute(); });
   $(warn, '[data-live-cancel]').addEventListener('click', () => { warn.hidden = true; pending = null; run.focus(); });
-  file.addEventListener('change', () => {
-    const chosen = file.files && file.files[0];
-    if (!chosen) return;
-    if (!chosen.type.startsWith('image/')) { say('Choose an image file.'); return; }
+  const take = (chosen) => {
+    const problem = uploadProblem(chosen);
+    if (problem) { say(problem); return; }
+    if (drop) drop.querySelector('[data-live-name]').textContent = chosen.name;
     go(['upload', chosen, chosen.name]);
-  });
+  };
+  file.addEventListener('change', () => { if (file.files && file.files[0]) take(file.files[0]); });
+  if (drop) {
+    // Drag and drop onto the zone; a click or Enter/Space on the focused input opens the file picker.
+    const over = (on) => (event) => { event.preventDefault(); drop.classList.toggle('over', on); };
+    drop.addEventListener('dragenter', over(true));
+    drop.addEventListener('dragover', over(true));
+    drop.addEventListener('dragleave', over(false));
+    drop.addEventListener('drop', (event) => {
+      over(false)(event);
+      const chosen = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (chosen && !file.disabled) take(chosen);
+    });
+  }
 }
 
 const scan = () => document.querySelectorAll('[data-live]').forEach(setup);

@@ -82,24 +82,38 @@ test.describe('data present (fixture site)', () => {
     await expect(panel.locator('[data-live-warn]')).toContainText(/About .* MB download, use Wi-Fi\./);
     expect(seen.heavy).toEqual([]); // nothing large before the visitor confirms
     await panel.getByRole('button', { name: 'Download and run' }).click();
-    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 90000 });
-    const out = await panel.locator('[data-live-out]').textContent();
-    const live = Number(out.match(/live score (\d\.\d{4})/)[1]);
+    // T-B14: the fixture browser run differs from the recorded score by more than the 0.001 parity bar
+    // (browser and Python resize differently), so the card warns and the replay stays.
+    const warn = panel.locator('[data-live-out] .warn');
+    await expect(warn).toContainText('Showing the recorded replay instead', { timeout: 90000 });
+    await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
+    await expect(page.locator('#vimg')).not.toHaveAttribute('src', /^blob:/);
+    await expect(panel.locator('[data-live-out] .verdict-live')).toHaveCount(0);
+    const live = Number((await warn.textContent()).match(/Live score (\d\.\d{4})/)[1]);
     expect(Math.abs(live - expected.thread_top_000)).toBeLessThan(0.05);
-    await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
     expect(seen.heavy.some((u) => u.includes('/static/ort/'))).toBe(true);
     expect(seen.heavy.some((u) => u.includes('bank.bin.part1'))).toBe(true);
-    // Own photo: labelled out of distribution, still the live chip.
+    // Same image held to a recorded score it matches: the live verdict and live heatmap show.
+    await panel.evaluate((el, v) => { el.dataset.recorded = String(v); }, live);
+    await panel.getByRole('button', { name: 'Run the model in your browser' }).click();
+    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 30000 });
+    await expect(panel.locator('[data-live-out]')).toContainText('Matches the recorded score');
+    await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
+    // Own photo through the drop zone's input: out of distribution, no recorded comparison, still the live chip.
     await panel.locator('[data-live-file]').setInputFiles(new URL('../visurex_app/static/demo/mvtec_screw/good_000.jpg', import.meta.url).pathname);
     await expect(panel.locator('[data-live-out]')).toContainText('Out of distribution: this model only knows MVTec screws');
+    await expect(panel.locator('[data-live-out]')).toContainText('No recorded score exists for this image');
+    await expect(panel.locator('[data-live-out]')).not.toContainText('Matches');
+    await expect(panel.locator('[data-live-name]')).toHaveText('good_000.jpg');
+    await expect(page.locator('[data-honesty]')).toHaveText(LIVE);
     // Another sample (htmx swap): back to replay; the model is loaded, so no second warning.
     await page.locator('.pick[data-id="p5"]').click(); // p5: the scratched head
     await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
     await page.locator('[data-live]').getByRole('button', { name: 'Run the model in your browser' }).click();
     await expect(page.locator('[data-live-warn]')).toBeHidden();
-    await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 30000 });
-    const second = Number((await page.locator('[data-live-out]').textContent()).match(/live score (\d\.\d{4})/)[1]);
-    expect(Math.abs(second - expected.scratch_head_000)).toBeLessThan(0.05);
+    const second = page.locator('[data-live] [data-live-out] .warn');
+    await expect(second).toContainText('parity bar', { timeout: 30000 });
+    expect(Math.abs(Number((await second.textContent()).match(/Live score (\d\.\d{4})/)[1]) - expected.scratch_head_000)).toBeLessThan(0.05);
     expect(seen.external).toEqual([]);
   });
 });

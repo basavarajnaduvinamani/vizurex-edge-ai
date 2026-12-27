@@ -1088,8 +1088,21 @@
 .rv.pg-tryit .flow .live-out .verdict-live.calm::before{content:"";display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);margin-right:8px}
 .rv.pg-tryit .flow .live-out .ood,.rv.pg-tryit .flow .live .ood{color:var(--acc-ink)}
 .rv.pg-tryit .flow .live .note{margin:0;font-size:13px;color:var(--muted)}
-.rv.pg-tryit .flow .live-up{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
-.rv.pg-tryit .flow .live-up input{font:400 14px var(--sans);min-height:44px}
+/* T-B14: upload drop zone (label around a visually hidden, focusable file input) and the parity warning. */
+.rv.pg-tryit .flow .drop{position:relative;width:100%;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px;border:1.5px dashed var(--m3);background:var(--m0);cursor:pointer;transition:border-color .15s,background .15s}
+.rv.pg-tryit .flow .drop:hover,.rv.pg-tryit .flow .drop.over{border-color:var(--acc);background:var(--acc-tint)}
+.rv.pg-tryit .flow .drop:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+.rv.pg-tryit .flow .drop .vh-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.rv.pg-tryit .flow .drop .dz-ic{grid-row:span 2;width:36px;height:36px;border:1.5px solid var(--ink);position:relative;background:#fff}
+.rv.pg-tryit .flow .drop .dz-ic::before{content:"";position:absolute;left:50%;top:9px;width:1.5px;height:16px;margin-left:-.75px;background:var(--ink)}
+.rv.pg-tryit .flow .drop .dz-ic::after{content:"";position:absolute;left:50%;top:9px;width:8px;height:8px;margin-left:-4.5px;border-left:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)}
+.rv.pg-tryit .flow .drop .dz-t{display:flex;flex-direction:column;font-size:15px;line-height:1.35;color:var(--ink2)}
+.rv.pg-tryit .flow .drop .dz-t b{color:var(--ink)}
+.rv.pg-tryit .flow .drop .dz-t u{text-decoration-color:var(--acc);text-underline-offset:3px}
+.rv.pg-tryit .flow .drop .dz-h{grid-column:2;font-size:13px;color:var(--muted)}
+.rv.pg-tryit .flow .drop .dz-n{grid-column:2;font-size:13px;font-weight:600;color:var(--ink)}
+.rv.pg-tryit .flow .drop .dz-n:empty{display:none}
+.rv.pg-tryit .flow .live-out .warn{margin:0;padding:10px 12px 10px 14px;border-left:3px solid var(--acc);background:var(--acc-tint);color:var(--ink);font-weight:600}
 .rv.pg-tryit .chip.replay.live{border-style:solid;background:var(--ink);color:#fff}
 .rv.pg-tryit .chip.replay.live::before{background:var(--acc);border-color:var(--acc)}
 .rv.pg-results .mgal>*{min-width:0}

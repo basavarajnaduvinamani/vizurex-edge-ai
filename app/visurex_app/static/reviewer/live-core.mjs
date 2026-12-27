@@ -84,3 +84,89 @@ export function aggregate(patch, rule) {
   for (let i = 0; i < Math.min(k, sorted.length); i++) s += sorted[i];
   return s / Math.min(k, sorted.length);
 }
+
+// ---- T-B14: the live result card and the live heatmap ----
+
+/** Parity bar of the exported model (T-INDUSTRY-1): a live score on a recorded image must match within this. */
+export const PARITY_LIMIT = 0.001;
+
+/** Inferno, the palette of the recorded overlays (matplotlib "inferno", 10 even stops from 0 to 1). */
+export const INFERNO = [
+  [0, 0, 4], [27, 12, 65], [74, 12, 107], [120, 28, 109], [165, 44, 96],
+  [207, 68, 70], [237, 105, 37], [251, 155, 6], [247, 209, 61], [252, 255, 164],
+];
+
+export function inferno(t) {
+  const x = Math.min(1, Math.max(0, Number(t) || 0)) * (INFERNO.length - 1);
+  const i = Math.min(INFERNO.length - 2, Math.floor(x));
+  const f = x - i;
+  return INFERNO[i].map((c, k) => Math.round(c + (INFERNO[i + 1][k] - c) * f));
+}
+
+/** Bilinear upsample of the patch grid [rows, cols] to w x h, pixel centres aligned as PIL's BILINEAR resize. */
+export function bilinear(patch, grid, w, h) {
+  const [gy, gx] = grid;
+  const out = new Float32Array(w * h);
+  const at = (r, c) => patch[Math.min(gy - 1, Math.max(0, r)) * gx + Math.min(gx - 1, Math.max(0, c))];
+  for (let y = 0; y < h; y++) {
+    const fy = Math.min(gy - 1, Math.max(0, ((y + 0.5) * gy) / h - 0.5));
+    const y0 = Math.floor(fy), ty = fy - y0;
+    for (let x = 0; x < w; x++) {
+      const fx = Math.min(gx - 1, Math.max(0, ((x + 0.5) * gx) / w - 0.5));
+      const x0 = Math.floor(fx), tx = fx - x0;
+      const top = at(y0, x0) * (1 - tx) + at(y0, x0 + 1) * tx;
+      const bottom = at(y0 + 1, x0) * (1 - tx) + at(y0 + 1, x0 + 1) * tx;
+      out[y * w + x] = top * (1 - ty) + bottom * ty;
+    }
+  }
+  return out;
+}
+
+/** RGBA overlay as the recorded overlays draw it: the upsampled map, coloured with inferno (scaled by
+ *  max(threshold, highest patch)), blended at 45% only where it is above the threshold; transparent elsewhere. */
+export function heatOverlay(patch, grid, w, h, threshold, alpha = 0.45) {
+  const map = bilinear(patch, grid, w, h);
+  let top = threshold;
+  for (const v of patch) if (v > top) top = v;
+  const scale = top > 1e-12 ? top : 1e-12;
+  const rgba = new Uint8ClampedArray(w * h * 4);
+  const a = Math.round(alpha * 255);
+  for (let i = 0; i < map.length; i++) {
+    if (!(map[i] > threshold)) continue;
+    const [r, g, b] = inferno(map[i] / scale);
+    rgba[4 * i] = r; rgba[4 * i + 1] = g; rgba[4 * i + 2] = b; rgba[4 * i + 3] = a;
+  }
+  return rgba;
+}
+
+/** What the live card says after a run.
+ *  kind: "sample" (one of the recorded images, with its recorded score) or "upload" (no recorded comparison).
+ *  fallback: true when a recorded image scored more than PARITY_LIMIT away from its recorded score; the page
+ *  then keeps the recorded replay and shows the warning instead of the live verdict. */
+export function liveReport({ kind, score, threshold, recorded, ep, ms, name }) {
+  const lines = [];
+  const known = kind === 'sample' && recorded !== undefined && recorded !== null && recorded !== '' && Number.isFinite(Number(recorded));
+  const diff = known ? Math.abs(score - Number(recorded)) : null;
+  const fallback = known && diff > PARITY_LIMIT + 1e-9; // 1e-9: float noise at exactly the bar
+  const runtime = ep === 'webgpu' ? 'WebGPU' : 'WASM';
+  if (fallback) {
+    lines.push(['warn', `Live score ${score.toFixed(4)} differs from the recorded score ${Number(recorded).toFixed(4)} by ${diff.toFixed(4)}, more than the ${PARITY_LIMIT} parity bar. Showing the recorded replay instead; this browser run is not used.`]);
+  } else {
+    const flagged = score > threshold;
+    lines.push(['verdict-live ' + (flagged ? 'look' : 'calm'), (flagged ? 'Look here' : 'Looks normal') +
+      ` · live score ${score.toFixed(4)} vs threshold ${threshold.toFixed(4)}`]);
+    if (known) lines.push(['', `Matches the recorded score ${Number(recorded).toFixed(4)} for this image (difference ${diff.toFixed(4)}, bar ${PARITY_LIMIT}).`]);
+    else lines.push(['ood', `Out of distribution: this model only knows MVTec screws. ${name ? name + ': ' : ''}treat the result as a demonstration, not an inspection. No recorded score exists for this image.`]);
+  }
+  lines.push(['note', `${runtime} · ${ms.toFixed(0)} ms in this browser, including image decode.`]);
+  return { fallback, diff, lines };
+}
+
+/** Upload rules for the drop zone: an image, at most UPLOAD_MAX_MB. Returns an error sentence or "". */
+export const UPLOAD_MAX_MB = 10;
+export function uploadProblem(file) {
+  if (!file) return 'No file was chosen.';
+  if (!/^image\/(jpeg|png|webp|bmp|gif)$/.test(file.type || '')) return 'Choose a JPG, PNG or WebP image.';
+  if (file.size > UPLOAD_MAX_MB * 1e6) return `This image is ${(file.size / 1e6).toFixed(1)} MB; the limit is ${UPLOAD_MAX_MB} MB.`;
+  return '';
+}

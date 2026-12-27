@@ -70,8 +70,19 @@ def live_run(values):
         return None
     if not (demo_pack.PACK_DIR / "model" / "bank.json").is_file():
         return None
-    return dict(model=demo_pack.URL + "model/",
+    return dict(model=demo_pack.URL + "model/", parity=parity_scores(),
                 bytes=values["live.model_bytes"]["value"] + values["live.runtime_bytes"]["value"])
+
+
+def parity_scores():
+    """Recorded score per parity image (parity.json rows), the reference a live run on that image is held to.
+    Only these images get a recorded comparison; an upload or any other image gets none."""
+    path = demo_pack.PACK_DIR / "model" / "parity.json"
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8")).get("rows", [])
+    except (OSError, ValueError):
+        return {}
+    return {r["sample"]: float(r["recorded"]) for r in rows if "sample" in r and "recorded" in r}
 
 
 def latency_rows(values):
