@@ -1,0 +1,9 @@
+{
+  "reference_images": 5,
+  "query_images": 7,
+  "patches_per_image": 16,
+  "dimensions": 32,
+  "seed": 7,
+  "direction_cosine": 0.9999999999999988,
+  "identical_query_masks": true
+}

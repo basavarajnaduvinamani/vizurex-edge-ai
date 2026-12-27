@@ -36,6 +36,32 @@ class CachedNormSampler(ApproximateGreedyCoresetSampler):
         return (-2*a.mm(b.T)+self._norm+bn).clamp(0,None).sqrt()
 
 
+class StreamingForegroundMask(ForegroundMask):
+    """Same first reference PCA direction, without allocating the full SVD U."""
+    def __init__(self,reference,grid):
+        flat=reference.reshape(-1,reference.shape[-1])
+        self.mean=np.zeros(flat.shape[1],dtype=np.float64)
+        for start in range(0,len(flat),4096):
+            self.mean+=flat[start:start+4096].astype(np.float64).sum(axis=0)
+        self.mean/=len(flat)
+        covariance=np.zeros((flat.shape[1],flat.shape[1]),dtype=np.float64)
+        for start in range(0,len(flat),4096):
+            centered=flat[start:start+4096].astype(np.float64)-self.mean
+            covariance+=centered.T@centered
+        _,vectors=np.linalg.eigh(covariance)
+        self.direction=vectors[:,-1]
+        h,w=grid
+        centre=np.zeros((h,w),dtype=bool)
+        centre[h//4:h-h//4,w//4:w-w//4]=True
+        middle=outer=0.
+        for image in reference:
+            projected=self._project(image)
+            middle+=projected[centre.ravel()].sum()
+            outer+=projected[~centre.ravel()].sum()
+        if middle/centre.sum()<outer/(~centre).sum():
+            self.direction=-self.direction
+
+
 def sampler_smoke():
     source=np.random.default_rng(42).normal(size=(400,384)).astype("float32")
     sampled=[]
@@ -231,16 +257,20 @@ def fit_detector(config,seed,pool,grid,device):
         detector.grid=tuple(grid)
         detector.memory_size=len(bank)
         detector._device_bank=torch.as_tensor(bank,device=device)
-        detector.mask=ForegroundMask(reference,tuple(grid)) if settings.masking else None
+        detector.mask=StreamingForegroundMask(reference,tuple(grid)) if settings.masking else None
         return detector
     import patchcore.sampler
+    import visurex_fewshot.detector as detector_module
     original=patchcore.sampler.ApproximateGreedyCoresetSampler
+    original_mask=detector_module.ForegroundMask
     patchcore.sampler.ApproximateGreedyCoresetSampler=CachedNormSampler
+    detector_module.ForegroundMask=StreamingForegroundMask
     try:
         with torch.inference_mode():
             detector.fit(reference,tuple(grid))
     finally:
         patchcore.sampler.ApproximateGreedyCoresetSampler=original
+        detector_module.ForegroundMask=original_mask
     # Retain expensive fitted coresets for the measured ensemble replay.
     if config.get('coreset') and detector._device_bank is not None:
         cached.parent.mkdir(exist_ok=True)
