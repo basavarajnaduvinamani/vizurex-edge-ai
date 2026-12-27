@@ -5,6 +5,8 @@ Official 1cls split. Floor(20% train normals), RNG seed 0, held out for calibrat
 
 |category|k|AUROC [95% stratified bootstrap CI]|caught/defects|false alarms/good|cal n|
 |---|---|---|---|---|---|
+|candle|16|0.9452 [0.91469, 0.9692]|62/100|4/100|180|
+|candle|8|0.9358000000000001 [0.9043975, 0.9646]|62/100|3/100|180|
 |capsules|16|0.9443333333333332 [0.9028333333333334, 0.9765083333333333]|35/100|1/60|108|
 |capsules|8|0.9481666666666667 [0.9146625, 0.9758333333333332]|26/100|0/60|108|
 |macaroni1|16|0.7969 [0.7350825, 0.8575025]|9/100|2/100|180|
