@@ -1,0 +1,14 @@
+{
+  "seed": 1,
+  "k": "8",
+  "files": [
+    "train/10081.png",
+    "train/10336.png",
+    "train/11078.png",
+    "train/11160.png",
+    "train/11740.png",
+    "train/11900.png",
+    "train/12206.png",
+    "train/12207.png"
+  ]
+}
