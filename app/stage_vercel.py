@@ -45,6 +45,10 @@ if (live_model / "bank.json").is_file():
                      if isinstance((spec := metadata.get(key)), dict) and spec.get("parts")]
     shutil.copytree(live_model, stage / "public/static/demo/mvtec_screw/model",
                     ignore=shutil.ignore_patterns(*chunked_files))
+    # Match the canonical payload-size definition used by build_results_json.py.
+    canonical_metadata = (live_model / "bank.json").read_bytes().replace(b"\r\n", b"\n")
+    (stage / "public/static/demo/mvtec_screw/model/bank.json").write_bytes(canonical_metadata)
+    (stage / "app/visurex_app/static/demo/mvtec_screw/model/bank.json").write_bytes(canonical_metadata)
     for heavy in stage.glob("app/visurex_app/static/demo/mvtec_screw/model/*"):
         if heavy.name not in ("bank.json", "parity.json"):
             heavy.unlink()

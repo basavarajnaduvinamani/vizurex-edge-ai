@@ -630,7 +630,9 @@ def live(add, folder=None):
         add("live.parity_max_diff", worst, f"{worst:.6f}", prel, label="exploratory")
     add("live.parity_limit", PARITY_LIMIT, f"{PARITY_LIMIT:.3f}", "rule:T-INDUSTRY-1 parity bar |diff| <= 0.001",
         label="rule", commit=source_commit(prel))
-    total = bank_json.stat().st_size
+    # Staging serves UTF-8/LF metadata on every platform; CRLF must not change
+    # a model's displayed payload size or the deterministic fact table.
+    total = len(bank_json.read_bytes().replace(b"\r\n", b"\n"))
     for name, default in (("encoder", "encoder.onnx"), ("bank", "bank.bin")):
         file, parts = file_entry(meta, name, default)
         if not parts and not (root / file).is_file():
@@ -920,9 +922,9 @@ def generate():
 if __name__ == "__main__":
     values = generate()
     if generate.explorer:
-        EXPLORER.write_text(json.dumps(generate.explorer, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+        EXPLORER.write_bytes((json.dumps(generate.explorer, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8"))
     elif EXPLORER.is_file():
         EXPLORER.unlink()
-    DEST.write_text(json.dumps(values, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    DEST.write_bytes((json.dumps(values, indent=2, sort_keys=True) + "\n").encode("utf-8"))
     for key, row in sorted(values.items()):
         print(f'{key} | {row["display"]} | {row["source"]}')
