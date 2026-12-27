@@ -37,6 +37,8 @@ test.describe('data present (fixture site)', () => {
     const panel = page.locator('.thx-panel[data-ds="screw"]');
     const range = panel.locator('input[type=range]');
     await expect(range).toBeVisible();
+    await expect(panel.locator('svg.thx-plot')).toBeVisible();
+    await expect(panel.locator('svg.thx-plot circle')).toHaveCount(18);
     await expect(panel.locator('[data-o="state"]')).toHaveText('Calibrated threshold, set on train-good images');
     const caught = await panel.locator('[data-o="caught"]').textContent();
     await range.focus();

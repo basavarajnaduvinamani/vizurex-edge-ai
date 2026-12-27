@@ -131,3 +131,7 @@ Added plant station profiles, server-side preview, content-addressed JPEG storag
 ## T-16
 
 Added a plant capture and tag path, changeover checks, pedal enforcement and flagged-piece decision protection. Verified against stored fixture advice.
+
+## T-B11
+
+Results: pre-registered screw miss as a result card at the top; threshold explorer, per-defect-type recall and latency card that appear when their experiment files exist; misses gallery from the demo pack. Try it: KolektorSDD2 tab from static/demo/ksdd2/, and the in-browser live run (self-hosted onnxruntime-web, WebGPU then WASM) gated on parity.json. Fixture site (e2e/fixture_site.py) shows every part with data present.

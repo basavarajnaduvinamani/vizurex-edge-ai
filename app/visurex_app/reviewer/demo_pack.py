@@ -170,7 +170,7 @@ def load_pack(folder=None, part="screw", axis=None):
             name=(("Good " + number) if good else NAME.get(kind, kind.replace("_", " ").capitalize())) if part != "ksdd2"
             else ("Good " if good else "Defect ") + str(1 + sum(x["good"] == good for x in samples)),
             region=REGION.get(kind, kind.replace("_", " ")),
-            file=row.get("file", "").replace("data/raw/mvtec_ad/", ""),
+            file=row.get("file", "").replace("data/raw/mvtec_ad/", "").replace("data/raw/", ""),
             image=image, heatmap=heatmap,
             image_full=url + row["original"], heatmap_full=url + row["overlay"],
             score=row["image_score"], threshold=row["threshold"],

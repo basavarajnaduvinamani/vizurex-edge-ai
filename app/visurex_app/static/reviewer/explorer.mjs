@@ -83,7 +83,7 @@ function panel(root, data) {
   range.addEventListener('input', render);
   root.querySelector('[data-reset]').addEventListener('click', () => { range.value = String(home); render(); range.focus(); });
   root.querySelector('.thx-ctl').hidden = false;
-  svg.hidden = false;
+  svg.removeAttribute('hidden'); // SVG elements have no .hidden property
   render();
 }
 

@@ -1074,7 +1074,7 @@
 /* Try it (T-B11 D): KolektorSDD2 tab, licence line, tall production images. */
 .rv.pg-tryit .licence{margin:0 0 16px;font-size:14px;color:var(--ink2)}
 .rv.pg-tryit .licence .tag{margin-right:8px}
-.rv.pg-tryit .ph.real.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto;display:block}
+.rv.pg-tryit .ph.real.tall img{width:auto;max-width:100%;height:min(560px,70vh);margin:0 auto;display:block;object-fit:contain}
 .rv.pg-tryit .pick img{object-fit:cover}
 /* Try it (T-B11 E): optional live run in the browser. */
 .rv.pg-tryit .flow .live{margin-top:20px;padding:16px;border:1px solid var(--rule);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -1095,3 +1095,4 @@
 .rv.pg-results .mgal>*{min-width:0}
 .rv.pg-results .mg .lab{overflow-wrap:anywhere}
 @media (max-width:760px){.rv.pg-tryit .parts.n3 .seg a .role{display:none}.rv.pg-tryit .parts.n3 .lab{display:none}}
+@media (max-width:760px){.rv.pg-results .bdt{min-width:0;font-size:14px}.rv.pg-results .bdt td+td,.rv.pg-results .bdt th+th{padding-left:8px}}
