@@ -33,7 +33,7 @@ for _key, _info in PARTS.items():
     _info.setdefault("url", {"screw": "/static/demo/mvtec_screw/", "bottle": "/static/demo/mvtec_bottle/",
                              "ksdd2": "/static/demo/ksdd2/"}[_key])
 PARTS["ksdd2"]["licence"] = ("KolektorSDD2 (CC BY-NC-SA 4.0): real production images, non-commercial use; "
-                             "not our partner's parts.")
+                             "not our partner’s parts.")
 # Defective samples first (the page default is the first defective sample), then good.
 ORDER = ["thread_top_000", "scratch_head_000", "thread_side_000",
          "manipulated_front_000", "good_000", "good_001"]
@@ -146,6 +146,12 @@ def asset_url(folder, url, name):
     return url + name
 
 
+def sized_url(folder, url, name, size, fallback):
+    """NAME_<size>.webp written by scripts/build_thumbs.py (160 px thumbnail, 1024 px srcset copy), else fallback."""
+    candidate = Path(name).stem + f"_{size}.webp"
+    return url + candidate if (Path(folder) / candidate).is_file() else fallback
+
+
 REFS_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
 
 
@@ -161,11 +167,22 @@ def load_refs(folder=None):
     refs = folder / "refs"
     images = []
     if refs.is_dir():
-        stems = sorted({p.stem for p in refs.glob("ref_*") if p.suffix.lower() in REFS_SUFFIXES})
+        stems = sorted({p.stem for p in refs.glob("ref_*") if p.suffix.lower() in REFS_SUFFIXES
+                        and not p.stem.endswith("_160")})
         for stem in stems:
             path = next(refs / (stem + s) for s in REFS_SUFFIXES if (refs / (stem + s)).is_file())
             images.append(URL + "refs/" + path.name)
     return names, images
+
+
+def ref_thumbs(images):
+    """160 px copies of the reference images (refs/ref_NN_160.webp) where present, else the image itself."""
+    out = []
+    for src in images:
+        name = src.rsplit("/", 1)[-1]
+        thumb = Path(name).stem + "_160.webp"
+        out.append(src.rsplit("/", 1)[0] + "/" + thumb if (PACK_DIR / "refs" / thumb).is_file() else None)
+    return out
 
 
 def generic_note(noun, good, flagged):
@@ -214,6 +231,10 @@ def load_pack(folder=None, part="screw", axis=None):
             file=row.get("file", "").replace("data/raw/mvtec_ad/", "").replace("data/raw/", ""),
             image=image, heatmap=heatmap,
             image_full=url + row["original"], heatmap_full=url + row["overlay"],
+            image_sm=sized_url(folder, url, row["original"], 160, image),
+            heat_sm=sized_url(folder, url, row["overlay"], 160, heatmap),
+            image_lg=sized_url(folder, url, row["original"], 1024, None),
+            heat_lg=sized_url(folder, url, row["overlay"], 1024, None),
             score=row["image_score"], threshold=row["threshold"],
             outcome=("Flagged" if flagged else ("Not flagged" if good else "Missed")),
             tag="Look here" if flagged else "Looks normal",
