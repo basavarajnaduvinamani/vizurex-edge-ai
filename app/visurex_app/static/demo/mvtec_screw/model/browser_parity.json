@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-27T14:40:08.822Z",
-  "browser": "158.0.8127.88",
+  "created_utc": "2026-12-27T18:19:05.882Z",
+  "browser": "156.0.8078.4",
   "bar": 0.001,
   "command": "node app/scripts/live_parity.mjs",
   "ep": "wasm",
@@ -8,56 +8,51 @@
     {
       "ep": "wasm",
       "sample": "good_000",
-      "input": "good_000.jpg",
+      "input": "good_000.png",
       "recorded": 0.14997798204421997,
-      "live": 0.1460587138479406,
-      "abs_diff": 0.003919268196279357
+      "live": 0.1499779143116691,
+      "abs_diff": 6.773255087355601e-8
     },
     {
       "ep": "wasm",
       "sample": "good_001",
-      "input": "good_001.jpg",
+      "input": "good_001.png",
       "recorded": 0.15642274916172028,
-      "live": 0.16406799446452747,
-      "abs_diff": 0.007645245302807191
+      "live": 0.15642250938849014,
+      "abs_diff": 2.397732301318012e-7
     },
     {
       "ep": "wasm",
       "sample": "manipulated_front_000",
-      "input": "manipulated_front_000.jpg",
+      "input": "manipulated_front_000.png",
       "recorded": 0.17129845917224884,
-      "live": 0.17373794317245483,
-      "abs_diff": 0.0024394840002059937
+      "live": 0.1712981570850719,
+      "abs_diff": 3.020871769399136e-7
     },
     {
       "ep": "wasm",
       "sample": "scratch_head_000",
-      "input": "scratch_head_000.jpg",
+      "input": "scratch_head_000.png",
       "recorded": 0.21249175071716309,
-      "live": 0.21129578893834894,
-      "abs_diff": 0.0011959617788141474
+      "live": 0.21249145811254327,
+      "abs_diff": 2.9260461981150954e-7
     },
     {
       "ep": "wasm",
       "sample": "thread_side_000",
-      "input": "thread_side_000.jpg",
+      "input": "thread_side_000.png",
       "recorded": 0.17242811620235443,
-      "live": 0.1651557981967926,
-      "abs_diff": 0.007272318005561829
+      "live": 0.1724280985918912,
+      "abs_diff": 1.761046322656945e-8
     },
     {
       "ep": "wasm",
       "sample": "thread_top_000",
-      "input": "thread_top_000.jpg",
+      "input": "thread_top_000.png",
       "recorded": 0.2575720548629761,
-      "live": 0.26092044060880487,
-      "abs_diff": 0.003348385745828797
+      "live": 0.25757228515364905,
+      "abs_diff": 2.3029067297564154e-7
     }
   ],
-  "not_run": [
-    {
-      "ep": "webgpu",
-      "reason": "software WebGPU adapter only (google swiftshader)"
-    }
-  ]
+  "not_run": []
 }

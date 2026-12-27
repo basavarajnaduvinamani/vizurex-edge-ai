@@ -1,0 +1,49 @@
+{
+  "n": 6,
+  "unmodified": true,
+  "licence": "MVTec AD, CC BY-NC-SA 4.0; non-commercial benchmark use",
+  "images": [
+    {
+      "sample": "good_000",
+      "source": "data/raw/mvtec_ad/screw/test/good/000.png",
+      "target": "png/good_000.png",
+      "bytes": 401039,
+      "sha256": "805be6dc5dc41dfc85869aec67b4a9e4141bd88b85b352c978355bc807e93159"
+    },
+    {
+      "sample": "good_001",
+      "source": "data/raw/mvtec_ad/screw/test/good/001.png",
+      "target": "png/good_001.png",
+      "bytes": 393132,
+      "sha256": "983a27fcea10ce8eafeebac3db0899e5fb6ad84338a6cabc5746ee96d2865daa"
+    },
+    {
+      "sample": "manipulated_front_000",
+      "source": "data/raw/mvtec_ad/screw/test/manipulated_front/000.png",
+      "target": "png/manipulated_front_000.png",
+      "bytes": 407080,
+      "sha256": "e9bdcdd0ef90d82b13a97a0b6b2ab0e0bf0c894408a9bc4dbb8c4b6503186eab"
+    },
+    {
+      "sample": "scratch_head_000",
+      "source": "data/raw/mvtec_ad/screw/test/scratch_head/000.png",
+      "target": "png/scratch_head_000.png",
+      "bytes": 416288,
+      "sha256": "712bcbfce3d682aa27ecc0513c0d00fde8fba5b235a8daa990b9f1a4cc4d8352"
+    },
+    {
+      "sample": "thread_side_000",
+      "source": "data/raw/mvtec_ad/screw/test/thread_side/000.png",
+      "target": "png/thread_side_000.png",
+      "bytes": 417247,
+      "sha256": "5c647f0782864e6a95a3345b4b5094c6c7f0f442fd340267155a5f2794a2ee61"
+    },
+    {
+      "sample": "thread_top_000",
+      "source": "data/raw/mvtec_ad/screw/test/thread_top/000.png",
+      "target": "png/thread_top_000.png",
+      "bytes": 411327,
+      "sha256": "dd7bb501371a66958e36379baab1a77d3b39e52bcd0c2772ec2e779588ec845f"
+    }
+  ]
+}

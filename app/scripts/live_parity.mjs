@@ -9,7 +9,10 @@ import { chromium } from '@playwright/test';
 const [base = 'http://127.0.0.1:8790', out = '../build/reports/T-B16-parity.json', ...extra] = process.argv.slice(2);
 const MODEL = '/static/demo/mvtec_screw/model/';
 const parity = JSON.parse(readFileSync(new URL('../visurex_app/static/demo/mvtec_screw/model/parity.json', import.meta.url)));
-const inputs = parity.rows.map((r) => ({ sample: r.sample, recorded: r.recorded_score, url: `/static/demo/mvtec_screw/${r.sample}.jpg` }));
+const inputs = parity.rows.map((r) => {
+  const sample = JSON.parse(readFileSync(new URL(`../visurex_app/static/demo/mvtec_screw/${r.sample}.json`, import.meta.url)));
+  return { sample: r.sample, recorded: r.recorded_score, url: `/static/demo/mvtec_screw/${sample.original}` };
+});
 for (const e of extra) { const [name, url] = e.split('='); inputs.push({ sample: name, recorded: null, url }); }
 
 const browser = await chromium.launch({

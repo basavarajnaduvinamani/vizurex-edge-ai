@@ -29,8 +29,11 @@ if (pack / "manifest.json").is_file() and (runtime / "ort.min.js").is_file():
 if (live_model / "bank.json").is_file():
     # Try-it live run (T-B11): the model files and the self-hosted runtime go to the static CDN,
     # not into the Python function; the function keeps bank.json and parity.json for the page.
-    if not (runtime / "ort.webgpu.min.mjs").is_file():
-        raise SystemExit("Run `npm run build:ort` in app/ first: the live run needs the self-hosted runtime")
+    required_runtime = ("ort.min.js", "ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs",
+                        "ort.webgpu.min.mjs", "ort-wasm-simd-threaded.jsep.mjs", "ort-wasm-simd-threaded.jsep.wasm")
+    missing_runtime = [name for name in required_runtime if not (runtime / name).is_file()]
+    if missing_runtime:
+        raise SystemExit("Run `npm run build:ort` in app/ first; missing self-hosted runtime files: " + ", ".join(missing_runtime))
     shutil.copytree(live_model, stage / "public/static/demo/mvtec_screw/model")
     for heavy in stage.glob("app/visurex_app/static/demo/mvtec_screw/model/*"):
         if heavy.name not in ("bank.json", "parity.json"):

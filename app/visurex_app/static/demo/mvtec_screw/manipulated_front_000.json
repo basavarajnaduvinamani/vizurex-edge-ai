@@ -12,6 +12,6 @@
   "date": "2026-12-27T00:34:33.237606+05:30",
   "label": "exploratory model",
   "encoder_sha8_note": "Release-manifest browser export identifier; scoring uses timm PyTorch weights.",
-  "original": "manipulated_front_000.jpg",
+  "original": "png/manipulated_front_000.png",
   "overlay": "manipulated_front_000_overlay.png"
 }

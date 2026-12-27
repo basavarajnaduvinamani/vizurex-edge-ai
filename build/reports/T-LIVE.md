@@ -1,0 +1,11 @@
+# T-LIVE
+
+Six original MVTec PNGs copied byte-for-byte into static/demo/mvtec_screw/png; SHA256 and source-relative paths are in png/manifest.json. Sample metadata points full/live inputs at those lossless originals. No score, reference bank, encoder or threshold changed.
+
+WASM browser parity: all6 inputs pass the0.001 bar; max absolute difference 3.020871769399136e-07. Source: T-LIVE-parity.json and model/browser_parity.json. Browser 156.0.8078.4. This is a deterministic numerical check (n6), not an accuracy estimate. WebGPU was not tested in this run; actual-device validation remains pending.
+
+Fixed copy_ort.mjs entry-point detection using pathToFileURL(resolve(argv[1])) so the runtime copy actually runs on Windows. npm run build:ort now creates all6 self-hosted runtime files. Staging checks all6 required files and fails explicitly if any is absent, instead of omitting the runtime silently. No CDN introduced.
+
+The initial local checker could not connect from its restricted process; a second attempt served the installed older checkout because only app/ was on PYTHONPATH. Restarting the test server with both isolated-worktree root and app/ fixed the test environment. The actual PNG numerical check then passed without model changes.
+
+Final regression and protected-hosted evidence will be in T-B7b. Production is unchanged.
