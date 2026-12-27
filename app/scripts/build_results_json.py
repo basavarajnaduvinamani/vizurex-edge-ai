@@ -361,6 +361,62 @@ def breakdown(add, folder=None):
     return explorer or None
 
 
+# ---- T-B11 F: scoring latency on the dev laptop (T-INDUSTRY-2) ----
+LATENCY_CSV = "experiments/2026-12-27-latency/latency.csv"
+LAT_COLUMNS = {
+    "device": ("device", "target", "kind", "processor"),
+    "runtime": ("runtime", "provider", "execution_provider", "ep", "backend", "engine", "framework"),
+    "hardware": ("hardware", "hardware_string", "device_name", "gpu_name", "cpu_name", "name"),
+    "p50": ("p50_ms", "p50", "median_ms", "latency_p50_ms"),
+    "p95": ("p95_ms", "p95", "latency_p95_ms"),
+    "runs": ("runs", "n_runs", "timed_runs", "n", "iterations"),
+    "warmup": ("warmup", "n_warmup", "warmup_runs"),
+}
+
+
+def slug(text):
+    return "".join(c if c.isalnum() else "_" for c in str(text).lower()).strip("_") or "x"
+
+
+def latency(add, path=None):
+    rel = path or LATENCY_CSV
+    file = ROOT / rel
+    if not file.is_file():
+        return
+    with file.open(encoding="utf-8") as handle:
+        table = list(csv.DictReader(handle))
+    if not table:
+        return
+    columns = {k: next((c for c in names if c in table[0]), None) for k, names in LAT_COLUMNS.items()}
+    missing = [k for k in ("p50", "p95") if not columns[k]]
+    if missing or not (columns["device"] or columns["runtime"] or columns["hardware"]):
+        raise ValueError(f"{rel}: add columns {missing or ['device']} or map them in LAT_COLUMNS")
+    seen = set()
+    for row in table:
+        text = " ".join(str(row[columns[k]]) for k in ("device", "runtime", "hardware") if columns[k]).lower()
+        kind = "gpu" if any(w in text for w in ("gpu", "cuda", "nvidia", "gtx", "rtx", "tensorrt")) else "cpu"
+        runtime = str(row[columns["runtime"]]).strip() if columns["runtime"] else ""
+        key = kind + ("_" + slug(runtime) if runtime else "")
+        while key in seen:
+            key += "_2"
+        seen.add(key)
+        P = f"latency.{key}."
+        add(P + "kind", kind.upper(), kind.upper(), rel, label="exploratory")
+        for field in ("p50", "p95"):
+            value = float(row[columns[field]])
+            add(P + field + "_ms", value, f"{value:.1f}", rel, label="exploratory",
+                caveat="dev laptop, scoring only, not end-to-end capture")
+        if runtime:
+            add(P + "runtime", runtime, runtime, rel, label="exploratory")
+        if columns["hardware"] and row[columns["hardware"]].strip():
+            hw = row[columns["hardware"]].strip()
+            add(P + "hardware", hw, hw, rel, label="exploratory")
+        for field in ("runs", "warmup"):
+            if columns[field] and str(row[columns[field]]).strip():
+                value = int(float(row[columns[field]]))
+                add(P + field, value, str(value), rel, label="exploratory")
+
+
 def generate():
     values = {}
 
@@ -483,6 +539,7 @@ def generate():
     mvtec_categories(add, summary, s2)
     ksdd2(add, code_sha)
     generate.explorer = breakdown(add)
+    latency(add)
 
     # Presentation constants from the approved task and fixed protocol.
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
