@@ -3,6 +3,8 @@ import csv
 import json
 import math
 import re
+from decimal import Decimal, localcontext
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 
@@ -19,30 +21,12 @@ def source_commit(path):
 
 
 def upper_bound(x, n):
-    lo, hi = 0.0, 1.0
-    for _ in range(100):
-        p = (lo + hi) / 2
-        cdf = sum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in range(x+1))
-        if cdf > .05:
-            lo = p
-        else:
-            hi = p
-    return (lo + hi) / 2
+    return cp_upper(x, n)
 
 
 def lower_bound(x, n):
     """One-sided 95% Clopper-Pearson lower bound on a rate after x successes in n trials."""
-    if x == 0:
-        return 0.0
-    lo, hi = 0.0, 1.0
-    for _ in range(100):
-        p = (lo + hi) / 2
-        tail = sum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in range(x, n+1))
-        if tail > .05:
-            hi = p
-        else:
-            lo = p
-    return (lo + hi) / 2
+    return cp_lower(x, n)
 
 
 def demo_part(add, folder, prefix, stamp_id):
@@ -258,30 +242,42 @@ def _pmf(n, j, p):
                     + j * math.log(p) + (n - j) * math.log1p(-p))
 
 
+@lru_cache(maxsize=512)
+def _cp_upper_decimal(x, n):
+    """Same binomial inversion, independent of platform libm/lgamma rounding."""
+    if not 0 <= x <= n or n < 1:
+        raise ValueError("Clopper-Pearson needs 0 <= x <= n and n >= 1")
+    if x == n:
+        return Decimal(1)
+    with localcontext() as context:
+        context.prec = 60
+        lo, hi = Decimal(0), Decimal(1)
+        for _ in range(100):
+            p = (lo + hi) / 2
+            q = 1 - p
+            term = q ** n
+            cdf = term
+            # Recurrence avoids both enormous integer coefficients and libm.
+            for j in range(x):
+                term = term * (n - j) * p / ((j + 1) * q)
+                cdf += term
+            if cdf > Decimal("0.05"):
+                lo = p
+            else:
+                hi = p
+        return (lo + hi) / 2
+
+
 def cp_lower(x, n):
-    """One-sided 95% Clopper-Pearson lower bound (log-space, any n)."""
-    if x == 0:
-        return 0.0
-    lo, hi = 0.0, 1.0
-    for _ in range(100):
-        p = (lo + hi) / 2
-        if sum(_pmf(n, j, p) for j in range(x, n + 1)) > .05:
-            hi = p
-        else:
-            lo = p
-    return (lo + hi) / 2
+    """One-sided 95% Clopper-Pearson lower bound; no experimental values rounded."""
+    with localcontext() as context:
+        context.prec = 60
+        return float(1 - _cp_upper_decimal(n - x, n))
 
 
 def cp_upper(x, n):
-    """One-sided 95% Clopper-Pearson upper bound (log-space, any n)."""
-    lo, hi = 0.0, 1.0
-    for _ in range(100):
-        p = (lo + hi) / 2
-        if sum(_pmf(n, j, p) for j in range(x + 1)) > .05:
-            lo = p
-        else:
-            hi = p
-    return (lo + hi) / 2
+    """One-sided 95% Clopper-Pearson upper bound, deterministic Decimal inversion."""
+    return float(_cp_upper_decimal(x, n))
 
 
 def visa(add, path=None):
