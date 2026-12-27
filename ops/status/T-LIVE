@@ -1,1 +1,1 @@
-DOING codex 2026-12-27T18:15:45.790445+00:00 resumed: exactPNG parity and Windows runtime build fix, then latestprotectedpreview
+DOING codex 2026-12-27T18:50:25.017548+00:00 six PNG WASM parity passes; hosted unsplit encoder/bank streams ECONNRESET; checksum-preserving small model+runtime chunks in verification
