@@ -61,3 +61,6 @@ node_modules/
 /deploy/onboarding/playwright-report/
 /deploy/onboarding/test-results/
 
+
+# Plain-text site denylist (only hashes are tracked)
+/app/tests/fixtures/.denylist.local

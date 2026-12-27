@@ -875,3 +875,5 @@
 .rv header.top nav.main a{min-height:44px}
 .rv header.top .hr .btn{min-height:44px}
 }
+/* Accessibility (T-B6): faint grey text fails 4.5:1 on white; use the muted grey. */
+.rv.pg-tryit .rd .p,.rv.pg-tryit .strip .ax,.rv.pg-evidence .t .dim,.rv.pg-evidence .dim{color:var(--muted)}

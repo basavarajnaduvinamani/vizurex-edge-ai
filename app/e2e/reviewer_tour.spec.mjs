@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test';
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`reviewer tour, cold context ${width}x${height}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width, height } });
+    const page = await context.newPage();
+    const heavy = [];
+    page.on('request', (r) => { if (/\.onnx(\?|$)/.test(r.url())) heavy.push(r.url()); });
+
+    await page.goto('/');
+    await page.getByRole('link', { name: /Start the 5-minute review/ }).click();
+    await expect(page).toHaveURL(/\/results$/);
+    for (const value of ['0.956', '0.83', 'bf4c170']) await expect(page.locator('main')).toContainText(value);
+
+    await page.locator('.next').getByRole('link', { name: /Next: Try it/ }).click();
+    await expect(page).toHaveURL(/\/sample-check$/);
+    await expect(page.locator('.rsample:not([hidden]) .verdict')).toBeVisible({ timeout: 2000 });
+    await expect(page.locator('#vimg')).toBeVisible({ timeout: 2000 });
+    await expect(page.locator('.stamp')).toBeVisible({ timeout: 2000 });
+
+    await page.locator('.next').getByRole('link', { name: /Next: Evidence/ }).click();
+    await expect(page).toHaveURL(/\/evidence$/);
+    for (const value of ['29', '59', 'Manual']) await expect(page.locator('main')).toContainText(value);
+
+    await page.getByRole('button', { name: 'Enter as reviewer' }).click();
+    await expect(page).toHaveURL(/\/bench$/);
+    await expect(page.locator('.reviewer-banner')).toContainText('Demo data, fictional factory');
+    await page.getByRole('button', { name: /Open the Lot book/ }).click();
+    await expect(page).toHaveURL(/\/register/);
+
+    await page.goto('/evidence');
+    await page.getByRole('link', { name: /Finish review/ }).click();
+    await expect(page).toHaveURL(/\/$/);
+    expect(heavy).toEqual([]);
+    await context.close();
+  });
+}
+
+test('reviewer tour with the keyboard only', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const go = async (name) => {
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press('Tab');
+      const text = await page.evaluate(() => document.activeElement?.textContent || '');
+      if (name.test(text)) { await page.keyboard.press('Enter'); return; }
+    }
+    throw Error('no focusable ' + name);
+  };
+  await go(/Start the 5-minute review/);
+  await expect(page).toHaveURL(/\/results$/);
+  await go(/Next: Try it/);
+  await expect(page).toHaveURL(/\/sample-check$/);
+  await go(/Next: Evidence/);
+  await expect(page).toHaveURL(/\/evidence$/);
+  await go(/Finish review/);
+  await expect(page).toHaveURL(/\/$/);
+});

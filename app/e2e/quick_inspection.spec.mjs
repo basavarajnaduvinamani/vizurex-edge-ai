@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('sample inspection retakes a dark photo and saves the human call to lot history', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/welcome');
   await page.getByRole('link', { name: 'Sample inspection', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Sample inspection' })).toBeVisible();
   await page.getByLabel('Product').selectOption('bracket');
