@@ -106,10 +106,9 @@ def main():
         original=ROOT/record['file']
         print('PARITY_START',path.stem,flush=True)
         np.save(cache/(path.stem+'.npy'),tensor(original).numpy())
-        served=PACK/(path.stem+'.webp')
-        np.save(cache/(path.stem+'-served.npy'),tensor(served).numpy())
+        print('INPUT_DONE',path.stem,flush=True)
         prepared.append(dict(sample=path.stem,source=record['file'],recorded_score=record['image_score'],
-            input=str(cache/(path.stem+'.npy')),served_input=str(cache/(path.stem+'-served.npy'))))
+            input=str(cache/(path.stem+'.npy'))))
     assert len(prepared)==6
     save(OUT/'bank.json',dict(encoder=entry(encoder),bank=entry(OUT/'bank.bin'),shape=list(bank.shape),
         patch_grid=[32,32],input='images',output='patch_tokens',input_shape=[1,3,448,448],
@@ -131,7 +130,7 @@ def main():
         'Cosine1NN,mean top ceil(1% of1024)=11 patches. Threshold is copied unchanged from normal-only calibration. '
         'Encoder SHA256 and bank layout are in bank.json. '
         'Parity is CPU ONNX on source PNGs, not browser/Canvas or factory validation. '
-        'Lossy served-image diagnostics remain visible in parity.json. '
+        'Browser image decoding/resizing parity is not measured here. '
         'DINOv2 pretrained weights: Meta/DINOv2 via timm (Apache-2.0); method follows AnomalyDINO (Damm et al.,WACV2025). '
         'MVTec AD image-derived demo bank is research/non-commercial material; parent dataset licence CC BY-NC-SA4.0. '
         'No partner data or glasses results are included.\n',encoding='utf8')

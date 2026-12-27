@@ -28,15 +28,14 @@ def score(path):
 
 rows=[]
 for item in request['samples']:
-    value=score(item['input']);served=score(item['served_input'])
+    value=score(item['input'])
     row={k:item[k] for k in ('sample','source','recorded_score')}
     row.update(onnx_score=value,abs_diff=abs(value-item['recorded_score']),
-        passed=abs(value-item['recorded_score'])<=.001,
-        served_webp_score=served,served_webp_abs_diff=abs(served-item['recorded_score']))
+        passed=abs(value-item['recorded_score'])<=.001)
     rows.append(row);print(json.dumps(row),flush=True)
 record=dict(rows=rows,all_pass=all(r['passed'] for r in rows),tolerance=.001,
     scope='ONNX Runtime CPU on original PNG tensors versus recorded GPU Python scores; not browser parity',
-    served_diagnostic='Lossy WebP inputs use Pillow/torchvision resize; browser Canvas can also differ.',
+    served_diagnostic='Not measured; browser Canvas and lossy display inputs can differ.',
     versions=request['versions'],execution_commit=request['execution_commit'],command=request['command'],
     runtime_process='isolated NumPy/ONNX Runtime process, no PyTorch/CUDA import')
 (out/'parity.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
