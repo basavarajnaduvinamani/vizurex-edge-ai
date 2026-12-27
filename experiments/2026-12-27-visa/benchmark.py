@@ -153,7 +153,7 @@ def condition(category,k,split,path,meta,commit):
         component_sum_median_ms=float(np.median(np.asarray(feature)+search)),search_median_ms=float(np.median(search)),
         feature_median_ms=float(np.median(feature)),search_ms=search,feature_ms=feature,
         peak_cuda_bytes=torch.cuda.max_memory_allocated(),device=torch.cuda.get_device_name(0),
-        execution_commit=commit,elapsed_seconds=time.perf_counter()-start,completed_at=datetime.now(timezone.utc).isoformat(),
+        command=f'benchmark.py --category {category}',execution_commit=commit,elapsed_seconds=time.perf_counter()-start,completed_at=datetime.now(timezone.utc).isoformat(),
         timing_note='Sum of cached encoder cost and warm search; not fresh capture end-to-end timing',
         label='smoke run, not pre-registered; public VisA, not partner production',
         calibration_note='finite conformal 3% threshold' if rank<=ncal else 'underpowered: at least 33 calibration normals required; threshold infinity')
