@@ -19,11 +19,13 @@ from visurex_fewshot.detector import DetectorConfig,KShotPatchNN
 
 def dump(path,value):path.write_text(json.dumps(value,indent=2)+'\n',encoding='utf8')
 
-def webp(image,path):
+def webp(image,path,side=None):
     cache=ROOT/'artifacts/ksdd2-display-png';cache.mkdir(parents=True,exist_ok=True)
     source=cache/(path.stem+'.png');image.save(source,'PNG')
     system_python=Path(sys.base_prefix)/'python.exe'
-    text=subprocess.check_output([str(system_python),'-B',str(Path(__file__).with_name('encode_webp.py')),str(source),str(path)],text=True,timeout=60)
+    command=[str(system_python),'-B',str(Path(__file__).with_name('encode_webp.py')),str(source),str(path)]
+    if side is not None:command.append(str(side))
+    text=subprocess.check_output(command,text=True,timeout=60)
     return json.loads(text)
 
 def prepare(image):
