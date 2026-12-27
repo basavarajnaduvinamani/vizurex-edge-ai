@@ -1,0 +1,4 @@
+device,runtime,hardware,p50_ms,p95_ms,p50_ci95_lower,p50_ci95_upper,p95_ci95_lower,p95_ci95_upper,runs,warmup,threads,scope
+GPU,torch_cuda,NVIDIA GeForce GTX 1650,78.53780000004917,81.32657001260668,78.09226124991255,79.08890000544488,80.88173002179246,81.85618501156569,200,20,4,"dev laptop, scoring only, not end-to-end capture"
+CPU,torch_cpu,12th Gen Intel(R) Core(TM) i5-12450H,636.9800499815028,671.7839699849719,633.1122450174007,640.2804174998892,660.4516817497279,696.4111599998431,200,20,4,"dev laptop, scoring only, not end-to-end capture"
+CPU,ort_cpu,12th Gen Intel(R) Core(TM) i5-12450H,610.8549000055064,656.2715499821934,561.8623999907868,619.6066999982577,639.7357050067511,664.9116699889419,200,20,4,"dev laptop, scoring only, not end-to-end capture"

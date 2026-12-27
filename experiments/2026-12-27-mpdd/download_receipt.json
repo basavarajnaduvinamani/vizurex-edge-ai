@@ -1,0 +1,22 @@
+[
+  {
+    "source": "https://github.com/stepanje/MPDD/blob/main/README.md",
+    "entrypoint": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA?e=oHKCxI&download=1",
+    "attempted_at": "2026-12-27T14:06:46.042767+00:00",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "downloaded": false,
+    "reason": "Official endpoint returned a document, not a dataset archive",
+    "title": "Sign in to your account"
+  },
+  {
+    "source": "https://github.com/stepanje/MPDD/blob/main/README.md",
+    "entrypoint": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA?e=oHKCxI",
+    "attempted_at": "2026-12-27T14:06:48.804151+00:00",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "downloaded": false,
+    "reason": "Official endpoint returned a document, not a dataset archive",
+    "title": "Sign in to your account"
+  }
+]
