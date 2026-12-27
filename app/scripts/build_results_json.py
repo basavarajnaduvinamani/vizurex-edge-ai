@@ -217,6 +217,78 @@ def ksdd2(add, code_sha):
             add(f"ksdd2.{c}.{field}", int(row[field]), str(int(row[field])), source, caveat=label)
 
 
+# ---- Pre-registered KolektorSDD2 confirmation (PREREG da58145, runner 58ee896, result cad7b8a) ----
+KCONFIRM_DIR = "experiments/2026-12-28-ksdd2-confirm"
+KCONFIRM_COMMITS = (("kconfirm.prereg_commit", "da58145", "PREREG.md"),
+                    ("kconfirm.run_commit", "58ee896", "confirm.py"),
+                    ("kconfirm.result_commit", "cad7b8a", "result.json"))
+
+
+def kconfirm(add, code_sha):
+    """The one locked KolektorSDD2 run on 246 never-scored defects. Counts are re-derived from scores.csv
+    and must equal result.json; the bar is the one fixed in PREREG.md before scoring."""
+    result_rel, scores_rel = KCONFIRM_DIR + "/result.json", KCONFIRM_DIR + "/scores.csv"
+    prereg_rel = KCONFIRM_DIR + "/PREREG.md"
+    if not (ROOT / result_rel).is_file():
+        return
+    result = json.loads((ROOT / result_rel).read_text(encoding="utf-8"))
+    with (ROOT / scores_rel).open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    threshold = float(result["threshold"])
+    defects = [r for r in rows if r["label"] == "1"]
+    good = [r for r in rows if r["label"] == "0"]
+    for r in rows:
+        assert (float(r["score"]) > threshold) == (r["flagged"] == "1"), r["image_id"]
+    caught, n = sum(r["flagged"] == "1" for r in defects), len(defects)
+    fa, n_good = sum(r["flagged"] == "1" for r in good), len(good)
+    assert (caught, n, fa, n_good) == (result["caught"], result["n"], result["fa"], result["n_good"])
+    lb, ub = lower_bound(caught, n), upper_bound(fa, n_good)
+    assert abs(lb - result["lb95"]) < 1e-9 and abs(ub - result["ub95"]) < 1e-9
+    # Bar fixed in PREREG.md before scoring: both must hold, one run.
+    bar_caught, bar_lb, bar_fa, bar_ub = 185, 0.70, 33, 0.05
+    assert lower_bound(bar_caught, n) >= bar_lb > lower_bound(bar_caught - 1, n)
+    assert upper_bound(bar_fa, n_good) <= bar_ub < upper_bound(bar_fa + 1, n_good)
+    passed = lb >= bar_lb and ub <= bar_ub
+    assert passed == result["pass"]
+    status = "pass" if passed else "miss"
+    add("kconfirm.status", status, status.capitalize(), result_rel)
+    add("kconfirm.caught", caught, str(caught), scores_rel, n=f"{n} never-scored defective images")
+    add("kconfirm.n_defect", n, str(n), scores_rel)
+    add("kconfirm.recall", caught / n, f"{caught / n * 100:.1f}%", scores_rel, n=f"{caught} of {n} caught")
+    add("kconfirm.recall_lb95", lb, f"{lb * 100:.1f}%", scores_rel, n=f"{caught} of {n} caught",
+        inputs={"x": caught, "n": n, "confidence": .95})
+    reused = "The good images were scored in the earlier test run and their saved scores reused; not fresh."
+    add("kconfirm.false_alarms", fa, str(fa), scores_rel, n=f"{n_good} good images", caveat=reused)
+    add("kconfirm.n_good", n_good, str(n_good), scores_rel, caveat=reused)
+    add("kconfirm.false_alarm_rate", fa / n_good, f"{fa / n_good * 100:.1f}%", scores_rel,
+        n=f"{fa} of {n_good} good flagged", caveat=reused)
+    add("kconfirm.fa_ub95", ub, f"{ub * 100:.1f}%", scores_rel, n=f"{fa} of {n_good} good flagged",
+        inputs={"x": fa, "n": n_good, "confidence": .95}, caveat=reused)
+    add("kconfirm.threshold", threshold, f"{threshold:.5f}", result_rel)
+    add("kconfirm.seed", int(result["seed"]), str(result["seed"]), result_rel)
+    add("kconfirm.condition", result["k"], result["k"], result_rel)
+    auroc = float(result["image_auroc_secondary"])
+    lo, hi = (float(v) for v in result["auroc_ci"])
+    add("kconfirm.auroc", auroc, f"{auroc:.3f}", result_rel, label="published",
+        n=f"{n} defective, {n_good} good; secondary, not part of the bar")
+    add("kconfirm.auroc_ci_lo", lo, f"{lo:.3f}", result_rel)
+    add("kconfirm.auroc_ci_hi", hi, f"{hi:.3f}", result_rel)
+    prereg_sha = git("rev-parse", "da58145")
+    assert result["prereg_commit"] == prereg_sha
+    for key, short, what in KCONFIRM_COMMITS:
+        full = git("rev-parse", short)
+        if key == "kconfirm.run_commit":
+            assert result["execution_commit"] == full
+        add(key, full, full[:7], f"{KCONFIRM_DIR}/{what}", label="rule", commit=full)
+    add("kconfirm.bar_caught", bar_caught, str(bar_caught), prereg_rel, label="rule", commit=prereg_sha)
+    add("kconfirm.bar_recall_lb", bar_lb, "70%", prereg_rel, label="rule", commit=prereg_sha)
+    add("kconfirm.bar_fa", bar_fa, str(bar_fa), prereg_rel, label="rule", commit=prereg_sha)
+    add("kconfirm.bar_fa_ub", bar_ub, "5%", prereg_rel, label="rule", commit=prereg_sha)
+    # This bar is a progress check; the product bar stays at 90% recall (the screw pre-registered recall bar).
+    add("kconfirm.product_recall", 0.90, "90%", "rule:product bar = 90% recall, as in the screw pre-registered bar",
+        label="rule", commit=code_sha)
+
+
 # ---- T-B17: VisA (third dataset), single-seed smoke run ----
 VISA_CSV = "experiments/2026-12-27-visa/results.csv"
 VISA_LABEL = "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run"
@@ -893,6 +965,7 @@ def generate():
     demo_part(add, KSDD2_DEMO, "kdemo.", None)
     mvtec_categories(add, summary, s2)
     ksdd2(add, code_sha)
+    kconfirm(add, code_sha)
     visa(add)
     generate.explorer = breakdown(add)
     latency(add)

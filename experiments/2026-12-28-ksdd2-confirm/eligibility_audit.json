@@ -1,0 +1,74 @@
+{
+  "verified_utc": "2026-12-27T19:46:46.694145+00:00",
+  "prereg_commit": "da5814505e7e63032a49da3a6cde902f3d6f9158",
+  "audit_scope": "Available saved twelve conditions, exact split and extraction/scoring code; not a claim about unavailable external work",
+  "train_defect_count": 246,
+  "previous_extraction_n": 3089,
+  "previous_conditions": [
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k16_seed0.npz",
+      "sha256": "468f5e46d1d4d971254b97117a1f3860f80a41d50315d90ed54f94c1743dc3e2",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k16_seed1.npz",
+      "sha256": "f2874c476303a5fc3417312af1a984c5d6a747b985fc00202d069f3089675423",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k16_seed2.npz",
+      "sha256": "b60347487ab82b7330bf87c17d03a45542ee784c92a0c4cdb9422c7cdd396a46",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k64_seed0.npz",
+      "sha256": "d76fb6f4983a02106a0d9bc09e117c6fecc83bf7a3ba48d7c327d53dcbb09c43",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k64_seed1.npz",
+      "sha256": "c3fe16a66dc9619a212e5a8c02ae510f77ba4ec515e99409ac299a7d36cfc787",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k64_seed2.npz",
+      "sha256": "e2e14a83d9ad6044e3853cffd851d6230c70eca487a38d1da3bf991a4ae47db2",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k8_seed0.npz",
+      "sha256": "c591babac399fbcb961154ca809f799603c66f0cb86c6f357d73f3826525dc88",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k8_seed1.npz",
+      "sha256": "d3f6ae87f8f2e53d3704dd9b4e77dad380f7943ca9a687d84b466caa90b81f8a",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\k8_seed2.npz",
+      "sha256": "e54a36c3852661427a5e045f93ebb3628a6566b0173348da14f4f3dcf7d6d3fc",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\kfull_seed0.npz",
+      "sha256": "1268a328a5210ee78657b5af3b89d915d2535e256a6a77d78af646e324dde5b1",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\kfull_seed1.npz",
+      "sha256": "3e2120035fab64917442258e3380c44b77f24679eb254989c40f4672254075eb",
+      "scores_n": 1421
+    },
+    {
+      "file": "experiments\\2026-12-27-ksdd2\\scores\\kfull_seed2.npz",
+      "sha256": "30e2fb8bc1a6889700f2e391e8681cf1dfa953c4bbe7526fb912f740618813f6",
+      "scores_n": 1421
+    }
+  ],
+  "train_defect_id_overlap": 0,
+  "train_defect_byte_overlap": 0,
+  "split_sha256": "4fc8d3cfcf3cdd710722aec633baab806971fa0d709903ebc7499e310e5aff8f",
+  "scoring_code_sha256": "4979481ae6c4151f69b1dd033539f7fd97f6f9058eb1fe688ede8b959a2fa3ab",
+  "bank_sha256": "5bc6f934a45501da8ecdfd4235eb9904ae9adf8276ad652d3befe62273e725ec"
+}

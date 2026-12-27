@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "rows": 1140,
+  "unique_ids": 1140,
+  "score_threshold_and_metric_recalculation": true,
+  "no_model_rerun": true
+}

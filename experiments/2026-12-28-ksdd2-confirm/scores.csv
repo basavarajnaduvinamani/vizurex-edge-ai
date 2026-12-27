@@ -1,0 +1,1141 @@
+image_id,label,score,flagged,source
+train/10021.png,1,0.28826403617858887,1,new once-only inference
+train/10028.png,1,0.17309439182281494,1,new once-only inference
+train/10045.png,1,0.08861305564641953,0,new once-only inference
+train/10047.png,1,0.39034271240234375,1,new once-only inference
+train/10057.png,1,0.27948206663131714,1,new once-only inference
+train/10060.png,1,0.10962475091218948,0,new once-only inference
+train/10065.png,1,0.14339584112167358,0,new once-only inference
+train/10084.png,1,0.11400732398033142,0,new once-only inference
+train/10090.png,1,0.11894523352384567,0,new once-only inference
+train/10135.png,1,0.2238444834947586,1,new once-only inference
+train/10145.png,1,0.21884027123451233,1,new once-only inference
+train/10157.png,1,0.336487740278244,1,new once-only inference
+train/10159.png,1,0.2656134366989136,1,new once-only inference
+train/10201.png,1,0.33796602487564087,1,new once-only inference
+train/10206.png,1,0.26116010546684265,1,new once-only inference
+train/10208.png,1,0.4725842773914337,1,new once-only inference
+train/10223.png,1,0.12756267189979553,0,new once-only inference
+train/10235.png,1,0.229339599609375,1,new once-only inference
+train/10244.png,1,0.1834709793329239,1,new once-only inference
+train/10247.png,1,0.26597297191619873,1,new once-only inference
+train/10254.png,1,0.32716116309165955,1,new once-only inference
+train/10258.png,1,0.3934050500392914,1,new once-only inference
+train/10266.png,1,0.12134621292352676,0,new once-only inference
+train/10273.png,1,0.2236178070306778,1,new once-only inference
+train/10281.png,1,0.3452920913696289,1,new once-only inference
+train/10301.png,1,0.3021850287914276,1,new once-only inference
+train/10304.png,1,0.1687292605638504,1,new once-only inference
+train/10306.png,1,0.32812848687171936,1,new once-only inference
+train/10308.png,1,0.31307297945022583,1,new once-only inference
+train/10309.png,1,0.584995448589325,1,new once-only inference
+train/10312.png,1,0.43243467807769775,1,new once-only inference
+train/10335.png,1,0.11065855622291565,0,new once-only inference
+train/10337.png,1,0.18522046506404877,1,new once-only inference
+train/10344.png,1,0.12753184139728546,0,new once-only inference
+train/10345.png,1,0.27789372205734253,1,new once-only inference
+train/10352.png,1,0.2074413299560547,1,new once-only inference
+train/10354.png,1,0.10298499464988708,0,new once-only inference
+train/10367.png,1,0.11173980683088303,0,new once-only inference
+train/10382.png,1,0.34973999857902527,1,new once-only inference
+train/10383.png,1,0.2673772871494293,1,new once-only inference
+train/10396.png,1,0.29318082332611084,1,new once-only inference
+train/10401.png,1,0.2177446484565735,1,new once-only inference
+train/10402.png,1,0.18539875745773315,1,new once-only inference
+train/10403.png,1,0.13137923181056976,0,new once-only inference
+train/10414.png,1,0.3821867108345032,1,new once-only inference
+train/10421.png,1,0.15122079849243164,1,new once-only inference
+train/10423.png,1,0.2861405313014984,1,new once-only inference
+train/10426.png,1,0.292906254529953,1,new once-only inference
+train/10457.png,1,0.14243373274803162,0,new once-only inference
+train/10466.png,1,0.3095948398113251,1,new once-only inference
+train/10478.png,1,0.39732134342193604,1,new once-only inference
+train/10487.png,1,0.15428687632083893,1,new once-only inference
+train/10499.png,1,0.17809104919433594,1,new once-only inference
+train/10502.png,1,0.13350629806518555,0,new once-only inference
+train/10506.png,1,0.14472132921218872,0,new once-only inference
+train/10514.png,1,0.2457902580499649,1,new once-only inference
+train/10516.png,1,0.23358868062496185,1,new once-only inference
+train/10536.png,1,0.17698362469673157,1,new once-only inference
+train/10554.png,1,0.17406107485294342,1,new once-only inference
+train/10557.png,1,0.32308927178382874,1,new once-only inference
+train/10569.png,1,0.21741937100887299,1,new once-only inference
+train/10574.png,1,0.19372372329235077,1,new once-only inference
+train/10583.png,1,0.11086621135473251,0,new once-only inference
+train/10585.png,1,0.33792561292648315,1,new once-only inference
+train/10602.png,1,0.20806437730789185,1,new once-only inference
+train/10612.png,1,0.1455809772014618,0,new once-only inference
+train/10618.png,1,0.24978989362716675,1,new once-only inference
+train/10628.png,1,0.23296862840652466,1,new once-only inference
+train/10637.png,1,0.28967908024787903,1,new once-only inference
+train/10638.png,1,0.5670656561851501,1,new once-only inference
+train/10647.png,1,0.15471883118152618,1,new once-only inference
+train/10648.png,1,0.0967235267162323,0,new once-only inference
+train/10654.png,1,0.15213242173194885,1,new once-only inference
+train/10659.png,1,0.09754304587841034,0,new once-only inference
+train/10661.png,1,0.2584467828273773,1,new once-only inference
+train/10663.png,1,0.2756997346878052,1,new once-only inference
+train/10672.png,1,0.29697802662849426,1,new once-only inference
+train/10677.png,1,0.09019544720649719,0,new once-only inference
+train/10678.png,1,0.2651098072528839,1,new once-only inference
+train/10695.png,1,0.322388619184494,1,new once-only inference
+train/10707.png,1,0.13041247427463531,0,new once-only inference
+train/10711.png,1,0.11242608726024628,0,new once-only inference
+train/10712.png,1,0.2928648293018341,1,new once-only inference
+train/10714.png,1,0.16783636808395386,1,new once-only inference
+train/10727.png,1,0.11556632071733475,0,new once-only inference
+train/10729.png,1,0.14399658143520355,0,new once-only inference
+train/10743.png,1,0.30184686183929443,1,new once-only inference
+train/10756.png,1,0.5206810832023621,1,new once-only inference
+train/10770.png,1,0.23594218492507935,1,new once-only inference
+train/10774.png,1,0.13725022971630096,0,new once-only inference
+train/10797.png,1,0.33439940214157104,1,new once-only inference
+train/10808.png,1,0.1588839441537857,1,new once-only inference
+train/10821.png,1,0.22123070061206818,1,new once-only inference
+train/10844.png,1,0.1172562837600708,0,new once-only inference
+train/10845.png,1,0.4527125060558319,1,new once-only inference
+train/10846.png,1,0.328933984041214,1,new once-only inference
+train/10849.png,1,0.2549128234386444,1,new once-only inference
+train/10869.png,1,0.2566603422164917,1,new once-only inference
+train/10874.png,1,0.07667273283004761,0,new once-only inference
+train/10893.png,1,0.33538052439689636,1,new once-only inference
+train/10900.png,1,0.14563988149166107,0,new once-only inference
+train/10905.png,1,0.23536710441112518,1,new once-only inference
+train/10907.png,1,0.20974044501781464,1,new once-only inference
+train/10951.png,1,0.28113746643066406,1,new once-only inference
+train/10952.png,1,0.3463480472564697,1,new once-only inference
+train/11002.png,1,0.2891433537006378,1,new once-only inference
+train/11003.png,1,0.2781740128993988,1,new once-only inference
+train/11012.png,1,0.10570588707923889,0,new once-only inference
+train/11025.png,1,0.2561381161212921,1,new once-only inference
+train/11040.png,1,0.13670635223388672,0,new once-only inference
+train/11052.png,1,0.28077638149261475,1,new once-only inference
+train/11061.png,1,0.2578314542770386,1,new once-only inference
+train/11074.png,1,0.17317405343055725,1,new once-only inference
+train/11088.png,1,0.41886651515960693,1,new once-only inference
+train/11093.png,1,0.1429954618215561,0,new once-only inference
+train/11094.png,1,0.29545190930366516,1,new once-only inference
+train/11101.png,1,0.4635234773159027,1,new once-only inference
+train/11135.png,1,0.18001689016819,1,new once-only inference
+train/11139.png,1,0.37790870666503906,1,new once-only inference
+train/11169.png,1,0.10199439525604248,0,new once-only inference
+train/11178.png,1,0.2678169906139374,1,new once-only inference
+train/11187.png,1,0.24688111245632172,1,new once-only inference
+train/11190.png,1,0.24336348474025726,1,new once-only inference
+train/11195.png,1,0.2091701626777649,1,new once-only inference
+train/11214.png,1,0.36004021763801575,1,new once-only inference
+train/11228.png,1,0.31176289916038513,1,new once-only inference
+train/11230.png,1,0.12914800643920898,0,new once-only inference
+train/11242.png,1,0.4731385409832001,1,new once-only inference
+train/11250.png,1,0.24802856147289276,1,new once-only inference
+train/11258.png,1,0.2313557267189026,1,new once-only inference
+train/11269.png,1,0.09164437651634216,0,new once-only inference
+train/11282.png,1,0.18504680693149567,1,new once-only inference
+train/11299.png,1,0.4021214246749878,1,new once-only inference
+train/11315.png,1,0.27985188364982605,1,new once-only inference
+train/11339.png,1,0.19096292555332184,1,new once-only inference
+train/11350.png,1,0.23599809408187866,1,new once-only inference
+train/11351.png,1,0.18568800389766693,1,new once-only inference
+train/11360.png,1,0.19624151289463043,1,new once-only inference
+train/11363.png,1,0.128108412027359,0,new once-only inference
+train/11364.png,1,0.12060213088989258,0,new once-only inference
+train/11386.png,1,0.09189038723707199,0,new once-only inference
+train/11388.png,1,0.23992343246936798,1,new once-only inference
+train/11398.png,1,0.3270397484302521,1,new once-only inference
+train/11404.png,1,0.17052513360977173,1,new once-only inference
+train/11417.png,1,0.09234721958637238,0,new once-only inference
+train/11430.png,1,0.32277199625968933,1,new once-only inference
+train/11432.png,1,0.2876126766204834,1,new once-only inference
+train/11444.png,1,0.2831208407878876,1,new once-only inference
+train/11447.png,1,0.4453718066215515,1,new once-only inference
+train/11458.png,1,0.14555057883262634,0,new once-only inference
+train/11477.png,1,0.27771031856536865,1,new once-only inference
+train/11481.png,1,0.18879476189613342,1,new once-only inference
+train/11482.png,1,0.10039450973272324,0,new once-only inference
+train/11500.png,1,0.3054220378398895,1,new once-only inference
+train/11506.png,1,0.2219800353050232,1,new once-only inference
+train/11512.png,1,0.07868964225053787,0,new once-only inference
+train/11543.png,1,0.21117472648620605,1,new once-only inference
+train/11549.png,1,0.1682606190443039,1,new once-only inference
+train/11553.png,1,0.14773422479629517,1,new once-only inference
+train/11568.png,1,0.14572490751743317,0,new once-only inference
+train/11573.png,1,0.38880327343940735,1,new once-only inference
+train/11574.png,1,0.20926426351070404,1,new once-only inference
+train/11584.png,1,0.35029399394989014,1,new once-only inference
+train/11585.png,1,0.32704466581344604,1,new once-only inference
+train/11590.png,1,0.3559691309928894,1,new once-only inference
+train/11601.png,1,0.25606173276901245,1,new once-only inference
+train/11612.png,1,0.2106001228094101,1,new once-only inference
+train/11616.png,1,0.1495731920003891,1,new once-only inference
+train/11629.png,1,0.27849748730659485,1,new once-only inference
+train/11632.png,1,0.29746493697166443,1,new once-only inference
+train/11641.png,1,0.11602219939231873,0,new once-only inference
+train/11642.png,1,0.18909133970737457,1,new once-only inference
+train/11643.png,1,0.10512366145849228,0,new once-only inference
+train/11658.png,1,0.14175516366958618,0,new once-only inference
+train/11662.png,1,0.24169820547103882,1,new once-only inference
+train/11669.png,1,0.11270007491111755,0,new once-only inference
+train/11670.png,1,0.4857008755207062,1,new once-only inference
+train/11695.png,1,0.14612115919589996,0,new once-only inference
+train/11711.png,1,0.18831513822078705,1,new once-only inference
+train/11713.png,1,0.2347634881734848,1,new once-only inference
+train/11739.png,1,0.12167096138000488,0,new once-only inference
+train/11746.png,1,0.29237067699432373,1,new once-only inference
+train/11750.png,1,0.27213865518569946,1,new once-only inference
+train/11755.png,1,0.3182256519794464,1,new once-only inference
+train/11770.png,1,0.29815518856048584,1,new once-only inference
+train/11775.png,1,0.21461638808250427,1,new once-only inference
+train/11800.png,1,0.34264257550239563,1,new once-only inference
+train/11804.png,1,0.3765408396720886,1,new once-only inference
+train/11808.png,1,0.3380638360977173,1,new once-only inference
+train/11810.png,1,0.5108630061149597,1,new once-only inference
+train/11832.png,1,0.3499830961227417,1,new once-only inference
+train/11836.png,1,0.18554943799972534,1,new once-only inference
+train/11851.png,1,0.23036804795265198,1,new once-only inference
+train/11858.png,1,0.40382689237594604,1,new once-only inference
+train/11867.png,1,0.08529648929834366,0,new once-only inference
+train/11870.png,1,0.2500975728034973,1,new once-only inference
+train/11874.png,1,0.2469162493944168,1,new once-only inference
+train/11884.png,1,0.23951473832130432,1,new once-only inference
+train/11899.png,1,0.25723326206207275,1,new once-only inference
+train/11905.png,1,0.1820475161075592,1,new once-only inference
+train/11912.png,1,0.116624616086483,0,new once-only inference
+train/11917.png,1,0.2511157691478729,1,new once-only inference
+train/11920.png,1,0.10967033356428146,0,new once-only inference
+train/11923.png,1,0.5143489241600037,1,new once-only inference
+train/11924.png,1,0.22188061475753784,1,new once-only inference
+train/11927.png,1,0.15854230523109436,1,new once-only inference
+train/11956.png,1,0.13214696943759918,0,new once-only inference
+train/11957.png,1,0.13603843748569489,0,new once-only inference
+train/11962.png,1,0.23686708509922028,1,new once-only inference
+train/11969.png,1,0.13350409269332886,0,new once-only inference
+train/11980.png,1,0.2742060720920563,1,new once-only inference
+train/11986.png,1,0.2683619558811188,1,new once-only inference
+train/12008.png,1,0.28929615020751953,1,new once-only inference
+train/12026.png,1,0.3003824055194855,1,new once-only inference
+train/12028.png,1,0.243568554520607,1,new once-only inference
+train/12041.png,1,0.11748608946800232,0,new once-only inference
+train/12050.png,1,0.11472155898809433,0,new once-only inference
+train/12056.png,1,0.3688073456287384,1,new once-only inference
+train/12070.png,1,0.18499231338500977,1,new once-only inference
+train/12071.png,1,0.35007619857788086,1,new once-only inference
+train/12080.png,1,0.3786437213420868,1,new once-only inference
+train/12081.png,1,0.33338603377342224,1,new once-only inference
+train/12105.png,1,0.24936164915561676,1,new once-only inference
+train/12109.png,1,0.2472619116306305,1,new once-only inference
+train/12131.png,1,0.31091776490211487,1,new once-only inference
+train/12141.png,1,0.1341947615146637,0,new once-only inference
+train/12146.png,1,0.21496309340000153,1,new once-only inference
+train/12160.png,1,0.24890027940273285,1,new once-only inference
+train/12179.png,1,0.28861814737319946,1,new once-only inference
+train/12191.png,1,0.14657582342624664,1,new once-only inference
+train/12201.png,1,0.2271260768175125,1,new once-only inference
+train/12210.png,1,0.23607583343982697,1,new once-only inference
+train/12216.png,1,0.34249940514564514,1,new once-only inference
+train/12233.png,1,0.3978864550590515,1,new once-only inference
+train/12237.png,1,0.27712348103523254,1,new once-only inference
+train/12244.png,1,0.2819298803806305,1,new once-only inference
+train/12245.png,1,0.19386430084705353,1,new once-only inference
+train/12255.png,1,0.2723519504070282,1,new once-only inference
+train/12274.png,1,0.13693425059318542,0,new once-only inference
+train/12287.png,1,0.3771064579486847,1,new once-only inference
+train/12288.png,1,0.3071977496147156,1,new once-only inference
+train/12301.png,1,0.3457469940185547,1,new once-only inference
+train/12303.png,1,0.2542841136455536,1,new once-only inference
+train/12314.png,1,0.3359762132167816,1,new once-only inference
+train/12315.png,1,0.40041935443878174,1,new once-only inference
+train/12317.png,1,0.2689245045185089,1,new once-only inference
+test/20000.png,0,0.14138156175613403,0,reused previously scored normal
+test/20001.png,0,0.07767748087644577,0,reused previously scored normal
+test/20002.png,0,0.09057257324457169,0,reused previously scored normal
+test/20003.png,0,0.07676544040441513,0,reused previously scored normal
+test/20004.png,0,0.0821957066655159,0,reused previously scored normal
+test/20005.png,0,0.06764697283506393,0,reused previously scored normal
+test/20006.png,0,0.0882008746266365,0,reused previously scored normal
+test/20007.png,0,0.08828141540288925,0,reused previously scored normal
+test/20008.png,0,0.13312003016471863,0,reused previously scored normal
+test/20009.png,0,0.08061690628528595,0,reused previously scored normal
+test/20010.png,0,0.09913544356822968,0,reused previously scored normal
+test/20011.png,0,0.09383834153413773,0,reused previously scored normal
+test/20012.png,0,0.1037689745426178,0,reused previously scored normal
+test/20013.png,0,0.09721636027097702,0,reused previously scored normal
+test/20014.png,0,0.08947965502738953,0,reused previously scored normal
+test/20015.png,0,0.08005095273256302,0,reused previously scored normal
+test/20016.png,0,0.10269637405872345,0,reused previously scored normal
+test/20017.png,0,0.09225758910179138,0,reused previously scored normal
+test/20018.png,0,0.08388522267341614,0,reused previously scored normal
+test/20019.png,0,0.07648523151874542,0,reused previously scored normal
+test/20020.png,0,0.0797707587480545,0,reused previously scored normal
+test/20021.png,0,0.0885162353515625,0,reused previously scored normal
+test/20022.png,0,0.11120785027742386,0,reused previously scored normal
+test/20023.png,0,0.08834029734134674,0,reused previously scored normal
+test/20024.png,0,0.09599750488996506,0,reused previously scored normal
+test/20025.png,0,0.11889855563640594,0,reused previously scored normal
+test/20026.png,0,0.10320021957159042,0,reused previously scored normal
+test/20027.png,0,0.07882670313119888,0,reused previously scored normal
+test/20028.png,0,0.08610659092664719,0,reused previously scored normal
+test/20029.png,0,0.07798883318901062,0,reused previously scored normal
+test/20030.png,0,0.0723966732621193,0,reused previously scored normal
+test/20031.png,0,0.10508398711681366,0,reused previously scored normal
+test/20032.png,0,0.07848381251096725,0,reused previously scored normal
+test/20033.png,0,0.08519425243139267,0,reused previously scored normal
+test/20034.png,0,0.09108423441648483,0,reused previously scored normal
+test/20035.png,0,0.0952303409576416,0,reused previously scored normal
+test/20036.png,0,0.14809377491474152,1,reused previously scored normal
+test/20037.png,0,0.10048974305391312,0,reused previously scored normal
+test/20038.png,0,0.07752501219511032,0,reused previously scored normal
+test/20039.png,0,0.08221019059419632,0,reused previously scored normal
+test/20040.png,0,0.08793520927429199,0,reused previously scored normal
+test/20041.png,0,0.07643652707338333,0,reused previously scored normal
+test/20043.png,0,0.11136642098426819,0,reused previously scored normal
+test/20044.png,0,0.10011234134435654,0,reused previously scored normal
+test/20045.png,0,0.09897422790527344,0,reused previously scored normal
+test/20046.png,0,0.0878211259841919,0,reused previously scored normal
+test/20047.png,0,0.09524060040712357,0,reused previously scored normal
+test/20048.png,0,0.0871497318148613,0,reused previously scored normal
+test/20049.png,0,0.0850064679980278,0,reused previously scored normal
+test/20050.png,0,0.1145244911313057,0,reused previously scored normal
+test/20051.png,0,0.08473500609397888,0,reused previously scored normal
+test/20052.png,0,0.07435664534568787,0,reused previously scored normal
+test/20053.png,0,0.1378544718027115,0,reused previously scored normal
+test/20054.png,0,0.11349474638700485,0,reused previously scored normal
+test/20055.png,0,0.09912217408418655,0,reused previously scored normal
+test/20057.png,0,0.11244931817054749,0,reused previously scored normal
+test/20058.png,0,0.07925815135240555,0,reused previously scored normal
+test/20059.png,0,0.07813890278339386,0,reused previously scored normal
+test/20060.png,0,0.07436003535985947,0,reused previously scored normal
+test/20061.png,0,0.07901317626237869,0,reused previously scored normal
+test/20062.png,0,0.08612698316574097,0,reused previously scored normal
+test/20063.png,0,0.07098348438739777,0,reused previously scored normal
+test/20064.png,0,0.08561647683382034,0,reused previously scored normal
+test/20065.png,0,0.08179639279842377,0,reused previously scored normal
+test/20066.png,0,0.08125335723161697,0,reused previously scored normal
+test/20067.png,0,0.10849232971668243,0,reused previously scored normal
+test/20069.png,0,0.09435887634754181,0,reused previously scored normal
+test/20070.png,0,0.09607291966676712,0,reused previously scored normal
+test/20071.png,0,0.10022532194852829,0,reused previously scored normal
+test/20072.png,0,0.10455205291509628,0,reused previously scored normal
+test/20073.png,0,0.08369182050228119,0,reused previously scored normal
+test/20074.png,0,0.07467617094516754,0,reused previously scored normal
+test/20075.png,0,0.08636588603258133,0,reused previously scored normal
+test/20076.png,0,0.08516010642051697,0,reused previously scored normal
+test/20077.png,0,0.08271492272615433,0,reused previously scored normal
+test/20078.png,0,0.0862765833735466,0,reused previously scored normal
+test/20079.png,0,0.10199206322431564,0,reused previously scored normal
+test/20080.png,0,0.09748376160860062,0,reused previously scored normal
+test/20081.png,0,0.10526710003614426,0,reused previously scored normal
+test/20082.png,0,0.07693073153495789,0,reused previously scored normal
+test/20083.png,0,0.08410008996725082,0,reused previously scored normal
+test/20085.png,0,0.08588370680809021,0,reused previously scored normal
+test/20086.png,0,0.07216164469718933,0,reused previously scored normal
+test/20087.png,0,0.09937818348407745,0,reused previously scored normal
+test/20088.png,0,0.07285033911466599,0,reused previously scored normal
+test/20089.png,0,0.07943221181631088,0,reused previously scored normal
+test/20090.png,0,0.1006469652056694,0,reused previously scored normal
+test/20091.png,0,0.08743230253458023,0,reused previously scored normal
+test/20092.png,0,0.09263259917497635,0,reused previously scored normal
+test/20093.png,0,0.1004081666469574,0,reused previously scored normal
+test/20094.png,0,0.07721369713544846,0,reused previously scored normal
+test/20096.png,0,0.08744998276233673,0,reused previously scored normal
+test/20097.png,0,0.09012163430452347,0,reused previously scored normal
+test/20098.png,0,0.07612887024879456,0,reused previously scored normal
+test/20100.png,0,0.08896122127771378,0,reused previously scored normal
+test/20101.png,0,0.09691080451011658,0,reused previously scored normal
+test/20102.png,0,0.08050436526536942,0,reused previously scored normal
+test/20103.png,0,0.07363894581794739,0,reused previously scored normal
+test/20104.png,0,0.07211819291114807,0,reused previously scored normal
+test/20105.png,0,0.10364482551813126,0,reused previously scored normal
+test/20106.png,0,0.08149472624063492,0,reused previously scored normal
+test/20107.png,0,0.06999282538890839,0,reused previously scored normal
+test/20108.png,0,0.0771503895521164,0,reused previously scored normal
+test/20109.png,0,0.07855817675590515,0,reused previously scored normal
+test/20110.png,0,0.08077239990234375,0,reused previously scored normal
+test/20111.png,0,0.10073070228099823,0,reused previously scored normal
+test/20112.png,0,0.08336511254310608,0,reused previously scored normal
+test/20113.png,0,0.09315771609544754,0,reused previously scored normal
+test/20114.png,0,0.08124463260173798,0,reused previously scored normal
+test/20115.png,0,0.0920870304107666,0,reused previously scored normal
+test/20116.png,0,0.08615347743034363,0,reused previously scored normal
+test/20119.png,0,0.07451837509870529,0,reused previously scored normal
+test/20120.png,0,0.12526078522205353,0,reused previously scored normal
+test/20122.png,0,0.0986405536532402,0,reused previously scored normal
+test/20123.png,0,0.08718732744455338,0,reused previously scored normal
+test/20124.png,0,0.08174144476652145,0,reused previously scored normal
+test/20126.png,0,0.14643186330795288,1,reused previously scored normal
+test/20127.png,0,0.09781838208436966,0,reused previously scored normal
+test/20128.png,0,0.09736425429582596,0,reused previously scored normal
+test/20131.png,0,0.07893460243940353,0,reused previously scored normal
+test/20132.png,0,0.08621570467948914,0,reused previously scored normal
+test/20133.png,0,0.07358251512050629,0,reused previously scored normal
+test/20134.png,0,0.09702346473932266,0,reused previously scored normal
+test/20135.png,0,0.09659905731678009,0,reused previously scored normal
+test/20136.png,0,0.1560872197151184,1,reused previously scored normal
+test/20137.png,0,0.08456266671419144,0,reused previously scored normal
+test/20138.png,0,0.08249650150537491,0,reused previously scored normal
+test/20140.png,0,0.09304606914520264,0,reused previously scored normal
+test/20143.png,0,0.0692174956202507,0,reused previously scored normal
+test/20144.png,0,0.08529628068208694,0,reused previously scored normal
+test/20145.png,0,0.1037118136882782,0,reused previously scored normal
+test/20146.png,0,0.10090615600347519,0,reused previously scored normal
+test/20147.png,0,0.10088147968053818,0,reused previously scored normal
+test/20148.png,0,0.07602992653846741,0,reused previously scored normal
+test/20149.png,0,0.12712986767292023,0,reused previously scored normal
+test/20150.png,0,0.08658356219530106,0,reused previously scored normal
+test/20151.png,0,0.09464175254106522,0,reused previously scored normal
+test/20152.png,0,0.0786324217915535,0,reused previously scored normal
+test/20153.png,0,0.06818626075983047,0,reused previously scored normal
+test/20154.png,0,0.0927613228559494,0,reused previously scored normal
+test/20156.png,0,0.08150758594274521,0,reused previously scored normal
+test/20157.png,0,0.0830603763461113,0,reused previously scored normal
+test/20160.png,0,0.07815141975879669,0,reused previously scored normal
+test/20161.png,0,0.10113967210054398,0,reused previously scored normal
+test/20162.png,0,0.07995176315307617,0,reused previously scored normal
+test/20163.png,0,0.12221581488847733,0,reused previously scored normal
+test/20164.png,0,0.09234237670898438,0,reused previously scored normal
+test/20165.png,0,0.08690198510885239,0,reused previously scored normal
+test/20166.png,0,0.0971023365855217,0,reused previously scored normal
+test/20167.png,0,0.08097555488348007,0,reused previously scored normal
+test/20168.png,0,0.08425265550613403,0,reused previously scored normal
+test/20169.png,0,0.09107780456542969,0,reused previously scored normal
+test/20170.png,0,0.08565925806760788,0,reused previously scored normal
+test/20171.png,0,0.10298112034797668,0,reused previously scored normal
+test/20173.png,0,0.10080328583717346,0,reused previously scored normal
+test/20174.png,0,0.09634518623352051,0,reused previously scored normal
+test/20176.png,0,0.080228291451931,0,reused previously scored normal
+test/20178.png,0,0.0874936431646347,0,reused previously scored normal
+test/20179.png,0,0.1019953191280365,0,reused previously scored normal
+test/20180.png,0,0.09238958358764648,0,reused previously scored normal
+test/20181.png,0,0.10785838961601257,0,reused previously scored normal
+test/20182.png,0,0.109561987221241,0,reused previously scored normal
+test/20183.png,0,0.09155511856079102,0,reused previously scored normal
+test/20184.png,0,0.11601424217224121,0,reused previously scored normal
+test/20185.png,0,0.08514238893985748,0,reused previously scored normal
+test/20186.png,0,0.16129983961582184,1,reused previously scored normal
+test/20187.png,0,0.081563800573349,0,reused previously scored normal
+test/20188.png,0,0.081400066614151,0,reused previously scored normal
+test/20189.png,0,0.08844614773988724,0,reused previously scored normal
+test/20191.png,0,0.10423322021961212,0,reused previously scored normal
+test/20192.png,0,0.10686681419610977,0,reused previously scored normal
+test/20194.png,0,0.07485191524028778,0,reused previously scored normal
+test/20195.png,0,0.07737838476896286,0,reused previously scored normal
+test/20196.png,0,0.06842104345560074,0,reused previously scored normal
+test/20197.png,0,0.08897577226161957,0,reused previously scored normal
+test/20198.png,0,0.07875625044107437,0,reused previously scored normal
+test/20199.png,0,0.110572449862957,0,reused previously scored normal
+test/20200.png,0,0.07653338462114334,0,reused previously scored normal
+test/20201.png,0,0.09156105667352676,0,reused previously scored normal
+test/20202.png,0,0.09704072773456573,0,reused previously scored normal
+test/20203.png,0,0.08603424578905106,0,reused previously scored normal
+test/20205.png,0,0.09224638342857361,0,reused previously scored normal
+test/20206.png,0,0.08891911059617996,0,reused previously scored normal
+test/20207.png,0,0.07489373534917831,0,reused previously scored normal
+test/20208.png,0,0.07125360518693924,0,reused previously scored normal
+test/20210.png,0,0.08049765974283218,0,reused previously scored normal
+test/20211.png,0,0.09273882210254669,0,reused previously scored normal
+test/20212.png,0,0.08170761913061142,0,reused previously scored normal
+test/20213.png,0,0.10822366923093796,0,reused previously scored normal
+test/20214.png,0,0.08364162594079971,0,reused previously scored normal
+test/20215.png,0,0.0929253026843071,0,reused previously scored normal
+test/20216.png,0,0.08742415904998779,0,reused previously scored normal
+test/20218.png,0,0.07990341633558273,0,reused previously scored normal
+test/20219.png,0,0.09902336448431015,0,reused previously scored normal
+test/20220.png,0,0.0916324332356453,0,reused previously scored normal
+test/20221.png,0,0.07863394170999527,0,reused previously scored normal
+test/20222.png,0,0.0979488343000412,0,reused previously scored normal
+test/20223.png,0,0.10449730604887009,0,reused previously scored normal
+test/20224.png,0,0.07818213105201721,0,reused previously scored normal
+test/20225.png,0,0.07960586994886398,0,reused previously scored normal
+test/20226.png,0,0.11191940307617188,0,reused previously scored normal
+test/20227.png,0,0.09838063269853592,0,reused previously scored normal
+test/20229.png,0,0.09038600325584412,0,reused previously scored normal
+test/20230.png,0,0.13011588156223297,0,reused previously scored normal
+test/20232.png,0,0.071856290102005,0,reused previously scored normal
+test/20233.png,0,0.07978829741477966,0,reused previously scored normal
+test/20234.png,0,0.09778235107660294,0,reused previously scored normal
+test/20235.png,0,0.10586725920438766,0,reused previously scored normal
+test/20237.png,0,0.09658878296613693,0,reused previously scored normal
+test/20238.png,0,0.09445951133966446,0,reused previously scored normal
+test/20239.png,0,0.09763377159833908,0,reused previously scored normal
+test/20240.png,0,0.09570145606994629,0,reused previously scored normal
+test/20241.png,0,0.09408465027809143,0,reused previously scored normal
+test/20242.png,0,0.07729382812976837,0,reused previously scored normal
+test/20243.png,0,0.07880166918039322,0,reused previously scored normal
+test/20244.png,0,0.09780137985944748,0,reused previously scored normal
+test/20245.png,0,0.12024274468421936,0,reused previously scored normal
+test/20247.png,0,0.11905007064342499,0,reused previously scored normal
+test/20248.png,0,0.09193604439496994,0,reused previously scored normal
+test/20249.png,0,0.08334646373987198,0,reused previously scored normal
+test/20250.png,0,0.0743362158536911,0,reused previously scored normal
+test/20251.png,0,0.09371020644903183,0,reused previously scored normal
+test/20252.png,0,0.10466007888317108,0,reused previously scored normal
+test/20253.png,0,0.09878239035606384,0,reused previously scored normal
+test/20254.png,0,0.08016462624073029,0,reused previously scored normal
+test/20255.png,0,0.08023785799741745,0,reused previously scored normal
+test/20256.png,0,0.09166867285966873,0,reused previously scored normal
+test/20257.png,0,0.08975102752447128,0,reused previously scored normal
+test/20258.png,0,0.09115639328956604,0,reused previously scored normal
+test/20260.png,0,0.07878661900758743,0,reused previously scored normal
+test/20261.png,0,0.07907398790121078,0,reused previously scored normal
+test/20262.png,0,0.1330258697271347,0,reused previously scored normal
+test/20263.png,0,0.09184116870164871,0,reused previously scored normal
+test/20265.png,0,0.11568352580070496,0,reused previously scored normal
+test/20266.png,0,0.07191722840070724,0,reused previously scored normal
+test/20267.png,0,0.16209553182125092,1,reused previously scored normal
+test/20268.png,0,0.08365735411643982,0,reused previously scored normal
+test/20269.png,0,0.08692464232444763,0,reused previously scored normal
+test/20270.png,0,0.09026393294334412,0,reused previously scored normal
+test/20271.png,0,0.08201471716165543,0,reused previously scored normal
+test/20272.png,0,0.08870536834001541,0,reused previously scored normal
+test/20273.png,0,0.08971639722585678,0,reused previously scored normal
+test/20274.png,0,0.08093059062957764,0,reused previously scored normal
+test/20276.png,0,0.08193143457174301,0,reused previously scored normal
+test/20277.png,0,0.12143347412347794,0,reused previously scored normal
+test/20278.png,0,0.07686635106801987,0,reused previously scored normal
+test/20279.png,0,0.16537940502166748,1,reused previously scored normal
+test/20280.png,0,0.08580297231674194,0,reused previously scored normal
+test/20282.png,0,0.07751696556806564,0,reused previously scored normal
+test/20283.png,0,0.08333932608366013,0,reused previously scored normal
+test/20284.png,0,0.08855424076318741,0,reused previously scored normal
+test/20285.png,0,0.08340248465538025,0,reused previously scored normal
+test/20286.png,0,0.07890664786100388,0,reused previously scored normal
+test/20287.png,0,0.07450086623430252,0,reused previously scored normal
+test/20288.png,0,0.1300647109746933,0,reused previously scored normal
+test/20289.png,0,0.07209277898073196,0,reused previously scored normal
+test/20290.png,0,0.11883552372455597,0,reused previously scored normal
+test/20291.png,0,0.0861203521490097,0,reused previously scored normal
+test/20292.png,0,0.08835851401090622,0,reused previously scored normal
+test/20293.png,0,0.07605547457933426,0,reused previously scored normal
+test/20294.png,0,0.08784238994121552,0,reused previously scored normal
+test/20296.png,0,0.14547057449817657,0,reused previously scored normal
+test/20298.png,0,0.09770000725984573,0,reused previously scored normal
+test/20299.png,0,0.0789562463760376,0,reused previously scored normal
+test/20300.png,0,0.08776932954788208,0,reused previously scored normal
+test/20301.png,0,0.08086754381656647,0,reused previously scored normal
+test/20302.png,0,0.08135917782783508,0,reused previously scored normal
+test/20303.png,0,0.09333779662847519,0,reused previously scored normal
+test/20304.png,0,0.10137131065130234,0,reused previously scored normal
+test/20305.png,0,0.07816528528928757,0,reused previously scored normal
+test/20306.png,0,0.08910944312810898,0,reused previously scored normal
+test/20307.png,0,0.08704718947410583,0,reused previously scored normal
+test/20308.png,0,0.09045633673667908,0,reused previously scored normal
+test/20309.png,0,0.08388178050518036,0,reused previously scored normal
+test/20310.png,0,0.07062245160341263,0,reused previously scored normal
+test/20311.png,0,0.08366485685110092,0,reused previously scored normal
+test/20312.png,0,0.08906302601099014,0,reused previously scored normal
+test/20313.png,0,0.1011461690068245,0,reused previously scored normal
+test/20314.png,0,0.08071538805961609,0,reused previously scored normal
+test/20315.png,0,0.07888219505548477,0,reused previously scored normal
+test/20316.png,0,0.09206140786409378,0,reused previously scored normal
+test/20317.png,0,0.09445536136627197,0,reused previously scored normal
+test/20318.png,0,0.07515423744916916,0,reused previously scored normal
+test/20320.png,0,0.14134280383586884,0,reused previously scored normal
+test/20321.png,0,0.1115906685590744,0,reused previously scored normal
+test/20322.png,0,0.14552663266658783,0,reused previously scored normal
+test/20323.png,0,0.11224217712879181,0,reused previously scored normal
+test/20324.png,0,0.08782101422548294,0,reused previously scored normal
+test/20325.png,0,0.0992293581366539,0,reused previously scored normal
+test/20326.png,0,0.07320623844861984,0,reused previously scored normal
+test/20327.png,0,0.08066702634096146,0,reused previously scored normal
+test/20328.png,0,0.10407460480928421,0,reused previously scored normal
+test/20329.png,0,0.08028226345777512,0,reused previously scored normal
+test/20330.png,0,0.09397151321172714,0,reused previously scored normal
+test/20331.png,0,0.06897533684968948,0,reused previously scored normal
+test/20332.png,0,0.06882303953170776,0,reused previously scored normal
+test/20333.png,0,0.08348142355680466,0,reused previously scored normal
+test/20335.png,0,0.11670012772083282,0,reused previously scored normal
+test/20336.png,0,0.07783392071723938,0,reused previously scored normal
+test/20337.png,0,0.07417849451303482,0,reused previously scored normal
+test/20338.png,0,0.1094704121351242,0,reused previously scored normal
+test/20339.png,0,0.07547786086797714,0,reused previously scored normal
+test/20340.png,0,0.10359608381986618,0,reused previously scored normal
+test/20341.png,0,0.13245521485805511,0,reused previously scored normal
+test/20342.png,0,0.10317990183830261,0,reused previously scored normal
+test/20343.png,0,0.08028918504714966,0,reused previously scored normal
+test/20344.png,0,0.08970634639263153,0,reused previously scored normal
+test/20345.png,0,0.08965695649385452,0,reused previously scored normal
+test/20346.png,0,0.07798636704683304,0,reused previously scored normal
+test/20347.png,0,0.07983487099409103,0,reused previously scored normal
+test/20348.png,0,0.10721712559461594,0,reused previously scored normal
+test/20349.png,0,0.07402689009904861,0,reused previously scored normal
+test/20350.png,0,0.070508673787117,0,reused previously scored normal
+test/20351.png,0,0.09848634898662567,0,reused previously scored normal
+test/20352.png,0,0.08717432618141174,0,reused previously scored normal
+test/20353.png,0,0.08509940654039383,0,reused previously scored normal
+test/20354.png,0,0.16120420396327972,1,reused previously scored normal
+test/20355.png,0,0.07424893230199814,0,reused previously scored normal
+test/20356.png,0,0.07587683945894241,0,reused previously scored normal
+test/20357.png,0,0.12064714729785919,0,reused previously scored normal
+test/20358.png,0,0.12842045724391937,0,reused previously scored normal
+test/20359.png,0,0.0842914953827858,0,reused previously scored normal
+test/20360.png,0,0.06732464581727982,0,reused previously scored normal
+test/20361.png,0,0.09650859236717224,0,reused previously scored normal
+test/20362.png,0,0.08332506567239761,0,reused previously scored normal
+test/20363.png,0,0.09188967198133469,0,reused previously scored normal
+test/20364.png,0,0.1282280534505844,0,reused previously scored normal
+test/20365.png,0,0.09385214000940323,0,reused previously scored normal
+test/20366.png,0,0.07493973523378372,0,reused previously scored normal
+test/20367.png,0,0.09866523742675781,0,reused previously scored normal
+test/20368.png,0,0.10433773696422577,0,reused previously scored normal
+test/20369.png,0,0.08570032566785812,0,reused previously scored normal
+test/20370.png,0,0.07121259719133377,0,reused previously scored normal
+test/20371.png,0,0.08374559879302979,0,reused previously scored normal
+test/20372.png,0,0.09532508254051208,0,reused previously scored normal
+test/20373.png,0,0.0917891263961792,0,reused previously scored normal
+test/20374.png,0,0.0869409441947937,0,reused previously scored normal
+test/20375.png,0,0.068901926279068,0,reused previously scored normal
+test/20376.png,0,0.08558611571788788,0,reused previously scored normal
+test/20377.png,0,0.10466599464416504,0,reused previously scored normal
+test/20379.png,0,0.07582961767911911,0,reused previously scored normal
+test/20380.png,0,0.09991585463285446,0,reused previously scored normal
+test/20381.png,0,0.15724191069602966,1,reused previously scored normal
+test/20382.png,0,0.07655476778745651,0,reused previously scored normal
+test/20383.png,0,0.073716901242733,0,reused previously scored normal
+test/20384.png,0,0.0751001164317131,0,reused previously scored normal
+test/20385.png,0,0.08883810043334961,0,reused previously scored normal
+test/20386.png,0,0.08574230223894119,0,reused previously scored normal
+test/20387.png,0,0.06682794541120529,0,reused previously scored normal
+test/20388.png,0,0.07471812516450882,0,reused previously scored normal
+test/20389.png,0,0.07430540025234222,0,reused previously scored normal
+test/20390.png,0,0.08130299299955368,0,reused previously scored normal
+test/20391.png,0,0.09811031073331833,0,reused previously scored normal
+test/20393.png,0,0.09788573533296585,0,reused previously scored normal
+test/20394.png,0,0.0811363011598587,0,reused previously scored normal
+test/20395.png,0,0.07527706027030945,0,reused previously scored normal
+test/20396.png,0,0.09589125961065292,0,reused previously scored normal
+test/20397.png,0,0.08152984827756882,0,reused previously scored normal
+test/20398.png,0,0.08278025686740875,0,reused previously scored normal
+test/20399.png,0,0.07989394664764404,0,reused previously scored normal
+test/20400.png,0,0.09433551132678986,0,reused previously scored normal
+test/20401.png,0,0.09474611282348633,0,reused previously scored normal
+test/20402.png,0,0.07681094110012054,0,reused previously scored normal
+test/20404.png,0,0.07879192382097244,0,reused previously scored normal
+test/20405.png,0,0.09700188040733337,0,reused previously scored normal
+test/20406.png,0,0.08475422114133835,0,reused previously scored normal
+test/20407.png,0,0.09174370020627975,0,reused previously scored normal
+test/20408.png,0,0.08880361914634705,0,reused previously scored normal
+test/20409.png,0,0.07967962324619293,0,reused previously scored normal
+test/20410.png,0,0.0805051401257515,0,reused previously scored normal
+test/20411.png,0,0.08017338067293167,0,reused previously scored normal
+test/20412.png,0,0.08727431297302246,0,reused previously scored normal
+test/20413.png,0,0.07458984851837158,0,reused previously scored normal
+test/20414.png,0,0.0835961177945137,0,reused previously scored normal
+test/20415.png,0,0.08288486301898956,0,reused previously scored normal
+test/20417.png,0,0.073592908680439,0,reused previously scored normal
+test/20418.png,0,0.08304604142904282,0,reused previously scored normal
+test/20419.png,0,0.08307131379842758,0,reused previously scored normal
+test/20420.png,0,0.0860254243016243,0,reused previously scored normal
+test/20421.png,0,0.08873873203992844,0,reused previously scored normal
+test/20422.png,0,0.08951181918382645,0,reused previously scored normal
+test/20423.png,0,0.08799872547388077,0,reused previously scored normal
+test/20424.png,0,0.1036333367228508,0,reused previously scored normal
+test/20425.png,0,0.1263713240623474,0,reused previously scored normal
+test/20427.png,0,0.08071643114089966,0,reused previously scored normal
+test/20429.png,0,0.1017286479473114,0,reused previously scored normal
+test/20430.png,0,0.07755568623542786,0,reused previously scored normal
+test/20431.png,0,0.09044059365987778,0,reused previously scored normal
+test/20432.png,0,0.10576970130205154,0,reused previously scored normal
+test/20433.png,0,0.08331743627786636,0,reused previously scored normal
+test/20435.png,0,0.07510218024253845,0,reused previously scored normal
+test/20436.png,0,0.10037767142057419,0,reused previously scored normal
+test/20437.png,0,0.07446880638599396,0,reused previously scored normal
+test/20438.png,0,0.08139591664075851,0,reused previously scored normal
+test/20440.png,0,0.08194426447153091,0,reused previously scored normal
+test/20441.png,0,0.08462698012590408,0,reused previously scored normal
+test/20442.png,0,0.07019121199846268,0,reused previously scored normal
+test/20443.png,0,0.07593084126710892,0,reused previously scored normal
+test/20444.png,0,0.08876466751098633,0,reused previously scored normal
+test/20445.png,0,0.07645029574632645,0,reused previously scored normal
+test/20446.png,0,0.09220688790082932,0,reused previously scored normal
+test/20447.png,0,0.09051099419593811,0,reused previously scored normal
+test/20448.png,0,0.09324629604816437,0,reused previously scored normal
+test/20449.png,0,0.1072462871670723,0,reused previously scored normal
+test/20450.png,0,0.09841611236333847,0,reused previously scored normal
+test/20451.png,0,0.07193375378847122,0,reused previously scored normal
+test/20453.png,0,0.0883588120341301,0,reused previously scored normal
+test/20454.png,0,0.09885676205158234,0,reused previously scored normal
+test/20455.png,0,0.09270291030406952,0,reused previously scored normal
+test/20456.png,0,0.08147405087947845,0,reused previously scored normal
+test/20458.png,0,0.0720653086900711,0,reused previously scored normal
+test/20459.png,0,0.09914862364530563,0,reused previously scored normal
+test/20460.png,0,0.10187459737062454,0,reused previously scored normal
+test/20461.png,0,0.08673332631587982,0,reused previously scored normal
+test/20462.png,0,0.0924217700958252,0,reused previously scored normal
+test/20463.png,0,0.08241625130176544,0,reused previously scored normal
+test/20464.png,0,0.09441222995519638,0,reused previously scored normal
+test/20466.png,0,0.08377938717603683,0,reused previously scored normal
+test/20467.png,0,0.07952915877103806,0,reused previously scored normal
+test/20468.png,0,0.09999445080757141,0,reused previously scored normal
+test/20469.png,0,0.07812708616256714,0,reused previously scored normal
+test/20470.png,0,0.07471424341201782,0,reused previously scored normal
+test/20471.png,0,0.10439837723970413,0,reused previously scored normal
+test/20472.png,0,0.08516612648963928,0,reused previously scored normal
+test/20473.png,0,0.09046489000320435,0,reused previously scored normal
+test/20474.png,0,0.08413050323724747,0,reused previously scored normal
+test/20475.png,0,0.07415223866701126,0,reused previously scored normal
+test/20476.png,0,0.08054604381322861,0,reused previously scored normal
+test/20477.png,0,0.08364368230104446,0,reused previously scored normal
+test/20478.png,0,0.08252289891242981,0,reused previously scored normal
+test/20479.png,0,0.09177175164222717,0,reused previously scored normal
+test/20480.png,0,0.07373542338609695,0,reused previously scored normal
+test/20481.png,0,0.10160043090581894,0,reused previously scored normal
+test/20482.png,0,0.07747337222099304,0,reused previously scored normal
+test/20483.png,0,0.10098190605640411,0,reused previously scored normal
+test/20484.png,0,0.08604306727647781,0,reused previously scored normal
+test/20485.png,0,0.07808368653059006,0,reused previously scored normal
+test/20488.png,0,0.09294747561216354,0,reused previously scored normal
+test/20489.png,0,0.08519187569618225,0,reused previously scored normal
+test/20490.png,0,0.1356242597103119,0,reused previously scored normal
+test/20491.png,0,0.11597633361816406,0,reused previously scored normal
+test/20492.png,0,0.09463739395141602,0,reused previously scored normal
+test/20493.png,0,0.07741323113441467,0,reused previously scored normal
+test/20494.png,0,0.10053811222314835,0,reused previously scored normal
+test/20495.png,0,0.08190547674894333,0,reused previously scored normal
+test/20496.png,0,0.13778334856033325,0,reused previously scored normal
+test/20497.png,0,0.08486384898424149,0,reused previously scored normal
+test/20498.png,0,0.13976263999938965,0,reused previously scored normal
+test/20499.png,0,0.07209014147520065,0,reused previously scored normal
+test/20500.png,0,0.0736871138215065,0,reused previously scored normal
+test/20501.png,0,0.07960248738527298,0,reused previously scored normal
+test/20503.png,0,0.10922059416770935,0,reused previously scored normal
+test/20504.png,0,0.09208644181489944,0,reused previously scored normal
+test/20505.png,0,0.07299486547708511,0,reused previously scored normal
+test/20506.png,0,0.07311020791530609,0,reused previously scored normal
+test/20507.png,0,0.09903161972761154,0,reused previously scored normal
+test/20508.png,0,0.10288756340742111,0,reused previously scored normal
+test/20509.png,0,0.08449073135852814,0,reused previously scored normal
+test/20510.png,0,0.08427915722131729,0,reused previously scored normal
+test/20511.png,0,0.13046389818191528,0,reused previously scored normal
+test/20512.png,0,0.09649643301963806,0,reused previously scored normal
+test/20513.png,0,0.11448445916175842,0,reused previously scored normal
+test/20514.png,0,0.07915466278791428,0,reused previously scored normal
+test/20515.png,0,0.08071237057447433,0,reused previously scored normal
+test/20516.png,0,0.08304386585950851,0,reused previously scored normal
+test/20518.png,0,0.12611886858940125,0,reused previously scored normal
+test/20519.png,0,0.10302643477916718,0,reused previously scored normal
+test/20520.png,0,0.0887087807059288,0,reused previously scored normal
+test/20521.png,0,0.08179742842912674,0,reused previously scored normal
+test/20522.png,0,0.0756354033946991,0,reused previously scored normal
+test/20524.png,0,0.08178040385246277,0,reused previously scored normal
+test/20525.png,0,0.09934427589178085,0,reused previously scored normal
+test/20526.png,0,0.08230418711900711,0,reused previously scored normal
+test/20527.png,0,0.12577171623706818,0,reused previously scored normal
+test/20528.png,0,0.09249944984912872,0,reused previously scored normal
+test/20529.png,0,0.07482433319091797,0,reused previously scored normal
+test/20530.png,0,0.08354198187589645,0,reused previously scored normal
+test/20531.png,0,0.07297669351100922,0,reused previously scored normal
+test/20532.png,0,0.08637459576129913,0,reused previously scored normal
+test/20533.png,0,0.1081409901380539,0,reused previously scored normal
+test/20534.png,0,0.08647505939006805,0,reused previously scored normal
+test/20536.png,0,0.08962783962488174,0,reused previously scored normal
+test/20537.png,0,0.08324218541383743,0,reused previously scored normal
+test/20538.png,0,0.08647027611732483,0,reused previously scored normal
+test/20539.png,0,0.08698824048042297,0,reused previously scored normal
+test/20540.png,0,0.09170536696910858,0,reused previously scored normal
+test/20541.png,0,0.10171107947826385,0,reused previously scored normal
+test/20542.png,0,0.08693606406450272,0,reused previously scored normal
+test/20545.png,0,0.08645402640104294,0,reused previously scored normal
+test/20547.png,0,0.08186322450637817,0,reused previously scored normal
+test/20548.png,0,0.08996348828077316,0,reused previously scored normal
+test/20549.png,0,0.0929672047495842,0,reused previously scored normal
+test/20550.png,0,0.09633705765008926,0,reused previously scored normal
+test/20551.png,0,0.10579445213079453,0,reused previously scored normal
+test/20552.png,0,0.09351494163274765,0,reused previously scored normal
+test/20553.png,0,0.06706330180168152,0,reused previously scored normal
+test/20554.png,0,0.08523649722337723,0,reused previously scored normal
+test/20555.png,0,0.08302474766969681,0,reused previously scored normal
+test/20556.png,0,0.11760101467370987,0,reused previously scored normal
+test/20557.png,0,0.09699440002441406,0,reused previously scored normal
+test/20558.png,0,0.0969342514872551,0,reused previously scored normal
+test/20559.png,0,0.07064270228147507,0,reused previously scored normal
+test/20560.png,0,0.0731353834271431,0,reused previously scored normal
+test/20562.png,0,0.09289241582155228,0,reused previously scored normal
+test/20563.png,0,0.1253638118505478,0,reused previously scored normal
+test/20565.png,0,0.1014457494020462,0,reused previously scored normal
+test/20566.png,0,0.07328952848911285,0,reused previously scored normal
+test/20567.png,0,0.0969032347202301,0,reused previously scored normal
+test/20568.png,0,0.10214882344007492,0,reused previously scored normal
+test/20569.png,0,0.08660444617271423,0,reused previously scored normal
+test/20570.png,0,0.07370013743638992,0,reused previously scored normal
+test/20571.png,0,0.08628947287797928,0,reused previously scored normal
+test/20572.png,0,0.08433297276496887,0,reused previously scored normal
+test/20573.png,0,0.07702998071908951,0,reused previously scored normal
+test/20574.png,0,0.09529545158147812,0,reused previously scored normal
+test/20575.png,0,0.08740798383951187,0,reused previously scored normal
+test/20576.png,0,0.08067469298839569,0,reused previously scored normal
+test/20577.png,0,0.08647982776165009,0,reused previously scored normal
+test/20578.png,0,0.11225548386573792,0,reused previously scored normal
+test/20579.png,0,0.08423803746700287,0,reused previously scored normal
+test/20580.png,0,0.0787096694111824,0,reused previously scored normal
+test/20581.png,0,0.07916651666164398,0,reused previously scored normal
+test/20582.png,0,0.0909375250339508,0,reused previously scored normal
+test/20583.png,0,0.08612385392189026,0,reused previously scored normal
+test/20584.png,0,0.07520301640033722,0,reused previously scored normal
+test/20585.png,0,0.07876226305961609,0,reused previously scored normal
+test/20586.png,0,0.08404499292373657,0,reused previously scored normal
+test/20588.png,0,0.0698535144329071,0,reused previously scored normal
+test/20589.png,0,0.09395057708024979,0,reused previously scored normal
+test/20590.png,0,0.07733948528766632,0,reused previously scored normal
+test/20591.png,0,0.07487165182828903,0,reused previously scored normal
+test/20592.png,0,0.0784866139292717,0,reused previously scored normal
+test/20593.png,0,0.085761658847332,0,reused previously scored normal
+test/20594.png,0,0.09373578429222107,0,reused previously scored normal
+test/20595.png,0,0.08810744434595108,0,reused previously scored normal
+test/20596.png,0,0.07664744555950165,0,reused previously scored normal
+test/20597.png,0,0.07743123173713684,0,reused previously scored normal
+test/20598.png,0,0.10424015671014786,0,reused previously scored normal
+test/20601.png,0,0.08593224734067917,0,reused previously scored normal
+test/20602.png,0,0.09698886424303055,0,reused previously scored normal
+test/20603.png,0,0.12327861785888672,0,reused previously scored normal
+test/20604.png,0,0.09657757729291916,0,reused previously scored normal
+test/20605.png,0,0.1020718365907669,0,reused previously scored normal
+test/20606.png,0,0.08971861749887466,0,reused previously scored normal
+test/20607.png,0,0.08803685754537582,0,reused previously scored normal
+test/20608.png,0,0.08860898017883301,0,reused previously scored normal
+test/20609.png,0,0.07628192007541656,0,reused previously scored normal
+test/20610.png,0,0.07236975431442261,0,reused previously scored normal
+test/20611.png,0,0.09110099822282791,0,reused previously scored normal
+test/20612.png,0,0.11867395043373108,0,reused previously scored normal
+test/20613.png,0,0.07852132618427277,0,reused previously scored normal
+test/20614.png,0,0.10740745812654495,0,reused previously scored normal
+test/20615.png,0,0.127500981092453,0,reused previously scored normal
+test/20616.png,0,0.08868487924337387,0,reused previously scored normal
+test/20617.png,0,0.11258521676063538,0,reused previously scored normal
+test/20618.png,0,0.09145164489746094,0,reused previously scored normal
+test/20619.png,0,0.0770687684416771,0,reused previously scored normal
+test/20620.png,0,0.10088486969470978,0,reused previously scored normal
+test/20621.png,0,0.07935309410095215,0,reused previously scored normal
+test/20622.png,0,0.0829363539814949,0,reused previously scored normal
+test/20623.png,0,0.08504274487495422,0,reused previously scored normal
+test/20626.png,0,0.09637892991304398,0,reused previously scored normal
+test/20627.png,0,0.10053306072950363,0,reused previously scored normal
+test/20628.png,0,0.07852331548929214,0,reused previously scored normal
+test/20629.png,0,0.0864911749958992,0,reused previously scored normal
+test/20630.png,0,0.07988744229078293,0,reused previously scored normal
+test/20631.png,0,0.07533697783946991,0,reused previously scored normal
+test/20633.png,0,0.09641632437705994,0,reused previously scored normal
+test/20634.png,0,0.08241485804319382,0,reused previously scored normal
+test/20635.png,0,0.08986679464578629,0,reused previously scored normal
+test/20636.png,0,0.08239657431840897,0,reused previously scored normal
+test/20637.png,0,0.13611909747123718,0,reused previously scored normal
+test/20638.png,0,0.09227358549833298,0,reused previously scored normal
+test/20639.png,0,0.08300592750310898,0,reused previously scored normal
+test/20641.png,0,0.08550950139760971,0,reused previously scored normal
+test/20642.png,0,0.08397459238767624,0,reused previously scored normal
+test/20643.png,0,0.08388829231262207,0,reused previously scored normal
+test/20644.png,0,0.09662307053804398,0,reused previously scored normal
+test/20645.png,0,0.09052124619483948,0,reused previously scored normal
+test/20647.png,0,0.14270411431789398,0,reused previously scored normal
+test/20648.png,0,0.09178557991981506,0,reused previously scored normal
+test/20649.png,0,0.1570565104484558,1,reused previously scored normal
+test/20650.png,0,0.11808142811059952,0,reused previously scored normal
+test/20651.png,0,0.18086223304271698,1,reused previously scored normal
+test/20652.png,0,0.10675644874572754,0,reused previously scored normal
+test/20653.png,0,0.07354355603456497,0,reused previously scored normal
+test/20654.png,0,0.09466961026191711,0,reused previously scored normal
+test/20655.png,0,0.07358168065547943,0,reused previously scored normal
+test/20656.png,0,0.08622894436120987,0,reused previously scored normal
+test/20657.png,0,0.08256857842206955,0,reused previously scored normal
+test/20658.png,0,0.121636301279068,0,reused previously scored normal
+test/20659.png,0,0.08598297089338303,0,reused previously scored normal
+test/20661.png,0,0.0798289105296135,0,reused previously scored normal
+test/20662.png,0,0.08266282081604004,0,reused previously scored normal
+test/20663.png,0,0.09606736153364182,0,reused previously scored normal
+test/20664.png,0,0.11727428436279297,0,reused previously scored normal
+test/20666.png,0,0.09794144332408905,0,reused previously scored normal
+test/20668.png,0,0.0936005562543869,0,reused previously scored normal
+test/20670.png,0,0.08531291037797928,0,reused previously scored normal
+test/20673.png,0,0.10904207825660706,0,reused previously scored normal
+test/20674.png,0,0.08765193074941635,0,reused previously scored normal
+test/20675.png,0,0.07432194799184799,0,reused previously scored normal
+test/20676.png,0,0.15656425058841705,1,reused previously scored normal
+test/20677.png,0,0.07789354771375656,0,reused previously scored normal
+test/20678.png,0,0.0745801255106926,0,reused previously scored normal
+test/20679.png,0,0.09330905228853226,0,reused previously scored normal
+test/20680.png,0,0.0914314016699791,0,reused previously scored normal
+test/20681.png,0,0.09648144990205765,0,reused previously scored normal
+test/20683.png,0,0.0822443887591362,0,reused previously scored normal
+test/20684.png,0,0.08067677915096283,0,reused previously scored normal
+test/20686.png,0,0.0795779824256897,0,reused previously scored normal
+test/20687.png,0,0.07829635590314865,0,reused previously scored normal
+test/20688.png,0,0.09072747826576233,0,reused previously scored normal
+test/20689.png,0,0.08550284057855606,0,reused previously scored normal
+test/20690.png,0,0.08885283768177032,0,reused previously scored normal
+test/20691.png,0,0.07794758677482605,0,reused previously scored normal
+test/20692.png,0,0.08338355273008347,0,reused previously scored normal
+test/20693.png,0,0.1230366975069046,0,reused previously scored normal
+test/20694.png,0,0.08240314573049545,0,reused previously scored normal
+test/20695.png,0,0.08838474005460739,0,reused previously scored normal
+test/20696.png,0,0.1052914410829544,0,reused previously scored normal
+test/20697.png,0,0.09260880202054977,0,reused previously scored normal
+test/20698.png,0,0.12611082196235657,0,reused previously scored normal
+test/20699.png,0,0.09287673979997635,0,reused previously scored normal
+test/20700.png,0,0.08534782379865646,0,reused previously scored normal
+test/20701.png,0,0.09739149361848831,0,reused previously scored normal
+test/20702.png,0,0.11481993645429611,0,reused previously scored normal
+test/20703.png,0,0.12918296456336975,0,reused previously scored normal
+test/20704.png,0,0.08425235748291016,0,reused previously scored normal
+test/20705.png,0,0.07892705500125885,0,reused previously scored normal
+test/20706.png,0,0.10100922733545303,0,reused previously scored normal
+test/20707.png,0,0.07579674571752548,0,reused previously scored normal
+test/20708.png,0,0.08855807036161423,0,reused previously scored normal
+test/20709.png,0,0.07649470120668411,0,reused previously scored normal
+test/20710.png,0,0.09259109199047089,0,reused previously scored normal
+test/20711.png,0,0.07856346666812897,0,reused previously scored normal
+test/20712.png,0,0.07993178814649582,0,reused previously scored normal
+test/20713.png,0,0.13626113533973694,0,reused previously scored normal
+test/20714.png,0,0.08001454174518585,0,reused previously scored normal
+test/20715.png,0,0.08780524134635925,0,reused previously scored normal
+test/20716.png,0,0.0930110290646553,0,reused previously scored normal
+test/20717.png,0,0.08224174380302429,0,reused previously scored normal
+test/20718.png,0,0.06954704225063324,0,reused previously scored normal
+test/20719.png,0,0.14083634316921234,0,reused previously scored normal
+test/20720.png,0,0.07834390550851822,0,reused previously scored normal
+test/20721.png,0,0.07958819717168808,0,reused previously scored normal
+test/20722.png,0,0.1392524242401123,0,reused previously scored normal
+test/20723.png,0,0.08051138371229172,0,reused previously scored normal
+test/20725.png,0,0.1660526841878891,1,reused previously scored normal
+test/20726.png,0,0.07839702814817429,0,reused previously scored normal
+test/20727.png,0,0.07051524519920349,0,reused previously scored normal
+test/20728.png,0,0.1041196882724762,0,reused previously scored normal
+test/20729.png,0,0.0892559215426445,0,reused previously scored normal
+test/20730.png,0,0.08715900778770447,0,reused previously scored normal
+test/20731.png,0,0.08910878002643585,0,reused previously scored normal
+test/20732.png,0,0.08654504269361496,0,reused previously scored normal
+test/20733.png,0,0.09485862404108047,0,reused previously scored normal
+test/20734.png,0,0.07382392138242722,0,reused previously scored normal
+test/20735.png,0,0.09431920200586319,0,reused previously scored normal
+test/20736.png,0,0.09750247001647949,0,reused previously scored normal
+test/20737.png,0,0.10732850432395935,0,reused previously scored normal
+test/20739.png,0,0.10704567283391953,0,reused previously scored normal
+test/20740.png,0,0.08952145278453827,0,reused previously scored normal
+test/20741.png,0,0.0852934792637825,0,reused previously scored normal
+test/20742.png,0,0.08186489343643188,0,reused previously scored normal
+test/20743.png,0,0.10045325011014938,0,reused previously scored normal
+test/20745.png,0,0.07754699885845184,0,reused previously scored normal
+test/20746.png,0,0.08607525378465652,0,reused previously scored normal
+test/20748.png,0,0.09451846778392792,0,reused previously scored normal
+test/20749.png,0,0.1141682118177414,0,reused previously scored normal
+test/20750.png,0,0.1390293389558792,0,reused previously scored normal
+test/20751.png,0,0.09035709500312805,0,reused previously scored normal
+test/20752.png,0,0.08001026511192322,0,reused previously scored normal
+test/20753.png,0,0.07678057998418808,0,reused previously scored normal
+test/20755.png,0,0.07825226336717606,0,reused previously scored normal
+test/20756.png,0,0.08443134278059006,0,reused previously scored normal
+test/20757.png,0,0.13945072889328003,0,reused previously scored normal
+test/20758.png,0,0.09521926194429398,0,reused previously scored normal
+test/20759.png,0,0.09684837609529495,0,reused previously scored normal
+test/20760.png,0,0.09949040412902832,0,reused previously scored normal
+test/20761.png,0,0.08193867653608322,0,reused previously scored normal
+test/20762.png,0,0.11036289483308792,0,reused previously scored normal
+test/20763.png,0,0.1173592358827591,0,reused previously scored normal
+test/20764.png,0,0.09124315530061722,0,reused previously scored normal
+test/20766.png,0,0.09875722229480743,0,reused previously scored normal
+test/20767.png,0,0.08778991550207138,0,reused previously scored normal
+test/20768.png,0,0.15190933644771576,1,reused previously scored normal
+test/20769.png,0,0.12638308107852936,0,reused previously scored normal
+test/20770.png,0,0.07954029738903046,0,reused previously scored normal
+test/20771.png,0,0.0908958911895752,0,reused previously scored normal
+test/20773.png,0,0.08144346624612808,0,reused previously scored normal
+test/20774.png,0,0.07869181036949158,0,reused previously scored normal
+test/20775.png,0,0.07457412779331207,0,reused previously scored normal
+test/20776.png,0,0.07412089407444,0,reused previously scored normal
+test/20777.png,0,0.08664087951183319,0,reused previously scored normal
+test/20778.png,0,0.07991475611925125,0,reused previously scored normal
+test/20779.png,0,0.10256440192461014,0,reused previously scored normal
+test/20780.png,0,0.12205778807401657,0,reused previously scored normal
+test/20781.png,0,0.08281956613063812,0,reused previously scored normal
+test/20782.png,0,0.07979879528284073,0,reused previously scored normal
+test/20783.png,0,0.0842583104968071,0,reused previously scored normal
+test/20786.png,0,0.10660576820373535,0,reused previously scored normal
+test/20787.png,0,0.09590994566679001,0,reused previously scored normal
+test/20788.png,0,0.0933641716837883,0,reused previously scored normal
+test/20789.png,0,0.0787201076745987,0,reused previously scored normal
+test/20790.png,0,0.07563827186822891,0,reused previously scored normal
+test/20791.png,0,0.10008254647254944,0,reused previously scored normal
+test/20792.png,0,0.10097313672304153,0,reused previously scored normal
+test/20793.png,0,0.08044257014989853,0,reused previously scored normal
+test/20794.png,0,0.08493747562170029,0,reused previously scored normal
+test/20795.png,0,0.07477926462888718,0,reused previously scored normal
+test/20796.png,0,0.08801476657390594,0,reused previously scored normal
+test/20797.png,0,0.09058685600757599,0,reused previously scored normal
+test/20798.png,0,0.08083108067512512,0,reused previously scored normal
+test/20799.png,0,0.07866181433200836,0,reused previously scored normal
+test/20800.png,0,0.08201847225427628,0,reused previously scored normal
+test/20802.png,0,0.08595549315214157,0,reused previously scored normal
+test/20803.png,0,0.09634377807378769,0,reused previously scored normal
+test/20805.png,0,0.08556900173425674,0,reused previously scored normal
+test/20806.png,0,0.08223593980073929,0,reused previously scored normal
+test/20807.png,0,0.07495149970054626,0,reused previously scored normal
+test/20808.png,0,0.08493561297655106,0,reused previously scored normal
+test/20809.png,0,0.08720579743385315,0,reused previously scored normal
+test/20810.png,0,0.10965581238269806,0,reused previously scored normal
+test/20811.png,0,0.10107479244470596,0,reused previously scored normal
+test/20812.png,0,0.10156876593828201,0,reused previously scored normal
+test/20813.png,0,0.08173435181379318,0,reused previously scored normal
+test/20814.png,0,0.06749758124351501,0,reused previously scored normal
+test/20815.png,0,0.08224266022443771,0,reused previously scored normal
+test/20817.png,0,0.07793962955474854,0,reused previously scored normal
+test/20818.png,0,0.07704956084489822,0,reused previously scored normal
+test/20819.png,0,0.0791437104344368,0,reused previously scored normal
+test/20820.png,0,0.10758907347917557,0,reused previously scored normal
+test/20822.png,0,0.093332439661026,0,reused previously scored normal
+test/20823.png,0,0.10669038444757462,0,reused previously scored normal
+test/20824.png,0,0.10228217393159866,0,reused previously scored normal
+test/20825.png,0,0.08114243298768997,0,reused previously scored normal
+test/20826.png,0,0.08191842585802078,0,reused previously scored normal
+test/20828.png,0,0.08423470705747604,0,reused previously scored normal
+test/20830.png,0,0.08363702893257141,0,reused previously scored normal
+test/20831.png,0,0.08872439712285995,0,reused previously scored normal
+test/20832.png,0,0.08775696903467178,0,reused previously scored normal
+test/20833.png,0,0.0886487290263176,0,reused previously scored normal
+test/20835.png,0,0.06960058212280273,0,reused previously scored normal
+test/20836.png,0,0.08102491497993469,0,reused previously scored normal
+test/20837.png,0,0.08406373858451843,0,reused previously scored normal
+test/20838.png,0,0.10336945205926895,0,reused previously scored normal
+test/20839.png,0,0.07579397410154343,0,reused previously scored normal
+test/20840.png,0,0.09267617017030716,0,reused previously scored normal
+test/20841.png,0,0.09634973853826523,0,reused previously scored normal
+test/20842.png,0,0.09246985614299774,0,reused previously scored normal
+test/20843.png,0,0.10258204489946365,0,reused previously scored normal
+test/20844.png,0,0.07947161793708801,0,reused previously scored normal
+test/20845.png,0,0.08689273148775101,0,reused previously scored normal
+test/20846.png,0,0.09788446128368378,0,reused previously scored normal
+test/20847.png,0,0.10810871422290802,0,reused previously scored normal
+test/20849.png,0,0.09986737370491028,0,reused previously scored normal
+test/20850.png,0,0.08714991062879562,0,reused previously scored normal
+test/20851.png,0,0.07333680987358093,0,reused previously scored normal
+test/20852.png,0,0.17466051876544952,1,reused previously scored normal
+test/20853.png,0,0.10607168823480606,0,reused previously scored normal
+test/20854.png,0,0.08361928910017014,0,reused previously scored normal
+test/20855.png,0,0.07902025431394577,0,reused previously scored normal
+test/20856.png,0,0.08922263979911804,0,reused previously scored normal
+test/20858.png,0,0.06936006993055344,0,reused previously scored normal
+test/20859.png,0,0.10309850424528122,0,reused previously scored normal
+test/20860.png,0,0.08292588591575623,0,reused previously scored normal
+test/20861.png,0,0.09107328206300735,0,reused previously scored normal
+test/20862.png,0,0.09606895595788956,0,reused previously scored normal
+test/20863.png,0,0.12268096953630447,0,reused previously scored normal
+test/20864.png,0,0.08796491473913193,0,reused previously scored normal
+test/20865.png,0,0.10172800719738007,0,reused previously scored normal
+test/20866.png,0,0.07730922102928162,0,reused previously scored normal
+test/20867.png,0,0.11989960819482803,0,reused previously scored normal
+test/20868.png,0,0.1140618771314621,0,reused previously scored normal
+test/20869.png,0,0.07488822191953659,0,reused previously scored normal
+test/20871.png,0,0.09016528725624084,0,reused previously scored normal
+test/20872.png,0,0.07985562831163406,0,reused previously scored normal
+test/20873.png,0,0.10189732909202576,0,reused previously scored normal
+test/20874.png,0,0.08312249928712845,0,reused previously scored normal
+test/20875.png,0,0.0738392174243927,0,reused previously scored normal
+test/20876.png,0,0.0860363021492958,0,reused previously scored normal
+test/20877.png,0,0.07869596034288406,0,reused previously scored normal
+test/20878.png,0,0.08082889765501022,0,reused previously scored normal
+test/20879.png,0,0.0885203406214714,0,reused previously scored normal
+test/20880.png,0,0.08723685145378113,0,reused previously scored normal
+test/20883.png,0,0.08983168751001358,0,reused previously scored normal
+test/20885.png,0,0.1726703643798828,1,reused previously scored normal
+test/20886.png,0,0.08995874971151352,0,reused previously scored normal
+test/20887.png,0,0.12903133034706116,0,reused previously scored normal
+test/20888.png,0,0.09558367729187012,0,reused previously scored normal
+test/20889.png,0,0.08250284940004349,0,reused previously scored normal
+test/20890.png,0,0.0782327651977539,0,reused previously scored normal
+test/20893.png,0,0.08223850280046463,0,reused previously scored normal
+test/20894.png,0,0.10586462169885635,0,reused previously scored normal
+test/20896.png,0,0.11650440841913223,0,reused previously scored normal
+test/20897.png,0,0.08088991045951843,0,reused previously scored normal
+test/20898.png,0,0.08387184888124466,0,reused previously scored normal
+test/20899.png,0,0.07735726982355118,0,reused previously scored normal
+test/20900.png,0,0.08837825059890747,0,reused previously scored normal
+test/20901.png,0,0.08309577405452728,0,reused previously scored normal
+test/20903.png,0,0.08878673613071442,0,reused previously scored normal
+test/20904.png,0,0.08360902220010757,0,reused previously scored normal
+test/20905.png,0,0.08230863511562347,0,reused previously scored normal
+test/20906.png,0,0.08966522663831711,0,reused previously scored normal
+test/20907.png,0,0.08377842605113983,0,reused previously scored normal
+test/20908.png,0,0.10333409160375595,0,reused previously scored normal
+test/20909.png,0,0.07134760171175003,0,reused previously scored normal
+test/20910.png,0,0.08647171407938004,0,reused previously scored normal
+test/20911.png,0,0.08646179735660553,0,reused previously scored normal
+test/20913.png,0,0.10493471473455429,0,reused previously scored normal
+test/20914.png,0,0.08806676417589188,0,reused previously scored normal
+test/20915.png,0,0.08208876103162766,0,reused previously scored normal
+test/20916.png,0,0.08481722325086594,0,reused previously scored normal
+test/20917.png,0,0.07982543855905533,0,reused previously scored normal
+test/20918.png,0,0.07911216467618942,0,reused previously scored normal
+test/20919.png,0,0.08593085408210754,0,reused previously scored normal
+test/20920.png,0,0.09351123124361038,0,reused previously scored normal
+test/20921.png,0,0.07265986502170563,0,reused previously scored normal
+test/20923.png,0,0.08594772219657898,0,reused previously scored normal
+test/20924.png,0,0.09308383613824844,0,reused previously scored normal
+test/20925.png,0,0.07557427138090134,0,reused previously scored normal
+test/20926.png,0,0.09618598967790604,0,reused previously scored normal
+test/20927.png,0,0.08011029660701752,0,reused previously scored normal
+test/20928.png,0,0.0777149349451065,0,reused previously scored normal
+test/20929.png,0,0.06816354393959045,0,reused previously scored normal
+test/20930.png,0,0.1523919254541397,1,reused previously scored normal
+test/20931.png,0,0.07885929942131042,0,reused previously scored normal
+test/20932.png,0,0.0899367555975914,0,reused previously scored normal
+test/20933.png,0,0.09512519836425781,0,reused previously scored normal
+test/20934.png,0,0.08337640017271042,0,reused previously scored normal
+test/20935.png,0,0.08105074614286423,0,reused previously scored normal
+test/20936.png,0,0.0938500165939331,0,reused previously scored normal
+test/20937.png,0,0.07906551659107208,0,reused previously scored normal
+test/20938.png,0,0.07369793206453323,0,reused previously scored normal
+test/20939.png,0,0.0887710377573967,0,reused previously scored normal
+test/20940.png,0,0.08175967633724213,0,reused previously scored normal
+test/20943.png,0,0.08343964070081711,0,reused previously scored normal
+test/20944.png,0,0.0886598750948906,0,reused previously scored normal
+test/20945.png,0,0.07528001070022583,0,reused previously scored normal
+test/20946.png,0,0.08292368054389954,0,reused previously scored normal
+test/20947.png,0,0.07615546137094498,0,reused previously scored normal
+test/20948.png,0,0.09123923629522324,0,reused previously scored normal
+test/20949.png,0,0.08602464944124222,0,reused previously scored normal
+test/20950.png,0,0.1130172535777092,0,reused previously scored normal
+test/20951.png,0,0.07571902871131897,0,reused previously scored normal
+test/20953.png,0,0.0728079229593277,0,reused previously scored normal
+test/20954.png,0,0.11321956664323807,0,reused previously scored normal
+test/20955.png,0,0.08376788347959518,0,reused previously scored normal
+test/20957.png,0,0.07148493826389313,0,reused previously scored normal
+test/20958.png,0,0.08845260739326477,0,reused previously scored normal
+test/20960.png,0,0.10006735473871231,0,reused previously scored normal
+test/20961.png,0,0.08508764952421188,0,reused previously scored normal
+test/20962.png,0,0.14733310043811798,1,reused previously scored normal
+test/20963.png,0,0.10498679429292679,0,reused previously scored normal
+test/20964.png,0,0.13305334746837616,0,reused previously scored normal
+test/20965.png,0,0.11702754348516464,0,reused previously scored normal
+test/20966.png,0,0.08134555071592331,0,reused previously scored normal
+test/20967.png,0,0.11026499420404434,0,reused previously scored normal
+test/20968.png,0,0.08335114270448685,0,reused previously scored normal
+test/20970.png,0,0.08973376452922821,0,reused previously scored normal
+test/20971.png,0,0.09047866612672806,0,reused previously scored normal
+test/20972.png,0,0.09100768715143204,0,reused previously scored normal
+test/20973.png,0,0.08381717652082443,0,reused previously scored normal
+test/20974.png,0,0.07729681581258774,0,reused previously scored normal
+test/20975.png,0,0.09200789779424667,0,reused previously scored normal
+test/20976.png,0,0.08923181146383286,0,reused previously scored normal
+test/20977.png,0,0.08105432987213135,0,reused previously scored normal
+test/20978.png,0,0.07585373520851135,0,reused previously scored normal
+test/20979.png,0,0.09577493369579315,0,reused previously scored normal
+test/20980.png,0,0.07584384083747864,0,reused previously scored normal
+test/20981.png,0,0.09633944183588028,0,reused previously scored normal
+test/20982.png,0,0.08348280936479568,0,reused previously scored normal
+test/20983.png,0,0.07538419961929321,0,reused previously scored normal
+test/20984.png,0,0.0785277783870697,0,reused previously scored normal
+test/20985.png,0,0.09055870771408081,0,reused previously scored normal
+test/20986.png,0,0.09484236687421799,0,reused previously scored normal
+test/20987.png,0,0.07384084910154343,0,reused previously scored normal
+test/20988.png,0,0.11779817938804626,0,reused previously scored normal
+test/20989.png,0,0.09714973717927933,0,reused previously scored normal
+test/20990.png,0,0.08788584917783737,0,reused previously scored normal
+test/20991.png,0,0.11138833314180374,0,reused previously scored normal
+test/20992.png,0,0.08918944001197815,0,reused previously scored normal
+test/20993.png,0,0.09116596728563309,0,reused previously scored normal
+test/20994.png,0,0.09802350401878357,0,reused previously scored normal
+test/20995.png,0,0.09543890506029129,0,reused previously scored normal
+test/20996.png,0,0.08672869205474854,0,reused previously scored normal
+test/20997.png,0,0.09796298295259476,0,reused previously scored normal
+test/20998.png,0,0.12020771950483322,0,reused previously scored normal
+test/20999.png,0,0.08292961120605469,0,reused previously scored normal
+test/21000.png,0,0.16495154798030853,1,reused previously scored normal
+test/21001.png,0,0.09892667084932327,0,reused previously scored normal
+test/21002.png,0,0.07760903239250183,0,reused previously scored normal
+test/21003.png,0,0.08190823346376419,0,reused previously scored normal

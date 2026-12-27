@@ -1,0 +1,27 @@
+{
+  "caught": 188,
+  "n": 246,
+  "recall": 0.7642276422764228,
+  "lb95": 0.7154127861996651,
+  "fa": 18,
+  "n_good": 894,
+  "ub95": 0.02971122057037957,
+  "threshold": 0.1464163213968277,
+  "prereg_commit": "da5814505e7e63032a49da3a6cde902f3d6f9158",
+  "seed": 0,
+  "k": "full",
+  "bank_sha256": "5bc6f934a45501da8ecdfd4235eb9904ae9adf8276ad652d3befe62273e725ec",
+  "image_auroc_secondary": 0.9668794674523926,
+  "auroc_ci": [
+    0.9518513213655625,
+    0.9794484685618667
+  ],
+  "elapsed_seconds": 54.922907800006215,
+  "device": "NVIDIA GeForce GTX 1650",
+  "completed_utc": "2026-12-27T19:47:46.903427+00:00",
+  "command": "experiments/2026-12-28-ksdd2-confirm/confirm.py --previous <workspace>/artifacts/ksdd2-worktree --data <workspace>/artifacts/ksdd2-download/extracted --cache <workspace>/artifacts/2026-12-27-ksdd2",
+  "execution_commit": "58ee896d08f06baec4bd03226451701ef1f15509",
+  "negatives": "Reused 894 official test normals from saved full seed0 scores; not fresh",
+  "limitations": "Public non-commercial data, not partner parts. Images treated independent; bar fixed by prereg. Screw MISS remains.",
+  "pass": true
+}
