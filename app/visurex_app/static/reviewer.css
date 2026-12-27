@@ -1222,3 +1222,13 @@
 .rv.pg-tryit .regf fieldset.row{align-items:start}
 .rv.pg-tryit .regf fieldset.row legend{float:left;padding-top:12px}
 @media (max-width:760px){.rv.pg-tryit .regf fieldset.row legend{padding-top:0}}
+/* T-B14: one caveat strip per section, one small marker on each exploratory number. */
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .xm{display:inline-block;vertical-align:.32em;margin-left:5px;padding:2px 4px 1px;font:600 10px/1 var(--cond);letter-spacing:.08em;color:var(--muted);border:1px dashed var(--m3);text-decoration:none;cursor:help;font-variant-numeric:normal}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .big .xm{vertical-align:1.9em;margin-left:8px;font-size:11px}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) h2 .xm,.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) th .xm{vertical-align:.25em}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .cav{display:flex;align-items:baseline;gap:10px;margin:16px 0 0;padding:10px 14px;background:var(--m0);border-left:3px solid var(--m3);font-size:14px;line-height:1.45;color:var(--ink2);max-width:860px}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .cav>.xm{margin-left:0;flex:none;vertical-align:baseline;background:#fff}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .cav b{color:var(--ink)}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .cav.plain{margin:0 0 16px}
+.rv.pg-tryit .mstamp5.cav{margin-top:12px;font-size:13px}
+.rv.pg-landing .mstamp .xm{margin:0 4px 0 0;vertical-align:baseline;color:inherit;border-color:currentColor}

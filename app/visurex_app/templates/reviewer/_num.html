@@ -18,3 +18,10 @@
 {% set r = results[key] -%}
 <data value="{{ r.value }}" data-psrc="{{ ref }}">{{ r.display }}</data>
 {%- endmacro %}
+{# T-B14: one caveat strip per page section, one small marker on each exploratory number (or its column / group). #}
+{% macro xm() -%}
+<abbr class="xm" title="Exploratory: settings chosen after the published run, not a claim">EXP</abbr>
+{%- endmacro %}
+{% macro caveat() -%}
+<p class="cav" data-caveat><abbr class="xm" title="Exploratory: settings chosen after the published run, not a claim">EXP</abbr><span><b>Exploratory, not a claim.</b> {{ caller() }}</span></p>
+{%- endmacro %}

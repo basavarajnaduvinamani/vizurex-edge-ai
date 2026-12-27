@@ -146,7 +146,8 @@ def test_step3_four_real_defect_images(pack):
     srcs = re.findall(r'<img src="([^"]+)"', text)
     assert len(srcs) == 4 and not any("good_" in s for s in srcs)
     assert all(s.endswith("_768.webp") for s in srcs)
-    assert text.count("used to test, never to train") == 4 and "Used to test, never to train" in text
+    # T-B14: one caveat strip for the step, not a tag on every image.
+    assert text.count("ever to train") == 1 and text.count("data-caveat") == 1
 
 
 def test_step4_trust_ladder_never_assisting(pack):
