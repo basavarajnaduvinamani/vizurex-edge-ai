@@ -9,8 +9,17 @@ import hashlib
 import json
 from pathlib import Path
 
-PACK_DIR = Path(__file__).resolve().parents[1] / "static/demo/mvtec_screw"
+DEMO = Path(__file__).resolve().parents[1] / "static/demo"
+PACK_DIR = DEMO / "mvtec_screw"
+BOTTLE_DIR = DEMO / "mvtec_bottle"
 URL = "/static/demo/mvtec_screw/"
+# Part switcher on Try it. prefix: results.json key prefix; axis: score-strip keys (lo, hi).
+PARTS = {
+    "screw": dict(noun="screw", tab="Screw", role="hardest", prefix="", axis=("text.0_13", "text.0_27"),
+                  px="text.1024"),
+    "bottle": dict(noun="bottle", tab="Bottle", role="easy contrast", prefix="bottle.",
+                   axis=("bottle.axis.lo", "bottle.axis.hi"), px="bottle.image_px"),
+}
 # Defective samples first (the page default is the first defective sample), then good.
 ORDER = ["thread_top_000", "scratch_head_000", "thread_side_000",
          "manipulated_front_000", "good_000", "good_001"]
@@ -39,6 +48,11 @@ class Pack:
     samples: list = field(default_factory=list)
     stamp: dict = field(default_factory=dict)
     error: str = ""
+    part: str = "screw"
+
+    @property
+    def info(self):
+        return PARTS[self.part]
 
     def get(self, sample_id):
         return next((s for s in self.samples if s["id"] == sample_id), None)
@@ -48,19 +62,39 @@ def _sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_pack(folder=None):
-    folder = Path(folder or PACK_DIR)
+def part_dir(part):
+    # Looked up at call time so tests can point PACK_DIR / BOTTLE_DIR at fixtures.
+    return PACK_DIR if part == "screw" else BOTTLE_DIR
+
+
+def generic_note(noun, good, flagged):
+    if good:
+        return (f"A good {noun} flagged: a false alarm. The inspector decides." if flagged else
+                f"A good {noun}. Score under threshold and no patch coloured. Correct.")
+    return ("Score above threshold. The heatmap marks the patches furthest from the good references. The inspector decides."
+            if flagged else "Score under threshold, so VisureX would not ask the inspector to look. This model misses this defect.")
+
+
+def load_pack(folder=None, part="screw", axis=None):
+    """axis: (lo, hi) of the score strip and meters for a non-screw part."""
+    folder = Path(folder or part_dir(part))
+    url = URL if part == "screw" else "/static/demo/mvtec_bottle/"
+    noun = PARTS[part]["noun"]
     files = sorted(p for p in folder.glob("*.json") if p.name != "calibration.json") if folder.is_dir() else []
     if not files:
-        return Pack("pending")
+        return Pack("pending", part=part)
     raw = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in files}
-    ids = [i for i in ORDER if i in raw] + sorted(set(raw) - set(ORDER))
+    if part == "screw":
+        ids = [i for i in ORDER if i in raw] + sorted(set(raw) - set(ORDER))
+    else:
+        # Defective samples first (the page default), then good, each in file order.
+        ids = sorted(raw, key=lambda i: (raw[i]["defect_type"] == "good", i))
     samples = []
     for sample_id in ids:
         row = raw[sample_id]
         for name, key in ((row.get("original"), "original_sha256"), (row.get("overlay"), "overlay_sha256")):
             if key in row and (not (folder / name).is_file() or _sha256(folder / name) != row[key]):
-                return Pack("hash", error=f"{name} does not match the pack hash")
+                return Pack("hash", part=part, error=f"{name} does not match the pack hash")
         kind = row["defect_type"]
         good = kind == "good"
         flagged = bool(row["flagged"])
@@ -71,12 +105,12 @@ def load_pack(folder=None):
             name=("Good " + number) if good else NAME.get(kind, kind.replace("_", " ").capitalize()),
             region=REGION.get(kind, kind.replace("_", " ")),
             file=row.get("file", "").replace("data/raw/mvtec_ad/", ""),
-            image=URL + Path(row["original"]).stem + "_768.webp",
-            heatmap=URL + Path(row["overlay"]).stem + "_768.webp",
-            image_full=URL + row["original"], heatmap_full=URL + row["overlay"],
+            image=url + Path(row["original"]).stem + "_768.webp",
+            heatmap=url + Path(row["overlay"]).stem + "_768.webp",
+            image_full=url + row["original"], heatmap_full=url + row["overlay"],
             score=row["image_score"], threshold=row["threshold"],
             outcome=("Flagged" if flagged else ("Not flagged" if good else "Missed")),
-            tag=("Look here: " + REGION.get(kind, kind)) if flagged else "Looks normal",
+            tag=("Look here: " + REGION.get(kind, kind.replace("_", " "))) if flagged else "Looks normal",
             # 0.10-0.30 score axis of the mock-up meters, in whole percent for CSS classes.
             bar=max(0, min(100, round((row["image_score"] - .1) / .2 * 100))),
             mark=max(0, min(100, round((row["threshold"] - .1) / .2 * 100))),
@@ -88,8 +122,15 @@ def load_pack(folder=None):
             result_class=("catch" if flagged and not good else "miss" if not good and not flagged else "pass" if good and not flagged else "fa"),
             near=(not good and not flagged and abs(row["image_score"] - row["threshold"]) < .01),
         ))
+    if part != "screw":
+        lo, hi = axis
+        for sample in samples:
+            for key, value in (("bar", sample["score"]), ("mark", sample["threshold"]), ("strip", sample["score"])):
+                sample[key] = max(0, min(100, round((value - lo) / (hi - lo) * 100)))
+            sample["note"] = generic_note(noun, sample["good"], sample["flagged"])
+            sample["row"] = ""
     first = raw[ids[0]]
     stamp = dict(model_sha8=first.get("encoder_sha8", ""), backbone=first.get("backbone", ""),
                  px=first.get("img_size"), k=first.get("k"), date=first.get("date", "")[:10],
                  label=first.get("label", ""), l0=(first.get("img_size"), first.get("k")) == (224, 8))
-    return Pack("ok", samples, stamp)
+    return Pack("ok", samples, stamp, part=part)

@@ -29,6 +29,188 @@ def upper_bound(x, n):
     return (lo + hi) / 2
 
 
+def demo_part(add, folder, prefix, stamp_id):
+    """Keys for one Try-it demo pack. The screw pack keeps its unprefixed keys."""
+    asset_root = ROOT / folder
+    P = prefix
+    samples = []
+    for asset in sorted(asset_root.glob("*.json")):
+        if asset.name == "calibration.json":
+            continue
+        sample = json.loads(asset.read_text())
+        samples.append(sample)
+        stem = asset.stem
+        rel = asset.relative_to(ROOT).as_posix()
+        for field in ("image_score", "threshold"):
+            add(f"{P}tryit.{stem}.{field}", sample[field], f"{sample[field]:.4f}",
+                rel, label="exploratory")
+        add(f"{P}tryit.{stem}.score", sample["image_score"], f"{sample['image_score']:.4f}", rel, label="exploratory")
+        add(f"{P}tryit.{stem}.flagged", "true" if sample["flagged"] else "false", "Yes" if sample["flagged"] else "No", rel, label="exploratory")
+        gap = abs(sample["image_score"] - sample["threshold"])
+        add(f"{P}tryit.{stem}.gap", gap, f"{gap:.4f}", "computed:abs(image_score - threshold)", label="computed",
+            commit=source_commit(rel), inputs={"file": rel})
+        add(f"{P}tryit.{stem}.gap_pct", gap / sample["threshold"], f"{gap / sample['threshold'] * 100:.1f}%",
+            "computed:abs(image_score - threshold) / threshold", label="computed",
+            commit=source_commit(rel), inputs={"file": rel})
+    if samples:
+        if stamp_id is None:
+            # First defective sample in file order (the page default), else the first file.
+            stamp_id = next((a.stem for a in sorted(asset_root.glob("*.json")) if a.name != "calibration.json"
+                             and json.loads(a.read_text())["defect_type"] != "good"),
+                            sorted(a.stem for a in asset_root.glob("*.json") if a.name != "calibration.json")[0])
+        asset = asset_root / (stamp_id + ".json")
+        sample = json.loads(asset.read_text())
+        for field in ("k", "img_size"):
+            add(f"{P}model.pack_{field}", sample[field], str(sample[field]),
+                asset.relative_to(ROOT).as_posix(), label="exploratory")
+        rel = asset.relative_to(ROOT).as_posix()
+        add(P + "tryit.threshold", sample["threshold"], f"{sample['threshold']:.4f}", rel, label="exploratory")
+        add(P + "model.pack_sha8", sample["encoder_sha8"], sample["encoder_sha8"], rel, label="exploratory")
+        add(P + "model.recipe_k", sample["k"], str(sample["k"]), rel, label="exploratory")
+        add(P + "model.recipe_px", sample["img_size"], str(sample["img_size"]), rel, label="exploratory")
+        add(P + "model.pack_date", sample["date"][:10], sample["date"][:10], rel, label="exploratory")
+        pack_commit = source_commit(rel)
+        add(P + "model.pack_commit", pack_commit, pack_commit[:7], rel, label="exploratory")
+        calib_path = asset_root / "calibration.json"
+        calib = json.loads(calib_path.read_text())
+        crel = calib_path.relative_to(ROOT).as_posix()
+        add(P + "calib.n", len(calib["calibration"]), str(len(calib["calibration"])), crel, label="exploratory")
+        add(P + "calib.rank", calib["rank"], str(calib["rank"]), crel, label="exploratory")
+        add(P + "calib.alpha", calib["alpha"], f"{calib['alpha'] * 100:.0f}%", crel, label="exploratory")
+        add(P + "calib.references", len(calib["references"]), str(len(calib["references"])), crel, label="exploratory")
+        add(P + "calib.seed", calib["seed"], str(calib["seed"]), crel, label="exploratory")
+        add(P + "samples.total", len(samples), str(len(samples)), "computed:demo_pack_counts", label="computed",
+            commit=pack_commit)
+        for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
+                           ("samples.caught", sum(s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.missed", sum(not s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.good", sum(s["defect_type"] == "good" for s in samples))):
+            add(P + key, value, str(value), "computed:demo_pack_counts", label="computed",
+                commit=source_commit(asset.relative_to(ROOT).as_posix()))
+        if prefix:
+            # Score-strip axis for a non-screw pack: every score and the threshold, padded by 0.01.
+            points = [s["image_score"] for s in samples] + [s["threshold"] for s in samples]
+            lo = math.floor(min(points) * 100 - 1) / 100
+            hi = math.ceil(max(points) * 100 + 1) / 100
+            for key, value in (("axis.lo", max(0.0, lo)), ("axis.hi", hi)):
+                add(P + key, value, f"{value:.2f}", "computed:floor/ceil(min/max(scores, threshold) -/+ 0.01)",
+                    label="computed", commit=pack_commit, inputs={"folder": folder})
+            from PIL import Image
+            with Image.open(asset_root / sample["original"]) as image:
+                px = max(image.size)
+            add(P + "image_px", px, str(px), asset_root.relative_to(ROOT).as_posix() + "/" + sample["original"],
+                label="exploratory")
+
+
+CATEGORY_NAMES = {"metal_nut": "metal nut"}
+
+
+def mvtec_categories(add, summary, s2):
+    """Per-category image AUROC of the published baseline (DINOv2 ViT-S/14, k=8)."""
+    rows = [r for r in summary["category_results"]
+            if (r["method"], r["k"]) == ("dinov2_vits14", "8")]
+    assert len(rows) == len({r["category"] for r in rows}) == 15
+    add("mvtec.n_categories", len(rows), str(len(rows)), s2, n="categories")
+    for row in rows:
+        value = row["image_auroc"]["mean"]
+        add(f'mvtec.cat.{row["category"]}.auroc_k8', value, f"{value:.3f}", s2, n="3 seeds",
+            name=CATEGORY_NAMES.get(row["category"], row["category"]), group=row["group"],
+            std=row["image_auroc"]["std"])
+
+
+KSDD2_DIR = "experiments/2026-12-27-ksdd2"
+KSDD2_JSON = "app/visurex_app/data/ksdd2_results.json"
+KSDD2_CONDITIONS = ("k8", "k16", "k64", "full")
+# Accepted column names in the experiment CSV (first match wins).
+KSDD2_COLUMNS = {
+    "condition": ("condition", "config", "k"),
+    "seed": ("seed",),
+    "auroc": ("auroc", "image_auroc"),
+    "auroc_ci_lo": ("auroc_ci_lo", "auroc_ci95_lo", "auroc_lo", "ci_lo"),
+    "auroc_ci_hi": ("auroc_ci_hi", "auroc_ci95_hi", "auroc_hi", "ci_hi"),
+    "recall": ("recall", "defect_recall"),
+    "recall_lb95": ("recall_lb95", "recall_lower95", "recall_cp_lb95"),
+    "false_alarm_rate": ("false_alarm_rate", "fa_rate", "far"),
+    "fa_ub95": ("fa_ub95", "false_alarm_ub95", "fa_upper95", "fa_cp_ub95"),
+    "n_good": ("n_good", "test_good"),
+    "n_defect": ("n_defect", "n_defective", "test_defective"),
+}
+
+
+def ksdd2_condition(raw):
+    text = str(raw).strip().lower().replace("=", "").replace(" ", "")
+    if text.startswith(("full", "all")):
+        return "full"
+    text = text.removeprefix("k")
+    if text.isdigit() and "k" + text in KSDD2_CONDITIONS:
+        return "k" + text
+    raise ValueError(f"Unknown KolektorSDD2 condition {raw!r}")
+
+
+def ksdd2_rows():
+    """Per-condition rows from the JSON drop-in file or the experiment CSV, else None."""
+    if (ROOT / KSDD2_JSON).is_file():
+        data = json.loads((ROOT / KSDD2_JSON).read_text(encoding="utf-8"))
+        rows = []
+        for row in data["conditions"]:
+            lo, hi = row["auroc_ci95"]
+            rows.append(dict(row, condition=ksdd2_condition(row["condition"]), auroc_ci_lo=lo, auroc_ci_hi=hi,
+                             seeds=row.get("seeds", 1)))
+        return KSDD2_JSON, rows
+    folder = ROOT / KSDD2_DIR
+    for path in sorted(folder.glob("*.csv")) if folder.is_dir() else []:
+        with path.open(encoding="utf-8") as handle:
+            table = list(csv.DictReader(handle))
+        if not table:
+            continue
+        header = set(table[0])
+        columns = {k: next((c for c in names if c in header), None) for k, names in KSDD2_COLUMNS.items()}
+        if not columns["auroc"]:
+            continue
+        missing = [k for k, c in columns.items() if c is None and k != "seed"]
+        if missing:
+            raise ValueError(f"{path.name}: add columns {missing} or map them in KSDD2_COLUMNS")
+        groups = {}
+        for row in table:
+            groups.setdefault(ksdd2_condition(row[columns["condition"]]), []).append(row)
+        rows = []
+        for condition, group in groups.items():
+            # One seed reports the whole condition: the median seed by AUROC, so CI and rates stay paired.
+            group = sorted(group, key=lambda r: float(r[columns["auroc"]]))
+            pick = group[(len(group) - 1) // 2]
+            out = {k: float(pick[c]) for k, c in columns.items() if c and k not in ("condition", "seed")}
+            out.update(condition=condition, seeds=len(group), n_good=int(out["n_good"]), n_defect=int(out["n_defect"]))
+            if columns["seed"]:
+                out["seed"] = pick[columns["seed"]]
+            rows.append(out)
+        return path.relative_to(ROOT).as_posix(), rows
+    return None, None
+
+
+def ksdd2(add, code_sha):
+    label = "real production images (KolektorSDD2), non-commercial licence; not our partner's parts"
+    source, rows = ksdd2_rows()
+    if not rows:
+        add("ksdd2.status", "running", "Running", "rule:T-KSDD2 dispatched; no results merged yet",
+            label="rule", commit=code_sha)
+        return
+    add("ksdd2.status", "done", "Done", source, label="published", caveat=label)
+    for row in rows:
+        c = row["condition"]
+        for field in ("auroc", "auroc_ci_lo", "auroc_ci_hi"):
+            value = float(row[field])
+            assert 0 <= value <= 1, (c, field)
+            add(f"ksdd2.{c}.{field}", value, f"{value:.3f}", source, n=f'{row["n_good"]} good, {row["n_defect"]} defective',
+                caveat=label, seeds=row["seeds"])
+        for field in ("recall", "recall_lb95", "false_alarm_rate", "fa_ub95"):
+            value = float(row[field])
+            assert 0 <= value <= 1, (c, field)
+            add(f"ksdd2.{c}.{field}", value, f"{value*100:.1f}%", source,
+                n=f'{row["n_defect" if "recall" in field else "n_good"]} test images', caveat=label, seeds=row["seeds"])
+        for field in ("n_good", "n_defect", "seeds"):
+            add(f"ksdd2.{c}.{field}", int(row[field]), str(int(row[field])), source, caveat=label)
+
+
 def generate():
     values = {}
 
@@ -131,61 +313,15 @@ def generate():
         add(key, value, str(value), "rule:REVAMP_PLAN v7.2 §8b (1F-16, 1F-17)",
             label="rule", commit=code_sha)
 
-    asset_root = ROOT / "app/visurex_app/static/demo/mvtec_screw"
-    samples = []
-    for asset in sorted(asset_root.glob("*.json")):
-        if asset.name == "calibration.json":
-            continue
-        sample = json.loads(asset.read_text())
-        samples.append(sample)
-        stem = asset.stem
-        rel = asset.relative_to(ROOT).as_posix()
-        for field in ("image_score", "threshold"):
-            add(f"tryit.{stem}.{field}", sample[field], f"{sample[field]:.4f}",
-                rel, label="exploratory")
-        add(f"tryit.{stem}.score", sample["image_score"], f"{sample['image_score']:.4f}", rel, label="exploratory")
-        add(f"tryit.{stem}.flagged", "true" if sample["flagged"] else "false", "Yes" if sample["flagged"] else "No", rel, label="exploratory")
-        gap = abs(sample["image_score"] - sample["threshold"])
-        add(f"tryit.{stem}.gap", gap, f"{gap:.4f}", "computed:abs(image_score - threshold)", label="computed",
-            commit=source_commit(rel), inputs={"file": rel})
-        add(f"tryit.{stem}.gap_pct", gap / sample["threshold"], f"{gap / sample['threshold'] * 100:.1f}%",
-            "computed:abs(image_score - threshold) / threshold", label="computed",
-            commit=source_commit(rel), inputs={"file": rel})
-    if samples:
-        asset = asset_root / "thread_top_000.json"
-        sample = json.loads(asset.read_text())
-        for field in ("k", "img_size"):
-            add(f"model.pack_{field}", sample[field], str(sample[field]),
-                asset.relative_to(ROOT).as_posix(), label="exploratory")
-        rel = asset.relative_to(ROOT).as_posix()
-        add("tryit.threshold", sample["threshold"], f"{sample['threshold']:.4f}", rel, label="exploratory")
-        add("model.pack_sha8", sample["encoder_sha8"], sample["encoder_sha8"], rel, label="exploratory")
-        add("model.recipe_k", sample["k"], str(sample["k"]), rel, label="exploratory")
-        add("model.recipe_px", sample["img_size"], str(sample["img_size"]), rel, label="exploratory")
-        add("model.pack_date", sample["date"][:10], sample["date"][:10], rel, label="exploratory")
-        pack_commit = source_commit(rel)
-        add("model.pack_commit", pack_commit, pack_commit[:7], rel, label="exploratory")
-        calib_path = asset_root / "calibration.json"
-        calib = json.loads(calib_path.read_text())
-        crel = calib_path.relative_to(ROOT).as_posix()
-        add("calib.n", len(calib["calibration"]), str(len(calib["calibration"])), crel, label="exploratory")
-        add("calib.rank", calib["rank"], str(calib["rank"]), crel, label="exploratory")
-        add("calib.alpha", calib["alpha"], f"{calib['alpha'] * 100:.0f}%", crel, label="exploratory")
-        add("calib.references", len(calib["references"]), str(len(calib["references"])), crel, label="exploratory")
-        add("calib.seed", calib["seed"], str(calib["seed"]), crel, label="exploratory")
-        add("samples.total", len(samples), str(len(samples)), "computed:demo_pack_counts", label="computed",
-            commit=pack_commit)
-        for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
-                           ("samples.caught", sum(s["flagged"] and s["defect_type"] != "good" for s in samples)),
-                           ("samples.missed", sum(not s["flagged"] and s["defect_type"] != "good" for s in samples)),
-                           ("samples.good", sum(s["defect_type"] == "good" for s in samples))):
-            add(key, value, str(value), "computed:demo_pack_counts", label="computed",
-                commit=source_commit(asset.relative_to(ROOT).as_posix()))
+    demo_part(add, "app/visurex_app/static/demo/mvtec_screw", "", "thread_top_000")
+    demo_part(add, "app/visurex_app/static/demo/mvtec_bottle", "bottle.", None)
+    mvtec_categories(add, summary, s2)
+    ksdd2(add, code_sha)
 
     # Presentation constants from the approved task and fixed protocol.
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
                  "0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5,
-                 "8": 8, "14": 14, "16": 16, "224": 224, "448": 448,
+                 "8": 8, "14": 14, "16": 16, "64": 64, "224": 224, "448": 448,
                  "26": 26, "2026": 2026, "1024": 1024, "0.13": .13, "0.27": .27, "000": "000", "001": "001"}
     for display, value in constants.items():
         add("text." + display.replace(".", "_").replace("%", "pct"),

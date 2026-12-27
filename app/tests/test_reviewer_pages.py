@@ -24,7 +24,11 @@ def test_results_path_to_factory_data():
     path=re.search(r'<ol class="path">.*?</ol>',text,re.S).group()
     steps=re.findall(r"<li>.*?</li>",path,re.S)
     assert len(steps)==3
-    assert "KolektorSDD2" in steps[0] and "Queued" in steps[0] and "Running" not in path
+    from app.visurex_app.reviewer import load_results
+    status=load_results()["ksdd2.status"]
+    # The chip reads ksdd2.status from results.json (Queued / Running / Done).
+    assert "KolektorSDD2" in steps[0] and f'data-src="ksdd2.status">{status["display"]}<' in steps[0]
+    assert status["display"] in ("Queued","Running","Done")
     assert "Partner plant parts" in steps[1] and "January" in steps[1]
     assert "piece" in steps[2] and "January–March" in steps[2]
     assert "Real plant screws" not in text and "This week" not in text

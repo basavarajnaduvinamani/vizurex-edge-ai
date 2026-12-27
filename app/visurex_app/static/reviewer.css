@@ -877,3 +877,29 @@
 }
 /* Accessibility (T-B6): faint grey text fails 4.5:1 on white; use the muted grey. */
 .rv.pg-tryit .rd .p,.rv.pg-tryit .strip .ax,.rv.pg-evidence .t .dim,.rv.pg-evidence .dim{color:var(--muted)}
+/* Results (T-B9): Hardest of 15 bars, KolektorSDD2 block, status chip "Done". */
+.rv.pg-results .hplot{width:100%;height:auto;display:block;max-width:1000px}
+.rv.pg-results .hplot.sm{display:none}
+.rv.pg-results .tview{margin-top:12px}
+.rv.pg-results .tview summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);padding:12px 0;line-height:20px}
+.rv.pg-results .tview table{max-width:560px;width:100%;border-collapse:collapse}
+.rv.pg-results .tview .hl{color:var(--acc-ink);font-weight:600}
+.rv.pg-results .tview .dim{color:var(--muted)}
+.rv.pg-results .ksdd2 .tag{margin-bottom:10px}
+.rv.pg-results .ksdd2 .tscroll{overflow-x:auto}
+.rv.pg-results .kst{width:100%;min-width:720px;border-collapse:collapse}
+.rv.pg-results .kst td+td,.rv.pg-results .kst th+th{padding-left:16px}
+.rv.pg-results .kspend{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px dashed #b7bec2}
+.rv.pg-results .kspend p{margin:0;color:var(--ink2)}
+.rv.pg-results .st.dn{border:1.5px solid var(--ink);background:var(--ink);color:#fff}
+@media (max-width:760px){
+.rv.pg-results .hplot.lg{display:none}
+.rv.pg-results .hplot.sm{display:block}
+.rv.pg-results .kspend{flex-direction:column;align-items:flex-start;gap:10px}
+}
+/* Try it (T-B9): part switcher. */
+.rv.pg-tryit .parts{display:flex;align-items:center;gap:12px;padding-bottom:16px}
+.rv.pg-tryit .parts .seg a[aria-current=page]{background:var(--ink);color:#fff}
+.rv.pg-tryit .parts .seg a .role{font-weight:400;margin-left:4px}
+@media (max-width:760px){.rv.pg-tryit .parts .seg a{padding:0 10px;font-size:13px}}
+.rv.pg-results .kst td,.rv.pg-results .kst th{white-space:nowrap}

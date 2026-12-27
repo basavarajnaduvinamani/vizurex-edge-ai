@@ -130,6 +130,14 @@
     "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.1457055033914299
   },
+  "ksdd2.status": {
+    "display": "Running",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-KSDD2 dispatched; no results merged yet",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
+    "value": "running"
+  },
   "model.encoder_bytes": {
     "display": "86619987",
     "label": "published",
@@ -218,6 +226,171 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 448
   },
+  "mvtec.cat.bottle.auroc_k8": {
+    "display": "0.998",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "bottle",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.0017144816662454595,
+    "value": 0.9984126984126984
+  },
+  "mvtec.cat.cable.auroc_k8": {
+    "display": "0.923",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "cable",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.003914155471719236,
+    "value": 0.9226636681659169
+  },
+  "mvtec.cat.capsule.auroc_k8": {
+    "display": "0.909",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "capsule",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.008968712646743784,
+    "value": 0.9085228028187741
+  },
+  "mvtec.cat.carpet.auroc_k8": {
+    "display": "1.000",
+    "group": "texture",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "carpet",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.000189167143174583,
+    "value": 0.9998662386302836
+  },
+  "mvtec.cat.grid.auroc_k8": {
+    "display": "0.988",
+    "group": "texture",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "grid",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.002192706174884928,
+    "value": 0.9880256196045668
+  },
+  "mvtec.cat.hazelnut.auroc_k8": {
+    "display": "0.994",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "hazelnut",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.0024800793638095264,
+    "value": 0.9941666666666666
+  },
+  "mvtec.cat.leather.auroc_k8": {
+    "display": "1.000",
+    "group": "texture",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "leather",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.0,
+    "value": 1.0
+  },
+  "mvtec.cat.metal_nut.auroc_k8": {
+    "display": "0.996",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "metal nut",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.0019685640230685695,
+    "value": 0.996415770609319
+  },
+  "mvtec.cat.pill.auroc_k8": {
+    "display": "0.904",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "pill",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.04827782404200717,
+    "value": 0.904073467903255
+  },
+  "mvtec.cat.screw.auroc_k8": {
+    "display": "0.830",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "screw",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.004269864040991958,
+    "value": 0.8296782127485139
+  },
+  "mvtec.cat.tile.auroc_k8": {
+    "display": "0.991",
+    "group": "texture",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "tile",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.006588565431362471,
+    "value": 0.9908609908609908
+  },
+  "mvtec.cat.toothbrush.auroc_k8": {
+    "display": "0.996",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "toothbrush",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.003464497580346279,
+    "value": 0.9962962962962963
+  },
+  "mvtec.cat.transistor.auroc_k8": {
+    "display": "0.865",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "transistor",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.01127825669481208,
+    "value": 0.8654166666666666
+  },
+  "mvtec.cat.wood.auroc_k8": {
+    "display": "0.978",
+    "group": "texture",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "wood",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.004768861529327577,
+    "value": 0.9783625730994152
+  },
+  "mvtec.cat.zipper.auroc_k8": {
+    "display": "0.967",
+    "group": "object",
+    "label": "published",
+    "n": "3 seeds",
+    "name": "zipper",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "std": 0.003653472821202623,
+    "value": 0.96656162464986
+  },
   "mvtec.macro_auroc_k8": {
     "ci95": [
       0.9267271214489124,
@@ -229,6 +402,14 @@
     "source": "docs/sprint/S2_RESULTS/summary.json",
     "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
     "value": 0.9559548864755482
+  },
+  "mvtec.n_categories": {
+    "display": "15",
+    "label": "published",
+    "n": "categories",
+    "source": "docs/sprint/S2_RESULTS/summary.json",
+    "source_commit": "be0e07dfa8fd88c1444031ca9bd9138615ae9f90",
+    "value": 15
   },
   "prereg.caught": {
     "display": "56",
@@ -646,6 +827,14 @@
     "source": "rule:T-B3 approved mockup presentation and fixed method",
     "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.05
+  },
+  "text.64": {
+    "display": "64",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
+    "value": 64
   },
   "text.8": {
     "display": "8",

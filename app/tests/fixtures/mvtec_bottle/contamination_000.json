@@ -1,0 +1,16 @@
+{
+  "file": "data/raw/mvtec_ad/bottle/test/contamination/000.png",
+  "defect_type": "contamination",
+  "image_score": 0.27,
+  "threshold": 0.21,
+  "flagged": true,
+  "encoder_sha8": "11058928",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": 16,
+  "seed": 0,
+  "date": "2026-12-27T09:00:00+05:30",
+  "label": "exploratory model",
+  "original": "contamination_000.jpg",
+  "overlay": "contamination_000_overlay.png"
+}

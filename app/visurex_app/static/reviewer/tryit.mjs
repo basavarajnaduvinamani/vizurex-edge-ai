@@ -21,8 +21,9 @@ if (work) {
     document.querySelectorAll('.strip .dot').forEach((d) => d.classList.toggle('on', d.dataset.id === sel));
     modes.forEach((m) => m.setAttribute('aria-pressed', String(m.dataset.mode === mode)));
     img.src = mode === 'heat' ? pick.dataset.heat : pick.dataset.img;
-    const what = pick.dataset.label === 'Good' ? 'Good screw from the MVTec test set'
-      : 'Screw from the MVTec ' + pick.dataset.label.replace('Defective · ', '') + ' test folder';
+    const noun = work.dataset.noun || 'screw';
+    const what = pick.dataset.label === 'Good' ? 'Good ' + noun + ' from the MVTec test set'
+      : noun[0].toUpperCase() + noun.slice(1) + ' from the MVTec ' + pick.dataset.label.replace('Defective · ', '') + ' test folder';
     img.alt = what + (mode === 'heat' ? ', with heatmap' : '');
     foot.textContent = mode === 'heat' ? 'Heatmap on' : 'Original photo';
     work.dataset.sel = sel;
