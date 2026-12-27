@@ -4,9 +4,10 @@
 | ID | Task file | Status |
 |---|---|---|
 | T-PREVIEW1 | ops/tasks/T-PREVIEW1.md | DONE |
-| T-PREVIEW2 | ops/tasks/T-PREVIEW2.md (Codex; do next, then resume GPU work) | TODO |
-| T-BOTTLE | ops/tasks/T-BOTTLE.md (Codex, GPU, ~20 min) | TODO |
-| T-REFS | ops/tasks/T-REFS.md (Codex, ~10 min) | TODO |
+| T-PREVIEW2 | ops/tasks/T-PREVIEW2.md (Codex; do next, then resume GPU work) | DONE |
+| T-BOTTLE | ops/tasks/T-BOTTLE.md (Codex, GPU, ~20 min) | DONE |
+| T-REFS | ops/tasks/T-REFS.md (Codex, ~10 min) | DONE |
+| T-PREVIEW3 | ops/tasks/T-PREVIEW3.md (Codex, while KSDD2 runs) | TODO |
 | T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | TODO |
 | T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | PAUSE |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
