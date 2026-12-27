@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-27T13:51:13.426489+00:00",
+  "execution_commit": "515335f8e59f1c3ccf9d62c801a13cb3bc0dd3a8",
+  "command": "experiments/2026-12-27-breakdown/build.py --workspace C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development --ksdd C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/ksdd2-worktree/experiments/2026-12-27-ksdd2",
+  "exploratory_rows": 480,
+  "published_rows": 480,
+  "ksdd2_rows": 1004,
+  "controls": [
+    {
+      "sample": "good_000",
+      "abs_diff": 0.0,
+      "threshold_diff": 0.0
+    },
+    {
+      "sample": "good_001",
+      "abs_diff": 0.0,
+      "threshold_diff": 0.0
+    },
+    {
+      "sample": "manipulated_front_000",
+      "abs_diff": 0.0,
+      "threshold_diff": 0.0
+    },
+    {
+      "sample": "scratch_head_000",
+      "abs_diff": 0.0,
+      "threshold_diff": 0.0
+    },
+    {
+      "sample": "thread_side_000",
+      "abs_diff": 0.0,
+      "threshold_diff": 0.0
+    },
+    {
+      "sample": "thread_top_000",
+      "abs_diff": 0.0,
+      "threshold_diff": 0.0
+    }
+  ],
+  "exploratory_source": "artifacts/2026-12-27-push/confirm-train-448.npy and confirm-test-448.npy; fixed PREREG_RECONSTRUCTION.md",
+  "published_source": "artifacts/sprint-2026-11-01/breadth/screw/predictions/screw__dinov2_vits14__k8__seed{0,1,2}.csv",
+  "ksdd2_source": "exp/2026-12-27-ksdd2:experiments/2026-12-27-ksdd2/scores/kfull_seed1.npz",
+  "caveat": "Old exploratory per-image arrays were not saved. These are explicitly new reconstructions of the already fixed old recipe, not original saved values or fresh confirmation. No dev-selected winner evaluated."
+}
