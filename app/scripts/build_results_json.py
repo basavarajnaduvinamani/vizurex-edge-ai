@@ -511,6 +511,33 @@ def live(add, folder=None):
     add("live.download_mb", mb, f"{mb:.0f}", brel, label="computed", inputs={"model_bytes": total, "runtime_bytes": RUNTIME_BYTES})
 
 
+TESTSETS = (("screw", "app/visurex_app/static/demo/mvtec_screw/testset/testset.json"),
+            ("ksdd2", "app/visurex_app/static/demo/ksdd2/testset/testset.json"))
+
+
+def testset(add, part, rel):
+    """Try it "Pick any test image" (T-B14): counts and threshold of an exported test set, when present.
+    Uses the page's own reader (visurex_app/reviewer/testset.py) so page and numbers agree."""
+    path = ROOT / rel
+    if not path.is_file():
+        return
+    import sys
+    sys.path.insert(0, str(ROOT / "app"))
+    from visurex_app.reviewer.testset import parse
+    items, threshold = parse(json.loads(path.read_text(encoding="utf-8")), part, path.parent)
+    P = f"testset.{part}."
+    good = sum(i["good"] for i in items)
+    defects = len(items) - good
+    caught = sum(i["flagged"] and not i["good"] for i in items)
+    false_alarms = sum(i["flagged"] and i["good"] for i in items)
+    add(P + "n", len(items), str(len(items)), rel, label="exploratory", n=f"{good} good, {defects} defective")
+    add(P + "good", good, str(good), rel, label="exploratory")
+    add(P + "defects", defects, str(defects), rel, label="exploratory")
+    add(P + "caught", caught, str(caught), rel, label="exploratory")
+    add(P + "false_alarms", false_alarms, str(false_alarms), rel, label="exploratory")
+    add(P + "threshold", threshold, f"{threshold:.4f}", rel, label="exploratory")
+
+
 def generate():
     values = {}
 
@@ -658,6 +685,8 @@ def generate():
     generate.explorer = breakdown(add)
     latency(add)
     live(add)
+    for part, rel in TESTSETS:
+        testset(add, part, rel)
 
     # Presentation constants from the approved task and fixed protocol.
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
