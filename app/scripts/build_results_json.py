@@ -809,6 +809,13 @@ def generate():
             display = f"{value*100:.1f}%" if "95" in key else str(value)
             add(key, value, display, result_path, label="published")
         add("prereg.seeds", len(primary), str(len(primary)), result_path, label="published")
+        # T-B18: every seed beside the median (seed order as in the file), read from the same rows.
+        for r in sorted(primary, key=lambda r: int(r["seed"])):
+            s = int(r["seed"])
+            add(f"prereg.seed.{s}.caught", int(r["caught"]), r["caught"], result_path, label="published")
+            add(f"prereg.seed.{s}.false_alarms", int(r["false_alarms"]), r["false_alarms"], result_path,
+                label="published")
+        add("prereg.median_seed", int(median["seed"]), median["seed"], result_path, label="published")
         # The model behind the pre-registered run, read from the confirmatory rows themselves.
         assert len({(r["size"], r["rotation"], r["k"], r["execution_commit"]) for r in primary}) == 1
         add("prereg.model_px", int(median["size"]), median["size"], result_path, label="published")
@@ -898,7 +905,7 @@ def generate():
         testset(add, part, rel)
 
     # Presentation constants from the approved task and fixed protocol.
-    constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
+    constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95, "100%": 1.,
                  "0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5,
                  "8": 8, "14": 14, "16": 16, "64": 64, "224": 224, "448": 448,
                  "26": 26, "2026": 2026, "1024": 1024, "0.13": .13, "0.27": .27, "000": "000", "001": "001"}
