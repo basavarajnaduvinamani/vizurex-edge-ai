@@ -11,3 +11,9 @@ Phase B (one run each, frozen config): MVTec AD test (label as DEVELOPMENT, alre
 Report per category: image AUROC, recall at the frozen threshold, FA rate, Clopper-Pearson 95% CIs, recall at <=5% FA (label this ORACLE, test-set-chosen; the frozen threshold is the headline), pixel AUROC + AUPRO on MVTec/AD2, recall per defect type. Pooled product claim only where defects >=300 (else state the CI). Every config tried listed. Screw shown even if worse.
 Phase C (cloud spend needs owner OK; only if screw or macaroni2 recall <90% at <=5% FA after B): Dinomaly2 8/16-shot, trained on a cloud GPU only if possible; otherwise report blocked.
 Comment "[codex] T-ACC <phase> DONE <commit>" after each phase. Do not change the site; Claude integrates.
+
+## Claude prepared code: branch exp/2026-12-28-accuracy 20f0eb599e023a09ab7bade6e1e3e19dff490281
+Verify against AnomalyDINO dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0, then run per experiments/2026-12-28-accuracy/README.md; fix if wrong.
+- `run_phaseA.py` is a standalone runner: torch.hub weights, no faiss. It follows PROTOCOL.md calibration (first 48 reserved, floor 20% of the rest, rng 0). It splits VisA into tune/report halves with `splits/visa_split.json` (seed 20261228). It is resume-safe and writes `results/phaseA.csv`, `results/scores/*.npz` and `results/configs_tried.jsonl`. 10 pytest tests pass.
+- It was not run with real weights: the cloud container cannot reach dl.fbaipublicfiles.com or huggingface. A random-weight CPU smoke run on VisA candle (report half, 20 images) ran end to end. No accuracy number comes from that run.
+- Still to check on GPU: hub vs official AnomalyDINO scores on 10 images, and the FAISS parity check from PROTOCOL.md.
