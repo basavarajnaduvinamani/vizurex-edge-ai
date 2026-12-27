@@ -104,6 +104,14 @@ def home(request: Request):
     return page(request, "home")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    # Browsers ask for /favicon.ico on every page; answer with the SVG mark instead of a 404.
+    return FileResponse(DEMO_ASSETS / "static/favicon.svg", media_type="image/svg+xml",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/healthz")
 def health():
     return {"ok": True, "mode": "demo", "version": __version__}

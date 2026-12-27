@@ -173,7 +173,7 @@ def test_ksdd2_tab_hidden_without_pack(tmp_path, monkeypatch):
     monkeypatch.setattr(demo_pack, "KSDD2_DIR", tmp_path / "missing")
     text = get("/try?step=5")
     assert 'data-part="ksdd2"' not in text and "data-licence" not in text
-    assert "thread_top_000" in get("/try?step=5&part=ksdd2")
+    assert 'id="vimg" src="/try/img/p1/heat"' in get("/try?step=5&part=ksdd2")
 
 
 def test_ksdd2_tab_shows_with_pack_and_licence(kpack):
@@ -184,16 +184,20 @@ def test_ksdd2_tab_shows_with_pack_and_licence(kpack):
     text = get("/try?step=5&part=ksdd2")
     assert re.search(r'data-part="ksdd2"[^>]*aria-current="page"', text)
     assert "KolektorSDD2 (CC BY-NC-SA 4.0): real production images" in text
-    assert re.findall(r'class="pick"[^>]*data-id="(\w+)"', text) == ["caught_000", "missed_001", "fa_002", "pass_003"]
+    assert re.findall(r'class="pick"[^>]*data-id="(\w+)"', text) == ["p1", "p2", "p3", "p4"]
+    assert not re.search(r"caught_|missed_|fa_0|pass_0", text)
+    assert 'src="/try/img/p1/image?part=ksdd2"' in text
     assert ">Piece 1<" in text and "Look here" in text and ">Defect 1<" not in text
     revealed = get("/try?step=5&part=ksdd2&sample=caught_000&choice=reject")
     assert ">Defect 1<" in revealed and "Your call matches the label." in revealed
-    assert 'data-src="kdemo.samples.missed">1<' in text
+    assert 'data-src="kdemo.samples.missed"' not in text
+    done = get("/try?step=5&part=ksdd2&piece=p1&d=rrar")
+    assert 'data-src="kdemo.samples.missed">1<' in done and "data-tally" in done
     assert 'class="ph real tall"' in text and 'width="80" height="220"' in text
     assert "KolektorSDD2 (CC BY-NC-SA 4.0)</span>, non-commercial" in text
     check_numbers(text, kpack)
     text = get("/try?step=5&part=ksdd2&sample=fa_002&choice=accept")
-    assert "False alarm" in text and "Looks normal" not in re.search(r'<div class="verdict.*?</div>', text, re.S).group()
+    assert "VisureX:</span> false alarm" in text and "Looks normal" not in re.search(r'<div class="verdict.*?</div>', text, re.S).group()
 
 
 def test_ksdd2_pack_ignores_non_sample_json(tmp_path, monkeypatch):

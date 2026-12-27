@@ -37,5 +37,9 @@ test('try-it part switcher shows only parts with a pack', async ({ page }) => {
   }
   await nav.getByRole('link', { name: /Bottle/ }).click();
   await expect(page).toHaveURL(/part=bottle/);
-  await expect(page.locator('.honest')).toContainText('this model misses');
+  await expect(page.locator('#flow')).not.toContainText(/broken|contamination/i);
+  await expect(page.locator('.honest')).toHaveCount(0);
+  const n = await page.locator('.pick').count();
+  await page.goto('/try?step=5&part=bottle&d=' + 'r'.repeat(n));
+  await expect(page.locator('.tally .honest')).toContainText('this model misses');
 });

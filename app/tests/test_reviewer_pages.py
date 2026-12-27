@@ -62,11 +62,13 @@ def test_evidence_requirements_and_manual_checks():
     assert f'data-src="evidence.assist_good">{values["evidence.assist_good"]["display"]}<' in text
     assert ">29</data><span class=\"sl\"> / </span><data value=\"29\"" in text
     assert "No real part is Assisting yet" in text and "One miss or one false alarm" in text
-    rows=re.findall(r'<tr data-check="real">(.*?)</tr>',text,re.S)
-    checks=json.loads((STATIC.parent/"reviewer/checks.json").read_text())["checks"]
-    assert len(rows)==len(checks)==6
-    for row,check in zip(rows,checks):
-        assert check["name"] in row and "Manual" in row and "Assisting" not in row
+    # One checks vocabulary: the rows are SCREW_CHECKS, the same list Try it step 1 registers.
+    from app.visurex_app.routes.reviewer import SCREW_CHECKS
+    rows=re.findall(r'<tr data-check="real" data-key="(\w+)">(.*?)</tr>',text,re.S)
+    assert [key for key,_ in rows]==[key for key,_ in SCREW_CHECKS] and len(rows)==5
+    for (_,row),(_,name) in zip(rows,SCREW_CHECKS):
+        assert name in row and "Manual" in row and "Assisting" not in row
+    assert "checks" not in json.loads((STATIC.parent/"reviewer/checks.json").read_text())
     bench=re.search(r'<tr data-check="benchmark">(.*?)</tr>',text,re.S).group(1)
     assert "Benchmark only" in bench and 'href="/results"' in bench
     assert 'action="/reviewer/enter"' in text and "fictional factory" in text

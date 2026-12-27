@@ -74,7 +74,7 @@ test.describe('data present (fixture site)', () => {
   test('live run: size warning first, then a real browser run; upload is out of distribution', async ({ page }) => {
     test.setTimeout(120000);
     const seen = watch(page, FIX);
-    await page.goto('/try?step=5');
+    await page.goto('/try?step=5&piece=p2'); // p2: the thread-top screw
     const panel = page.locator('[data-live]');
     await expect(panel).toBeVisible();
     await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
@@ -93,7 +93,7 @@ test.describe('data present (fixture site)', () => {
     await panel.locator('[data-live-file]').setInputFiles(new URL('../visurex_app/static/demo/mvtec_screw/good_000.jpg', import.meta.url).pathname);
     await expect(panel.locator('[data-live-out]')).toContainText('Out of distribution: this model only knows MVTec screws');
     // Another sample (htmx swap): back to replay; the model is loaded, so no second warning.
-    await page.locator('.pick[data-id="scratch_head_000"]').click();
+    await page.locator('.pick[data-id="p5"]').click(); // p5: the scratched head
     await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);
     await page.locator('[data-live]').getByRole('button', { name: 'Run the model in your browser' }).click();
     await expect(page.locator('[data-live-warn]')).toBeHidden();

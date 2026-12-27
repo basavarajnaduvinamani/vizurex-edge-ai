@@ -76,8 +76,11 @@ test('phone stepper says which step, and the inspector check is blind until a de
   // Square frame: the image fills the width of its frame, no grey bars at the sides.
   const box = await page.locator('#vimg').boundingBox();
   expect(Math.abs(box.width - box.height)).toBeLessThan(2);
+  await page.locator('.pick[data-id="p2"]').click();
+  await expect(page.locator('.ph.real .meta')).toContainText('Label hidden until you decide');
   await page.getByRole('button', { name: 'Accept' }).click();
-  await expect(page.locator('.truth .out')).toHaveText('True catch');
+  await expect(page.locator('.truth [data-vx-call]')).toHaveText('VisureX: true catch');
+  await expect(page.locator('.truth [data-you-call]')).toHaveText('You: wrong call');
   await expect(page.locator('.ph.real .meta')).toContainText('Defective · thread top');
   await expect(page.locator('.pick[aria-current="true"] b')).toHaveText('Thread top');
   await context.close();

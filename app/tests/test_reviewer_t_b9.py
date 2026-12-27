@@ -174,7 +174,7 @@ def test_bottle_tab_hidden_without_pack(tmp_path, monkeypatch):
     text = TestClient(app).get("/try?step=5").text
     assert 'class="parts"' not in text and "Bottle" not in text
     # Asking for the bottle without a pack falls back to the screw.
-    assert "thread_top_000" in TestClient(app).get("/try?step=5&part=bottle").text
+    assert 'id="vimg" src="/try/img/p1/heat"' in TestClient(app).get("/try?step=5&part=bottle").text
 
 
 def test_bottle_tab_shows_with_pack(bottle):
@@ -190,11 +190,20 @@ def test_bottle_tab_shows_with_pack(bottle):
 def test_bottle_page_uses_bottle_keys(bottle):
     text = TestClient(app).get("/try?step=5&part=bottle").text
     assert 'aria-current="page">Bottle' in text
-    assert "broken_large_000" in text
-    assert 'data-src="bottle.samples.missed">1<' in text and 'data-src="bottle.samples.defects">3<' in text
-    assert "this model misses" in text
-    # The fixture pack has no WebP copies, so the page falls back to the original files.
-    assert "/static/demo/mvtec_bottle/broken_large_000_overlay.png" in text
+    for name in ("broken", "contamination", "good_0"):
+        assert name not in text, name
+    assert 'data-src="bottle.samples.missed"' not in text
+    client = TestClient(app)
+    order = [s["id"] for _, s in demo_pack.load_pack(part="bottle", axis=(0, 1)).pieces]
+    piece = "p" + str(order.index("broken_large_000") + 1)
+    # The fixture pack has no WebP copies, so the image route falls back to the original files.
+    image = client.get(f"/try/img/{piece}/heat?part=bottle")
+    assert image.status_code == 200
+    assert image.content == (FIXTURES / "mvtec_bottle/broken_large_000_overlay.png").read_bytes()
+    done = client.get("/try?step=5&part=bottle&piece=p1&d=" + "r" * len(order)).text
+    assert 'data-src="bottle.samples.missed">1<' in done and 'data-src="bottle.samples.defects">3<' in done
+    assert "this model misses" in done
+    check_numbers(done, bottle)
     assert "&amp;part=bottle" in text and "&amp;amp;" not in text
     assert "data-live-run" not in text
     check_numbers(text, bottle)
@@ -202,6 +211,6 @@ def test_bottle_page_uses_bottle_keys(bottle):
 
 def test_screw_page_unchanged_with_bottle(bottle):
     text = TestClient(app).get("/try?step=5").text
-    assert "thread_top_000" in text and "data-live-run" not in text
-    assert 'data-src="samples.missed">' in text and "part=bottle&" not in text
+    assert 'id="vimg" src="/try/img/p1/heat"' in text and "data-live-run" not in text
+    assert 'data-src="samples.missed">' not in text and "part=bottle&" not in text
     check_numbers(text, bottle)

@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import random
 
 # VISUREX_DEMO_DIR: a fixture demo folder for the browser tests (served at /static/demo by app/main.py).
 DEMO = Path(os.environ.get("VISUREX_DEMO_DIR") or Path(__file__).resolve().parents[1] / "static/demo")
@@ -69,6 +70,46 @@ class Pack:
 
     def get(self, sample_id):
         return next((s for s in self.samples if s["id"] == sample_id), None)
+
+    @property
+    def pieces(self):
+        """Blind-check order: [(piece id, sample)], p1..pN in a fixed shuffled order (see blind_order)."""
+        return [("p" + str(i), s) for i, s in enumerate(blind_order(self.samples, self.part), 1)]
+
+    def piece(self, piece_id):
+        return next((s for p, s in self.pieces if p == piece_id), None)
+
+    def piece_of(self, sample_id):
+        return next((p for p, s in self.pieces if s["id"] == sample_id), None)
+
+
+BLIND_SEED = "visurex-blind-check-v1"
+
+
+def mixed(order, shown):
+    """A blind order is usable when good and defective pieces are spread out (no run longer than the
+    counts force) and the defects are not in the order step 3 showed them."""
+    good = [s["good"] for s in order]
+    major, minor = max(good.count(True), good.count(False)), min(good.count(True), good.count(False))
+    longest, run = 1, 1
+    for a, b in zip(good, good[1:]):
+        run = run + 1 if a == b else 1
+        longest = max(longest, run)
+    spread = longest <= -(-major // (minor + 1))
+    same = [s["id"] for s in order if not s["good"]] == [s["id"] for s in shown if not s["good"]]
+    return spread and not same
+
+
+def blind_order(samples, part):
+    """Deterministic shuffle of a pack for the blind inspector check (seeded per part, sample ids sorted first,
+    so the order does not depend on file order). Re-draws with the next seed until the order is mixed."""
+    ids = sorted(samples, key=lambda s: s["id"])
+    for attempt in range(1000):
+        order = list(ids)
+        random.Random(f"{BLIND_SEED}:{part}:{attempt}").shuffle(order)
+        if len(order) < 3 or mixed(order, samples):
+            return order
+    return ids
 
 
 @lru_cache(maxsize=512)

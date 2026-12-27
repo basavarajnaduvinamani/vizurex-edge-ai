@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from urllib.parse import quote, urlencode
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from .. import reviewer as reviewer_data
 from ..reviewer import load_results
 from ..reviewer import demo_pack
@@ -26,8 +26,15 @@ LADDER_NOTES = [
 ]
 LADDER = [name for name, _ in LADDER_NOTES]
 EXPLORE = {"screw": "MVTec screw", "ksdd2": "KolektorSDD2"}
-TYPE_NAMES = {"manipulated_front": "Manipulated front", "scratch_head": "Scratch head", "scratch_neck": "Scratch neck",
-              "thread_side": "Thread side", "thread_top": "Thread top"}
+# One checks vocabulary for the screw: Try it step 1 registers these checks and Evidence lists their status.
+# They are the MVTec AD screw defect types, named as in the dataset (test/<type>/).
+SCREW_CHECKS = [("thread_side", "Thread side"), ("thread_top", "Thread top"), ("scratch_head", "Scratch head"),
+                ("scratch_neck", "Scratch neck"), ("manipulated_front", "Manipulated front")]
+TYPE_NAMES = dict(SCREW_CHECKS)
+# Blind check decisions in the query string: one letter per piece (p1..pN), "-" for not decided yet.
+DECISION_CODES = {"accept": "a", "retake": "t", "reject": "r"}
+CODE_CHOICES = {v: k for k, v in DECISION_CODES.items()}
+IMAGE_KINDS = {"image": "image", "heat": "heatmap", "full": "image_full"}
 
 
 REPOSITORY_URL = "https://github.com/basavarajnaduvinamani/vizurex-edge-ai"
@@ -147,26 +154,107 @@ def build_router(ident, env):
             # The old browser-scoring page stays reachable for its own tests; Try it never links to it.
             return RedirectResponse("/sample-check/classic?engine=" + quote(engine), 307)
         query = [("step", "5")] if sample or part else []
-        query += [(k, v) for k, v in (("sample", sample), ("part", part)) if v]
+        query += [(k, v) for k, v in (("part", part),) if v]
+        piece = piece_for(part or "screw", sample) if sample else None
+        if piece:
+            query.append(("piece", piece))
         return RedirectResponse("/try" + ("?" + urlencode(query) if query else ""), 307)
 
+    def part_pack(part, values=None):
+        if part == "screw":
+            return load_pack()
+        return demo_parts(values or load_results()).get(part)
+
+    def piece_for(part, sample_id):
+        pack = part_pack(part)
+        return pack.piece_of(sample_id) if pack and pack.state == "ok" else None
+
+    # Old links named the sample (and so the defect); they now land on its opaque piece id.
+    env.globals["piece_for"] = lambda sample_id, part="screw": piece_for(part, sample_id) or "p1"
+
+    @router.get("/try/img/{piece}/{kind}")
+    def try_image(piece: str, kind: str, part: str = "screw"):
+        """Step-5 images under opaque names: the URL says which piece, never which defect."""
+        pack = part_pack(part) if part in demo_pack.PARTS else None
+        sample = pack.piece(piece) if pack and pack.state == "ok" else None
+        if not sample or kind not in IMAGE_KINDS:
+            return Response(status_code=404)
+        name = sample[IMAGE_KINDS[kind]].rsplit("/", 1)[-1]
+        path = demo_pack.part_dir(part) / name
+        if not path.is_file():
+            return Response(status_code=404)
+        media = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+        return FileResponse(path, media_type=media.get(path.suffix.lower(), "application/octet-stream"),
+                            headers={"Cache-Control": "public, max-age=86400"})
+
+    def blind_state(pack, piece, d, choice, reveal, view):
+        """Step 5: the selected piece, every decision so far (query string d, one letter per piece) and,
+        once all pieces are decided, the tally."""
+        pieces = pack.pieces
+        ids = [p for p, _ in pieces]
+        pid = piece if piece in ids else ids[0]
+        index = ids.index(pid)
+        codes = list(d) if len(d) == len(ids) and all(c in "atr-" for c in d) else ["-"] * len(ids)
+        if choice in DECISION_CODES:
+            codes[index] = DECISION_CODES[choice]
+        state = "".join(codes)
+        mode = "img" if view == "img" else "heat"
+
+        def link(**change):
+            q = dict(step="5", piece=pid, part=pack.part, view=mode, d=state)
+            q.update(change)
+            pairs = [("step", "5"), ("piece", q["piece"])]
+            pairs += [("part", q["part"])] if q["part"] != "screw" else []
+            pairs += [("view", "img")] if q["view"] == "img" else []
+            pairs += [("d", q["d"])] if q["d"].strip("-") else []
+            pairs += [("reveal", "1")] if q.get("reveal") else []
+            return "/try?" + urlencode(pairs)
+
+        def decide(key):
+            new = list(codes)
+            new[index] = DECISION_CODES[key]
+            return link(d="".join(new))
+
+        def right(sample, code):
+            return (code == "r" and not sample["good"]) or (code == "a" and sample["good"])
+
+        rows = []
+        for (p, sample), code in zip(pieces, codes):
+            rows.append(dict(piece=p, s=sample, code=code, choice=CODE_CHOICES.get(code, ""),
+                             right=right(sample, code), vx_right=sample["flagged"] != sample["good"]))
+        done = all(c != "-" for c in codes)
+        nxt = next((r["piece"] for r in rows[index + 1:] + rows[:index] if r["code"] == "-"), None)
+        tally = dict(you=sum(r["right"] for r in rows), vx=sum(r["vx_right"] for r in rows), n=len(rows),
+                     retakes=codes.count("t")) if done else None
+        own = CODE_CHOICES.get(codes[index], "")
+        return dict(pid=pid, sel=pieces[index][1], idx=index + 1, rows=rows, decided=state, link=link,
+                    decide=decide, choice=own, revealed=bool(own) or reveal == "1", tally=tally, next_piece=nxt,
+                    any_decided=any(c != "-" for c in codes), mode=mode,
+                    img=lambda p, kind: "/try/img/" + p + "/" + kind + ("?part=" + pack.part if pack.part != "screw" else ""))
+
     @router.get("/try")
-    def try_it(request: Request, step: str = "1", sample: str = "", view: str = "heat", part: str = "screw",
-               choice: str = "", reveal: str = ""):
+    def try_it(request: Request, step: str = "1", sample: str = "", piece: str = "", view: str = "heat",
+               part: str = "screw", choice: str = "", reveal: str = "", d: str = ""):
         values = load_results()
         n = int(step) if step.isdigit() and 1 <= int(step) <= len(TRY_STEPS) else 1
         others = demo_parts(values)
         screw = load_pack()
         pack = others[part] if n == 5 and part in others else screw
-        selected = pack.get(sample) or next(iter(pack.samples), None)
+        if sample and pack.state == "ok":
+            # Old ?sample= links: same page under the opaque piece id.
+            query = [(k, v) for k, v in request.query_params.multi_items() if k != "sample"]
+            query.append(("piece", pack.piece_of(sample) or "p1"))
+            return RedirectResponse("/try?" + urlencode(query), 307)
         parts = [("screw", demo_pack.PARTS["screw"])] + [(k, demo_pack.PARTS[k]) for k in others]
         ref_names, ref_images = demo_pack.load_refs()
         extra = dict(
-            n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=selected, mode="img" if view == "img" else "heat",
-            parts=parts, kp=pack.info["prefix"], choice=choice if choice in CHOICES else "", choices=CHOICES,
-            # The ground-truth label stays hidden until the inspector decides (or a link asks to show it).
-            revealed=choice in CHOICES or reveal == "1",
+            n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=None, mode="img" if view == "img" else "heat",
+            parts=parts, kp=pack.info["prefix"], choice="", choices=CHOICES, revealed=False,
+            checks=SCREW_CHECKS,
             ref_names=ref_names, ref_images=ref_images, trust=trust_status(values), live=live_run(values))
+        if pack.state == "ok" and pack.samples:
+            # The ground-truth label stays hidden until the inspector decides (or a link asks to show it).
+            extra.update(blind_state(pack, piece, d, choice, reveal, view))
         if request.headers.get("HX-Request") == "true":
             # htmx swap: only the flow block (hx-select picks #flow from it).
             return HTMLResponse(env.get_template("reviewer/_try_flow.html").render(
@@ -176,6 +264,8 @@ def build_router(ident, env):
     @router.get("/evidence")
     def evidence():
         checks = json.loads(CHECKS.read_text(encoding="utf-8"))
+        checks["checks"] = [dict(key=key, name=name, status="Manual", test="Not started", caught="—", good_flagged="—")
+                            for key, name in SCREW_CHECKS]
         return render(4, "Evidence", "reviewer/evidence.html", "evidence", checks=checks)
 
     @router.get("/sources")

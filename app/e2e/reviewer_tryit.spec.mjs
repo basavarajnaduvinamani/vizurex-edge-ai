@@ -32,22 +32,38 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       await expect(page).toHaveURL(new RegExp('step=' + n));
       await expect(page.locator('[data-honesty]')).toHaveText(CHIP);
       if (n === 4) await expect(page.locator('.status')).toHaveText(/Shadowing — requirements not met/);
+      // The header "Next: Evidence" waits for step 5; until then the step action is the only call to action.
+      await expect(page.locator('header .hr .nx')).toBeVisible({ visible: n === 5 });
     }
-    await expect(page.locator('.verdict')).toHaveText('Look here');
-    await page.locator('.pick[data-id="scratch_head_000"]').click();
+    // Opaque pieces in a fixed shuffled order: p1 is the thread-side screw, p5 the scratched head.
+    await expect(page.locator('.verdict')).toHaveText('Looks normal');
+    await expect(page.locator('#flow')).not.toContainText(/thread|scratch|manipulated/i);
+    await page.locator('.pick[data-id="p5"]').click();
     await expect(page.locator('.verdict')).toHaveText('Looks normal');
     // Blind until the inspector decides: no label, no outcome.
     await expect(page.locator('[data-truth="hidden"]')).toContainText('Hidden until you choose');
     await expect(page.locator('.truth .out')).toHaveCount(0);
     await page.getByRole('button', { name: 'Image' }).click();
-    await expect(page.locator('#vimg')).toHaveAttribute('src', /scratch_head_000_768\.webp$/);
+    await expect(page.locator('#vimg')).toHaveAttribute('src', '/try/img/p5/image');
     await page.getByRole('button', { name: 'Reject' }).click();
     await expect(page.getByRole('button', { name: 'Reject' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.truth .out')).toHaveText('Miss');
+    await expect(page.locator('.truth [data-vx-call]')).toHaveText('VisureX: miss');
+    await expect(page.locator('.truth [data-you-call]')).toHaveText('You: right call');
     await expect(page.locator('.truth')).toContainText('Defective · scratch head');
     await expect(page.locator('.truth')).toContainText('Your call matches the label.');
-    await expect(page.locator('#vimg')).toHaveAttribute('src', /scratch_head_000_768\.webp$/);
+    await expect(page.locator('#vimg')).toHaveAttribute('src', '/try/img/p5/image');
     await expect(page.locator('.chosen')).toContainText('nothing is saved');
+    // Decisions persist: decide the rest via "Next piece" and get the tally.
+    for (let i = 0; i < 5; i += 1) {
+      await page.locator('.truth .nextp').click();
+      await expect(page.locator('[data-truth="hidden"]')).toBeVisible();
+      await page.getByRole('button', { name: 'Reject' }).click();
+      await expect(page.getByRole('button', { name: 'Reject' })).toHaveAttribute('aria-pressed', 'true');
+    }
+    await expect(page.locator('.pick.done')).toHaveCount(6);
+    await expect(page.locator('.tally .tl')).toHaveText(/You: 4\/6 correct\s*·\s*VisureX: 3\/6/);
+    await expect(page.locator('.tally .honest')).toContainText('this model misses');
+    await expect(page).toHaveURL(/d=rrrrrr/);
     // Still the same document: every step was an htmx swap.
     expect(await page.evaluate(() => window.__noReload)).toBe(true);
     if (width === 390) {
@@ -72,7 +88,20 @@ test('try-it works without JavaScript', async ({ browser, baseURL }) => {
   await expect(page.locator('[data-truth="hidden"]')).toBeVisible();
   await page.getByRole('button', { name: 'Accept' }).click();
   await expect(page.getByRole('button', { name: 'Accept' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.truth .out')).toHaveText('True catch');
+  await expect(page.locator('.truth [data-vx-call]')).toHaveText('VisureX: miss');
+  await expect(page.locator('.truth [data-you-call]')).toHaveText('You: wrong call');
+  // The decision is kept in the address and carried to the next piece.
+  await page.locator('.pick[data-id="p2"]').click();
+  await expect(page).toHaveURL(/piece=p2&d=a-----$/);
+  await expect(page.locator('.pick[data-id="p1"]')).toContainText('You: Accept');
+  await page.getByRole('button', { name: 'Reject' }).click();
+  await expect(page).toHaveURL(/d=ar----$/);
+  await expect(page.locator('.truth [data-vx-call]')).toHaveText('VisureX: true catch');
+  await expect(page.locator('.truth [data-you-call]')).toHaveText('You: right call');
+  // An old ?sample= link lands on its opaque piece.
+  await page.goto('/try?step=5&sample=scratch_head_000&reveal=1');
+  await expect(page).toHaveURL(/piece=p5/);
+  await expect(page.locator('.truth')).toContainText('Defective · scratch head');
   await page.goto('/sample-check');
   await expect(page).toHaveURL(/\/try$/);
   await context.close();

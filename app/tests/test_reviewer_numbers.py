@@ -16,7 +16,17 @@ from app.visurex_app.reviewer import load_results
 
 REVIEWER_ROUTES = ["/", "/results"] + [f"/try?step={n}" for n in range(1, 6)] + [
     "/try?step=5&sample=scratch_head_000&view=img&choice=reject", "/try?step=5&sample=good_000&reveal=1",
-    "/evidence", "/sources"]
+    "/try?step=5&piece=p3&d=rrartr", "/try?step=5&part=bottle&piece=p2", "/evidence", "/sources"]
+
+
+def piece_key(ref):
+    """data-psrc="<part>/<piece>/<field>" (step 5 before a decision) -> the results.json key it stands for."""
+    from app.visurex_app.reviewer import demo_pack
+    part, piece, field = ref.split("/")
+    prefix = demo_pack.PARTS[part]["prefix"]
+    # The piece order depends only on the sample ids, not on the score axis.
+    pack = demo_pack.load_pack() if part == "screw" else demo_pack.load_pack(part=part, axis=(0, 1))
+    return f"{prefix}tryit.{pack.piece(piece)['id']}.{field}"
 
 
 def test_generator_is_deterministic():
@@ -60,6 +70,9 @@ class VisibleNumbers(HTMLParser):
         ignored = bool(self.stack and self.stack[-1][1])
         ignored |= tag in ("script", "style") or "data-ui-ordinal" in attrs
         key = attrs.get("data-src") if tag in ("data", "tspan") else None
+        if tag == "data" and "data-psrc" in attrs:
+            # Opaque piece number: still a results.json value, checked against the key the piece maps to.
+            key = piece_key(attrs["data-psrc"])
         if key is not None:
             assert key in self.values, key
             value = attrs.get("value") if tag == "data" else attrs.get("data-value")

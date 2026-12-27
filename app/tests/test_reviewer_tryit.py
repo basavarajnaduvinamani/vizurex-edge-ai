@@ -95,7 +95,7 @@ def test_nav_points_at_try_and_sample_check_redirects():
     response = client.get("/sample-check", follow_redirects=False)
     assert response.status_code in (302, 307) and response.headers["location"] == "/try"
     response = client.get("/sample-check?sample=scratch_head_000", follow_redirects=False)
-    assert response.headers["location"] == "/try?step=5&sample=scratch_head_000"
+    assert response.headers["location"] == "/try?step=5&piece=p5"
     for route in ("/", "/results", "/evidence"):
         assert 'href="/sample-check' not in client.get(route).text, route
 
@@ -111,8 +111,9 @@ def test_step1_register_form(pack):
     assert 'value="Countersunk screw (MVTec AD sample)"' in text
     assert "Simulated setup: nothing is saved" in text
     assert 'data-src="try.setup.views">4<' in text
-    for check in ("Thread", "Head", "Shank"):
-        assert f'<input type="checkbox" checked> {check}' in text
+    for key, check in routes.SCREW_CHECKS:
+        assert f'<label data-check="{key}"><input type="checkbox" checked> {check}</label>' in text
+    assert 'data-src="try.setup.checks">5<' in text
     form = re.search(r'<form class="regf" action="/try" method="get">.*?</form>', text, re.S).group()
     assert '<input type="hidden" name="step" value="2">' in form
     assert form.count(" name=") == 1 and form.count("<button") == 1 and ">Register " in form
@@ -178,18 +179,20 @@ def test_trust_status_capped_at_shadowing():
 def test_step5_inspector_check(pack):
     text = flow(get("/try?step=5").text)
     assert len(re.findall(r'<a class="pick"', text)) == 6
-    assert "thread_top_000" in text and 'src="/static/demo/mvtec_screw/thread_top_000_overlay_768.webp"' in text
+    # Opaque ids: pieces p1..p6, images under /try/img/<piece>/<kind>; the first piece is p1 (thread side).
+    assert re.findall(r'class="pick"[^>]*data-id="(\w+)"', text) == [f"p{i}" for i in range(1, 7)]
+    assert 'id="vimg" src="/try/img/p1/heat"' in text and "/static/demo/" not in text
     assert re.findall(r'role="button" aria-pressed="(true|false)">(Accept|Retake|Reject)<', text) == [
         ("false", "Accept"), ("false", "Retake"), ("false", "Reject")]
     assert "Nothing is saved" in text
-    # Honest misses: the miss count is shown and missed samples stay in the picker.
-    assert 'data-src="samples.missed">3<' in text
+    # The miss count would tell how many pieces are defective: it waits for the end-of-check tally.
+    assert 'data-src="samples.missed"' not in text and 'data-src="samples.defects"' not in text
     # Blind check: no ground-truth label or defect name until the inspector decides.
     assert re.findall(r'<b data-ui-ordinal>(Piece \d)</b>', text) == [f"Piece {i}" for i in range(1, 7)]
     assert "Defective · " not in text and "True catch" not in text and ">Miss<" not in text
     assert "Label hidden until you decide" in text and 'data-truth="hidden"' in text
     alt = re.search(r'id="vimg"[^>]*alt="([^"]*)"', text).group(1)
-    assert "test/thread_top/000.png" not in text and "thread" not in alt.lower() and "label hidden" in alt
+    assert "test/thread_side/000.png" not in text and "thread" not in alt.lower() and "label hidden" in alt
 
 
 @pytest.mark.parametrize("choice,call", [("accept", "Your call would pass a defective screw."),
@@ -197,35 +200,40 @@ def test_step5_inspector_check(pack):
                                          ("retake", "A retake photographs the piece again")])
 def test_step5_reveals_label_and_outcome_after_a_decision(pack, choice, call):
     text = flow(get(f"/try?step=5&sample=scratch_head_000&choice={choice}").text)
-    truth = re.search(r'<div class="truth" data-truth.*?</div>', text, re.S).group()
-    assert "Defective · scratch head" in truth and '>Miss<' in truth and call in truth
+    truth = re.search(r'<div class="truth" data-truth.*?<span class="call">.*?</span>', text, re.S).group()
+    assert "Defective · scratch head" in truth and 'data-vx-call="miss"' in truth and call in truth
+    you = {"accept": "wrong call", "reject": "right call", "retake": "retake, no call"}[choice]
+    assert f'<span class="who">You:</span> {you}' in truth
     assert "Defective · <em>scratch head</em>" in text and "test/scratch_head/000.png" in text
     assert re.search(r'aria-current="true"><img[^>]*><span><b>Scratch head</b>', text)
+    assert '<span class="who">VisureX:</span> miss' in truth
 
 
 @pytest.mark.parametrize("sample,outcome", [("thread_top_000", "True catch"), ("scratch_head_000", "Miss"),
                                             ("good_000", "Correct pass")])
 def test_step5_outcome_names(pack, sample, outcome):
     text = flow(get(f"/try?step=5&sample={sample}&reveal=1").text)
-    assert f'>{outcome}</span>' in text and "Shown from a link" in text
+    assert f'<span class="who">VisureX:</span> {outcome.lower()}</span>' in text and "Shown from a link" in text
+    assert '<span class="who">You:</span>' not in text
     hidden = flow(get(f"/try?step=5&sample={sample}").text)
-    assert f'>{outcome}</span>' not in hidden
+    assert '<span class="who">VisureX:</span>' not in hidden
 
 
 def test_step5_choice_and_image_view_without_js(pack):
     text = flow(get("/try?step=5&sample=scratch_head_000&view=img&choice=reject").text)
-    assert "Looks normal" in text and "Near miss:" in text and ">Miss<" in text
-    assert 'id="vimg" src="/static/demo/mvtec_screw/scratch_head_000_768.webp"' in text
+    assert "Looks normal" in text and "Near miss:" in text and 'data-vx-call="miss"' in text
+    assert 'id="vimg" src="/try/img/p5/image"' in text
     assert 'aria-pressed="true">Reject<' in text and "You chose <b>Reject</b>" in text
-    assert "shown here only; nothing is saved" in text.lower()
+    assert "nothing is saved" in text.lower()
     assert 'aria-pressed="false">Accept<' in get("/try?step=5&choice=bogus").text
 
 
 def test_webp_fallback_to_original(pack):
     for path in pack.glob("*.webp"):
         path.unlink()
-    text = flow(get("/try?step=5").text)
-    assert 'src="/static/demo/mvtec_screw/thread_top_000_overlay.png"' in text
+    response = get("/try/img/p2/heat")
+    assert response.status_code == 200 and response.headers["content-type"] == "image/png"
+    assert response.content == (pack / "thread_top_000_overlay.png").read_bytes()
 
 
 def test_hash_mismatch_shows_no_result(pack):

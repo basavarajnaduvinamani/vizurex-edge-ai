@@ -1165,3 +1165,47 @@
 .rv.pg-sources .srct th.r,.rv.pg-sources .srct td.r{text-align:right;padding-right:28px;white-space:nowrap}
 .rv.pg-sources .srct td:first-child{width:30%}
 @media (max-width:760px){.rv.pg-sources .srct{min-width:640px}}
+/* T-B13: sources tables share one fixed column grid. */
+.rv.pg-sources .srct{table-layout:fixed}
+.rv.pg-sources .srct col.ck{width:31%}
+.rv.pg-sources .srct col.cv{width:14%}
+.rv.pg-sources .srct col.cs{width:37%}
+.rv.pg-sources .srct col.cd{width:18%}
+.rv.pg-sources .srct td:first-child{width:auto}
+.rv.pg-sources .srct th.r,.rv.pg-sources .srct td.r{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:760px){.rv.pg-sources .srct{min-width:680px}}
+/* T-B13: on Try it steps 1-4 the step action is the only call to action; the header link returns on step 5. */
+.rv.pg-tryit .hr .nx{display:none}
+.rv.pg-tryit:has(#flow[data-step="5"]) .hr .nx{display:inline-flex}
+/* T-B13: hero run stamp links to its source row. */
+.rv.pg-landing .mstamp .run{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:2px;text-decoration-thickness:1px}
+/* T-B13: blind check progress, decided pieces, two-label reveal and tally. */
+.rv.pg-tryit .cap .prog{display:inline-block;margin-left:6px;padding:0 8px;border:1px solid var(--rule);font-size:13px;line-height:22px;color:var(--ink2);white-space:nowrap}
+.rv.pg-tryit .picks.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rv.pg-tryit .picks.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rv.pg-tryit .pick .yc{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.rv.pg-tryit .pick.done{background:var(--m0)}
+.rv.pg-tryit .pick.done.wrong .yc{color:var(--acc-ink);font-weight:600}
+.rv.pg-tryit .flow .truth .calls{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.rv.pg-tryit .flow .truth .calls .out{margin-left:0;height:auto;min-height:24px;background:#fff}
+.rv.pg-tryit .flow .truth .out .who{font-weight:400;color:var(--muted);margin-right:4px}
+.rv.pg-tryit .flow .truth .out.you.right{border-color:var(--ink)}
+.rv.pg-tryit .flow .truth .out.you.wrong{border:1.5px solid var(--acc);color:var(--acc-ink)}
+.rv.pg-tryit .flow .truth .out.you.retake{border-style:dashed}
+.rv.pg-tryit .flow .truth .nextp{margin-top:4px;height:40px;font-size:15px}
+.rv.pg-tryit .flow .truth .call.done{font-weight:600;color:var(--ink)}
+.rv.pg-tryit .tally{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;margin:0 0 16px;padding:14px 16px;border:1.5px solid var(--ink);background:#fff}
+.rv.pg-tryit .tally .lab{grid-column:1/-1}
+.rv.pg-tryit .tally p{margin:0;grid-column:1;font-size:14px;color:var(--ink2)}
+.rv.pg-tryit .tally .tl{font-size:22px;color:var(--ink)}
+.rv.pg-tryit .tally .tl b{font-weight:600}
+.rv.pg-tryit .tally .tl .sep{color:var(--faint);margin:0 6px}
+.rv.pg-tryit .tally .honest{margin:6px 0 0}
+.rv.pg-tryit .tally .btn{grid-column:2;grid-row:2/span 3;align-self:center}
+@media (max-width:760px){.rv.pg-tryit .tally{grid-template-columns:1fr}.rv.pg-tryit .tally .btn{grid-column:1;grid-row:auto;width:100%}.rv.pg-tryit .tally .tl{font-size:19px}
+.rv.pg-tryit .picks.n5,.rv.pg-tryit .picks.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv.pg-tryit .flow .truth .calls{margin-left:0;flex-basis:100%}.rv.pg-tryit .flow .truth .nextp{width:100%}}
+@media (min-width:761px) and (max-width:1100px){.rv.pg-tryit .picks.n5,.rv.pg-tryit .picks.n4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rv.pg-tryit .regf fieldset.row{align-items:start}
+.rv.pg-tryit .regf fieldset.row legend{float:left;padding-top:12px}
+@media (max-width:760px){.rv.pg-tryit .regf fieldset.row legend{padding-top:0}}

@@ -6,7 +6,7 @@
 <p>Every number on this site is rendered from one generated file. Each row gives the value, where it comes from and the commit it was read at. Files link to the exact version; rules and formulas link to the generator at that commit.</p></div>
 <nav class="srcidx" aria-label="Groups">{% for g in groups %}<a href="#g-{{ g }}" data-ui-ordinal>{{ names.get(g, g) }}</a>{% endfor %}</nav>
 {% for g, rows in groups.items() %}<section class="blk srcg" id="g-{{ g }}" aria-labelledby="gh-{{ g }}"><h2 id="gh-{{ g }}" data-ui-ordinal>{{ names.get(g, g) }}</h2>
-<div class="tscroll"><table class="t srct"><thead><tr><th>Key</th><th class="r">Value</th><th>Source</th><th>Kind</th></tr></thead><tbody>
+<div class="tscroll"><table class="t srct"><colgroup><col class="ck"><col class="cv"><col class="cs"><col class="cd"></colgroup><thead><tr><th>Key</th><th class="r">Value</th><th>Source</th><th>Kind</th></tr></thead><tbody>
 {% for r in rows %}<tr id="k-{{ r.key }}"><td><code data-ui-ordinal>{{ r.key }}</code></td><td class="r num">{{ num(r.key) }}</td><td>{% if r.kind == 'file' %}<a class="src" href="{{ r.link }}"><span data-ui-ordinal>{{ r.text }}</span></a>{% else %}<span data-ui-ordinal>{{ r.text }}</span> <a class="src" href="{{ r.link }}">generator<span data-ui-ordinal> · {{ r.commit[:7] }}</span></a>{% endif %}</td><td class="dim">{{ {'file': 'file', 'rule': 'rule', 'computed': 'formula'}[r.kind] }}{% if r.label and r.label not in ('rule', 'computed') %} · {{ r.label }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></div></section>{% endfor %}
 </main>

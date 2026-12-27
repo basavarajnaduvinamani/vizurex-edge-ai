@@ -14,3 +14,7 @@
 {% set r = results[key] -%}
 <a class="src" href="/sources#k-{{ key }}" title="Source of {{ key }}">{% if label %}{{ label }}{% elif r.source.startswith('rule:') %}method rule{% elif r.source.startswith('computed:') %}formula{% else %}<span data-ui-ordinal>{{ r.source.rsplit('/', 1)[-1] }}</span>{% endif %}</a>
 {%- endmacro %}
+{% macro pnum(key, ref) -%}
+{% set r = results[key] -%}
+<data value="{{ r.value }}" data-psrc="{{ ref }}">{{ r.display }}</data>
+{%- endmacro %}
