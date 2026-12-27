@@ -1056,7 +1056,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 29
   },
   "evidence.assist_fa_ub95": {
@@ -1070,7 +1070,7 @@
     "label": "computed",
     "n": "59 good",
     "source": "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.049507609888226944
   },
   "evidence.assist_good": {
@@ -1078,7 +1078,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 59
   },
   "evidence.assist_recall_lb95": {
@@ -1092,7 +1092,7 @@
     "label": "computed",
     "n": "29 defective",
     "source": "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.9018553723227043
   },
   "explore.ksdd2.caught": {
@@ -1290,7 +1290,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.0
   },
   "fa.0_of_41_upper95": {
@@ -1303,7 +1303,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.07046111727016408
   },
   "fa.1_of_41_observed": {
@@ -1315,7 +1315,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.024390243902439025
   },
   "fa.1_of_41_upper95": {
@@ -1328,7 +1328,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.11055312897984332
   },
   "fa.2_of_41_observed": {
@@ -1340,7 +1340,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.04878048780487805
   },
   "fa.2_of_41_upper95": {
@@ -1353,7 +1353,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.1457055033914299
   },
   "kdemo.axis.hi": {
@@ -3264,7 +3264,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0
   },
   "text.000": {
@@ -3272,7 +3272,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": "000"
   },
   "text.001": {
@@ -3280,7 +3280,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": "001"
   },
   "text.0_13": {
@@ -3288,7 +3288,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.13
   },
   "text.0_27": {
@@ -3296,7 +3296,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.27
   },
   "text.0_5": {
@@ -3304,7 +3304,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.5
   },
   "text.0_50": {
@@ -3312,7 +3312,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.5
   },
   "text.0_6": {
@@ -3320,7 +3320,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.6
   },
   "text.0_60": {
@@ -3328,7 +3328,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.6
   },
   "text.0_7": {
@@ -3336,7 +3336,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.7
   },
   "text.0_70": {
@@ -3344,7 +3344,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.7
   },
   "text.0_75": {
@@ -3352,7 +3352,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.75
   },
   "text.0_8": {
@@ -3360,7 +3360,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.8
   },
   "text.0_80": {
@@ -3368,7 +3368,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.8
   },
   "text.0_9": {
@@ -3376,7 +3376,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.9
   },
   "text.0_90": {
@@ -3384,7 +3384,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.9
   },
   "text.1": {
@@ -3392,7 +3392,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 1
   },
   "text.1024": {
@@ -3400,7 +3400,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 1024
   },
   "text.14": {
@@ -3408,7 +3408,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 14
   },
   "text.16": {
@@ -3416,7 +3416,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 16
   },
   "text.1_0": {
@@ -3424,7 +3424,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 1.0
   },
   "text.1_00": {
@@ -3432,7 +3432,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 1.0
   },
   "text.2": {
@@ -3440,7 +3440,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 2
   },
   "text.2026": {
@@ -3448,7 +3448,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 2026
   },
   "text.224": {
@@ -3456,7 +3456,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 224
   },
   "text.26": {
@@ -3464,7 +3464,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 26
   },
   "text.3": {
@@ -3472,7 +3472,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 3
   },
   "text.4": {
@@ -3480,7 +3480,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 4
   },
   "text.448": {
@@ -3488,7 +3488,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 448
   },
   "text.5": {
@@ -3496,7 +3496,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 5
   },
   "text.5pct": {
@@ -3504,7 +3504,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.05
   },
   "text.64": {
@@ -3512,7 +3512,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 64
   },
   "text.8": {
@@ -3520,7 +3520,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 8
   },
   "text.95pct": {
@@ -3528,7 +3528,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.95
   },
   "tools.example_aql": {
@@ -3536,7 +3536,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 1.0
   },
   "tools.example_lot": {
@@ -3544,7 +3544,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 5000
   },
   "tools.example_p": {
@@ -3552,7 +3552,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 0.01
   },
   "tools.table_source": {
@@ -3568,7 +3568,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 5
   },
   "try.setup.views": {
@@ -3576,7 +3576,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B10 simulated part setup (owner-approved)",
-    "source_commit": "aa0c005cd7930bd9f5b4ec99fe27909a42998974",
+    "source_commit": "9b20ef61cfcddb3e8c2b49a96ed0fdf8abb7149f",
     "value": 4
   },
   "tryit.good_000.flagged": {
@@ -3910,5 +3910,1493 @@
     "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2156924307346344
+  },
+  "visa.cat.candle.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.945",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Candle",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9452
+  },
+  "visa.cat.candle.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.969",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Candle",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9692
+  },
+  "visa.cat.candle.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.915",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Candle",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.91469
+  },
+  "visa.cat.candle.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.936",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Candle",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9358000000000001
+  },
+  "visa.cat.candle.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "62",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 62
+  },
+  "visa.cat.candle.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.candle.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4.0%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.04
+  },
+  "visa.cat.candle.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "8.9%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.08919625015887936
+  },
+  "visa.cat.candle.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 4
+  },
+  "visa.cat.candle.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.candle.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "62.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.62
+  },
+  "visa.cat.candle.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "53.3%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.5332465200204257
+  },
+  "visa.cat.capsules.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.944",
+    "label": "exploratory",
+    "n": "60 good, 100 defective",
+    "name": "Capsules",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9443333333333332
+  },
+  "visa.cat.capsules.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.977",
+    "label": "exploratory",
+    "n": "60 good, 100 defective",
+    "name": "Capsules",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9765083333333333
+  },
+  "visa.cat.capsules.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.903",
+    "label": "exploratory",
+    "n": "60 good, 100 defective",
+    "name": "Capsules",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9028333333333334
+  },
+  "visa.cat.capsules.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.948",
+    "label": "exploratory",
+    "n": "60 good, 100 defective",
+    "name": "Capsules",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9481666666666667
+  },
+  "visa.cat.capsules.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "35",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 35
+  },
+  "visa.cat.capsules.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.capsules.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1.7%",
+    "label": "exploratory",
+    "n": "60 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.016666666666666666
+  },
+  "visa.cat.capsules.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "7.7%",
+    "label": "exploratory",
+    "n": "60 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.07663999493450516
+  },
+  "visa.cat.capsules.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 1
+  },
+  "visa.cat.capsules.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "60",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 60
+  },
+  "visa.cat.capsules.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "35.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.35
+  },
+  "visa.cat.capsules.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "27.1%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.27075446181155616
+  },
+  "visa.cat.cashew.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.934",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Cashew",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9342
+  },
+  "visa.cat.cashew.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.964",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Cashew",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9643999999999999
+  },
+  "visa.cat.cashew.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.893",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Cashew",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.892995
+  },
+  "visa.cat.cashew.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.957",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Cashew",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9574
+  },
+  "visa.cat.cashew.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "69",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 69
+  },
+  "visa.cat.cashew.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.cashew.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "2.0%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.02
+  },
+  "visa.cat.cashew.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "9.1%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.09139813071969752
+  },
+  "visa.cat.cashew.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 1
+  },
+  "visa.cat.cashew.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "50",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 50
+  },
+  "visa.cat.cashew.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "69.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.69
+  },
+  "visa.cat.cashew.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "60.5%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.605328345975833
+  },
+  "visa.cat.chewinggum.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.976",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Chewing gum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9763999999999999
+  },
+  "visa.cat.chewinggum.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.994",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Chewing gum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9936050000000001
+  },
+  "visa.cat.chewinggum.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.954",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Chewing gum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9539900000000001
+  },
+  "visa.cat.chewinggum.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.972",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Chewing gum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9722
+  },
+  "visa.cat.chewinggum.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "85",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 85
+  },
+  "visa.cat.chewinggum.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.chewinggum.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.0%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.0
+  },
+  "visa.cat.chewinggum.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "5.8%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.058155079116972264
+  },
+  "visa.cat.chewinggum.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0
+  },
+  "visa.cat.chewinggum.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "50",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 50
+  },
+  "visa.cat.chewinggum.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "85.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.85
+  },
+  "visa.cat.chewinggum.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "77.8%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.7784630916814888
+  },
+  "visa.cat.fryum.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.918",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9180000000000001
+  },
+  "visa.cat.fryum.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.957",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9566
+  },
+  "visa.cat.fryum.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.872",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8719800000000001
+  },
+  "visa.cat.fryum.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.896",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8958
+  },
+  "visa.cat.fryum.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "60",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 60
+  },
+  "visa.cat.fryum.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.fryum.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "2.0%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.02
+  },
+  "visa.cat.fryum.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "9.1%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.09139813071969752
+  },
+  "visa.cat.fryum.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 1
+  },
+  "visa.cat.fryum.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "50",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 50
+  },
+  "visa.cat.fryum.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "60.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.6
+  },
+  "visa.cat.fryum.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "51.3%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.512975820253895
+  },
+  "visa.cat.macaroni1.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.797",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.7969
+  },
+  "visa.cat.macaroni1.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.858",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8575025
+  },
+  "visa.cat.macaroni1.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.735",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.7350825
+  },
+  "visa.cat.macaroni1.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.824",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8237
+  },
+  "visa.cat.macaroni1.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "9",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 9
+  },
+  "visa.cat.macaroni1.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.macaroni1.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "2.0%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.02
+  },
+  "visa.cat.macaroni1.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "6.2%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.06161920039604009
+  },
+  "visa.cat.macaroni1.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "2",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 2
+  },
+  "visa.cat.macaroni1.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.macaroni1.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "9.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.09
+  },
+  "visa.cat.macaroni1.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4.8%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.047756635913178164
+  },
+  "visa.cat.macaroni2.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.740",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.7397
+  },
+  "visa.cat.macaroni2.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.807",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8067150000000001
+  },
+  "visa.cat.macaroni2.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.674",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.674185
+  },
+  "visa.cat.macaroni2.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.713",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "Macaroni 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.7131
+  },
+  "visa.cat.macaroni2.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "25",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 25
+  },
+  "visa.cat.macaroni2.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.macaroni2.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4.0%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.04
+  },
+  "visa.cat.macaroni2.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "8.9%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.08919625015887936
+  },
+  "visa.cat.macaroni2.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 4
+  },
+  "visa.cat.macaroni2.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.macaroni2.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "25.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.25
+  },
+  "visa.cat.macaroni2.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "18.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.1801570467797053
+  },
+  "visa.cat.pcb1.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.857",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8569000000000001
+  },
+  "visa.cat.pcb1.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.903",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.903315
+  },
+  "visa.cat.pcb1.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.800",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8004824999999999
+  },
+  "visa.cat.pcb1.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.859",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 1",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8588
+  },
+  "visa.cat.pcb1.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "25",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 25
+  },
+  "visa.cat.pcb1.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pcb1.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "5.0%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.05
+  },
+  "visa.cat.pcb1.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "10.2%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.10225337764327469
+  },
+  "visa.cat.pcb1.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "5",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 5
+  },
+  "visa.cat.pcb1.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pcb1.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "25.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.25
+  },
+  "visa.cat.pcb1.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "18.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.1801570467797053
+  },
+  "visa.cat.pcb2.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.847",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8466999999999999
+  },
+  "visa.cat.pcb2.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.896",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8964274999999999
+  },
+  "visa.cat.pcb2.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.793",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.7925750000000001
+  },
+  "visa.cat.pcb2.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.829",
+    "label": "exploratory",
+    "n": "100 good, 100 defective",
+    "name": "PCB 2",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8288000000000001
+  },
+  "visa.cat.pcb2.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "26",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 26
+  },
+  "visa.cat.pcb2.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pcb2.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4.0%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.04
+  },
+  "visa.cat.pcb2.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "8.9%",
+    "label": "exploratory",
+    "n": "100 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.08919625015887936
+  },
+  "visa.cat.pcb2.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 4
+  },
+  "visa.cat.pcb2.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pcb2.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "26.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.26
+  },
+  "visa.cat.pcb2.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "18.9%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.18901677312147797
+  },
+  "visa.cat.pcb3.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.893",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 3",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8931683168316832
+  },
+  "visa.cat.pcb3.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.935",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 3",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9348539603960396
+  },
+  "visa.cat.pcb3.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.848",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 3",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8484059405940594
+  },
+  "visa.cat.pcb3.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.883",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 3",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8826732673267327
+  },
+  "visa.cat.pcb3.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "23",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 23
+  },
+  "visa.cat.pcb3.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pcb3.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1.0%",
+    "label": "exploratory",
+    "n": "101 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.009900990099009901
+  },
+  "visa.cat.pcb3.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4.6%",
+    "label": "exploratory",
+    "n": "101 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.04610734992488924
+  },
+  "visa.cat.pcb3.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 1
+  },
+  "visa.cat.pcb3.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "101",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 101
+  },
+  "visa.cat.pcb3.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "23.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.23
+  },
+  "visa.cat.pcb3.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "16.3%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.16259087137648687
+  },
+  "visa.cat.pcb4.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.931",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 4",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9309900990099009
+  },
+  "visa.cat.pcb4.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.965",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 4",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.96525
+  },
+  "visa.cat.pcb4.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.893",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 4",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8927698019801981
+  },
+  "visa.cat.pcb4.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.937",
+    "label": "exploratory",
+    "n": "101 good, 100 defective",
+    "name": "PCB 4",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9368316831683168
+  },
+  "visa.cat.pcb4.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "60",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 60
+  },
+  "visa.cat.pcb4.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pcb4.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "7.9%",
+    "label": "exploratory",
+    "n": "101 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.07920792079207921
+  },
+  "visa.cat.pcb4.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "13.8%",
+    "label": "exploratory",
+    "n": "101 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.13837903652985867
+  },
+  "visa.cat.pcb4.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "8",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 8
+  },
+  "visa.cat.pcb4.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "101",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 101
+  },
+  "visa.cat.pcb4.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "60.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.6
+  },
+  "visa.cat.pcb4.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "51.3%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.512975820253895
+  },
+  "visa.cat.pipe_fryum.auroc": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.972",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Pipe fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.972
+  },
+  "visa.cat.pipe_fryum.auroc_ci_hi": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.991",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Pipe fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.990805
+  },
+  "visa.cat.pipe_fryum.auroc_ci_lo": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.946",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Pipe fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9463999999999999
+  },
+  "visa.cat.pipe_fryum.auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.963",
+    "label": "exploratory",
+    "n": "50 good, 100 defective",
+    "name": "Pipe fryum",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9632000000000001
+  },
+  "visa.cat.pipe_fryum.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "90",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 90
+  },
+  "visa.cat.pipe_fryum.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "100",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 100
+  },
+  "visa.cat.pipe_fryum.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "10.0%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.1
+  },
+  "visa.cat.pipe_fryum.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "19.9%",
+    "label": "exploratory",
+    "n": "50 good",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.19883300251641906
+  },
+  "visa.cat.pipe_fryum.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "5",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 5
+  },
+  "visa.cat.pipe_fryum.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "50",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 50
+  },
+  "visa.cat.pipe_fryum.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "90.0%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.9
+  },
+  "visa.cat.pipe_fryum.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "83.6%",
+    "label": "exploratory",
+    "n": "100 defective",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8362823767241863
+  },
+  "visa.easiest": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "Chewing gum",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": "chewinggum"
+  },
+  "visa.hardest": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "Macaroni 2",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": "macaroni2"
+  },
+  "visa.k16.caught": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "569",
+    "label": "exploratory",
+    "n": "pooled over 12 categories",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 569
+  },
+  "visa.k16.defects": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1200",
+    "label": "exploratory",
+    "n": "pooled over 12 categories",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 1200
+  },
+  "visa.k16.fa_rate": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "3.7%",
+    "label": "exploratory",
+    "n": "962 good, pooled",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.037422037422037424
+  },
+  "visa.k16.fa_ub95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "4.9%",
+    "label": "exploratory",
+    "n": "962 good, pooled",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.049120753142714704
+  },
+  "visa.k16.false_alarms": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "36",
+    "label": "exploratory",
+    "n": "pooled over 12 categories",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 36
+  },
+  "visa.k16.good": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "962",
+    "label": "exploratory",
+    "n": "pooled over 12 categories",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 962
+  },
+  "visa.k16.recall": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "47.4%",
+    "label": "exploratory",
+    "n": "1200 defective, pooled",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.4741666666666667
+  },
+  "visa.k16.recall_lb95": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "45.0%",
+    "label": "exploratory",
+    "n": "1200 defective, pooled",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.45010628322758095
+  },
+  "visa.macro_auroc_k16": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.896",
+    "label": "exploratory",
+    "n": "12 categories, 1 seed",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.8962076457645765
+  },
+  "visa.macro_auroc_k8": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0.893",
+    "label": "exploratory",
+    "n": "12 categories, 1 seed",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0.893039301430143
+  },
+  "visa.n_categories": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "12",
+    "label": "exploratory",
+    "n": "categories",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 12
+  },
+  "visa.seed": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "0",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 0
+  },
+  "visa.seeds": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": 1
+  },
+  "visa.status": {
+    "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
+    "display": "Smoke run",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-visa/results.csv",
+    "source_commit": "47a4a2d4a9f630282810f0ee240035cfd1a20883",
+    "value": "done"
   }
 }
