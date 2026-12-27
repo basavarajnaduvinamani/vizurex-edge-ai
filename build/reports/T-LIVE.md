@@ -15,3 +15,11 @@ Final regression and protected-hosted evidence will be in T-B7b. Production is u
 The full Python run had523 pass,5 optional skips,2 failures: nested PNGs were flattened by the opaque image route and a test read UTF-8 as cp1252. The route now accepts the fixed png/ subfolder; its test still compares exact source bytes. Explicit UTF-8 reads fix portability. Both affected modules pass all31 tests. Consolidated coverage is525 Python checks,5 optional skips.
 
 Static suite:49/49. Reviewer browser suite:58/61 initially passed;3 live checks failed against the pre-fix server. Fresh servers fixed2; the last exposed that a tiny fixture encoder's immutable expected scores were computed from JPEGs while the fixture had inherited production PNG metadata. The fixture now explicitly retains its original JPEG pixels; no expected score or tolerance changed. All3 live checks pass on the corrected fixture. Consolidated reviewer browser coverage61/61. Windows upload paths now use fileURLToPath. All original failure and follow-up logs are under build/reports/T-B7b/tests/.
+
+## Protected-host transport mitigation
+
+The first preview rendered the pages but both unsplit encoder/bank body downloads ended with ECONNRESET; HEAD requests were200. Exact cause is not established. The code does not infer a platform size limit from this. Original responses are retained in the ops T-B7b delivery records.
+
+Encoder, bank and JSEP runtime now use2MiB checksum-verified pieces. Original encoder/bank source files are retained; staging omits only their unsplit CDN copies. All concatenated SHA256 values match the original bytes; no model weights, threshold, references or preprocessing changed. The pinned ORT1.21.0 wasmBinary API receives the assembled identical JSEP runtime. public/ is the CDN path per https://vercel.com/docs/frameworks/backend/fastapi. No protection, domain, production or environment setting changed.
+
+Sources: T-LIVE-chunk-integrity.json, T-LIVE-runtime-chunks.json, T-LIVE-transport-parity.json. All6 WASM scores remain within0.001; max difference remains3.020871769399136e-7. Affected checks after transport changes:49 static pass;36 Python pass/1 optional skip;3 live-browser checks pass. Original full-suite and failure/fix logs remain retained.

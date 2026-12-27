@@ -101,6 +101,15 @@ export async function loadModel(base, hooks = {}) {
   const ort = await import(ORT);
   ort.env.wasm.wasmPaths = new URL('/static/ort/', location.origin).href;
   ort.env.wasm.numThreads = 1;
+  // Same ORT binary, fetched as small, checksum-verified same-origin pieces.
+  // wasmBinary is supported by the pinned onnxruntime-web 1.21.0 API.
+  const wasmManifest = await fetch('/static/ort/wasm.json');
+  if (wasmManifest.ok) {
+    const wasm = await wasmManifest.json();
+    ort.env.wasm.wasmBinary = await fetchEntry('/static/ort/', wasm, wasm.file, progress);
+  } else if (wasmManifest.status !== 404) {
+    throw Error('the self-hosted runtime manifest did not load');
+  }
   const encoderBytes = await fetchEntry(base, meta.encoder || (meta.files || {}).encoder, 'encoder.onnx', progress);
   const bankBytes = await fetchEntry(base, meta.bank || (meta.files || {}).bank, 'bank.bin', progress);
   const knnResponse = await fetch(KNN);

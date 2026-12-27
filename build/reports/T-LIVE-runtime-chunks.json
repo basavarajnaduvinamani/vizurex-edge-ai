@@ -1,0 +1,67 @@
+{
+  "file": "ort-wasm-simd-threaded.jsep.wasm",
+  "bytes": 23914392,
+  "sha256": "0663b902fb3937883a34375926bdfe3e1c86cd4c99cbc04c06a7cdf46c78bdde",
+  "parts": [
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part0",
+      "bytes": 2097152,
+      "sha256": "f70f476c26912487095be37e762a232ebf338850efa864569c4b5e7056b13cb7"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part1",
+      "bytes": 2097152,
+      "sha256": "5b67e052a4ee6bf014b9ccc860eb84abedda46c2ca513ad64ef4a2fb39bb409f"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part2",
+      "bytes": 2097152,
+      "sha256": "7d5494bc169091ee0ed87f8e43aa7479ef2191d779b138f7f419d63973416d66"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part3",
+      "bytes": 2097152,
+      "sha256": "5d4ab0c8d0d687567a022af850b59df842a4c37fd52e9f394217ec2937c14534"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part4",
+      "bytes": 2097152,
+      "sha256": "ae26ef7eb7f0e7143e4efd9dcb7924bcbbfd685bdec39515c88820552ad3d0cf"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part5",
+      "bytes": 2097152,
+      "sha256": "6f7be92348c05218f48daf1169d1c0988782ed256dc4be995d606873bf9cf3e5"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part6",
+      "bytes": 2097152,
+      "sha256": "ec4536da77c20565f2fa40dbfe80addd0280fc1eea5a28979cc97f992f20ad3c"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part7",
+      "bytes": 2097152,
+      "sha256": "f276f6d7bac64e7083572e71df85d453e79f870948be8f9da1c40dde593ef296"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part8",
+      "bytes": 2097152,
+      "sha256": "6555f9d90fb97d890e547b051934e5f730007febbade6fcaf9781e5c3e8f74fc"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part9",
+      "bytes": 2097152,
+      "sha256": "c217b8210f3386e84b090d8c860654defa72439f8a4932746ee9ee6dab085cae"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part10",
+      "bytes": 2097152,
+      "sha256": "60c72af75175cbb44e5ab732b42f01766b786c48fa66eed6306ca3840a5f79c3"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm.part11",
+      "bytes": 845720,
+      "sha256": "e40a81938d733f8d5d40cbbe358e2951a955171914b25780251c1b28b0bd1cba"
+    }
+  ]
+}
