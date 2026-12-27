@@ -451,6 +451,406 @@
     "source_commit": "bef041d6db4e9a0a912a524af73d0c5367429bae",
     "value": 0.1628868132829666
   },
+  "breakdown.base.manipulated_front.n": {
+    "display": "24",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 24
+  },
+  "breakdown.base.manipulated_front.recall": {
+    "display": "1%",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.013888888888888888
+  },
+  "breakdown.base.manipulated_front.recall_hi": {
+    "display": "4%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.041666666666666664
+  },
+  "breakdown.base.manipulated_front.recall_lo": {
+    "display": "0%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.0
+  },
+  "breakdown.base.manipulated_front.seeds": {
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.base.scratch_head.n": {
+    "display": "24",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 24
+  },
+  "breakdown.base.scratch_head.recall": {
+    "display": "1%",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.013888888888888888
+  },
+  "breakdown.base.scratch_head.recall_hi": {
+    "display": "4%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.041666666666666664
+  },
+  "breakdown.base.scratch_head.recall_lo": {
+    "display": "0%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.0
+  },
+  "breakdown.base.scratch_head.seeds": {
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.base.scratch_neck.n": {
+    "display": "25",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 25
+  },
+  "breakdown.base.scratch_neck.recall": {
+    "display": "52%",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.52
+  },
+  "breakdown.base.scratch_neck.recall_hi": {
+    "display": "64%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.64
+  },
+  "breakdown.base.scratch_neck.recall_lo": {
+    "display": "44%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.44
+  },
+  "breakdown.base.scratch_neck.seeds": {
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.base.thread_side.n": {
+    "display": "23",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 23
+  },
+  "breakdown.base.thread_side.recall": {
+    "display": "6%",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.057971014492753624
+  },
+  "breakdown.base.thread_side.recall_hi": {
+    "display": "9%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.08695652173913043
+  },
+  "breakdown.base.thread_side.recall_lo": {
+    "display": "4%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.043478260869565216
+  },
+  "breakdown.base.thread_side.seeds": {
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.base.thread_top.n": {
+    "display": "23",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 23
+  },
+  "breakdown.base.thread_top.recall": {
+    "display": "17%",
+    "label": "published",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.17391304347826086
+  },
+  "breakdown.base.thread_top.recall_hi": {
+    "display": "26%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.2608695652173913
+  },
+  "breakdown.base.thread_top.recall_lo": {
+    "display": "9%",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.08695652173913043
+  },
+  "breakdown.base.thread_top.seeds": {
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.exp.manipulated_front.n": {
+    "display": "24",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 24
+  },
+  "breakdown.exp.manipulated_front.recall": {
+    "display": "21%",
+    "label": "exploratory",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.20833333333333334
+  },
+  "breakdown.exp.manipulated_front.recall_hi": {
+    "display": "29%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.2916666666666667
+  },
+  "breakdown.exp.manipulated_front.recall_lo": {
+    "display": "17%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.16666666666666666
+  },
+  "breakdown.exp.manipulated_front.seeds": {
+    "display": "3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.exp.scratch_head.n": {
+    "display": "24",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 24
+  },
+  "breakdown.exp.scratch_head.recall": {
+    "display": "36%",
+    "label": "exploratory",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.3611111111111111
+  },
+  "breakdown.exp.scratch_head.recall_hi": {
+    "display": "54%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.5416666666666666
+  },
+  "breakdown.exp.scratch_head.recall_lo": {
+    "display": "25%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.25
+  },
+  "breakdown.exp.scratch_head.seeds": {
+    "display": "3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.exp.scratch_neck.n": {
+    "display": "25",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 25
+  },
+  "breakdown.exp.scratch_neck.recall": {
+    "display": "88%",
+    "label": "exploratory",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.88
+  },
+  "breakdown.exp.scratch_neck.recall_hi": {
+    "display": "92%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.92
+  },
+  "breakdown.exp.scratch_neck.recall_lo": {
+    "display": "84%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.84
+  },
+  "breakdown.exp.scratch_neck.seeds": {
+    "display": "3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.exp.thread_side.n": {
+    "display": "23",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 23
+  },
+  "breakdown.exp.thread_side.recall": {
+    "display": "43%",
+    "label": "exploratory",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.43478260869565216
+  },
+  "breakdown.exp.thread_side.recall_hi": {
+    "display": "48%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.4782608695652174
+  },
+  "breakdown.exp.thread_side.recall_lo": {
+    "display": "35%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.34782608695652173
+  },
+  "breakdown.exp.thread_side.seeds": {
+    "display": "3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
+  "breakdown.exp.thread_top.n": {
+    "display": "23",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 23
+  },
+  "breakdown.exp.thread_top.recall": {
+    "display": "64%",
+    "label": "exploratory",
+    "n": "3 seeds",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.6376811594202899
+  },
+  "breakdown.exp.thread_top.recall_hi": {
+    "display": "65%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.6521739130434783
+  },
+  "breakdown.exp.thread_top.recall_lo": {
+    "display": "61%",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.6086956521739131
+  },
+  "breakdown.exp.thread_top.seeds": {
+    "display": "3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 3
+  },
   "calib.alpha": {
     "display": "3%",
     "label": "exploratory",
@@ -535,6 +935,166 @@
     "source_commit": "3265ffefd1878edad63ca4e7e259a244ba239138",
     "value": 0.9018553723227043
   },
+  "explore.ksdd2.caught": {
+    "display": "88",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 88
+  },
+  "explore.ksdd2.fa_rate": {
+    "display": "1.8%",
+    "label": "published",
+    "n": "894 good",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.017897091722595078
+  },
+  "explore.ksdd2.false_alarms": {
+    "display": "16",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 16
+  },
+  "explore.ksdd2.max": {
+    "display": "0.6070",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.606973
+  },
+  "explore.ksdd2.min": {
+    "display": "0.0667",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.066726
+  },
+  "explore.ksdd2.model": {
+    "display": "full_pool_448 \u00b7 seed 1",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": "full_pool_448 \u00b7 seed 1"
+  },
+  "explore.ksdd2.n_defect": {
+    "display": "110",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 110
+  },
+  "explore.ksdd2.n_good": {
+    "display": "894",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 894
+  },
+  "explore.ksdd2.recall": {
+    "display": "80.0%",
+    "label": "published",
+    "n": "110 defective",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.8
+  },
+  "explore.ksdd2.threshold": {
+    "display": "0.1457",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/ksdd2_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.145673006772995
+  },
+  "explore.screw.caught": {
+    "display": "60",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 60
+  },
+  "explore.screw.fa_rate": {
+    "display": "2.4%",
+    "label": "exploratory",
+    "n": "41 good",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.024390243902439025
+  },
+  "explore.screw.false_alarms": {
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 1
+  },
+  "explore.screw.max": {
+    "display": "0.4128",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.412846
+  },
+  "explore.screw.min": {
+    "display": "0.1062",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.106173
+  },
+  "explore.screw.model": {
+    "display": "exploratory_448_k16 \u00b7 seed 0",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": "exploratory_448_k16 \u00b7 seed 0"
+  },
+  "explore.screw.n_defect": {
+    "display": "119",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 119
+  },
+  "explore.screw.n_good": {
+    "display": "41",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 41
+  },
+  "explore.screw.recall": {
+    "display": "50.4%",
+    "label": "exploratory",
+    "n": "119 defective",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.5042016806722689
+  },
+  "explore.screw.threshold": {
+    "display": "0.2157",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.2156924307346344
+  },
   "fa.0_of_41_observed": {
     "display": "0.0%",
     "inputs": {
@@ -609,6 +1169,620 @@
     "source": "computed:clopper_pearson_upper_one_sided_95",
     "source_commit": "3265ffefd1878edad63ca4e7e259a244ba239138",
     "value": 0.1457055033914299
+  },
+  "kdemo.axis.hi": {
+    "display": "0.33",
+    "inputs": {
+      "folder": "app/visurex_app/static/demo/ksdd2"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:floor/ceil(min/max(scores, threshold) -/+ 0.01)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.33
+  },
+  "kdemo.axis.lo": {
+    "display": "0.06",
+    "inputs": {
+      "folder": "app/visurex_app/static/demo/ksdd2"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:floor/ceil(min/max(scores, threshold) -/+ 0.01)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.06
+  },
+  "kdemo.calib.alpha": {
+    "display": "3%",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/calibration.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.03
+  },
+  "kdemo.calib.n": {
+    "display": "417",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/calibration.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 417
+  },
+  "kdemo.calib.rank": {
+    "display": "406",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/calibration.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 406
+  },
+  "kdemo.calib.references": {
+    "display": "1668",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/calibration.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 1668
+  },
+  "kdemo.calib.seed": {
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/calibration.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 1
+  },
+  "kdemo.image_px": {
+    "display": "624",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.webp",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 624
+  },
+  "kdemo.model.pack_commit": {
+    "display": "a961733",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3"
+  },
+  "kdemo.model.pack_date": {
+    "display": "2026-12-27",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "2026-12-27"
+  },
+  "kdemo.model.pack_img_size": {
+    "display": "448",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 448
+  },
+  "kdemo.model.pack_k": {
+    "display": "full",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "full"
+  },
+  "kdemo.model.pack_sha8": {
+    "display": "e20a2f17",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "e20a2f17"
+  },
+  "kdemo.model.recipe_k": {
+    "display": "full",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "full"
+  },
+  "kdemo.model.recipe_px": {
+    "display": "448",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 448
+  },
+  "kdemo.samples.caught": {
+    "display": "2",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 2
+  },
+  "kdemo.samples.defects": {
+    "display": "4",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 4
+  },
+  "kdemo.samples.false_alarms": {
+    "display": "2",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 2
+  },
+  "kdemo.samples.good": {
+    "display": "4",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 4
+  },
+  "kdemo.samples.missed": {
+    "display": "2",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 2
+  },
+  "kdemo.samples.total": {
+    "display": "8",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 8
+  },
+  "kdemo.tryit.caught_20042.flagged": {
+    "display": "Yes",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "true"
+  },
+  "kdemo.tryit.caught_20042.gap": {
+    "display": "0.1668",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/caught_20042.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.16675251722335815
+  },
+  "kdemo.tryit.caught_20042.gap_pct": {
+    "display": "114.5%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/caught_20042.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 1.1447042998378674
+  },
+  "kdemo.tryit.caught_20042.image_score": {
+    "display": "0.3124",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.31242552399635315
+  },
+  "kdemo.tryit.caught_20042.score": {
+    "display": "0.3124",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.31242552399635315
+  },
+  "kdemo.tryit.caught_20042.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.caught_20056.flagged": {
+    "display": "Yes",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20056.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "true"
+  },
+  "kdemo.tryit.caught_20056.gap": {
+    "display": "0.1359",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/caught_20056.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.1358669400215149
+  },
+  "kdemo.tryit.caught_20056.gap_pct": {
+    "display": "93.3%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/caught_20056.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.9326843938440765
+  },
+  "kdemo.tryit.caught_20056.image_score": {
+    "display": "0.2815",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20056.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.2815399467945099
+  },
+  "kdemo.tryit.caught_20056.score": {
+    "display": "0.2815",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20056.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.2815399467945099
+  },
+  "kdemo.tryit.caught_20056.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20056.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.correct_pass_20000.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20000.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "false"
+  },
+  "kdemo.tryit.correct_pass_20000.gap": {
+    "display": "0.0030",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/correct_pass_20000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.002962946891784668
+  },
+  "kdemo.tryit.correct_pass_20000.gap_pct": {
+    "display": "2.0%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/correct_pass_20000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.02033971123011063
+  },
+  "kdemo.tryit.correct_pass_20000.image_score": {
+    "display": "0.1427",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20000.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.14271005988121033
+  },
+  "kdemo.tryit.correct_pass_20000.score": {
+    "display": "0.1427",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20000.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.14271005988121033
+  },
+  "kdemo.tryit.correct_pass_20000.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20000.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.correct_pass_20001.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20001.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "false"
+  },
+  "kdemo.tryit.correct_pass_20001.gap": {
+    "display": "0.0664",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/correct_pass_20001.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.06638326495885849
+  },
+  "kdemo.tryit.correct_pass_20001.gap_pct": {
+    "display": "45.6%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/correct_pass_20001.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.45570052015405155
+  },
+  "kdemo.tryit.correct_pass_20001.image_score": {
+    "display": "0.0793",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20001.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.0792897418141365
+  },
+  "kdemo.tryit.correct_pass_20001.score": {
+    "display": "0.0793",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20001.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.0792897418141365
+  },
+  "kdemo.tryit.correct_pass_20001.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/correct_pass_20001.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.false_alarm_20136.flagged": {
+    "display": "Yes",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20136.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "true"
+  },
+  "kdemo.tryit.false_alarm_20136.gap": {
+    "display": "0.0102",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/false_alarm_20136.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.010228365659713745
+  },
+  "kdemo.tryit.false_alarm_20136.gap_pct": {
+    "display": "7.0%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/false_alarm_20136.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.07021455715301327
+  },
+  "kdemo.tryit.false_alarm_20136.image_score": {
+    "display": "0.1559",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20136.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.15590137243270874
+  },
+  "kdemo.tryit.false_alarm_20136.score": {
+    "display": "0.1559",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20136.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.15590137243270874
+  },
+  "kdemo.tryit.false_alarm_20136.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20136.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.false_alarm_20186.flagged": {
+    "display": "Yes",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20186.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "true"
+  },
+  "kdemo.tryit.false_alarm_20186.gap": {
+    "display": "0.0134",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/false_alarm_20186.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.013355270028114319
+  },
+  "kdemo.tryit.false_alarm_20186.gap_pct": {
+    "display": "9.2%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/false_alarm_20186.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.09167978559628476
+  },
+  "kdemo.tryit.false_alarm_20186.image_score": {
+    "display": "0.1590",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20186.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.15902827680110931
+  },
+  "kdemo.tryit.false_alarm_20186.score": {
+    "display": "0.1590",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20186.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.15902827680110931
+  },
+  "kdemo.tryit.false_alarm_20186.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/false_alarm_20186.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.missed_20155.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20155.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "false"
+  },
+  "kdemo.tryit.missed_20155.gap": {
+    "display": "0.0042",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/missed_20155.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.00421549379825592
+  },
+  "kdemo.tryit.missed_20155.gap_pct": {
+    "display": "2.9%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/missed_20155.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.028938057170914334
+  },
+  "kdemo.tryit.missed_20155.image_score": {
+    "display": "0.1415",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20155.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.14145751297473907
+  },
+  "kdemo.tryit.missed_20155.score": {
+    "display": "0.1415",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20155.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.14145751297473907
+  },
+  "kdemo.tryit.missed_20155.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20155.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.missed_20159.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20159.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": "false"
+  },
+  "kdemo.tryit.missed_20159.gap": {
+    "display": "0.0046",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/missed_20159.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.004572689533233643
+  },
+  "kdemo.tryit.missed_20159.gap_pct": {
+    "display": "3.1%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/ksdd2/missed_20159.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.03139009508027353
+  },
+  "kdemo.tryit.missed_20159.image_score": {
+    "display": "0.1411",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20159.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.14110031723976135
+  },
+  "kdemo.tryit.missed_20159.score": {
+    "display": "0.1411",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20159.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.14110031723976135
+  },
+  "kdemo.tryit.missed_20159.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/missed_20159.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
+  },
+  "kdemo.tryit.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/caught_20042.json",
+    "source_commit": "a961733d8a1c56542e3f7be4e8d9b83e7d7fead3",
+    "value": 0.145673006772995
   },
   "ksdd2.full.auroc": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
@@ -1006,6 +2180,240 @@
     "source": "experiments/2026-12-27-ksdd2/results.csv",
     "source_commit": "4e9e9fff783ba63e75e2acce110b8fda01e270ce",
     "value": "done"
+  },
+  "latency.cpu_ort_cpu.hardware": {
+    "display": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "12th Gen Intel(R) Core(TM) i5-12450H"
+  },
+  "latency.cpu_ort_cpu.kind": {
+    "display": "CPU",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "CPU"
+  },
+  "latency.cpu_ort_cpu.p50_ms": {
+    "caveat": "dev laptop, scoring only, not end-to-end capture",
+    "display": "610.9",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 610.8549000055064
+  },
+  "latency.cpu_ort_cpu.p95_ms": {
+    "caveat": "dev laptop, scoring only, not end-to-end capture",
+    "display": "656.3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 656.2715499821934
+  },
+  "latency.cpu_ort_cpu.runs": {
+    "display": "200",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 200
+  },
+  "latency.cpu_ort_cpu.runtime": {
+    "display": "ort_cpu",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "ort_cpu"
+  },
+  "latency.cpu_ort_cpu.warmup": {
+    "display": "20",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 20
+  },
+  "latency.cpu_torch_cpu.hardware": {
+    "display": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "12th Gen Intel(R) Core(TM) i5-12450H"
+  },
+  "latency.cpu_torch_cpu.kind": {
+    "display": "CPU",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "CPU"
+  },
+  "latency.cpu_torch_cpu.p50_ms": {
+    "caveat": "dev laptop, scoring only, not end-to-end capture",
+    "display": "637.0",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 636.9800499815028
+  },
+  "latency.cpu_torch_cpu.p95_ms": {
+    "caveat": "dev laptop, scoring only, not end-to-end capture",
+    "display": "671.8",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 671.7839699849719
+  },
+  "latency.cpu_torch_cpu.runs": {
+    "display": "200",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 200
+  },
+  "latency.cpu_torch_cpu.runtime": {
+    "display": "torch_cpu",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "torch_cpu"
+  },
+  "latency.cpu_torch_cpu.warmup": {
+    "display": "20",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 20
+  },
+  "latency.gpu_torch_cuda.hardware": {
+    "display": "NVIDIA GeForce GTX 1650",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "NVIDIA GeForce GTX 1650"
+  },
+  "latency.gpu_torch_cuda.kind": {
+    "display": "GPU",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "GPU"
+  },
+  "latency.gpu_torch_cuda.p50_ms": {
+    "caveat": "dev laptop, scoring only, not end-to-end capture",
+    "display": "78.5",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 78.53780000004917
+  },
+  "latency.gpu_torch_cuda.p95_ms": {
+    "caveat": "dev laptop, scoring only, not end-to-end capture",
+    "display": "81.3",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 81.32657001260668
+  },
+  "latency.gpu_torch_cuda.runs": {
+    "display": "200",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 200
+  },
+  "latency.gpu_torch_cuda.runtime": {
+    "display": "torch_cuda",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": "torch_cuda"
+  },
+  "latency.gpu_torch_cuda.warmup": {
+    "display": "20",
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-27-latency/latency.csv",
+    "source_commit": "2a0a387d6687245acf44e3ad28d941e756b359cf",
+    "value": 20
+  },
+  "live.download_mb": {
+    "display": "137",
+    "inputs": {
+      "model_bytes": 112966631,
+      "runtime_bytes": 24315687
+    },
+    "label": "computed",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 137.282318
+  },
+  "live.model_bytes": {
+    "display": "112966631",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 112966631
+  },
+  "live.parity_limit": {
+    "display": "0.001",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-INDUSTRY-1 parity bar |diff| <= 0.001",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 0.001
+  },
+  "live.parity_max_diff": {
+    "display": "0.000000",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/parity.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 3.129243850708008e-07
+  },
+  "live.parity_n": {
+    "display": "6",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/parity.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 6
+  },
+  "live.parity_ok": {
+    "display": "Yes",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/parity.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "true"
+  },
+  "live.runtime_bytes": {
+    "display": "24315687",
+    "label": "rule",
+    "n": "",
+    "source": "rule:onnxruntime-web 1.21.0 dist sizes (ort.webgpu.min.mjs + jsep .mjs/.wasm), pinned in app/package.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 24315687
   },
   "model.encoder_bytes": {
     "display": "86619987",
@@ -1536,6 +2944,102 @@
     "source": "experiments/2026-12-27-probe/per_seed.csv",
     "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
     "value": 41
+  },
+  "testset.ksdd2.caught": {
+    "display": "18",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 18
+  },
+  "testset.ksdd2.defects": {
+    "display": "20",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 20
+  },
+  "testset.ksdd2.false_alarms": {
+    "display": "0",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 0
+  },
+  "testset.ksdd2.good": {
+    "display": "20",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 20
+  },
+  "testset.ksdd2.n": {
+    "display": "40",
+    "label": "exploratory",
+    "n": "20 good, 20 defective",
+    "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 40
+  },
+  "testset.ksdd2.threshold": {
+    "display": "0.1457",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 0.145673006772995
+  },
+  "testset.screw.caught": {
+    "display": "60",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 60
+  },
+  "testset.screw.defects": {
+    "display": "119",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 119
+  },
+  "testset.screw.false_alarms": {
+    "display": "1",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 1
+  },
+  "testset.screw.good": {
+    "display": "41",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 41
+  },
+  "testset.screw.n": {
+    "display": "160",
+    "label": "exploratory",
+    "n": "41 good, 119 defective",
+    "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 160
+  },
+  "testset.screw.threshold": {
+    "display": "0.2157",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
+    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "value": 0.2156924307346344
   },
   "text.0": {
     "display": "0",
