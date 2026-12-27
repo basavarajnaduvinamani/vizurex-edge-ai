@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import numpy as np
-from PIL import Image,WebPImagePlugin
+from PIL import Image
 from matplotlib import colormaps
 import torch
 from torchvision.transforms import functional as TF
@@ -20,12 +20,11 @@ from visurex_fewshot.detector import DetectorConfig,KShotPatchNN
 def dump(path,value):path.write_text(json.dumps(value,indent=2)+'\n',encoding='utf8')
 
 def webp(image,path):
-    for side in (960,768,640,512):
-        resized=image.copy();resized.thumbnail((side,side),Image.Resampling.LANCZOS)
-        for quality in (80,70,60,50):
-            resized.save(path,'WEBP',quality=quality)
-            if path.stat().st_size<=120000:return dict(width=resized.width,height=resized.height,bytes=path.stat().st_size,quality=quality)
-    raise RuntimeError('WebP size exceeds120KB')
+    cache=ROOT/'artifacts/ksdd2-display-png';cache.mkdir(parents=True,exist_ok=True)
+    source=cache/(path.stem+'.png');image.save(source,'PNG')
+    system_python=Path(sys.base_prefix)/'python.exe'
+    text=subprocess.check_output([str(system_python),'-B',str(Path(__file__).with_name('encode_webp.py')),str(source),str(path)],text=True,timeout=60)
+    return json.loads(text)
 
 def prepare(image):
     scale=448/max(image.size);w,h=[max(1,round(x*scale)) for x in image.size]
@@ -38,6 +37,7 @@ def prepare(image):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--eval',type=Path,required=True);parser.add_argument('--data',type=Path,required=True);parser.add_argument('--bank',type=Path,required=True)
     args=parser.parse_args();torch.set_num_threads(4);torch.manual_seed(1)
+    print('KSDD_PACK_START',flush=True)
     split=json.loads((args.eval/'split.json').read_text());result=json.loads((args.eval/'rows/kfull_seed1.json').read_text())
     saved=np.load(args.eval/'scores/kfull_seed1.npz');scores=saved['scores'][417:];labels=saved['labels'];tau=result['threshold']
     groups={'caught':[],'missed':[],'false_alarm':[],'correct_pass':[]}
