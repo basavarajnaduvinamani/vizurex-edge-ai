@@ -16,7 +16,7 @@
 | T-CONFIRM | ops/tasks/T-CONFIRM.md (Codex, GPU; after T-B7b) | TODO |
 | T-LIVE | ops/tasks/T-LIVE.md (Codex; PRIORITY NOW, before finishing T-VISA) | TODO |
 | T-VISA | ops/tasks/T-VISA.md (Codex; replaces MPDD) | DONE |
-| T-PROD | ops/tasks/T-PROD.md (Codex; 06:00 IST; CONFIRMED by owner) | TODO |
+| T-PROD | ops/tasks/T-PROD.md (Codex; ON HOLD until owner CONFIRMS) | HOLD |
 | T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | TODO |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B5 | ops/tasks/T-B5.md (CLAUDE builds; Codex skip) | CLAUDE |
