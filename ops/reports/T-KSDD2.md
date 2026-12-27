@@ -1,11 +1,17 @@
-# T-KSDD2 â€” data preparation in progress, full-pool split question
+# T-KSDD2 — running, k=16 complete
 
-Official source: https://www.vicos.si/resources/kolektorsdd2/
-Resolved download: https://data.vicos.si/datasets/KSDD/KolektorSDD2.zip
-The download is running and will be hashed and inventoried from disk.
+Data provenance, canonical counts, exact archive duplicates and fixed split are committed on exp/2026-12-27-ksdd2. Ten-normal smoke passed. All three k=16 seeds are pushed through 2db3880. Full-reference conditions are in progress; k=8/64 are queued. No final benchmark verdict yet.
 
-Please specify the calibration split for the full-pool condition before its execution. The task requires both "full train-good pool" as references and held-out train-good images that are not references for conformal calibration. Using every train-good image as a reference leaves no calibration images.
+|k|seed|AUROC|95% bootstrap interval|caught /110|false alarms /894|component median ms, n=20|
+|---|---|---|---|---|---|---|
+|16|0|0.9589282082570674|[0.9310644193613992, 0.9794338519422413]|73|17|70.38135000038892|
+|16|1|0.959253609924751|[0.9278691275167785, 0.9815759101077894]|75|6|70.94755000434816|
+|16|2|0.9529794590197275|[0.9211607687614398, 0.9756169920683344]|77|18|70.56474998535123|
 
-Should a fixed normal holdout be reserved first, with "full" meaning all remaining reference-pool images? If so, specify the holdout size and seed. The k=8/16/64 wording otherwise implies calibrating on every remaining train-good image, like the screw preregistration.
+Source per row: experiments/2026-12-27-ksdd2/rows/k<k>_seed<seed>.json; NPZ scores/labels and results.csv are saved alongside. Intervals: 1,000 stratified bootstrap draws; one-sided Clopper-Pearson bounds in JSON. Component timing adds actual cached encoder forward/CPU-copy cost to warm-search cost, excludes decode/resize, and is not fresh capture end-to-end latency.
 
-The official page lists 2,085 normal plus 246 defective training images, and 894 normal plus 110 defective test images. Thus 2,085 is the training-normal count rather than total training size. Actual downloaded counts will be reported.
+Counts: train total 2,331 = 2,085 good +246 excluded defective; test 1,004 =894 good +110 defective. Calibration417, reference pool1668. Exact filenames in split.json. Mask-free aspect-preserving long-side448 plus black square padding. The official task expected train2085; that number is normals, not total.
+
+Runtime issue: one seed1 checkpoint replacement hit a transient Windows PermissionError. Saved scores remained intact; added bounded retry (3505de7), resumed from its checkpoint. No scoring or protocol change.
+
+Real production images (KolektorSDD2), non-commercial licence; not our partner's parts.
