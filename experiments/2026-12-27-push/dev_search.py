@@ -121,7 +121,9 @@ def extract(config, rows, group, device="cuda",tile=False):
         return np.load(path,mmap_mode="r"),json.loads(meta.read_text())
     model=backbone(config,device)
     transform=transform_for(size)
+    last_grid=None
     def embed(row):
+        nonlocal last_grid
         with Image.open(safe_path(ROOT/row["path"])) as source:
             image=source.convert("RGB")
         if tile:
@@ -136,7 +138,11 @@ def extract(config, rows, group, device="cuda",tile=False):
         else:
             views=[image]
             pipeline=transform
-        return np.concatenate([model.embed(pipeline(view).unsqueeze(0))[0] for view in views])
+        embedded=[]
+        for view in views:
+            tokens,last_grid=model.embed(pipeline(view).unsqueeze(0))
+            embedded.append(tokens)
+        return np.concatenate(embedded)
     for _ in range(3):
         embed(rows[0])
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -153,7 +159,7 @@ def extract(config, rows, group, device="cuda",tile=False):
             array.flush()
             print("EXTRACT",signature,i,len(rows),flush=True)
     array.flush()
-    metadata=dict(grid=model.grid,ms=times,device=device,peak_mb=torch.cuda.max_memory_allocated()/1024**2)
+    metadata=dict(grid=last_grid,ms=times,device=device,peak_mb=torch.cuda.max_memory_allocated()/1024**2)
     write_json(meta,metadata)
     del array,model
     torch.cuda.empty_cache()
@@ -170,6 +176,7 @@ def metrics(scores,labels):
 
 
 def work(config,seed):
+    execution_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     manifest=setup()
     output=EXP/"dev_rows"/f'{config["name"]}-{seed}.json'
     if output.exists():return
@@ -231,7 +238,7 @@ def work(config,seed):
              timing_n=len(timings),peak_gpu_mb=max(pm["peak_mb"],qm["peak_mb"],torch.cuda.max_memory_allocated()/1024**2),
              cpu_search_fallback=fallback,n_good=64,n_synthetic_defects=128,
              command=subprocess.list2cmdline(sys.argv),
-             execution_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
+             execution_commit=execution_commit)
     sanity={}
     for i,tokens in enumerate(cross):
         category=manifest["cross_category_defects"][i]["category"]
@@ -283,7 +290,9 @@ def main():
         work(json.loads(args.worker.read_text()),args.seed)
         return
     setup()
-    deadline=time.monotonic()+7200
+    logs=list((CACHE/"logs").glob("*.log"))
+    began=min((p.stat().st_ctime for p in logs),default=time.time())
+    deadline=time.monotonic()+max(0,7200-(time.time()-began))
     for config in CONFIGS:
         for seed in (0,1,2):
             run(config,seed,deadline)
