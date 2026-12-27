@@ -83,7 +83,9 @@ def test_image_route_serves_the_mapped_sample_under_opaque_name():
         for kind, field in routes.IMAGE_KINDS.items():
             response = c.get(f"/try/img/{piece}/{kind}")
             assert response.status_code == 200, (piece, kind)
-            name = sample[field].rsplit("/", 1)[-1]
+            prefix = "/static/demo/mvtec_screw/"
+            assert sample[field].startswith(prefix)
+            name = sample[field].removeprefix(prefix)
             assert response.content == (demo_pack.PACK_DIR / name).read_bytes()
             assert "max-age" in response.headers["cache-control"]
             assert not any(w in str(response.headers).lower() for w in FORBIDDEN)

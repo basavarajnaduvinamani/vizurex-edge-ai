@@ -1,0 +1,41 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_________ test_image_route_serves_the_mapped_sample_under_opaque_name _________
+
+    def test_image_route_serves_the_mapped_sample_under_opaque_name():
+        c = client()
+        pack = demo_pack.load_pack()
+        for piece, sample in pack.pieces:
+            for kind, field in routes.IMAGE_KINDS.items():
+                response = c.get(f"/try/img/{piece}/{kind}")
+                assert response.status_code == 200, (piece, kind)
+                name = sample[field].rsplit("/", 1)[-1]
+>               assert response.content == (demo_pack.PACK_DIR / name).read_bytes()
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+app\tests\test_reviewer_t_b13.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Viraj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/bottle-worktree/app/visurex_app/static/demo/mvtec_screw/thread_side_000.png')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\bottle-worktree\\app\\visurex_app\\static\\demo\\mvtec_screw\\thread_side_000.png'
+
+C:\Users\Viraj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED app\tests\test_reviewer_t_b13.py::test_image_route_serves_the_mapped_sample_under_opaque_name
+1 failed, 1 passed in 1.83s

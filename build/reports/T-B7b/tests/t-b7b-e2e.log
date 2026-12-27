@@ -1,0 +1,193 @@
+[WebServer] INFO:     Started server process [29280]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8880 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [8172]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8881 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [21636]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8882 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [21088]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8883 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [12180]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8884 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [27872]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8885 (Press CTRL+C to quit)
+
+Running 61 tests using 1 worker
+
+(node:21760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\reviewer_t_b11.spec.mjs:20:1 › this build: pre-registered card on top, misses gallery, nothing hidden data shows (2.2s)
+  ok 2 e2e\reviewer_t_b11.spec.mjs:35:3 › data present (fixture site) › threshold explorer works with the keyboard and labels post-hoc positions (1.7s)
+  ok 3 e2e\reviewer_t_b11.spec.mjs:68:3 › data present (fixture site) › KolektorSDD2 tab with licence label (612ms)
+  x  4 e2e\reviewer_t_b11.spec.mjs:76:3 › data present (fixture site) › live run: size warning first, then a real browser run; upload is out of distribution (1.5m)
+(node:20036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 e2e\reviewer_t_b11.spec.mjs:124:1 › phone: no sideways scroll with every T-B11 block present (644ms)
+  ok 6 e2e\reviewer_t_b12.spec.mjs:32:3 › this build: every number links to its source, and no page scrolls sideways at 390 px (2.5s)
+  ok 7 e2e\reviewer_t_b12.spec.mjs:32:3 › fixture site: every number links to its source, and no page scrolls sideways at 390 px (1.2s)
+  ok 8 e2e\reviewer_t_b12.spec.mjs:52:1 › every /sources link lands on a row that exists (1.0s)
+  ok 9 e2e\reviewer_t_b12.spec.mjs:66:1 › phone stepper says which step, and the inspector check is blind until a decision (with JS) (1.4s)
+  ok 10 e2e\reviewer_t_b12.spec.mjs:89:1 › one trust ladder, same names and order, on Overview, Try it and Evidence (429ms)
+  ok 11 e2e\reviewer_t_b13.spec.mjs:3:1 › no failed requests (favicon included) on the reviewer pages (3.8s)
+  ok 12 e2e\reviewer_t_b13.spec.mjs:15:1 › sources tables share one fixed column grid (328ms)
+  ok 13 e2e\reviewer_t_b13.spec.mjs:28:1 › try-it header: Next is hidden on steps 1-4, back on step 5, also after htmx swaps (428ms)
+  ok 14 e2e\reviewer_t_b13.spec.mjs:37:1 › hero run stamp opens its source row (419ms)
+crawled 753 pages
+  ok 15 e2e\reviewer_t_b14.spec.mjs:31:1 › hosted build: crawl from / to depth 4, every page is a reviewer page, no JSON, no 4xx (19.5s)
+  ok 16 e2e\reviewer_t_b14.spec.mjs:58:1 › hosted build: old routes land on Try it or the overview; 404 is a branded page (863ms)
+  ok 17 e2e\reviewer_t_b14.spec.mjs:80:3 › fixture site › pick any test image: blind grid, paging, decision, reveal, running tally (1.4s)
+  ok 18 e2e\reviewer_t_b14.spec.mjs:111:3 › fixture site › upload drop zone: keyboard focus ring, drag and drop starts the live run (418ms)
+  x  19 e2e\reviewer_t_b14.spec.mjs:138:3 › fixture site › live heatmap is a smooth colour map over the photo, not a solid block (1.5m)
+(node:18404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 20 e2e\reviewer_t_b14.spec.mjs:162:1 › phone: secondary tables fold behind Show table; step-5 pieces in three columns; test-set grid fits (1.5s)
+  ok 21 e2e\reviewer_t_b15.spec.mjs:13:1 › meta, social tags and icons on every reviewer page; OG image is 1200x630 (398ms)
+  ok 22 e2e\reviewer_t_b15.spec.mjs:37:3 › layout shift on Try it step 5 stays under 0.05 at 1440x900 (3.0s)
+  ok 23 e2e\reviewer_t_b15.spec.mjs:37:3 › layout shift on Try it step 5 stays under 0.05 at 390x844 (3.0s)
+  ok 24 e2e\reviewer_t_b15.spec.mjs:58:1 › focus and title after htmx swaps; picker is a radio group with arrow keys (889ms)
+  ok 25 e2e\reviewer_t_b15.spec.mjs:85:1 › phone: picking a piece brings the verdict into view; Tap wording on touch (548ms)
+  ok 26 e2e\reviewer_t_b15.spec.mjs:100:1 › print: navigation, actions and replay controls are hidden; source URLs printed (489ms)
+  ok 27 e2e\reviewer_t_b15.spec.mjs:122:3 › axe: no serious or critical issue on any reviewer page at 1440x900 (14.4s)
+  ok 28 e2e\reviewer_t_b15.spec.mjs:122:3 › axe: no serious or critical issue on any reviewer page at 390x844 (13.2s)
+  ok 29 e2e\reviewer_t_b16.spec.mjs:10:1 › simulator updates live and keeps the numbers in the address (378ms)
+  ok 30 e2e\reviewer_t_b16.spec.mjs:28:1 › planner: lot and AQL give the table plan, the curve redraws, arrows explained (382ms)
+  ok 31 e2e\reviewer_t_b16.spec.mjs:50:1 › inspection record: from the finished check to the record and its CSV (428ms)
+  ok 32 e2e\reviewer_t_b16.spec.mjs:60:1 › model card is reachable from Results and Sources (633ms)
+  ok 33 e2e\reviewer_t_b16.spec.mjs:79:3 › tools: axe clean, no sideways scroll, layout shift under budget at 1440x900 (5.0s)
+  ok 34 e2e\reviewer_t_b16.spec.mjs:79:3 › tools: axe clean, no sideways scroll, layout shift under budget at 390x844 (4.9s)
+  ok 35 e2e\reviewer_t_b18.spec.mjs:6:1 › planner: three curves redraw live; the reviewed curve accepts bad lots at least as often (263ms)
+  ok 36 e2e\reviewer_t_b18.spec.mjs:23:3 › phone 390 › OC chart is at least 300 px tall with readable ticks; Table II-A scrolls inside its wrapper (203ms)
+  ok 37 e2e\reviewer_t_b18.spec.mjs:41:5 › phone 390 › nav fits or scrolls to the current link: / (289ms)
+  ok 38 e2e\reviewer_t_b18.spec.mjs:41:5 › phone 390 › nav fits or scrolls to the current link: /results (339ms)
+  ok 39 e2e\reviewer_t_b18.spec.mjs:41:5 › phone 390 › nav fits or scrolls to the current link: /try (247ms)
+  ok 40 e2e\reviewer_t_b18.spec.mjs:41:5 › phone 390 › nav fits or scrolls to the current link: /evidence (245ms)
+  ok 41 e2e\reviewer_t_b18.spec.mjs:41:5 › phone 390 › nav fits or scrolls to the current link: /sampling (247ms)
+  ok 42 e2e\reviewer_t_b18.spec.mjs:41:5 › phone 390 › nav fits or scrolls to the current link: /model (233ms)
+  ok 43 e2e\reviewer_t_b18.spec.mjs:54:3 › phone 390 › Results: chip row stays on top while scrolling and marks the section in view (365ms)
+  ok 44 e2e\reviewer_t_b18.spec.mjs:64:1 › Results: table of contents jumps to sections and folds open with their headline (445ms)
+  ok 45 e2e\reviewer_t_b18.spec.mjs:87:1 › Evidence: takeaway under a pass chance below 1%, gone for a near-perfect check (311ms)
+  ok 46 e2e\reviewer_t_b18.spec.mjs:98:1 › record: model stamp per row (213ms)
+  x  47 e2e\reviewer_t_b19.spec.mjs:11:3 › fixture model › live run: chip, parity line and EXP stamp switch together, both ways (1.5m)
+(node:21064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 48 e2e\reviewer_t_b19.spec.mjs:45:1 › Try step 5: an empty heatmap says so (707ms)
+  ok 49 e2e\reviewer_t_b19.spec.mjs:52:1 › print: every lazy image loads before printing (480ms)
+  ok 50 e2e\reviewer_t_b19.spec.mjs:61:1 › Results contents: the label stays with the list while scrolling (desktop) (462ms)
+  ok 51 e2e\reviewer_t_b19.spec.mjs:74:1 › sampling: one percentage format, also after the planner recalculates (277ms)
+  ok 52 e2e\reviewer_t_b19.spec.mjs:85:1 › Overview: best result line links to the Results anchors (467ms)
+  ok 53 e2e\reviewer_t_b9.spec.mjs:3:1 › results shows Hardest of 15 with screw first and the KolektorSDD2 block (396ms)
+  ok 54 e2e\reviewer_t_b9.spec.mjs:20:1 › phone results uses the stacked chart (292ms)
+  ok 55 e2e\reviewer_t_b9.spec.mjs:35:1 › try-it part switcher shows only parts with a pack (500ms)
+  ok 56 e2e\reviewer_tour.spec.mjs:13:3 › reviewer tour, cold context 390x844 (746ms)
+  ok 57 e2e\reviewer_tour.spec.mjs:13:3 › reviewer tour, cold context 1440x900 (810ms)
+  ok 58 e2e\reviewer_tour.spec.mjs:44:1 › reviewer tour with the keyboard only (814ms)
+  ok 59 e2e\reviewer_tryit.spec.mjs:6:3 › try-it walks five steps with htmx swaps at 1440x900 (2.6s)
+  ok 60 e2e\reviewer_tryit.spec.mjs:6:3 › try-it walks five steps with htmx swaps at 390x844 (3.4s)
+  ok 61 e2e\reviewer_tryit.spec.mjs:80:1 › try-it works without JavaScript (795ms)
+
+
+  1) e2e\reviewer_t_b11.spec.mjs:76:3 › data present (fixture site) › live run: size warning first, then a real browser run; upload is out of distribution 
+
+    Error: [31mTimed out 90000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m
+
+    Locator: locator('[data-honesty]')
+    Expected string: [32m"Live run in your browser"[39m
+    Received string: [31m"Replay of a recorded run — no live model"[39m
+    Call log:
+    [2m  - expect.toHaveText with timeout 90000ms[22m
+    [2m  - waiting for locator('[data-honesty]')[22m
+    [2m    93 × locator resolved to <span data-honesty="" class="chip replay">Replay of a recorded run — no live model</span>[22m
+    [2m       - unexpected value "Replay of a recorded run — no live model"[22m
+
+
+      87 |     // T-B16: the browser resamples exactly as Pillow, so the fixture run matches the score Python recorded
+      88 |     // for this image within the 0.001 bar: the live verdict and the live heatmap show.
+    > 89 |     await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 90000 });
+         |                                                  ^
+      90 |     await expect(panel.locator('[data-live-out]')).toContainText('Matches the recorded score');
+      91 |     await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
+      92 |     const verdict = panel.locator('[data-live-out] .verdict-live');
+        at C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\artifacts\bottle-worktree\app\e2e\reviewer_t_b11.spec.mjs:89:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\reviewer_t_b11-data-presen-7f75d-load-is-out-of-distribution\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e\reviewer_t_b14.spec.mjs:138:3 › fixture site › live heatmap is a smooth colour map over the photo, not a solid block 
+
+    Error: [31mTimed out 90000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m
+
+    Locator: locator('[data-honesty]')
+    Expected string: [32m"Live run in your browser"[39m
+    Received string: [31m"Replay of a recorded run — no live model"[39m
+    Call log:
+    [2m  - expect.toHaveText with timeout 90000ms[22m
+    [2m  - waiting for locator('[data-honesty]')[22m
+    [2m    93 × locator resolved to <span data-honesty="" class="chip replay">Replay of a recorded run — no live model</span>[22m
+    [2m       - unexpected value "Replay of a recorded run — no live model"[22m
+
+
+      143 |     await panel.getByRole('button', { name: 'Download and run' }).click();
+      144 |     // T-B16: the fixture run matches its recorded score (Pillow-exact resize), so the live map shows directly.
+    > 145 |     await expect(page.locator('[data-honesty]')).toHaveText(LIVE, { timeout: 90000 });
+          |                                                  ^
+      146 |     await expect(page.locator('#vimg')).toHaveAttribute('src', /^blob:/);
+      147 |     const colours = await page.locator('#vimg').evaluate(async (img) => {
+      148 |       await img.decode();
+        at C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\artifacts\bottle-worktree\app\e2e\reviewer_t_b14.spec.mjs:145:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\reviewer_t_b14-fixture-sit-0b46a-the-photo-not-a-solid-block\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e\reviewer_t_b19.spec.mjs:11:3 › fixture model › live run: chip, parity line and EXP stamp switch together, both ways 
+
+    Error: [31mTimed out 90000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m
+
+    Locator: locator('[data-honesty]')
+    Expected string: [32m"Live run in your browser"[39m
+    Received string: [31m"Replay of a recorded run — no live model"[39m
+    Call log:
+    [2m  - expect.toHaveText with timeout 90000ms[22m
+    [2m  - waiting for locator('[data-honesty]')[22m
+    [2m    93 × locator resolved to <span data-honesty="" class="chip replay">Replay of a recorded run — no live model</span>[22m
+    [2m       - unexpected value "Replay of a recorded run — no live model"[22m
+
+
+      23 |     await panel.getByRole('button', { name: 'Run the model in your browser' }).click();
+      24 |     await panel.getByRole('button', { name: 'Download and run' }).click();
+    > 25 |     await expect(chip).toHaveText(LIVE, { timeout: 90000 });
+         |                        ^
+      26 |     await expect(page.locator('#flow')).toHaveAttribute('data-run', 'live');
+      27 |     await expect(parity).toHaveAttribute('data-state', 'live');
+      28 |     await expect(parity).toContainText(/Parity passed for this run: the live score differs from the recorded score by \d\.\d{4} \(bar 0\.001\)/);
+        at C:\Users\Viraj\OneDrive\Desktop\vizurex-edge-ai\development\artifacts\bottle-worktree\app\e2e\reviewer_t_b19.spec.mjs:25:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\reviewer_t_b19-fixture-mod-70d55-p-switch-together-both-ways\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    e2e\reviewer_t_b11.spec.mjs:76:3 › data present (fixture site) › live run: size warning first, then a real browser run; upload is out of distribution 
+    e2e\reviewer_t_b14.spec.mjs:138:3 › fixture site › live heatmap is a smooth colour map over the photo, not a solid block 
+    e2e\reviewer_t_b19.spec.mjs:11:3 › fixture model › live run: chip, parity line and EXP stamp switch together, both ways 
+  58 passed (6.8m)

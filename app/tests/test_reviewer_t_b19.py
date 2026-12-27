@@ -31,7 +31,7 @@ def footer(text):
 def test_takeaway_says_the_bar_is_strict_on_purpose():
     line = rv.ladder_takeaway(0.001, 0.5, 0.5, [])
     assert line == "At these rates, reaching Assisting is effectively out of reach. The bar is strict on purpose."
-    assert "The bar is strict on purpose." in (PKG / "static/reviewer/tools.mjs").read_text()
+    assert "The bar is strict on purpose." in (PKG / "static/reviewer/tools.mjs").read_text(encoding="utf-8")
 
 
 def test_latency_summary_names_the_fastest_device_from_keys():
@@ -65,13 +65,13 @@ def test_one_shared_footer_on_every_reviewer_page():
 
 def test_no_collapsed_space_before_a_date_in_a_flex_tag():
     for name in ("landing.html", "evidence.html", "results.html"):
-        src = (PKG / "templates/reviewer" / name).read_text()
+        src = (PKG / "templates/reviewer" / name).read_text(encoding="utf-8")
         assert " from <time" not in src, name
     assert "Planned workflow · from&nbsp;<time" in get("/")
 
 
 def test_contents_nav_is_sticky_as_a_whole():
-    css = (PKG / "static/reviewer.css").read_text().split("/* ==== T-B19 round-4 panel fixes ==== */", 1)[1]
+    css = (PKG / "static/reviewer.css").read_text(encoding="utf-8").split("/* ==== T-B19 round-4 panel fixes ==== */", 1)[1]
     assert "nav.toc{align-self:start;position:sticky;top:24px" in css
     assert ".rv.pg-results nav.toc ol{position:static}" in css
 
@@ -93,9 +93,9 @@ def test_sampling_legend_wording():
 
 
 def test_lazy_images_load_before_print():
-    js = (PKG / "static/reviewer/nav.mjs").read_text()
+    js = (PKG / "static/reviewer/nav.mjs").read_text(encoding="utf-8")
     assert "beforeprint" in js and "img[loading=\"lazy\"]" in js and "loading = 'eager'" in js
-    assert '<script type="module" src="/static/reviewer/nav.mjs' in (PKG / "templates/reviewer/base.html").read_text()
+    assert '<script type="module" src="/static/reviewer/nav.mjs' in (PKG / "templates/reviewer/base.html").read_text(encoding="utf-8")
 
 
 def test_empty_heatmap_strip_says_no_patch_above_threshold():
@@ -112,10 +112,10 @@ def test_empty_heatmap_strip_says_no_patch_above_threshold():
 
 
 def test_live_card_marks_the_model_stamp_and_parity_line():
-    js = (PKG / "static/reviewer/live.mjs").read_text()
+    js = (PKG / "static/reviewer/live.mjs").read_text(encoding="utf-8")
     assert "setState(true" in js and "setState(false)" in js
-    assert 'data-model-stamp' in (PKG / "templates/reviewer/_try_flow.html").read_text()
-    assert "data-parity" in (PKG / "templates/reviewer/_live_card.html").read_text()
+    assert 'data-model-stamp' in (PKG / "templates/reviewer/_try_flow.html").read_text(encoding="utf-8")
+    assert "data-parity" in (PKG / "templates/reviewer/_live_card.html").read_text(encoding="utf-8")
 
 
 def test_overview_names_the_best_result_from_keys():

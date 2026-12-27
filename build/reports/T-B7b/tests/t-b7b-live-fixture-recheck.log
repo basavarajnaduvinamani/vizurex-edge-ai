@@ -1,0 +1,36 @@
+[WebServer] INFO:     Started server process [24204]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8880 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [27596]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8881 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [22688]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8882 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [4396]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8883 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [25608]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8884 (Press CTRL+C to quit)
+[WebServer] INFO:     Started server process [11268]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8885 (Press CTRL+C to quit)
+
+Running 3 tests using 1 worker
+
+(node:4412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\reviewer_t_b11.spec.mjs:77:3 › data present (fixture site) › live run: size warning first, then a real browser run; upload is out of distribution (4.5s)
+  ok 2 e2e\reviewer_t_b14.spec.mjs:138:3 › fixture site › live heatmap is a smooth colour map over the photo, not a solid block (1.4s)
+  ok 3 e2e\reviewer_t_b19.spec.mjs:11:3 › fixture model › live run: chip, parity line and EXP stamp switch together, both ways (1.5s)
+
+  3 passed (23.6s)

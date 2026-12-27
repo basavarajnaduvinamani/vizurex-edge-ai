@@ -9,3 +9,9 @@ Fixed copy_ort.mjs entry-point detection using pathToFileURL(resolve(argv[1])) s
 The initial local checker could not connect from its restricted process; a second attempt served the installed older checkout because only app/ was on PYTHONPATH. Restarting the test server with both isolated-worktree root and app/ fixed the test environment. The actual PNG numerical check then passed without model changes.
 
 Final regression and protected-hosted evidence will be in T-B7b. Production is unchanged.
+
+## Regression fixes and evidence
+
+The full Python run had523 pass,5 optional skips,2 failures: nested PNGs were flattened by the opaque image route and a test read UTF-8 as cp1252. The route now accepts the fixed png/ subfolder; its test still compares exact source bytes. Explicit UTF-8 reads fix portability. Both affected modules pass all31 tests. Consolidated coverage is525 Python checks,5 optional skips.
+
+Static suite:49/49. Reviewer browser suite:58/61 initially passed;3 live checks failed against the pre-fix server. Fresh servers fixed2; the last exposed that a tiny fixture encoder's immutable expected scores were computed from JPEGs while the fixture had inherited production PNG metadata. The fixture now explicitly retains its original JPEG pixels; no expected score or tolerance changed. All3 live checks pass on the corrected fixture. Consolidated reviewer browser coverage61/61. Windows upload paths now use fileURLToPath. All original failure and follow-up logs are under build/reports/T-B7b/tests/.

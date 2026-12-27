@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 // T-B11. The main server shows the state of this build (data absent where not merged yet);
@@ -103,7 +104,7 @@ test.describe('data present (fixture site)', () => {
     await expect(page.locator('#vimg')).not.toHaveAttribute('src', /^blob:/);
     await expect(panel.locator('[data-live-out] .verdict-live')).toHaveCount(0);
     // Own photo through the drop zone's input: out of distribution, no recorded comparison, still the live chip.
-    await panel.locator('[data-live-file]').setInputFiles(new URL('../visurex_app/static/demo/mvtec_screw/good_000.jpg', import.meta.url).pathname);
+    await panel.locator('[data-live-file]').setInputFiles(fileURLToPath(new URL('../visurex_app/static/demo/mvtec_screw/good_000.jpg', import.meta.url)));
     await expect(panel.locator('[data-live-out]')).toContainText('Out of distribution: this model only knows MVTec screws');
     await expect(panel.locator('[data-live-out]')).toContainText('No recorded score exists for this image');
     await expect(panel.locator('[data-live-out]')).not.toContainText('Matches');

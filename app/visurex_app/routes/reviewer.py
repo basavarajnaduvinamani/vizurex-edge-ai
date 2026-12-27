@@ -384,6 +384,9 @@ def build_router(ident, env):
         name = sample[IMAGE_KINDS[kind]].rsplit("/", 1)[-1]
         path = demo_pack.part_dir(part) / name
         if not path.is_file():
+            # Lossless live inputs live in the explicitly supported png/ subfolder.
+            path = demo_pack.part_dir(part) / "png" / name
+        if not path.is_file():
             return Response(status_code=404)
         media = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
         return FileResponse(path, media_type=media.get(path.suffix.lower(), "application/octet-stream"),

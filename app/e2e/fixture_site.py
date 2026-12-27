@@ -27,6 +27,17 @@ shutil.copytree(APP / "visurex_app/static/demo", demo,
                 ignore=lambda d, names: [n for n in names if (Path(d).name, n) in
                                          {("mvtec_screw", "model"), ("mvtec_screw", "testset"), ("demo", "ksdd2")}])
 shutil.copytree(APP / "tests/fixtures/live_model", demo / "mvtec_screw/model")
+# The tiny fixture model's immutable expected scores were computed on bundled
+# JPEG pixels. Keep that fixture isolated when the real pack switches to PNG.
+# The production PNG/real-encoder parity is checked separately by live_parity.mjs.
+for record in json.loads((demo / "mvtec_screw/model/parity.json").read_text(encoding="utf-8"))["rows"]:
+    sample = record["sample"]
+    image = demo / "mvtec_screw" / (sample + ".jpg")
+    assert image.is_file(), f"Missing fixed fixture image: {sample}"
+    metadata_path = demo / "mvtec_screw" / (sample + ".json")
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    metadata["original"] = image.name
+    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 shutil.copytree(APP / "tests/fixtures/ksdd2_pack", demo / "ksdd2")
 # T-B14: the "Pick any test image" browser for both parts.
 shutil.copytree(APP / "tests/fixtures/testset_screw", demo / "mvtec_screw/testset")
