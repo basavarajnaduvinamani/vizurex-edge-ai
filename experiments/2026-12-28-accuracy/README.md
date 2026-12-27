@@ -20,9 +20,10 @@ The runner tunes on VisA only, using the tune half T of `splits/visa_split.json`
 | Published (repo README, 448) | VisA 92.5 +- 0.1 (k8), 93.8 +- 0.1 (k16). At 672: 93.8 / 94.8. MVTec 98.0 / 98.3 | target for A1 |
 
 ## Deviations (deliberate)
-- **Threshold (A4):** the 96th percentile of scores on held-out TRAIN normals. These are the last max(20, 20%) of the sorted train list. They are never used as references: k <= 16 with 3 seeds uses at most the first 48 images.
+- **Threshold (A4, as in PROTOCOL.md):** the 96th percentile (linear) of scores on held-out TRAIN normals. A normal is flagged if its score is strictly greater. The held-out normals are floor(20%) of the normals after the first 48 sorted ones, drawn with `default_rng(0)`. The first 48 are reserved for references (k <= 16 x seeds 0-2).
 - **Full-shot:** uses all train normals except the calibration ones, with a greedy coreset (PatchCore-style, random projection to 128 dims, `--coreset 0.1`). AnomalyDINO full-shot uses no coreset.
 - **Pixel AUROC** is computed after downscaling the map and the mask to a shorter side of 256 (`--pixel-side 0` = full resolution, as in AnomalyDINO). This is a memory and time saving. AUPRO is not computed here; it is for Phase B.
+- **PCA masking** uses `random_state=0` per image. AnomalyDINO leaves the randomized PCA unseeded. This matches PROTOCOL.md.
 - **`--fp16`** casts the model to half precision. AnomalyDINO runs in fp32. Use fp32 for the A1 reproduction.
 - **`--weights timm`** loads the same lvd142m weights from the Hugging Face hub. The position-embedding interpolation differs slightly from hub. Use it only if torch.hub is blocked, and label the result.
 - **AUROC on a 50% half** of the test set is noisier than the published full-test number. Expect about +-1 point per category.

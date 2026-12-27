@@ -52,7 +52,7 @@ def mean_top1p(distances):
 def background_mask(last_features, grid, threshold=10.0, kernel_size=3, border=0.2):
     """AnomalyDINO DINOv2Wrapper.compute_background_mask (zero-shot PCA masking), bit-for-bit incl. its quirk:
     dilate/close act on the flattened (N, 1) mask, i.e. along patch rows only."""
-    pca = PCA(n_components=1, svd_solver='randomized')
+    pca = PCA(n_components=1, svd_solver='randomized', random_state=0)  # seeded per image (PROTOCOL.md)
     first_pc = pca.fit_transform(np.asarray(last_features, dtype=np.float32))
     mask = first_pc > threshold
     m = mask.reshape(grid)[int(grid[0] * border):int(grid[0] * (1 - border)),
@@ -158,22 +158,25 @@ def make_visa_split(csv_path, seed=SPLIT_SEED):
     return out
 
 
-def calibration_count(n_train):
-    return max(20, int(round(0.2 * n_train)))
+RESERVED_REFS = 48  # k <= 16 with seeds 0, 1, 2 uses the first 48 sorted train normals (PROTOCOL.md)
 
 
 def reference_and_calibration(train_sorted, k, seed):
-    """References exactly as AnomalyDINO (sorted train/good names, slice [seed*k:(seed+1)*k]; full = all).
-    Calibration normals = the LAST max(20, 20%) of the sorted list, never used as references."""
-    n_cal = calibration_count(len(train_sorted))
-    cal, pool = train_sorted[-n_cal:], train_sorted[:-n_cal]
+    """References exactly as AnomalyDINO (sorted train/good names, slice [seed*k:(seed+1)*k]).
+    Calibration (PROTOCOL.md A1): floor(20%) of the normals after the first 48, chosen by default_rng(0), never
+    references. Full-shot references = every train normal that is not a calibration normal."""
+    rest = list(range(RESERVED_REFS, len(train_sorted)))
+    pick = np.random.default_rng(0).choice(len(rest), int(math.floor(0.2 * len(rest))), replace=False)
+    cal_idx = sorted(rest[i] for i in pick)
+    cal = [train_sorted[i] for i in cal_idx]
     if k == 'full':
-        refs = pool
+        cal_set = set(cal_idx)
+        refs = [x for i, x in enumerate(train_sorted) if i not in cal_set]
     else:
-        refs = pool[seed * k:(seed + 1) * k]
-        if len(refs) < k:
-            raise ValueError(f'not enough reference normals for k={k} seed={seed} ({len(pool)} in pool)')
-    assert not set(refs) & set(cal)
+        if (seed + 1) * k > RESERVED_REFS:
+            raise ValueError(f'k={k} seed={seed} would use normals beyond the reserved first {RESERVED_REFS}')
+        refs = train_sorted[seed * k:(seed + 1) * k]
+    assert not set(map(id, refs)) & set(map(id, cal))
     return refs, cal
 
 

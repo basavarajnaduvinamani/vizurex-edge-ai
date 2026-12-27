@@ -73,10 +73,13 @@ def test_references_and_calibration_disjoint():
     for k in (8, 16):
         for seed in (0, 1, 2):
             refs, cal = R.reference_and_calibration(names, k, seed)
-            assert refs == names[seed * k:(seed + 1) * k] and len(cal) == 100 and not set(refs) & set(cal)
+            assert refs == names[seed * k:(seed + 1) * k] and len(cal) == 90  # floor(0.2 * 452)
+            assert not set(refs) & set(cal) and all(c not in names[:48] for c in cal)
+    assert R.reference_and_calibration(names, 8, 0)[1] == R.reference_and_calibration(names, 16, 2)[1]
     refs, cal = R.reference_and_calibration(names, 'full', 0)
-    assert len(refs) == 400 and refs + cal == names
-    assert len(R.reference_and_calibration(names[:60], 8, 0)[1]) == 20  # floor of 20 held-out normals
+    assert len(refs) == 410 and sorted(refs + cal) == names
+    with pytest.raises(ValueError):
+        R.reference_and_calibration(names, 32, 1)
 
 
 def test_cosine_nn_matches_faiss_formula():
