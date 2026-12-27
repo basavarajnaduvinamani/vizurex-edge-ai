@@ -15,7 +15,7 @@ def export(source, target, size):
         image = image.convert('RGB')
         image.thumbnail((size, size), Image.Resampling.LANCZOS)
         image.save(target, 'WEBP', quality=80)
-        return {'file': str(target.relative_to(OUT)), 'bytes': target.stat().st_size,
+        return {'file': target.relative_to(OUT).as_posix(), 'bytes': target.stat().st_size,
                 'width': image.width, 'height': image.height}
 
 for i, name in enumerate(cal['references']):
