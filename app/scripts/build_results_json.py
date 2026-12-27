@@ -417,6 +417,85 @@ def latency(add, path=None):
                 add(P + field, value, str(value), rel, label="exploratory")
 
 
+# ---- T-B11 E: in-browser live run (T-INDUSTRY-1 model pack) ----
+LIVE_DIR = "app/visurex_app/static/demo/mvtec_screw/model"
+# onnxruntime-web 1.21.0 (pinned in app/package.json), self-hosted under /static/ort/:
+# ort.webgpu.min.mjs + ort-wasm-simd-threaded.jsep.mjs + ort-wasm-simd-threaded.jsep.wasm.
+RUNTIME_BYTES = 347693 + 53602 + 23914392
+PARITY_LIMIT = 0.001
+DIFF_KEYS = ("abs_diff", "absdiff", "diff", "|diff|", "delta", "abs_error", "error")
+RECORDED_KEYS = ("recorded", "recorded_score", "expected", "reference", "python", "python_score", "torch",
+                 "pytorch", "torch_score", "image_score")
+ONNX_KEYS = ("onnx", "onnx_score", "onnxruntime", "onnxruntime_score", "ort", "ort_score", "score_onnx")
+
+
+def parity_diffs(data):
+    """|diff| per image from parity.json, whatever its exact layout (list, {rows: [...]}, or {sample: row})."""
+    if isinstance(data, dict):
+        inner = next((data[k] for k in ("rows", "samples", "images", "results", "parity", "per_image")
+                      if isinstance(data.get(k), (list, dict))), None)
+        data = inner if inner is not None else {k: v for k, v in data.items() if isinstance(v, dict)}
+        if isinstance(data, dict):
+            data = list(data.values())
+    diffs = []
+    for row in data:
+        diff = next((row[k] for k in DIFF_KEYS if k in row), None)
+        if diff is None:
+            rec = next((row[k] for k in RECORDED_KEYS if k in row), None)
+            got = next((row[k] for k in ONNX_KEYS if k in row), None)
+            if rec is None or got is None:
+                raise ValueError(f"parity.json row without a diff or a recorded/onnx pair: {sorted(row)}")
+            diff = float(got) - float(rec)
+        diffs.append(abs(float(diff)))
+    return diffs
+
+
+def file_entry(meta, name, default):
+    """(file name, [part names]) for the encoder or the bank, as bank.json lists it."""
+    entry = meta.get(name) or (meta.get("files") or {}).get(name) or default
+    if isinstance(entry, str):
+        return entry, []
+    file = entry.get("file") or entry.get("name") or entry.get("path") or default
+    parts = entry.get("parts") or entry.get("chunks") or []
+    return file, [p if isinstance(p, str) else (p.get("file") or p.get("name") or p.get("path")) for p in parts]
+
+
+def live(add, folder=None):
+    rel_dir = folder or LIVE_DIR
+    root = ROOT / rel_dir
+    bank_json, parity_json = root / "bank.json", root / "parity.json"
+    if not (bank_json.is_file() and parity_json.is_file()):
+        return
+    meta = json.loads(bank_json.read_text(encoding="utf-8"))
+    prel = parity_json.relative_to(ROOT).as_posix()
+    brel = bank_json.relative_to(ROOT).as_posix()
+    diffs = parity_diffs(json.loads(parity_json.read_text(encoding="utf-8")))
+    worst = max(diffs) if diffs else float("inf")
+    ok = len(diffs) >= 6 and worst <= PARITY_LIMIT
+    add("live.parity_ok", "true" if ok else "false", "Yes" if ok else "No", prel, label="exploratory")
+    add("live.parity_n", len(diffs), str(len(diffs)), prel, label="exploratory")
+    if diffs:
+        add("live.parity_max_diff", worst, f"{worst:.6f}", prel, label="exploratory")
+    add("live.parity_limit", PARITY_LIMIT, f"{PARITY_LIMIT:.3f}", "rule:T-INDUSTRY-1 parity bar |diff| <= 0.001",
+        label="rule", commit=source_commit(prel))
+    total = bank_json.stat().st_size
+    for name, default in (("encoder", "encoder.onnx"), ("bank", "bank.bin")):
+        file, parts = file_entry(meta, name, default)
+        if not parts and not (root / file).is_file():
+            parts = sorted((p.name for p in root.glob(file + ".part*")), key=lambda n: int(n.rsplit("part", 1)[1]))
+        paths = [root / p for p in parts] if parts else [root / file]
+        missing = [p.name for p in paths if not p.is_file()]
+        if missing:
+            raise ValueError(f"{brel}: listed files are missing: {missing}")
+        total += sum(p.stat().st_size for p in paths)
+    add("live.model_bytes", total, str(total), brel, label="exploratory")
+    add("live.runtime_bytes", RUNTIME_BYTES, str(RUNTIME_BYTES),
+        "rule:onnxruntime-web 1.21.0 dist sizes (ort.webgpu.min.mjs + jsep .mjs/.wasm), pinned in app/package.json",
+        label="rule", commit=source_commit(brel))
+    mb = (total + RUNTIME_BYTES) / 1e6
+    add("live.download_mb", mb, f"{mb:.0f}", brel, label="computed", inputs={"model_bytes": total, "runtime_bytes": RUNTIME_BYTES})
+
+
 def generate():
     values = {}
 
@@ -540,6 +619,7 @@ def generate():
     ksdd2(add, code_sha)
     generate.explorer = breakdown(add)
     latency(add)
+    live(add)
 
     # Presentation constants from the approved task and fixed protocol.
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
