@@ -21,7 +21,7 @@ EXP=Path(__file__).resolve().parent
 CACHE=ROOT/"artifacts/2026-12-27-push/dev"
 sys.path.insert(0,str(ROOT/"src"))
 from visurex_fewshot.backbones import DinoV2Backbone, PatchCoreBackbone
-from visurex_fewshot.detector import DetectorConfig,KShotPatchNN
+from visurex_fewshot.detector import DetectorConfig,KShotPatchNN,ForegroundMask
 from patchcore.sampler import ApproximateGreedyCoresetSampler
 
 
@@ -205,6 +205,44 @@ def metrics(scores,labels):
                 fa=float(np.mean(scores[labels==0]>tau)))
 
 
+def fit_detector(config,seed,pool,grid,device):
+    indices=np.arange(len(pool)) if config['k']=='all' else np.sort(
+        np.random.default_rng(seed).choice(len(pool),config['k'],replace=False))
+    reference=np.concatenate([pool[i] for i in indices])
+    settings=DetectorConfig(metric='l2' if config['family']=='patchcore' else 'cosine',
+        aggregation='max' if config['family']=='patchcore' else 'mean_top',
+        coreset_fraction=.1 if config.get('coreset') else None,
+        masking=bool(config.get('mask')))
+    detector=KShotPatchNN(settings,seed=seed,device=torch.device(device),num_workers=4)
+    key=hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()[:12]
+    cached=CACHE/'banks'/f'{key}-{seed}.npy'
+    print('FIT',config['name'],seed,reference.shape,device,flush=True)
+    if cached.exists() and device=='cuda':
+        bank=np.load(cached)
+        detector.grid=tuple(grid)
+        detector.memory_size=len(bank)
+        detector._device_bank=torch.as_tensor(bank,device=device)
+        detector.mask=ForegroundMask(reference,tuple(grid)) if settings.masking else None
+        return detector
+    import patchcore.sampler
+    original=patchcore.sampler.ApproximateGreedyCoresetSampler
+    patchcore.sampler.ApproximateGreedyCoresetSampler=CachedNormSampler
+    try:
+        with torch.inference_mode():
+            detector.fit(reference,tuple(grid))
+    finally:
+        patchcore.sampler.ApproximateGreedyCoresetSampler=original
+    # Retain expensive fitted coresets for the measured ensemble replay.
+    if config.get('coreset') and detector._device_bank is not None:
+        cached.parent.mkdir(exist_ok=True)
+        np.save(cached,detector._device_bank.cpu().numpy())
+    return detector
+
+
+def score_features(detector,features):
+    return max(float(detector.predict(tokens[None])[0][0]) for tokens in features)
+
+
 def work(config,seed,device="cuda"):
     execution_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     manifest=setup()
@@ -217,42 +255,10 @@ def work(config,seed,device="cuda"):
     pool,pm=extract(config,[dict(path=p) for p in manifest["pool"]],"pool",device=device)
     query,qm=extract(config,manifest["images"],"dev",device=device,tile=config.get("tile",False))
     cross,cm=extract(config,manifest["cross_category_defects"],"cross",device=device,tile=config.get("tile",False))
-    if config["k"]=="all":
-        indices=np.arange(len(pool))
-    else:
-        indices=np.sort(np.random.default_rng(seed).choice(len(pool),config["k"],replace=False))
-    bank=np.concatenate([pool[i] for i in indices])
-    settings=DetectorConfig(metric="l2" if config["family"]=="patchcore" else "cosine",
-        aggregation="max" if config["family"]=="patchcore" else "mean_top",
-        coreset_fraction=.1 if config.get("coreset") else None)
-    detector=KShotPatchNN(settings,seed=seed,device=torch.device(device),num_workers=4)
-    print("FIT",config["name"],seed,bank.shape,device,flush=True)
     fallback=device=="cpu"
-    # A frozen random projection does not need an autograd graph. This keeps
-    # identical arithmetic while avoiding retention of the full GPU bank.
-    import patchcore.sampler
-    original_sampler=patchcore.sampler.ApproximateGreedyCoresetSampler
-    patchcore.sampler.ApproximateGreedyCoresetSampler=CachedNormSampler
-    try:
-        with torch.inference_mode():
-            detector.fit(bank,tuple(pm["grid"]))
-    finally:
-        patchcore.sampler.ApproximateGreedyCoresetSampler=original_sampler
-    del bank
-    if config.get("mask"):
-        sys.path.insert(0,str(ROOT/"artifacts/anomalydino-probe"))
-        from src.backbones import DINOv2Wrapper
-        mask_model=object.__new__(DINOv2Wrapper)
-        mask_model.layers=None
+    detector=fit_detector(config,seed,pool,pm['grid'],device)
     def score(features):
-        results=[]
-        for tokens in features:
-            patch=detector.patch_scores(tokens[None])
-            if config.get("mask"):
-                keep=mask_model.compute_background_mask(tokens,tuple(pm["grid"]),masking_type=True)
-                patch[:,~keep]=0
-            results.append(detector.image_scores(patch)[0])
-        return max(results)
+        return score_features(detector,features)
     detector.predict(query[0,:1])
     scores=[]
     timings=[]

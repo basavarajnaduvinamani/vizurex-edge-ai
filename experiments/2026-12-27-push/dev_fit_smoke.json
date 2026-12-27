@@ -1,0 +1,14 @@
+[
+  {
+    "family": "dino",
+    "exact_match": true,
+    "n_query": 1,
+    "seed": 2
+  },
+  {
+    "family": "patchcore",
+    "exact_match": true,
+    "n_query": 1,
+    "seed": 2
+  }
+]
