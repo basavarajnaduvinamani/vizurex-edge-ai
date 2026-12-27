@@ -71,7 +71,8 @@ def test_evidence_requirements_and_manual_checks():
     assert "checks" not in json.loads((STATIC.parent/"reviewer/checks.json").read_text())
     bench=re.search(r'<tr data-check="benchmark">(.*?)</tr>',text,re.S).group(1)
     assert "Benchmark only" in bench and 'href="/results"' in bench
-    assert 'action="/reviewer/enter"' in text and "fictional factory" in text
+    # T-B14: no exit to the old demo from the reviewer build.
+    assert "/reviewer/enter" not in text and "Enter as reviewer" not in text
     assert "You have finished the review" in text
 
 

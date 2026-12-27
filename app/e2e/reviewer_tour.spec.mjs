@@ -33,13 +33,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     await expect(page).toHaveURL(/\/evidence$/);
     for (const value of ['29', '59', 'Manual']) await expect(page.locator('main')).toContainText(value);
 
-    await page.getByRole('button', { name: 'Enter as reviewer' }).click();
-    await expect(page).toHaveURL(/\/bench$/);
-    await expect(page.locator('.reviewer-banner')).toContainText('Demo data, fictional factory');
-    await page.getByRole('button', { name: /Open the Lot book/ }).click();
-    await expect(page).toHaveURL(/\/register/);
-
-    await page.goto('/evidence');
+    await expect(page.getByRole('button', { name: 'Enter as reviewer' })).toHaveCount(0);
     await page.getByRole('link', { name: /Finish review/ }).click();
     await expect(page).toHaveURL(/\/$/);
     expect(heavy).toEqual([]);

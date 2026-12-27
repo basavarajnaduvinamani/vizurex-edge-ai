@@ -1,0 +1,9 @@
+{% extends 'reviewer/base.html' %}
+{% block main %}
+<main id="main-content" class="wrap" data-error="{{ code }}"><div class="phead"><div><span class="tag" data-ui-ordinal>Error {{ code }}</span><h1>{{ heading }}</h1></div>
+<p>{{ text }}</p></div>
+<section class="blk errnext"><h2>Where to go from here</h2>
+<ul class="errlinks">{% for url, label, note in [('/', 'Overview', 'What VisureX does and what is real today'), ('/try?step=1', 'Try it', 'Register a part and check pieces like an inspector'), ('/results', 'Results & method', 'Benchmark numbers and how they were made'), ('/evidence', 'Evidence', 'What a check must pass before it assists')] %}<li><a href="{{ url }}"><b>{{ label }}</b><small>{{ note }}</small></a></li>{% endfor %}</ul></section>
+</main>
+{% endblock %}
+{% block footer %}VisureX reviewer preview.{% endblock %}

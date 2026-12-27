@@ -10,11 +10,7 @@ args = parser.parse_args()
 if not args.name.replace("-", "").isalnum():
     raise SystemExit("Use a deployment folder name made of letters, digits and hyphens")
 stage = root / "artifacts" / args.name
-classic = root / "artifacts/onboarding/dist"
 link = root / "artifacts/platform/release/.vercel/project.json"
-for required in ("index.html", "core.mjs", "score.onnx", "dinov2-vits14.onnx"):
-    if not (classic / required).is_file():
-        raise SystemExit(f"Missing classic asset: {required}")
 if not link.is_file():
     raise SystemExit("Missing existing project link")
 stage.mkdir(parents=True, exist_ok=False)
@@ -41,24 +37,7 @@ if (live_model / "bank.json").is_file():
             heavy.unlink()
 if (runtime / "ort.min.js").is_file():
     shutil.copytree(runtime, stage / "public/static/ort")
-shutil.copytree(classic, stage / "public/classic", ignore=shutil.ignore_patterns(
-    "vercel.json", "README.md", "node_modules", ".vercel"))
-source = root / "deploy/onboarding"
-for name in ("index.html", "app.mjs", "core.mjs", "style.css", "icon.svg"):
-    shutil.copyfile(source / name, stage / "public/classic" / name)
-# Vercel can serve the static index at /classic without the trailing slash.
-# Give both forms the same asset root, including the runtime's WASM loader.
-classic_index = stage / "public/classic/index.html"
-classic_index.write_text(classic_index.read_text(encoding="utf-8").replace(
-    "<head>", '<head>\n  <base href="/classic/">', 1), encoding="utf-8")
-classic_script = stage / "public/classic/app.mjs"
-classic_script.write_text(classic_script.read_text(encoding="utf-8").replace(
-    "new URL('ort/',location.href)", "new URL('ort/',document.baseURI)"), encoding="utf-8")
-for name in ("fonts", "licenses"):
-    shutil.copytree(source / name, stage / "public/classic" / name, dirs_exist_ok=True)
-for source_file in (source / "platform").glob("*.mjs"):
-    if source_file.name not in {"verify-platform.mjs", "compile-schemas.mjs"}:
-        shutil.copyfile(source_file, stage / "public/classic/platform" / source_file.name)
+# T-B14: the classic single-photo page is no longer staged; the hosted app redirects /classic* to /.
 (stage / ".vercel").mkdir()
 shutil.copyfile(link, stage / ".vercel/project.json")
 shutil.copyfile(root / "app/vercel.json", stage / "vercel.json")

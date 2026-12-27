@@ -7,10 +7,13 @@ from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from openpyxl import Workbook
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from .db import session
@@ -29,7 +32,8 @@ from .visurex_app.settings import Settings
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-HOSTED = bool(os.environ.get("VERCEL"))
+# Hosted (Vercel, or VISUREX_HOSTED=1 for the browser tests): only the reviewer pages are open.
+HOSTED = bool(os.environ.get("VERCEL")) or os.environ.get("VISUREX_HOSTED") == "1"
 BEHIND_PROXY = HOSTED or os.environ.get("VISUREX_BEHIND_PROXY") == "1"
 app = FastAPI()
 app.add_middleware(DemoGuard, writes=30 if HOSTED else int(os.environ.get("VISUREX_DEMO_MAX_WRITES", "30")))
@@ -42,6 +46,74 @@ if os.environ.get("VISUREX_DEMO_DIR"):
     # Browser tests: serve a fixture demo folder (packs, model) in place of static/demo.
     app.mount("/static/demo", StaticFiles(directory=os.environ["VISUREX_DEMO_DIR"]), name="demo-fixture")
 app.mount("/static", StaticFiles(directory=DEMO_ASSETS / "static"), name="demo-static")
+# Hosted reviewer build: every route of the old demo (bench, register, lot book, classic single-photo page,
+# sign-in) is closed. Part and bench pages land on Try it step 1, everything else on the overview.
+OLD_TO_TRY = {"register", "register.xlsx", "part", "parts", "bench"}
+OLD_FIRST = {"register", "register.xlsx", "parts", "part", "station", "settle", "handover", "audit", "import", "lot",
+             "today", "about", "welcome", "quick-inspection", "reports", "record", "decision", "sort", "action",
+             "signout", "sample-score", "demo-images"}
+OLD_PREFIX = ("bench", "ncr", "signin", "classic", "plant")
+OLD_EXACT = {"/sample-check/classic", "/reviewer/enter", "/reviewer/lot-book"}
+
+
+def old_route(path):
+    """Where a closed old-demo path goes in the hosted build, or None for a reviewer path."""
+    clean = "/" + path.strip("/")
+    first = clean.split("/")[1]
+    if clean in OLD_EXACT or first in OLD_FIRST or first.startswith(OLD_PREFIX):
+        return "/try?step=1" if first in OLD_TO_TRY or first.startswith("bench") else "/"
+    return None
+
+
+@app.middleware("http")
+async def close_old_demo(request, call_next):
+    if HOSTED:
+        target = old_route(request.url.path)
+        if target:
+            return RedirectResponse(target, 302)
+    return await call_next(request)
+
+
+ERRORS = {
+    404: ("Page not found", "This page is not part of the VisureX reviewer preview. The review has four pages; pick one below."),
+    403: ("This page is closed", "The reviewer preview does not open this page. Everything a reviewer needs is on the four pages below."),
+}
+
+
+def wants_page(request):
+    return HOSTED or "text/html" in request.headers.get("accept", "")
+
+
+def error_page(code):
+    heading, text = ERRORS.get(code, ("Something went wrong", "This page could not be shown. The four review pages below still work."))
+    return HTMLResponse(env.get_template("reviewer/error.html").render(
+        code=code, heading=heading, text=text, title=heading, page="evidence pg-error", step=0,
+        routes=[("/", "Overview"), ("/results", "Results & method"), ("/try", "Try it"), ("/evidence", "Evidence")]),
+        status_code=code, headers={"Cache-Control": "no-store"})
+
+
+@app.exception_handler(StarletteHTTPException)
+async def branded_http_error(request, error):
+    # Browsers (and every request in the hosted build) get a page in the reviewer look, never raw JSON.
+    if wants_page(request) and error.status_code >= 400:
+        return error_page(error.status_code)
+    return await http_exception_handler(request, error)
+
+
+@app.exception_handler(RequestValidationError)
+async def branded_validation_error(request, error):
+    if wants_page(request):
+        return error_page(400)
+    return await request_validation_exception_handler(request, error)
+
+
+@app.exception_handler(500)
+async def branded_server_error(request, error):
+    if wants_page(request):
+        return error_page(500)
+    return Response("Internal Server Error", status_code=500)
+
+
 CLASSIC = Path(os.environ.get("VISUREX_CLASSIC", ROOT / "artifacts/onboarding/dist"))
 
 
