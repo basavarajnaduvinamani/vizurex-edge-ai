@@ -1,0 +1,1 @@
+CC BY-NC-SA4.0. KolektorSDD2. Source labels and all misses retained. First20 defective and first20 good filenames. NumPy default_rng(0) permutation. Each heatmap score checked against the fixed source score within0.00001. Display images are lossy480px WebP; parity on those browser pixels is not established by source-score parity.
