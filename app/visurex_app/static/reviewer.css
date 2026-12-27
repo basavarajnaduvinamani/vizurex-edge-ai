@@ -1071,3 +1071,8 @@
 .rv.pg-results .thx-read .fld+.fld{border-left:0;border-top:1px solid var(--rule)}
 .rv.pg-results .thx-h .src{margin-left:0}
 }
+/* Try it (T-B11 D): KolektorSDD2 tab, licence line, tall production images. */
+.rv.pg-tryit .licence{margin:0 0 16px;font-size:14px;color:var(--ink2)}
+.rv.pg-tryit .licence .tag{margin-right:8px}
+.rv.pg-tryit .ph.real.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto;display:block}
+.rv.pg-tryit .pick img{object-fit:cover}

@@ -82,13 +82,15 @@ def build_router(ident, env):
         return JSONResponse(data, headers={"Cache-Control": "public, max-age=300"})
 
     def demo_parts(values):
-        """Screw pack, plus the bottle pack only when its files and results.json keys are both present."""
-        bottle = None
-        if "bottle.axis.lo" in values:
-            bottle = load_pack(part="bottle", axis=(values["bottle.axis.lo"]["value"], values["bottle.axis.hi"]["value"]))
-            if bottle.state == "pending":
-                bottle = None
-        return bottle
+        """Extra Try-it packs (bottle, KolektorSDD2), each only when its files and results.json keys are both present."""
+        extra = {}
+        for part in ("bottle", "ksdd2"):
+            lo, hi = demo_pack.PARTS[part]["axis"]
+            if lo in values and hi in values:
+                pack = load_pack(part=part, axis=(values[lo]["value"], values[hi]["value"]))
+                if pack.state != "pending":
+                    extra[part] = pack
+        return extra
 
     @router.get("/sample-check")
     def sample_check(sample: str = "", part: str = "", engine: str = ""):
@@ -104,11 +106,11 @@ def build_router(ident, env):
                choice: str = ""):
         values = load_results()
         n = int(step) if step.isdigit() and 1 <= int(step) <= len(TRY_STEPS) else 1
-        bottle = demo_parts(values)
+        others = demo_parts(values)
         screw = load_pack()
-        pack = bottle if n == 5 and part == "bottle" and bottle else screw
+        pack = others[part] if n == 5 and part in others else screw
         selected = pack.get(sample) or next(iter(pack.samples), None)
-        parts = [("screw", demo_pack.PARTS["screw"])] + ([("bottle", demo_pack.PARTS["bottle"])] if bottle else [])
+        parts = [("screw", demo_pack.PARTS["screw"])] + [(k, demo_pack.PARTS[k]) for k in others]
         ref_names, ref_images = demo_pack.load_refs()
         extra = dict(
             n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=selected, mode="img" if view == "img" else "heat",

@@ -1,0 +1,16 @@
+{
+  "file": "data/raw/ksdd2/test/10003.png",
+  "defect_type": "good",
+  "image_score": 0.31,
+  "threshold": 0.42,
+  "flagged": false,
+  "encoder_sha8": "11058928",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": 0,
+  "seed": 1,
+  "date": "2026-12-27T15:00:00+05:30",
+  "label": "full good pool, seed 1",
+  "original": "pass_003.jpg",
+  "overlay": "pass_003_overlay.png"
+}

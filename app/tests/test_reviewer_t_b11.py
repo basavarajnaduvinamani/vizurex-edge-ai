@@ -158,3 +158,45 @@ def test_breakdown_missing_threshold_fails_loudly(tmp_path, monkeypatch):
     monkeypatch.setattr(gen, "ROOT", tmp_path)
     with pytest.raises(ValueError, match="threshold"):
         gen.breakdown(lambda *a, **k: None, "bd")
+
+
+# ---- D. KolektorSDD2 tab on Try it step 5 ---------------------------------
+
+@pytest.fixture
+def kpack(monkeypatch):
+    monkeypatch.setattr(demo_pack, "KSDD2_DIR", FIXTURES / "ksdd2_pack")
+    keys = collect(gen.demo_part, "app/tests/fixtures/ksdd2_pack", "kdemo.", None)
+    return with_results(monkeypatch, keys)
+
+
+def test_ksdd2_tab_hidden_without_pack(tmp_path, monkeypatch):
+    monkeypatch.setattr(demo_pack, "KSDD2_DIR", tmp_path / "missing")
+    text = get("/try?step=5")
+    assert 'data-part="ksdd2"' not in text and "data-licence" not in text
+    assert "Look here: thread top" in get("/try?step=5&part=ksdd2")
+
+
+def test_ksdd2_tab_shows_with_pack_and_licence(kpack):
+    text = get("/try?step=5")
+    nav = re.search(r'<nav class="parts".*?</nav>', text, re.S).group()
+    assert 'data-part="ksdd2"' in nav and "(real production)" in nav
+    assert "data-licence" not in text  # licence line only on the KolektorSDD2 tab
+    text = get("/try?step=5&part=ksdd2")
+    assert re.search(r'data-part="ksdd2"[^>]*aria-current="page"', text)
+    assert "KolektorSDD2 (CC BY-NC-SA 4.0): real production images" in text
+    assert re.findall(r'class="pick"[^>]*data-id="(\w+)"', text) == ["caught_000", "missed_001", "fa_002", "pass_003"]
+    assert ">Defect 1<" in text and ">Good 1<" in text and "Look here" in text
+    assert 'data-src="kdemo.samples.missed">1<' in text
+    assert 'class="ph real tall"' in text and 'width="80" height="220"' in text
+    assert "KolektorSDD2 (CC BY-NC-SA 4.0)</span>, non-commercial" in text
+    check_numbers(text, kpack)
+    text = get("/try?step=5&part=ksdd2&sample=fa_002")
+    assert "False alarm" in text and "Looks normal" not in re.search(r'<div class="verdict.*?</div>', text, re.S).group()
+
+
+def test_ksdd2_pack_ignores_non_sample_json(tmp_path, monkeypatch):
+    folder = tmp_path / "ksdd2"
+    shutil.copytree(FIXTURES / "ksdd2_pack", folder)
+    (folder / "manifest.json").write_text('{"files": []}', encoding="utf-8")
+    pack = demo_pack.load_pack(folder, part="ksdd2", axis=(0.2, 0.7))
+    assert pack.state == "ok" and len(pack.samples) == 4

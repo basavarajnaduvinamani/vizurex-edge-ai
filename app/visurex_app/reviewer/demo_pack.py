@@ -13,6 +13,7 @@ from pathlib import Path
 DEMO = Path(__file__).resolve().parents[1] / "static/demo"
 PACK_DIR = DEMO / "mvtec_screw"
 BOTTLE_DIR = DEMO / "mvtec_bottle"
+KSDD2_DIR = DEMO / "ksdd2"
 URL = "/static/demo/mvtec_screw/"
 # Part switcher on Try it. prefix: results.json key prefix; axis: score-strip keys (lo, hi).
 PARTS = {
@@ -20,7 +21,16 @@ PARTS = {
                   px="text.1024"),
     "bottle": dict(noun="bottle", tab="Bottle", role="easy contrast", prefix="bottle.",
                    axis=("bottle.axis.lo", "bottle.axis.hi"), px="bottle.image_px"),
+    "ksdd2": dict(noun="surface", tab="KolektorSDD2", role="real production", prefix="kdemo.",
+                  axis=("kdemo.axis.lo", "kdemo.axis.hi"), px="kdemo.image_px"),
 }
+for _key, _info in PARTS.items():
+    _info.setdefault("dataset", "KolektorSDD2" if _key == "ksdd2" else "MVTec AD")
+    _info.setdefault("short", "KolektorSDD2" if _key == "ksdd2" else "MVTec")
+    _info.setdefault("url", {"screw": "/static/demo/mvtec_screw/", "bottle": "/static/demo/mvtec_bottle/",
+                             "ksdd2": "/static/demo/ksdd2/"}[_key])
+PARTS["ksdd2"]["licence"] = ("KolektorSDD2 (CC BY-NC-SA 4.0): real production images, non-commercial use; "
+                             "not our partner's parts.")
 # Defective samples first (the page default is the first defective sample), then good.
 ORDER = ["thread_top_000", "scratch_head_000", "thread_side_000",
          "manipulated_front_000", "good_000", "good_001"]
@@ -81,7 +91,7 @@ def _sha256(path):
 
 def part_dir(part):
     # Looked up at call time so tests can point PACK_DIR / BOTTLE_DIR at fixtures.
-    return PACK_DIR if part == "screw" else BOTTLE_DIR
+    return {"screw": PACK_DIR, "bottle": BOTTLE_DIR, "ksdd2": KSDD2_DIR}[part]
 
 
 def asset_url(folder, url, name):
@@ -126,12 +136,15 @@ def generic_note(noun, good, flagged):
 def load_pack(folder=None, part="screw", axis=None):
     """axis: (lo, hi) of the score strip and meters for a non-screw part."""
     folder = Path(folder or part_dir(part))
-    url = URL if part == "screw" else "/static/demo/mvtec_bottle/"
+    url = URL if part == "screw" else PARTS[part]["url"]
     noun = PARTS[part]["noun"]
     files = sorted(p for p in folder.glob("*.json") if p.name != "calibration.json") if folder.is_dir() else []
     if not files:
         return Pack("pending", part=part)
     raw = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in files}
+    raw = {k: v for k, v in raw.items() if isinstance(v, dict) and "image_score" in v}
+    if not raw:
+        return Pack("pending", part=part)
     if part == "screw":
         ids = [i for i in ORDER if i in raw] + sorted(set(raw) - set(ORDER))
     else:
@@ -152,7 +165,8 @@ def load_pack(folder=None, part="screw", axis=None):
         samples.append(dict(
             w=w, h=h, id=sample_id, kind=kind, good=good, flagged=flagged,
             label="Good" if good else "Defective",
-            name=("Good " + number) if good else NAME.get(kind, kind.replace("_", " ").capitalize()),
+            name=(("Good " + number) if good else NAME.get(kind, kind.replace("_", " ").capitalize())) if part != "ksdd2"
+            else ("Good " if good else "Defect ") + str(1 + sum(x["good"] == good for x in samples)),
             region=REGION.get(kind, kind.replace("_", " ")),
             file=row.get("file", "").replace("data/raw/mvtec_ad/", ""),
             image=image, heatmap=heatmap,
@@ -178,6 +192,10 @@ def load_pack(folder=None, part="screw", axis=None):
                 sample[key] = max(0, min(100, round((value - lo) / (hi - lo) * 100)))
             sample["note"] = generic_note(noun, sample["good"], sample["flagged"])
             sample["row"] = ""
+            if part == "ksdd2":
+                # KolektorSDD2 labels say defective or not, no defect type.
+                sample["truth"] = "Good" if sample["good"] else "Defective"
+                sample["tag"] = "Look here" if sample["flagged"] else "Looks normal"
     first = raw[ids[0]]
     stamp = dict(model_sha8=first.get("encoder_sha8", ""), backbone=first.get("backbone", ""),
                  px=first.get("img_size"), k=first.get("k"), date=first.get("date", "")[:10],
