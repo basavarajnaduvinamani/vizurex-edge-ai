@@ -29,6 +29,21 @@ def upper_bound(x, n):
     return (lo + hi) / 2
 
 
+def lower_bound(x, n):
+    """One-sided 95% Clopper-Pearson lower bound on a rate after x successes in n trials."""
+    if x == 0:
+        return 0.0
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        p = (lo + hi) / 2
+        tail = sum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in range(x, n+1))
+        if tail > .05:
+            hi = p
+        else:
+            lo = p
+    return (lo + hi) / 2
+
+
 def demo_part(add, folder, prefix, stamp_id):
     """Keys for one Try-it demo pack. The screw pack keeps its unprefixed keys."""
     asset_root = ROOT / folder
@@ -525,7 +540,7 @@ def generate():
     value = sum(float(r["auroc"]) for r in selected) / len(selected)
     add("probe.screw_auroc_vits448_k16", value, f"{value:.2f}", probe,
         label="exploratory", n="3 seeds",
-        caveat="exploratory, post-hoc threshold")
+        caveat="Settings (448 px, k=16) chosen after the published run; threshold still set on train-good images.")
     for field, count, key in (("n_good", 41, "screw.test_good"),
                               ("n_defect", 119, "screw.test_defective")):
         assert {int(r[field]) for r in rows} == {count}
@@ -561,6 +576,15 @@ def generate():
             display = f"{value*100:.1f}%" if "95" in key else str(value)
             add(key, value, display, result_path, label="published")
         add("prereg.seeds", len(primary), str(len(primary)), result_path, label="published")
+        # The model behind the pre-registered run, read from the confirmatory rows themselves.
+        assert len({(r["size"], r["rotation"], r["k"], r["execution_commit"]) for r in primary}) == 1
+        add("prereg.model_px", int(median["size"]), median["size"], result_path, label="published")
+        add("prereg.model_k", int(median["k"]), median["k"], result_path, label="published")
+        rotation = median["rotation"] == "True"
+        add("prereg.model_rotation", "true" if rotation else "false", "rotation" if rotation else "no rotation",
+            result_path, label="published")
+        run = median["execution_commit"]
+        add("prereg.run_commit", run, run[:7], result_path, label="published")
         seeds_passed = sum(r["passed"] == "True" for r in primary)
         add("prereg.seeds_passed", seeds_passed, str(seeds_passed), result_path, label="published")
         for key, field, count in (("prereg.recall", "recall", 119),
@@ -606,6 +630,18 @@ def generate():
     for key, value in (("evidence.assist_defective", 29), ("evidence.assist_good", 59)):
         add(key, value, str(value), "rule:REVAMP_PLAN v7.2 §8b (1F-16, 1F-17)",
             label="rule", commit=code_sha)
+    # What the Assisting bar proves: one-sided 95% Clopper-Pearson bounds at x = n caught and 0 of n flagged.
+    # Shown rounded the safe way: the lower bound down, the upper bound up.
+    lb = lower_bound(29, 29)
+    assert abs(lb - .05 ** (1 / 29)) < 1e-9
+    add("evidence.assist_recall_lb95", lb, f"{math.floor(lb * 100):.0f}%",
+        "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)", label="computed",
+        n="29 defective", commit=code_sha, inputs={"x": 29, "n": 29, "confidence": .95}, exact=round(lb, 6))
+    ub = upper_bound(0, 59)
+    assert abs(ub - (1 - .05 ** (1 / 59))) < 1e-9
+    add("evidence.assist_fa_ub95", ub, f"{math.ceil(ub * 100):.0f}%",
+        "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)", label="computed",
+        n="59 good", commit=code_sha, inputs={"x": 0, "n": 59, "confidence": .95}, exact=round(ub, 6))
 
     # Try it step 1: the simulated part setup (nothing is saved; owner-approved T-B10 copy).
     add("try.setup.views", 4, "4", "rule:T-B10 simulated part setup (owner-approved)", label="rule", commit=code_sha)
