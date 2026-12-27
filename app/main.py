@@ -117,7 +117,7 @@ def about(request: Request):
     return page(request, "about")
 
 
-@app.get("/sample-check")
+@app.get("/sample-check/classic")
 def sample_check(request: Request, engine: str = ""):
     stub = not HOSTED and engine == "stub"
     manifest = load_manifest(stub=stub)

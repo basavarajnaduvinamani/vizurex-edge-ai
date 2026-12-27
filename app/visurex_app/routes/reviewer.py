@@ -1,4 +1,5 @@
 """Read-only reviewer pages and explicit entry into the seeded demo."""
+from urllib.parse import quote
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from ..reviewer import load_results
@@ -13,8 +14,9 @@ def build_router(ident, env):
     router = APIRouter()
 
     def render(step, title, template="reviewer/stub.html", page="stub", **extra):
+        extra.setdefault("pack", load_pack())
         return HTMLResponse(env.get_template(template).render(
-            step=step, title=title, page=page, routes=ROUTES, results=load_results(), pack=load_pack(), paper_url=PAPER_URL, **extra,
+            step=step, title=title, page=page, routes=ROUTES, results=load_results(), paper_url=PAPER_URL, **extra,
             repository_url="https://github.com/basavarajnaduvinamani/vizurex-edge-ai",
             evidence_url=lambda key: "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/" + load_results()[key]["source_commit"] + "/" + load_results()[key]["source"]))
 
@@ -25,6 +27,16 @@ def build_router(ident, env):
     @router.get("/results")
     def results():
         return render(2, "Results & method", "reviewer/results.html", "results")
+
+    @router.get("/sample-check")
+    def sample_check(request: Request, sample: str = "", view: str = "heat", engine: str = ""):
+        if engine:
+            # The old browser-scoring page stays reachable (tests and the e2e spec use it).
+            return RedirectResponse("/sample-check/classic?engine=" + quote(engine), 307)
+        pack = load_pack()
+        selected = pack.get(sample) or next(iter(pack.samples), None)
+        mode = "img" if view == "img" else "heat"
+        return render(3, "Try it", "reviewer/tryit.html", "tryit", pack=pack, sel=selected, mode=mode)
 
     @router.get("/evidence")
     def evidence():

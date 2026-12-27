@@ -1,10 +1,50 @@
 {
+  "calib.alpha": {
+    "display": "3%",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/calibration.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.03
+  },
+  "calib.n": {
+    "display": "304",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/calibration.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 304
+  },
+  "calib.rank": {
+    "display": "296",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/calibration.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 296
+  },
+  "calib.references": {
+    "display": "16",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/calibration.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 16
+  },
+  "calib.seed": {
+    "display": "0",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/calibration.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0
+  },
   "evidence.assist_defective": {
     "display": "29",
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 29
   },
   "evidence.assist_good": {
@@ -12,7 +52,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 59
   },
   "fa.0_of_41_observed": {
@@ -24,7 +64,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.0
   },
   "fa.0_of_41_upper95": {
@@ -37,7 +77,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.07046111727016408
   },
   "fa.1_of_41_observed": {
@@ -49,7 +89,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.024390243902439025
   },
   "fa.1_of_41_upper95": {
@@ -62,7 +102,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.11055312897984332
   },
   "fa.2_of_41_observed": {
@@ -74,7 +114,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.04878048780487805
   },
   "fa.2_of_41_upper95": {
@@ -87,7 +127,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.1457055033914299
   },
   "model.encoder_bytes": {
@@ -98,6 +138,22 @@
     "source_commit": "aff9c0acf3525faeb2d2927e6926994b46803a39",
     "value": 86619987
   },
+  "model.encoder_mb": {
+    "display": "87",
+    "label": "published",
+    "n": "",
+    "source": "docs/platform/release_manifest.json",
+    "source_commit": "aff9c0acf3525faeb2d2927e6926994b46803a39",
+    "value": 86.619987
+  },
+  "model.encoder_mb1": {
+    "display": "86.6",
+    "label": "published",
+    "n": "",
+    "source": "docs/platform/release_manifest.json",
+    "source_commit": "aff9c0acf3525faeb2d2927e6926994b46803a39",
+    "value": 86.619987
+  },
   "model.encoder_sha8": {
     "display": "11058928",
     "label": "published",
@@ -105,6 +161,22 @@
     "source": "docs/platform/release_manifest.json",
     "source_commit": "aff9c0acf3525faeb2d2927e6926994b46803a39",
     "value": "11058928"
+  },
+  "model.pack_commit": {
+    "display": "32f6ee2",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7"
+  },
+  "model.pack_date": {
+    "display": "2026-12-27",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "2026-12-27"
   },
   "model.pack_img_size": {
     "display": "448",
@@ -121,6 +193,30 @@
     "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 16
+  },
+  "model.pack_sha8": {
+    "display": "11058928",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "11058928"
+  },
+  "model.recipe_k": {
+    "display": "16",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 16
+  },
+  "model.recipe_px": {
+    "display": "448",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 448
   },
   "mvtec.macro_auroc_k8": {
     "ci95": [
@@ -263,6 +359,14 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 3
   },
+  "samples.total": {
+    "display": "6",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 6
+  },
   "screw.auroc_k8": {
     "display": "0.83",
     "label": "published",
@@ -300,7 +404,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0
   },
   "text.000": {
@@ -308,7 +412,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": "000"
   },
   "text.001": {
@@ -316,15 +420,31 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": "001"
+  },
+  "text.0_13": {
+    "display": "0.13",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
+    "value": 0.13
+  },
+  "text.0_27": {
+    "display": "0.27",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
+    "value": 0.27
   },
   "text.0_5": {
     "display": "0.5",
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.5
   },
   "text.0_50": {
@@ -332,7 +452,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.5
   },
   "text.0_6": {
@@ -340,7 +460,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.6
   },
   "text.0_60": {
@@ -348,7 +468,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.6
   },
   "text.0_7": {
@@ -356,7 +476,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.7
   },
   "text.0_70": {
@@ -364,7 +484,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.7
   },
   "text.0_75": {
@@ -372,7 +492,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.75
   },
   "text.0_8": {
@@ -380,7 +500,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.8
   },
   "text.0_80": {
@@ -388,7 +508,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.8
   },
   "text.0_9": {
@@ -396,7 +516,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.9
   },
   "text.0_90": {
@@ -404,7 +524,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.9
   },
   "text.1": {
@@ -412,15 +532,23 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 1
+  },
+  "text.1024": {
+    "display": "1024",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
+    "value": 1024
   },
   "text.14": {
     "display": "14",
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 14
   },
   "text.16": {
@@ -428,7 +556,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 16
   },
   "text.1_0": {
@@ -436,7 +564,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 1.0
   },
   "text.1_00": {
@@ -444,7 +572,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 1.0
   },
   "text.2": {
@@ -452,7 +580,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 2
   },
   "text.2026": {
@@ -460,7 +588,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 2026
   },
   "text.224": {
@@ -468,7 +596,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 224
   },
   "text.26": {
@@ -476,7 +604,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 26
   },
   "text.3": {
@@ -484,7 +612,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 3
   },
   "text.4": {
@@ -492,7 +620,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 4
   },
   "text.448": {
@@ -500,7 +628,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 448
   },
   "text.5": {
@@ -508,7 +636,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 5
   },
   "text.5pct": {
@@ -516,7 +644,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.05
   },
   "text.8": {
@@ -524,7 +652,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 8
   },
   "text.95pct": {
@@ -532,10 +660,48 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "07f8bce9f0f9e3b2d1d66ba4c6c30188f911e09a",
+    "source_commit": "727161c480a9a75418f97d4e06d1b7bf622f4d13",
     "value": 0.95
   },
+  "tryit.good_000.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/good_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "false"
+  },
+  "tryit.good_000.gap": {
+    "display": "0.0657",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/good_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.06571444869041443
+  },
+  "tryit.good_000.gap_pct": {
+    "display": "30.5%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/good_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.3046673843240363
+  },
   "tryit.good_000.image_score": {
+    "display": "0.1500",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/good_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.14997798204421997
+  },
+  "tryit.good_000.score": {
     "display": "0.1500",
     "label": "exploratory",
     "n": "",
@@ -551,7 +717,45 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2156924307346344
   },
+  "tryit.good_001.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/good_001.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "false"
+  },
+  "tryit.good_001.gap": {
+    "display": "0.0593",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/good_001.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.059269681572914124
+  },
+  "tryit.good_001.gap_pct": {
+    "display": "27.5%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/good_001.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.2747879532491958
+  },
   "tryit.good_001.image_score": {
+    "display": "0.1564",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/good_001.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.15642274916172028
+  },
+  "tryit.good_001.score": {
     "display": "0.1564",
     "label": "exploratory",
     "n": "",
@@ -567,7 +771,45 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2156924307346344
   },
+  "tryit.manipulated_front_000.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/manipulated_front_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "false"
+  },
+  "tryit.manipulated_front_000.gap": {
+    "display": "0.0444",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/manipulated_front_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.04439397156238556
+  },
+  "tryit.manipulated_front_000.gap_pct": {
+    "display": "20.6%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/manipulated_front_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.2058207207883122
+  },
   "tryit.manipulated_front_000.image_score": {
+    "display": "0.1713",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/manipulated_front_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.17129845917224884
+  },
+  "tryit.manipulated_front_000.score": {
     "display": "0.1713",
     "label": "exploratory",
     "n": "",
@@ -583,7 +825,45 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2156924307346344
   },
+  "tryit.scratch_head_000.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/scratch_head_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "false"
+  },
+  "tryit.scratch_head_000.gap": {
+    "display": "0.0032",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/scratch_head_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.0032006800174713135
+  },
+  "tryit.scratch_head_000.gap_pct": {
+    "display": "1.5%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/scratch_head_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.014839092899876019
+  },
   "tryit.scratch_head_000.image_score": {
+    "display": "0.2125",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/scratch_head_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.21249175071716309
+  },
+  "tryit.scratch_head_000.score": {
     "display": "0.2125",
     "label": "exploratory",
     "n": "",
@@ -599,7 +879,45 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2156924307346344
   },
+  "tryit.thread_side_000.flagged": {
+    "display": "No",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_side_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "false"
+  },
+  "tryit.thread_side_000.gap": {
+    "display": "0.0433",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/thread_side_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.04326431453227997
+  },
+  "tryit.thread_side_000.gap_pct": {
+    "display": "20.1%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/thread_side_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.20058336949945127
+  },
   "tryit.thread_side_000.image_score": {
+    "display": "0.1724",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_side_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.17242811620235443
+  },
+  "tryit.thread_side_000.score": {
     "display": "0.1724",
     "label": "exploratory",
     "n": "",
@@ -615,6 +933,36 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2156924307346344
   },
+  "tryit.thread_top_000.flagged": {
+    "display": "Yes",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": "true"
+  },
+  "tryit.thread_top_000.gap": {
+    "display": "0.0419",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold)",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.041879624128341675
+  },
+  "tryit.thread_top_000.gap_pct": {
+    "display": "19.4%",
+    "inputs": {
+      "file": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:abs(image_score - threshold) / threshold",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.19416362449856214
+  },
   "tryit.thread_top_000.image_score": {
     "display": "0.2576",
     "label": "exploratory",
@@ -623,7 +971,23 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0.2575720548629761
   },
+  "tryit.thread_top_000.score": {
+    "display": "0.2576",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.2575720548629761
+  },
   "tryit.thread_top_000.threshold": {
+    "display": "0.2157",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/thread_top_000.json",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0.2156924307346344
+  },
+  "tryit.threshold": {
     "display": "0.2157",
     "label": "exploratory",
     "n": "",
