@@ -159,7 +159,7 @@ def summary():
         'Mask ablation uses the repository reference-fitted PCA foreground approximation: centre-oriented first principal component, positive projection retained for query aggregation; reference bank remains unchanged. It is not an exact AnomalyDINO mask reproduction.',
         'Base candidates report cached feature-extraction-plus-search component timing; ensemble reports a real warm sequential replay including both encoders. Neither is glasses/app capture latency. CPU fallbacks remain explicitly labelled.',
         'Sources: dev_rows/*.json, dev_scores/*.npz, dev_split.json, dev_base_selection.json, dev_summary.json. Commands/commits/seeds in each row. Norm-cache and fit-helper equivalence smokes are in dev_sampler_smoke.json and dev_fit_smoke.json.',
-        'No test-set run is authorized here. A new locked preregistration is needed before evaluating a selected configuration on screw test.']
+        'No test-set run is authorized here. A new locked preregistration is needed before evaluating a selected configuration on screw test. That public test set was already inspected in earlier project work; preregistration cannot restore an independent unseen holdout. A fresh real-part holdout is needed for independent confirmation.']
     if all_complete: lines+=['',f"Exploratory selection by mean dev pAUC: {winner['config']}. Paired difference interval: {winner['paired_delta_ci']}. This interval is conditioned on dev selection and is not independent confirmation."]
     (d.EXP/'DEV_RESULTS.md').write_text('\n'.join(lines)+'\n')
     print('SUMMARY',len(rows()),'conditions',len(complete),'complete groups',flush=True)
