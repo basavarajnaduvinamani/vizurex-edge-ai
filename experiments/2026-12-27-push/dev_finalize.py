@@ -138,7 +138,7 @@ def summary():
              paired_delta_ci=np.quantile(delta,[.025,.975]).tolist(),
              recall_by_seed=[r['recall'] for r in rs],false_alarm_by_seed=[r['fa'] for r in rs],
              gpu_median_ms_by_seed=[r['gpu_ms_median'] for r in rs],
-             cpu_fallback_by_seed=[r['cpu_search_fallback'] for r in rs],peak_gpu_mb=max(r['peak_gpu_mb'] for r in rs)))
+             cpu_fallback_by_seed=[r['cpu_search_fallback'] for r in rs],peak_gpu_mb=max((r['peak_gpu_mb'] for r in rs if r['peak_gpu_mb'] is not None),default=None)))
     winner=max(table,key=lambda r:r['mean_pauc'])
     all_complete=len(complete)==9
     record=dict(complete=all_complete,conditions=len(rows()),groups=table,winner=winner['config'] if all_complete else None,
@@ -161,6 +161,7 @@ def summary():
         'Base candidates report cached feature-extraction-plus-search component timing; ensemble reports a real warm sequential replay including both encoders. Neither is glasses/app capture latency. CPU fallbacks remain explicitly labelled.',
         'Timing medians have n=20 per seed; raw base-query search durations were not retained, so timing confidence intervals are not available. These are single-laptop component measurements, not a device-population comparison.',
         'Tiling uses four native 448px crops from a centred 896px square, with edge padding only when the source is smaller. It does not cover the outer border of images larger than 896px; no full-image coverage claim is made.',
+        'To avoid a tiled-feature cache larger than available disk, tiled images are embedded once and scored against the three seed banks in the same process. Their reported memory peak includes all three banks, so it is conservative and not comparable to a single-bank deployment. Scores and raw timing components are retained in dev_tiling_timings.json.',
         'Sources: dev_rows/*.json, dev_scores/*.npz, dev_split.json, dev_base_selection.json, dev_summary.json. Commands/commits/seeds in each row. Norm-cache and fit-helper equivalence smokes are in dev_sampler_smoke.json and dev_fit_smoke.json.',
         'No test-set run is authorized here. A new locked preregistration is needed before evaluating a selected configuration on screw test. That public test set was already inspected in earlier project work; preregistration cannot restore an independent unseen holdout. A fresh real-part holdout is needed for independent confirmation.']
     if all_complete: lines+=['',f"Exploratory selection by mean dev pAUC: {winner['config']}. Paired difference interval: {winner['paired_delta_ci']}. This interval is conditioned on dev selection and is not independent confirmation."]

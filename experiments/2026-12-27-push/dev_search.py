@@ -283,6 +283,11 @@ def score_features(detector,features):
 
 
 def work(config,seed,device="cuda"):
+    if config.get('tile'):
+        # A full tiled FP32 cache exceeds the remaining disk. Embed once per
+        # image, score all fixed seeds, checkpoint the scores instead.
+        from dev_tiles import stream_all_seeds
+        return stream_all_seeds(config,device)
     execution_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     manifest=setup()
     output=EXP/"dev_rows"/f'{config["name"]}-{seed}.json'

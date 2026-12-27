@@ -1,0 +1,7 @@
+# Tiling execution constraint, recorded before tiled scoring
+
+The chosen base is PatchCore512. Four native448 tiles produce4 x3136 x1536 FP32 features per image: 77,070,336 bytes/image. The192 dev images alone would require14,797,504,512 bytes, before150 cross-category images. Available disk when checked was7,130,894,336 bytes. Allocating the old complete cache is unsafe.
+
+Use the same preprocessing and max-over-four-tile rule from dev_finalize.online; embed each image once and immediately score against all three fixed-seed fitted reference banks. Persist scores and actual per-image timing components every10 images. This changes storage/execution order only; refs, splits, encoders, FP32 arithmetic, per-patch scoring, thresholds and seed banks are unchanged. First10 dev-good images are a finite-shape/max-rule smoke before the remaining images. No screw test image is read. If CUDA runs out of memory, the existing task-authorized CPU fallback remains labelled and uses a separate progress file.
+
+The GPU memory peak includes three co-resident banks and one encoder, so it is conservative and not comparable to a single-bank deployment. Timing excludes camera/network/UI; the same encoder timing component is paired with each seed-specific search duration. Raw components and n20 timing IDs are retained. No latency or memory advantage is inferred from this workaround. Tiling covers a centred896px square, not the outside border of larger images.
