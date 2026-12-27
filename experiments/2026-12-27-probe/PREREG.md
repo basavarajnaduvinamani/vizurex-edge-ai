@@ -5,7 +5,7 @@ Status: **draft, not committed.** Becomes `PREREG.md` in the repo; its commit ha
 - **Exploratory (may inform, never set targets):** the 1E probe (`research/CODEX_PROBE_1E.md`): its thresholds come from good *test* images (post-hoc), it compares many configs on the same test set, so its numbers are labelled "exploratory, post-hoc threshold" everywhere. Earlier S2 screw results (0.83 / 0.63 at k=8, docs/sprint/S2_RESULTS) are also already seen.
 - **Confirmatory:** only the run below, with config, threshold rule and pass criteria fixed here. MVTec screw has one public test set; the probe will see it. The run counts as confirmatory **only if this file is committed before probe results are read**. If not, the same run is reported as exploratory and no pass/fail is claimed.
 - **Real-screw 1E set:** descriptive only (n pieces, n defective, lighting); no recall or CI below 30 defective (PROCESS 1E). No pass/fail.
-- January Kumar piece/lot-level pre-registration is separate.
+- January partner-plant piece/lot-level pre-registration is separate.
 
 ## 2. Data (primary source)
 MVTec AD screw, official split: train 320 good; test 41 good + 119 defective, 5 defect groups (Bergmann et al., CVPR 2019, Table 1: https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf). Licence CC BY-NC-SA 4.0, research/demo only (1D-03). One image = one piece (1D-28). The run asserts these counts from disk and stops if they differ.
@@ -30,7 +30,7 @@ MVTec AD screw, official split: train 320 good; test 41 good + 119 defective, 5 
 | Secondary | image AUROC >= 0.90, 1000x bootstrap CI (good/defect resampled separately) | |
 - **FA reporting:** observed x/41 with one-sided 95% CP upper bound (0/41 -> 7.0%, 1/41 -> 11.1%, 2/41 -> 14.6%). **No claim of "FA <= 5% proven"** is possible on this set; that needs >= 59 good with 0 flagged (1C-19).
 - Pass odds (for reading the result): with true recall 0.90 the recall rule passes 47% of the time, at 0.95 98%; with true FA 3% the <= 2/41 rule passes 88%, at 5% 66%.
-- **What Dec 28 can claim if it passes:** "On MVTec AD screw (non-commercial benchmark), pre-registered recall X/119 (LB Y) at a threshold set on training-good images; false alarms Z/41 (upper bound W)." **Cannot claim:** a proven <= 5% false-alarm rate, anything at 1%, anything about real Kumar parts or latency.
+- **What Dec 28 can claim if it passes:** "On MVTec AD screw (non-commercial benchmark), pre-registered recall X/119 (LB Y) at a threshold set on training-good images; false alarms Z/41 (upper bound W)." **Cannot claim:** a proven <= 5% false-alarm rate, anything at 1%, anything about real partner-plant parts or latency.
 - A miss is reported as a miss; the bar is not lowered (PROCESS Ph2).
 
 ## 6. Outputs
