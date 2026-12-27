@@ -41,7 +41,7 @@ test('hosted build: crawl from / to depth 4, every page is a reviewer page, no J
     const body = await response.text();
     if (response.status() >= 400) bad.push(`${response.status()} ${path}`);
     if (type.includes('json')) bad.push(`JSON ${path}`);
-    if (!body.includes('<link rel="stylesheet" href="/static/reviewer.css">')) bad.push(`not reviewer.css ${path} (${response.url()})`);
+    if (!/<link rel="stylesheet" href="\/static\/reviewer.css(\?v=\w+)?">/.test(body)) bad.push(`not reviewer.css ${path} (${response.url()})`);
     if (/\/classic|Single-photo demo|Enter as reviewer|action="\/reviewer\/enter"/.test(body)) bad.push(`old exit on ${path}`);
     if (depth >= 4) continue;
     for (const next of targets(body, response.url())) {
@@ -61,7 +61,7 @@ test('hosted build: old routes land on Try it or the overview; 404 is a branded 
     const response = await page.goto(HOSTED + from);
     expect(response.status(), from).toBe(200);
     expect(new URL(page.url()).pathname + new URL(page.url()).search, from).toBe(to);
-    await expect(page.locator('link[href="/static/reviewer.css"]')).toHaveCount(1);
+    await expect(page.locator('link[rel=stylesheet][href^="/static/reviewer.css"]')).toHaveCount(1);
   }
   const missing = await page.goto(HOSTED + '/no-such-page');
   expect(missing.status()).toBe(404);

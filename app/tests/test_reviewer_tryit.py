@@ -75,7 +75,9 @@ def test_no_external_domains_in_links(pack, step):
     text = get(f"/try?step={step}").text
     for attr in re.findall(r'\s(?:href|src|action)="([^"]*)"', text):
         assert attr.startswith(("/", "#")) and not attr.startswith("//"), attr
-    assert "vercel.app" not in text and "://" not in re.sub(r'content=\'[^\']*\'', "", text)
+    # T-B15: og:url and og:image in <meta> must be absolute (social previews); no link or text leaves the site.
+    body = re.sub(r"<meta [^>]*>", "", text)
+    assert "vercel.app" not in body and "://" not in re.sub(r'content=\'[^\']*\'', "", body)
 
 
 @pytest.mark.parametrize("step", STEPS)
@@ -84,7 +86,7 @@ def test_old_links_and_live_button_are_gone(pack, step):
     for gone in ("data-live-run", "Run live", ".onnx", "scorer.mjs", "/bench", "/register", "/reviewer/enter",
                  "/reviewer/lot-book", "Lot book", "/classic", "/sample-check"):
         assert gone not in text, gone
-    assert re.findall(r'<script[^>]*src="([^"]+)"', text) == ["/static/htmx.min.js"]
+    assert [s.split("?v=")[0] for s in re.findall(r'<script[^>]*src="([^"]+)"', text)] == ["/static/htmx.min.js", "/static/reviewer/try.mjs"]
     assert not re.search(r"<style|style\s*=|<script(?![^>]*src)", text)
 
 

@@ -147,7 +147,7 @@ def test_images_are_mvtec_or_svg(pages, route):
     for src in pages[route][1].imgs:
         # Try it step 5 serves the same MVTec screw files under opaque piece names (/try/img/p<N>/<kind>).
         assert src.startswith("/static/demo/mvtec_screw/") or src.endswith(".svg") or re.fullmatch(
-            r"/try/img/p\d/(image|heat|full)", src), src
+            r"/try/img/p\d/(image|heat|full|thumb)", src), src
 
 
 @pytest.mark.parametrize("route", PAGES)

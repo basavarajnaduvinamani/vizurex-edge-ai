@@ -18,7 +18,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     page.on('request', (r) => { if (/\.onnx(\?|$)/.test(r.url())) heavy.push(r.url()); });
 
     await page.goto('/');
-    await page.getByRole('link', { name: /Start the 5-minute review/ }).click();
+    await page.getByRole('link', { name: /Start the review/ }).click();
     await expect(page).toHaveURL(/\/results$/);
     for (const value of ['0.956', '0.830', 'bf4c170']) await expect(page.locator('main')).toContainText(value);
 
@@ -53,7 +53,7 @@ test('reviewer tour with the keyboard only', async ({ page, baseURL }) => {
     }
     throw Error('no focusable ' + name);
   };
-  await go(/Start the 5-minute review/);
+  await go(/Start the review/);
   await expect(page).toHaveURL(/\/results$/);
   await go(/Next: Try it/);
   await expect(page).toHaveURL(/\/try$/);

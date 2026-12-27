@@ -47,8 +47,9 @@ def test_landing_is_light():
     assert "ort.min" not in text
     assert 'loading="lazy"' in text
     for src in re.findall(r'<script[^>]*src="([^"]+)"',text):
-        assert src.startswith("/static/reviewer/") and src.endswith(".mjs")
-        assert (STATIC / src.removeprefix("/static/")).stat().st_size < 10_000
+        # T-B15: versioned with ?v=<content hash> so /static can be cached as immutable.
+        assert src.startswith("/static/reviewer/") and src.split("?v=")[0].endswith(".mjs")
+        assert (STATIC / src.split("?v=")[0].removeprefix("/static/")).stat().st_size < 10_000
     assert not re.search(r"<script(?![^>]*src)",text)
     assert "Play sequence" in text
 

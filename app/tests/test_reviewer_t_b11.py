@@ -134,7 +134,7 @@ def test_breakdown_reader_picks_try_it_model_and_full_pool(breakdown):
 def test_breakdown_present_shows_explorer_and_table(breakdown):
     values, explorer = breakdown
     text = get("/results")
-    assert '<script type="module" src="/static/reviewer/explorer.mjs"></script>' in text
+    assert re.search(r'<script type="module" src="/static/reviewer/explorer.mjs\?v=\w+"></script>', text)
     block = section(text, "thx")
     assert re.findall(r'data-ds="(\w+)"', block) == ["screw", "ksdd2"]
     assert "post-hoc, for exploration" in block and "Calibrated threshold, set on train-good images" in block
@@ -256,7 +256,7 @@ def test_live_absent_keeps_replay_unchanged():
         pytest.skip("the real model pack is merged")
     text = get("/try?step=5")
     assert "data-live" not in text and "live.mjs" not in text
-    assert re.findall(r'<script[^>]*src="([^"]+)"', text) == ["/static/htmx.min.js"]
+    assert [s.split("?v=")[0] for s in re.findall(r'<script[^>]*src="([^"]+)"', text)] == ["/static/htmx.min.js", "/static/reviewer/try.mjs"]
     assert "Replay of a recorded run — no live model" in text
 
 
@@ -264,7 +264,7 @@ def test_live_present_and_parity_passed_shows_the_runner(live_pack, monkeypatch)
     values = with_results(monkeypatch, collect(gen.live, "app/tests/fixtures/live_model"))
     assert values["live.parity_ok"]["value"] == "true" and values["live.parity_n"]["value"] == 6
     text = get("/try?step=5")
-    assert re.findall(r'<script[^>]*src="([^"]+)"', text) == ["/static/htmx.min.js", "/static/reviewer/live.mjs"]
+    assert [s.split("?v=")[0] for s in re.findall(r'<script[^>]*src="([^"]+)"', text)] == ["/static/htmx.min.js", "/static/reviewer/try.mjs", "/static/reviewer/live.mjs"]
     panel = re.search(r'<div class="live" data-live.*?Runs on WebGPU', text, re.S).group()
     assert 'data-model="/static/demo/mvtec_screw/model/"' in panel and " hidden>" in panel
     assert "Run the model in your browser" in panel

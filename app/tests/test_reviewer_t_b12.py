@@ -101,7 +101,7 @@ def test_evidence_has_one_primary_action():
 @pytest.mark.parametrize("route", ["/", "/evidence", "/try?step=5"])
 def test_heat_legend_reads_patch_score(route):
     text = get(route)
-    assert "Patch score: high" in text and "Above threshold" not in text
+    assert "Patch score: low <i></i> high" in text and "Above threshold" not in text
 
 
 def test_step1_views_per_piece():

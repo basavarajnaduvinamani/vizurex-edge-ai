@@ -68,7 +68,7 @@ test('phone stepper says which step, and the inspector check is blind until a de
   const page = await context.newPage();
   await page.goto('/try?step=5');
   await expect(page.locator('.dstep')).toBeVisible();
-  await expect(page.locator('.dstep')).toHaveText('Step 5 of 5 · Inspector check');
+  await expect(page.locator('.dstep')).toHaveText('Task 5 of 5 · Inspector check');
   await expect(page.locator('.dots')).toBeHidden();
   await page.waitForFunction(() => window.htmx !== undefined);
   await expect(page.locator('.ph.real .meta')).toContainText('Label hidden until you decide');

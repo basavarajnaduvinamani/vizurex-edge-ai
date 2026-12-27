@@ -141,7 +141,7 @@ def test_reveal_box_has_separate_visurex_and_you_labels(sample, choice, vx, you)
 def test_step4_table_has_status_header():
     text = flow(client().get("/try?step=4").text)
     head = re.search(r'<table class="reqs"><thead>(.*?)</thead>', text, re.S).group(1)
-    assert re.findall(r"<th>([^<]*)</th>", head) == ["Requirement to assist", "Target", "This replay", "Status"]
+    assert re.findall(r"<th[^>]*>([^<]*)</th>", head) == ["Requirement to assist", "Target", "This replay", "Status"]
 
 
 # 6 Decisions persist and the tally ------------------------------------------------------------------------
@@ -153,7 +153,7 @@ def test_decisions_persist_across_pieces_without_js():
     assert reject.replace("&amp;", "&") == "/try?step=5&piece=p1&d=r-----"
     text = flow(c.get("/try?step=5&piece=p1&d=r-----").text)
     # Every piece link and the next-piece button carry the decisions so far.
-    picks = re.findall(r'<a class="pick[^"]*" role="listitem" href="([^"]+)"', text)
+    picks = re.findall(r'<a class="pick[^"]*" role="radio" aria-checked="(?:true|false)" href="([^"]+)"', text)
     assert [p.replace("&amp;", "&") for p in picks] == [f"/try?step=5&piece=p{i}&d=r-----" for i in range(1, 7)]
     assert re.search(r'class="btn pri nextp" href="/try\?step=5&amp;piece=p2&amp;d=r-----"', text)
     assert 'data-decided="1"' in text
@@ -247,4 +247,4 @@ def test_favicon_served_and_linked():
         assert response.headers["content-type"].startswith("image/svg+xml"), path
         assert response.text.startswith("<svg") and "#c2410c" in response.text
     for route in ("/", "/results", "/try", "/evidence", "/sources"):
-        assert '<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">' in c.get(route).text, route
+        assert re.search(r'<link rel="icon" href="/static/favicon.svg\?v=\w+" type="image/svg\+xml">', c.get(route).text), route

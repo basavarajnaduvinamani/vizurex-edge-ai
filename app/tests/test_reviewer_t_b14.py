@@ -166,7 +166,7 @@ def test_testset_present_grid_is_blind_and_paged(screw_testset):
     assert 'data-truth="hidden"' in flow and "data-truth aria-live" not in flow
     for word in TYPES + ("img/", ".jpg", "Defective ·", "no defect</em>"):
         assert word not in flow, word
-    assert set(re.findall(r'src="(/try/test/[^"]+)"', flow)) <= {f"/try/test/screw/{t}/{k}" for t in cells for k in ("image", "heat")}
+    assert set(re.findall(r'src="(/try/test/[^"]+)"', flow)) <= {f"/try/test/screw/{t}/{k}" for t in cells for k in ("image", "heat", "thumb")}
     # Scores carry their recorded value and a source link to the test-set row.
     data = _json.loads((TS_SCREW / "testset.json").read_text())
     first = next(i for i in data["items"] if i["id"] == cells[0])

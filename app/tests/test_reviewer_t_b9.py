@@ -151,7 +151,7 @@ def test_ksdd2_present_state_renders_table(monkeypatch):
     block = re.search(r'<section class="blk ksdd2".*?</section>', text, re.S).group()
     assert "results will appear here" not in block
     assert re.findall(r'<tr data-cond="([a-z0-9]+)">', block) == ["k8", "k16", "k64", "full"]
-    assert "Real production images (KolektorSDD2), non-commercial licence; not our partner's parts." in block
+    assert "Real production images (KolektorSDD2), non-commercial licence; not our partner’s parts." in block
     for key in ("ksdd2.k8.auroc", "ksdd2.k8.auroc_ci_lo", "ksdd2.k8.recall_lb95", "ksdd2.full.fa_ub95"):
         assert f'data-src="{key}">{values[key]["display"]}<' in block
     step = re.findall(r"<li>.*?</li>", re.search(r'<ol class="path">.*?</ol>', text, re.S).group(), re.S)[0]
