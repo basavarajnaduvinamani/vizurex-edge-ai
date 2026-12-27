@@ -55,7 +55,7 @@ def ensemble(seed,device='cuda'):
     configs=[best('patchcore'),best('dino')]
     manifest=d.setup()
     labels=np.array([r['label'] for r in manifest['images']])
-    arrays=[];good_scores=[];detectors=[];models=[];cross_features=[]
+    arrays=[];good_scores=[];detectors=[];models=[];cross_features=[];cross_cached_scores=[]
     torch.set_num_threads(4);torch.manual_seed(seed);np.random.seed(seed)
     torch.cuda.reset_peak_memory_stats()
     for config in configs:
@@ -65,8 +65,14 @@ def ensemble(seed,device='cuda'):
         good_scores.append(saved['scores'][labels==0])
         pool,meta=d.extract(config,[dict(path=p) for p in manifest['pool']],'pool',device=device)
         detectors.append(d.fit_detector(config,seed,pool,meta['grid'],device))
-        cross,_=d.extract(config,manifest['cross_category_defects'],'cross',device=device,tile=config.get('tile',False))
-        cross_features.append(cross)
+        if config.get('tile'):
+            index=json.loads((d.EXP/'dev_tiling_cross_index.json').read_text())
+            assert index['config']==config and index['images']==manifest['cross_category_defects']
+            cross_cached_scores.append(np.load(d.EXP/'dev_tiling_cross_scores.npz')['scores'][seed])
+            cross_features.append(None)
+        else:
+            cross,_=d.extract(config,manifest['cross_category_defects'],'cross',device=device)
+            cross_features.append(cross);cross_cached_scores.append(None)
         models.append(d.backbone(config,device))
     scores=np.mean([cdf(good,values) for good,values in zip(good_scores,arrays)],axis=0)
     result=d.metrics(scores,labels)
@@ -89,7 +95,8 @@ def ensemble(seed,device='cuda'):
         timings.append(1000*(time.perf_counter()-began))
     sanity={}
     for i,item in enumerate(manifest['cross_category_defects']):
-        values=[d.score_features(detector,features[i]) for detector,features in zip(detectors,cross_features)]
+        values=[float(cached[i]) if cached is not None else d.score_features(detector,features[i])
+                for detector,features,cached in zip(detectors,cross_features,cross_cached_scores)]
         rank=float(np.mean([cdf(good,np.array([value]))[0] for good,value in zip(good_scores,values)]))
         sanity.setdefault(item['category'],[]).append(rank)
     result.update(config=dict(name='c7_rank_ensemble',family='ensemble',components=configs),seed=seed,

@@ -32,8 +32,9 @@ def stream_all_seeds(config,device='cuda'):
     del pool
     model=d.backbone(config,device)
     progress=d.CACHE/f'tiles-stream-{device}.json'
-    state=json.loads(progress.read_text()) if progress.exists() else dict(
+    state=json.loads(progress.read_text()) if progress.exists() else dict(config=config,
         dev=[[],[],[]],cross=[[],[],[]],feature_ms=[],search_ms=[[],[],[]],execution_commits=[])
+    assert state['config']==config
     if commit not in state['execution_commits']:state['execution_commits'].append(commit)
     assert len({len(s) for s in state['dev']})==1 and len({len(s) for s in state['cross']})==1
     assert len(state['feature_ms'])==len(state['dev'][0])
@@ -74,6 +75,9 @@ def stream_all_seeds(config,device='cuda'):
     timing_record=dict(device=device,feature_ms=state['feature_ms'],search_ms_by_seed=state['search_ms'],
                        timing_ids=ids,execution_commits=state['execution_commits'],completed_at=datetime.now(timezone.utc).isoformat())
     d.write_json(d.EXP/'dev_tiling_timings.json',timing_record)
+    np.savez_compressed(d.EXP/'dev_tiling_cross_scores.npz',scores=np.asarray(state['cross']))
+    d.write_json(d.EXP/'dev_tiling_cross_index.json',dict(config=config,
+        images=manifest['cross_category_defects'],execution_commits=state['execution_commits']))
     for seed,output in enumerate(outputs):
         if output.exists():continue
         scores=np.asarray(state['dev'][seed]);result=d.metrics(scores,labels)
