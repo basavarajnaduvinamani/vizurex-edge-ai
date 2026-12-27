@@ -1,0 +1,10 @@
+{
+  "best": {
+    "name": "c2_patchcore512",
+    "family": "patchcore",
+    "size": 512,
+    "k": "all",
+    "coreset": true
+  },
+  "criterion": "mean standardized pAUC to 5% FPR; lower GPU median breaks ties"
+}
