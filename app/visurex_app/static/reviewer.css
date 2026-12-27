@@ -1397,7 +1397,7 @@
 .rv input.box{width:180px}.rv select.box{width:180px}
 .rv .simp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rv .simp .lab{width:100%}
-.rv .simp .btn{display:inline-block;height:auto;min-height:44px;white-space:normal;text-align:left;padding:12px 12px 10px;font-size:14px;line-height:1.35}
+.rv .simf .simp .btn.sm{display:inline-block;height:auto;min-height:44px;white-space:normal;text-align:left;padding:12px 12px 10px;font-size:14px;line-height:1.35}
 .rv .rad{display:block;min-height:44px;padding:8px 0 6px 28px;text-indent:-28px;font-size:16px;line-height:1.45}
 .rv .rad input{accent-color:var(--acc);width:18px;height:18px;margin:0 10px 0 0;vertical-align:-3px}
 .rv .simo dl,.rv .planr dl{margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line)}
@@ -1480,3 +1480,4 @@
   .rv .tiia td,.rv .tiia th{padding-left:6px;padding-right:6px}
 }
 .rv .tool .tscroll{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.rv .mcard .tscroll .t{min-width:760px}}

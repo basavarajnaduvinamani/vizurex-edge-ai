@@ -40,7 +40,8 @@ test('planner: lot and AQL give the table plan, the curve redraws, arrows explai
   await expect(page.locator('[data-out=n]')).toHaveText('125');
   await page.locator('input[value=screw]').check();
   await expect(page.locator('[data-curve=seen]')).not.toHaveAttribute('d', d0);
-  await expect(page.locator('tr[data-letter=K][data-on]')).toHaveCount(1);
+  await expect(page.locator('[data-tl] tr[data-letter=K][data-on] td.cur')).toHaveCount(1);
+  await expect(page.locator('[data-ti] tr[data-letter=J][data-on]')).toHaveCount(1);
   await page.locator('#lot').fill('3');
   await expect(page.locator('[data-out=full]')).toBeVisible();
   await expect(page.locator('.banner')).toContainText('VisureX changes who looks at a sampled piece, never n or Ac.');

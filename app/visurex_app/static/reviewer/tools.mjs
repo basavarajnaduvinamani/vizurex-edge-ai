@@ -168,7 +168,12 @@ function bindSampling(root) {
     out('aql_seen').textContent = pct(acceptProbability(observedRate(aql, bounds.r, bounds.f), plan.n, plan.ac));
     out('aql_shown').textContent = aqlBox.value + '%';
     drawOC(svg, plan, bounds);
-    for (const row of root.querySelectorAll('[data-tl] tr[data-letter]')) row.toggleAttribute('data-on', row.dataset.letter === plan.letter);
+    for (const row of root.querySelectorAll('[data-tl] tr[data-letter]')) {
+      row.toggleAttribute('data-on', row.dataset.letter === plan.letter);
+      // Highlight the cell in use: column of the chosen AQL (cells after Code and n).
+      [...row.cells].forEach((td, i) => td.classList.toggle('cur', row.dataset.letter === plan.letter && i === 2 + table.aqls.indexOf(aqlBox.value)));
+    }
+    for (const row of root.querySelectorAll('[data-ti] tr[data-letter]')) row.toggleAttribute('data-on', row.dataset.letter === plan.code);
     const url = new URL(location.href);
     url.searchParams.set('lot', String(lot)); url.searchParams.set('aql', aqlBox.value); url.searchParams.set('bounds', chosen.value);
     history.replaceState(null, '', url.pathname + url.search);
