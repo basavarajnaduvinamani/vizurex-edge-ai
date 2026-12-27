@@ -1,6 +1,6 @@
 """Dev-only model search. Never open an MVTec screw test image."""
 import argparse
-import csv
+import gc
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -114,7 +114,7 @@ def transform_for(size):
 
 def extract(config, rows, group, device="cuda",tile=False):
     size=config["size"]
-    signature=f'{config["family"]}-{size}-multi{config.get("multi",False)}-{group}-tile{tile}'
+    signature=f'{config["family"]}-{size}-multi{config.get("multi",False)}-{group}-tile{tile}'+("-cpu" if device=="cpu" else "")
     path=CACHE/"features"/(signature+".npy")
     meta=path.with_suffix(".json")
     if path.exists() and meta.exists():
@@ -175,7 +175,7 @@ def metrics(scores,labels):
                 fa=float(np.mean(scores[labels==0]>tau)))
 
 
-def work(config,seed):
+def work(config,seed,device="cuda"):
     execution_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     manifest=setup()
     output=EXP/"dev_rows"/f'{config["name"]}-{seed}.json'
@@ -184,9 +184,9 @@ def work(config,seed):
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch.cuda.reset_peak_memory_stats()
-    pool,pm=extract(config,[dict(path=p) for p in manifest["pool"]],"pool")
-    query,qm=extract(config,manifest["images"],"dev",tile=config.get("tile",False))
-    cross,cm=extract(config,manifest["cross_category_defects"],"cross",tile=config.get("tile",False))
+    pool,pm=extract(config,[dict(path=p) for p in manifest["pool"]],"pool",device=device)
+    query,qm=extract(config,manifest["images"],"dev",device=device,tile=config.get("tile",False))
+    cross,cm=extract(config,manifest["cross_category_defects"],"cross",device=device,tile=config.get("tile",False))
     if config["k"]=="all":
         indices=np.arange(len(pool))
     else:
@@ -195,16 +195,10 @@ def work(config,seed):
     settings=DetectorConfig(metric="l2" if config["family"]=="patchcore" else "cosine",
         aggregation="max" if config["family"]=="patchcore" else "mean_top",
         coreset_fraction=.1 if config.get("coreset") else None)
-    detector=KShotPatchNN(settings,seed=seed,device=torch.device("cuda"),num_workers=4)
-    print("FIT",config["name"],seed,bank.shape,flush=True)
-    fallback=False
-    try:
-        detector.fit(bank,tuple(pm["grid"]))
-    except torch.cuda.OutOfMemoryError:
-        torch.cuda.empty_cache()
-        detector=KShotPatchNN(settings,seed=seed,device=torch.device("cpu"),num_workers=4)
-        detector.fit(bank,tuple(pm["grid"]))
-        fallback=True
+    detector=KShotPatchNN(settings,seed=seed,device=torch.device(device),num_workers=4)
+    print("FIT",config["name"],seed,bank.shape,device,flush=True)
+    fallback=device=="cpu"
+    detector.fit(bank,tuple(pm["grid"]))
     del bank
     if config.get("mask"):
         sys.path.insert(0,str(ROOT/"artifacts/anomalydino-probe"))
@@ -287,7 +281,17 @@ def main():
     parser.add_argument("--seed",type=int)
     args=parser.parse_args()
     if args.worker:
-        work(json.loads(args.worker.read_text()),args.seed)
+        config=json.loads(args.worker.read_text())
+        cpu_fallback=False
+        try:
+            work(config,args.seed)
+        except torch.cuda.OutOfMemoryError:
+            cpu_fallback=True
+        if cpu_fallback:
+            gc.collect()
+            torch.cuda.empty_cache()
+            print("GPU memory exceeded; rerunning the entire configuration on CPU",flush=True)
+            work(config,args.seed,device="cpu")
         return
     setup()
     logs=list((CACHE/"logs").glob("*.log"))
