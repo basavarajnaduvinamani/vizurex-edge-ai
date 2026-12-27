@@ -24,6 +24,9 @@ demo, reviewer = out / "demo", out / "reviewer"
 shutil.copytree(APP / "visurex_app/static/demo", demo)
 shutil.copytree(APP / "tests/fixtures/live_model", demo / "mvtec_screw/model", dirs_exist_ok=True)
 shutil.copytree(APP / "tests/fixtures/ksdd2_pack", demo / "ksdd2", dirs_exist_ok=True)
+# T-B14: the "Pick any test image" browser for both parts.
+shutil.copytree(APP / "tests/fixtures/testset_screw", demo / "mvtec_screw/testset", dirs_exist_ok=True)
+shutil.copytree(APP / "tests/fixtures/testset_ksdd2", demo / "ksdd2/testset", dirs_exist_ok=True)
 reviewer.mkdir(parents=True)
 values = json.loads((APP / "visurex_app/reviewer/results.json").read_text(encoding="utf-8"))
 
@@ -37,6 +40,8 @@ explorer = gen.breakdown(add, "app/tests/fixtures/breakdown")
 gen.latency(add, "app/tests/fixtures/latency/latency.csv")
 gen.live(add, "app/tests/fixtures/live_model")
 gen.demo_part(add, "app/tests/fixtures/ksdd2_pack", "kdemo.", None)
+gen.testset(add, "screw", "app/tests/fixtures/testset_screw/testset.json")
+gen.testset(add, "ksdd2", "app/tests/fixtures/testset_ksdd2/testset.json")
 (reviewer / "results.json").write_text(json.dumps(values, indent=2, sort_keys=True), encoding="utf-8")
 (reviewer / "explorer.json").write_text(json.dumps(explorer), encoding="utf-8")
 print(out)

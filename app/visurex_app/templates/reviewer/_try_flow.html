@@ -46,7 +46,9 @@
 {% else %}
 {% if parts|length > 1 %}<nav class="parts{% if parts|length > 2 %} n3{% endif %}" aria-label="Part"><span class="lab">Part</span><span class="seg">{% for key, info in parts %}<a href="/try?step=5{% if key != 'screw' %}&amp;part={{ key }}{% endif %}" data-part="{{ key }}" hx-swap="outerHTML show:none"{% if key == pack.part %} aria-current="page"{% endif %}>{% if key == 'ksdd2' %}<span data-ui-ordinal>{{ info.tab }}</span>{% else %}{{ info.tab }}{% endif %} <span class="role">({{ info.role }})</span></a>{% endfor %}</span></nav>{% endif %}
 {% if pack.info.licence %}<p class="licence" data-licence><span class="tag">Real production images</span> <span data-ui-ordinal>{{ pack.info.licence }}</span></p>{% endif %}
-{% if pack.state != 'ok' or not sel %}
+{% if testset %}<nav class="sets" aria-label="Which pieces"><span class="seg"><a href="/try?step=5{% if pack.part != 'screw' %}&amp;part={{ pack.part }}{% endif %}" hx-swap="outerHTML show:none"{% if not ts %} aria-current="page"{% endif %}>Blind check{% if pack.state == 'ok' %}&nbsp;·&nbsp;<span data-ui-ordinal>{{ pack.samples|length }}</span>&nbsp;pieces{% endif %}</a><a href="/try?step=5&amp;set=test{% if pack.part != 'screw' %}&amp;part={{ pack.part }}{% endif %}" hx-swap="outerHTML show:none" data-set="test"{% if ts %} aria-current="page"{% endif %}>Pick any test image</a></span></nav>{% endif %}
+{% if ts %}{% include 'reviewer/_testset.html' %}
+{% elif pack.state != 'ok' or not sel %}
 <p class="pending" data-pack-state="{{ pack.state }}">Demo pack {{ 'failed its hash check' if pack.state == 'hash' else 'pending' }}. No result is shown.</p>
 {% else %}
 {% set k = kp ~ 'tryit.' ~ sel.id %}{% set noun = pack.info.noun %}{% set rev = revealed %}{% set grp = kp.rstrip('.') or 'tryit' %}

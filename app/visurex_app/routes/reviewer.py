@@ -2,12 +2,15 @@
 import json
 from pathlib import Path
 from urllib.parse import quote, urlencode
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from .. import reviewer as reviewer_data
 from ..reviewer import load_results
 from ..reviewer import demo_pack
 from ..reviewer.demo_pack import load_pack
+from ..reviewer.testset import PAGE_SIZE, load_testset
+import random
+import re
 
 CHECKS = Path(__file__).resolve().parents[1] / "reviewer/checks.json"
 PAPER_URL = "https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_Detection_CVPR_2019_paper.html"
@@ -243,9 +246,75 @@ def build_router(ident, env):
                     any_decided=any(c != "-" for c in codes), mode=mode,
                     img=lambda p, kind: "/try/img/" + p + "/" + kind + ("?part=" + pack.part if pack.part != "screw" else ""))
 
+    @router.get("/try/test/{part}/{tid}/{kind}")
+    def test_image(part: str, tid: str, kind: str):
+        """"Pick any test image": files under the opaque test id, never under their dataset name."""
+        ts = load_testset(part) if part in ("screw", "ksdd2") else None
+        item = ts.get(tid) if ts else None
+        if not item or kind not in ("image", "heat", "full"):
+            return Response(status_code=404)
+        path = ts.folder / item["files"][kind]
+        media = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+        return FileResponse(path, media_type=media.get(path.suffix.lower(), "application/octet-stream"),
+                            headers={"Cache-Control": "public, max-age=86400"})
+
+    def test_state(ts, t, pg, td, view):
+        """Step 5, "Pick any test image": a paged grid of every test image under opaque ids, the selected
+        image, decisions so far (query string td: three digits of the id and one letter, per decided image)
+        and the running tally over the decided images. Labels show only after a decision."""
+        # Grid order: a fixed seeded shuffle, so neither position nor paging follows the export order.
+        items = list(ts.items)
+        random.Random("visurex-testset-v1:" + ts.part).shuffle(items)
+        width = max(3, len(str(max(i["num"] for i in items))))
+        ids = {i["id"] for i in items}
+        codes = {}
+        for num, code in re.findall(r"(\d{%d})([atr])" % width, td):
+            tid = "t" + num
+            if tid in ids:
+                codes[tid] = code
+        pages = -(-len(items) // PAGE_SIZE)
+        sel = ts.get(t) or None
+        page_n = int(pg) if pg.isdigit() and 1 <= int(pg) <= pages else None
+        if page_n is None:
+            page_n = (items.index(sel) // PAGE_SIZE + 1) if sel else 1
+        shown = items[(page_n - 1) * PAGE_SIZE: page_n * PAGE_SIZE]
+        sel = sel or shown[0]
+        mode = "img" if view == "img" else "heat"
+        state = "".join(f"{tid[1:].zfill(width)}{codes[tid]}" for tid in sorted(codes, key=lambda x: int(x[1:])))
+
+        def link(**change):
+            q = dict(t=sel["id"], pg=page_n, view=mode, td=state)
+            q.update(change)
+            pairs = [("step", "5"), ("set", "test")] + ([("part", ts.part)] if ts.part != "screw" else [])
+            pairs += [("pg", str(q["pg"])), ("t", q["t"])]
+            pairs += [("view", "img")] if q["view"] == "img" else []
+            pairs += [("td", q["td"])] if q["td"] else []
+            return "/try?" + urlencode(pairs)
+
+        def decide(key):
+            new = dict(codes)
+            new[sel["id"]] = DECISION_CODES[key]
+            enc = "".join(f"{tid[1:].zfill(width)}{new[tid]}" for tid in sorted(new, key=lambda x: int(x[1:])))
+            return link(td=enc)
+
+        def right(item, code):
+            return (code == "r" and not item["good"]) or (code == "a" and item["good"])
+
+        decided = [i for i in items if i["id"] in codes]
+        tally = dict(n=len(decided), you=sum(right(i, codes[i["id"]]) for i in decided),
+                     vx=sum(i["flagged"] != i["good"] for i in decided), retakes=sum(codes[i["id"]] == "t" for i in decided))
+        index = items.index(sel)
+        nxt = next((i for i in items[index + 1:] + items[:index] if i["id"] not in codes), None)
+        own = CODE_CHOICES.get(codes.get(sel["id"], ""), "")
+        cells = [dict(item=i, code=codes.get(i["id"], ""), right=right(i, codes.get(i["id"], ""))) for i in shown]
+        return dict(ts=ts, ts_sel=sel, ts_cells=cells, ts_page=page_n, ts_pages=pages, ts_link=link, ts_decide=decide,
+                    ts_choice=own, ts_tally=tally, ts_next=nxt, ts_mode=mode, ts_total=len(items),
+                    ts_img=lambda tid, kind: "/try/test/" + ts.part + "/" + tid + "/" + kind)
+
     @router.get("/try")
     def try_it(request: Request, step: str = "1", sample: str = "", piece: str = "", view: str = "heat",
-               part: str = "screw", choice: str = "", reveal: str = "", d: str = ""):
+               part: str = "screw", choice: str = "", reveal: str = "", d: str = "",
+               which: str = Query("", alias="set"), t: str = "", pg: str = "", td: str = ""):
         values = load_results()
         n = int(step) if step.isdigit() and 1 <= int(step) <= len(TRY_STEPS) else 1
         others = demo_parts(values)
@@ -263,6 +332,10 @@ def build_router(ident, env):
             parts=parts, kp=pack.info["prefix"], choice="", choices=CHOICES, revealed=False,
             checks=SCREW_CHECKS,
             ref_names=ref_names, ref_images=ref_images, trust=trust_status(values), live=live_run(values))
+        testset = load_testset(pack.part) if n == 5 and pack.part in ("screw", "ksdd2") else None
+        extra["testset"] = testset
+        if testset and which == "test":
+            extra.update(test_state(testset, t, pg, td, view))
         if pack.state == "ok" and pack.samples:
             # The ground-truth label stays hidden until the inspector decides (or a link asks to show it).
             extra.update(blind_state(pack, piece, d, choice, reveal, view))
