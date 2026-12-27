@@ -122,19 +122,23 @@ export function bilinear(patch, grid, w, h) {
   return out;
 }
 
-/** RGBA overlay as the recorded overlays draw it: the upsampled map, coloured with inferno (scaled by
- *  max(threshold, highest patch)), blended at 45% only where it is above the threshold; transparent elsewhere. */
+/** RGBA overlay in the recorded overlays' terms: the bilinearly upsampled map, coloured with inferno (scaled by
+ *  max(threshold, highest patch)), only where it is above the threshold. Alpha rises smoothly from 0 at the
+ *  threshold to `alpha` (45%, the recorded blend) over the first quarter of the way to the highest patch, so the
+ *  map has soft edges instead of a hard-cut block; nothing at or under the threshold is coloured. */
 export function heatOverlay(patch, grid, w, h, threshold, alpha = 0.45) {
   const map = bilinear(patch, grid, w, h);
   let top = threshold;
   for (const v of patch) if (v > top) top = v;
   const scale = top > 1e-12 ? top : 1e-12;
+  const feather = Math.max((top - threshold) * 0.25, 1e-12);
   const rgba = new Uint8ClampedArray(w * h * 4);
-  const a = Math.round(alpha * 255);
   for (let i = 0; i < map.length; i++) {
     if (!(map[i] > threshold)) continue;
     const [r, g, b] = inferno(map[i] / scale);
-    rgba[4 * i] = r; rgba[4 * i + 1] = g; rgba[4 * i + 2] = b; rgba[4 * i + 3] = a;
+    const x = Math.min(1, (map[i] - threshold) / feather);
+    rgba[4 * i] = r; rgba[4 * i + 1] = g; rgba[4 * i + 2] = b;
+    rgba[4 * i + 3] = Math.round(alpha * 255 * x * x * (3 - 2 * x));
   }
   return rgba;
 }

@@ -54,14 +54,20 @@ test('bilinear upsample is smooth between patches, not blocks', () => {
   assert.ok(new Set(row.map((v) => v.toFixed(3))).size >= 6, 'many distinct levels across the row');
 });
 
-test('overlay: transparent under the threshold, inferno colour at 45% alpha above it', () => {
-  const rgba = heatOverlay(Float32Array.from([0.1, 0.1, 0.1, 0.9]), [2, 2], 4, 4, 0.5);
-  const px = (x, y) => Array.from(rgba.slice(4 * (y * 4 + x), 4 * (y * 4 + x) + 4));
+test('overlay: transparent under the threshold, inferno at up to 45% alpha above it, soft edge', () => {
+  const rgba = heatOverlay(Float32Array.from([0.1, 0.1, 0.1, 0.9]), [2, 2], 16, 16, 0.5);
+  const px = (x, y) => Array.from(rgba.slice(4 * (y * 16 + x), 4 * (y * 16 + x) + 4));
   assert.equal(px(0, 0)[3], 0);
-  assert.deepEqual(px(3, 3), [...inferno(1), Math.round(0.45 * 255)]);
+  assert.deepEqual(px(15, 15), [...inferno(1), Math.round(0.45 * 255)]);
   const alphas = new Set();
   for (let i = 3; i < rgba.length; i += 4) alphas.add(rgba[i]);
-  assert.deepEqual([...alphas].sort((a, b) => a - b), [0, 115]);
+  const sorted = [...alphas].sort((a, b) => a - b);
+  assert.equal(sorted[0], 0);
+  assert.equal(sorted[sorted.length - 1], 115);
+  assert.ok(sorted.length > 4, 'alpha ramps up at the edge');
+  // Nothing at or under the threshold is coloured.
+  const map = bilinear(Float32Array.from([0.1, 0.1, 0.1, 0.9]), [2, 2], 16, 16);
+  for (let i = 0; i < map.length; i++) if (map[i] <= 0.5) assert.equal(rgba[4 * i + 3], 0);
 });
 
 test('upload rules: image types and a size limit', () => {

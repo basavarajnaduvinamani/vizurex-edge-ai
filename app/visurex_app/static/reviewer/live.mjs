@@ -235,7 +235,7 @@ function setup(panel) {
       img.alt = recordedAlt;
       if (foot) foot.textContent = recordedFoot;
       chip.textContent = REPLAY_CHIP;
-      chip.classList.remove('live');
+      chip.classList.remove('is-live');
       delete chip.dataset.live;
       panel.dataset.fallback = 'true';
     } else {
@@ -244,7 +244,7 @@ function setup(panel) {
       if (foot) foot.textContent = 'Live heatmap: patches above the threshold';
       bitmap.close();
       chip.textContent = LIVE_CHIP;
-      chip.classList.add('live');
+      chip.classList.add('is-live');
       chip.dataset.live = kind;
       delete panel.dataset.fallback;
     }

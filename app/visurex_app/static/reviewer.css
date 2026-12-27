@@ -1103,8 +1103,8 @@
 .rv.pg-tryit .flow .drop .dz-n{grid-column:2;font-size:13px;font-weight:600;color:var(--ink)}
 .rv.pg-tryit .flow .drop .dz-n:empty{display:none}
 .rv.pg-tryit .flow .live-out .warn{margin:0;padding:10px 12px 10px 14px;border-left:3px solid var(--acc);background:var(--acc-tint);color:var(--ink);font-weight:600}
-.rv.pg-tryit .chip.replay.live{border-style:solid;background:var(--ink);color:#fff}
-.rv.pg-tryit .chip.replay.live::before{background:var(--acc);border-color:var(--acc)}
+.rv.pg-tryit .chip.replay.is-live{border-style:solid;background:var(--ink);color:#fff}
+.rv.pg-tryit .chip.replay.is-live::before{background:var(--acc);border-color:var(--acc)}
 .rv.pg-results .mgal>*{min-width:0}
 .rv.pg-results .mg .lab{overflow-wrap:anywhere}
 @media (max-width:760px){.rv.pg-tryit .parts.n3 .seg a .role{display:none}.rv.pg-tryit .parts.n3 .lab{display:none}}
@@ -1278,3 +1278,15 @@
 .rv.pg-tryit .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:1100px){.rv.pg-tryit .tgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:760px){.rv.pg-tryit .tgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rv.pg-tryit .tcell{flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px 0}.rv.pg-tryit .tcell img{flex-basis:100%}.rv.pg-tryit .tcell .tid{flex:1}.rv.pg-tryit .tcell .o{font-size:0;padding:0 2px 0 0}.rv.pg-tryit .tcell .o .sq{margin:0}.rv.pg-tryit .tcell .yc{flex-basis:100%}.rv.pg-tryit .pager{grid-template-columns:auto 1fr auto}.rv.pg-tryit .pager .pnums{display:none}.rv.pg-tryit .pager .pof{text-align:center}.rv.pg-tryit .sets .seg a{padding:0 10px;font-size:13px}}
+/* T-B14: branded error pages (404, 403) in the reviewer look. */
+.rv.pg-error .errlinks{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--line)}
+.rv.pg-error .errlinks li{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rv.pg-error .errlinks li:first-child{border-left:1px solid var(--rule)}
+.rv.pg-error .errlinks a{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;text-decoration:none}
+.rv.pg-error .errlinks a:hover{background:var(--m0)}
+.rv.pg-error .errlinks b{font-size:18px;color:var(--ink)}
+.rv.pg-error .errlinks b::after{content:" →";font-weight:400;color:var(--acc)}
+.rv.pg-error .errlinks small{font-size:14px;color:var(--muted);line-height:1.4}
+.rv.pg-error main{padding-bottom:64px}
+@media (max-width:760px){.rv.pg-error .errlinks{grid-template-columns:1fr}.rv.pg-error .errlinks li{border-left:1px solid var(--rule)}}
+.rv.pg-tryit .mstamp5.cav{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline}
