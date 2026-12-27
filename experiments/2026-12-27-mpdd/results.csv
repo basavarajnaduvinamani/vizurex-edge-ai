@@ -1,0 +1,1 @@
+category,k,seed,image_auroc,auroc_ci_lower95,auroc_ci_upper95,caught,defects,false_alarms,good,recall,recall_lower95,false_alarm_rate,far_upper95,threshold,calibration_n,component_sum_median_ms,timing_n
