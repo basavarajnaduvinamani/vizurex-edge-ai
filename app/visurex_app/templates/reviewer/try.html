@@ -8,4 +8,4 @@
 {% include 'reviewer/_try_flow.html' %}
 </main>
 {% endblock %}
-{% block footer %}Sample images: <span data-ui-ordinal>MVTec AD (CC BY-NC-SA 4.0)</span>{% if parts|selectattr(0, 'equalto', 'ksdd2')|list %} and <span data-ui-ordinal>KolektorSDD2 (CC BY-NC-SA 4.0)</span>{% endif %}, non-commercial benchmark use.{% endblock %}
+{% block footer %}Sample images: <span data-ui-ordinal>MVTec AD (CC BY-NC-SA 4.0)</span>{% if parts|selectattr(0, 'equalto', 'ksdd2')|list %} and <span data-ui-ordinal>KolektorSDD2 (CC BY-NC-SA 4.0)</span>{% endif %}, non-commercial benchmark use. Every number links to its source.{% endblock %}

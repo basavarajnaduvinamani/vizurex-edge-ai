@@ -183,7 +183,7 @@ def load_pack(folder=None, part="screw", axis=None):
             strip=max(0, min(100, round((row["image_score"] - .13) / .14 * 100))),
             row=ROW.get(sample_id, ""), note=NOTE.get(sample_id, ""),
             truth=("Defective · " + REGION_LABEL.get(kind, kind.replace("_", " "))) if not good else "Good",
-            result=("True catch" if flagged and not good else "False alarm" if flagged else "Missed" if not good else "Correct pass"),
+            result=("True catch" if flagged and not good else "False alarm" if flagged else "Miss" if not good else "Correct pass"),
             result_class=("catch" if flagged and not good else "miss" if not good and not flagged else "pass" if good and not flagged else "fa"),
             near=(not good and not flagged and abs(row["image_score"] - row["threshold"]) < .01),
         ))

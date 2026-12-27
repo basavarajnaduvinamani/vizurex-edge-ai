@@ -6,3 +6,11 @@
 {% set r = results[key] -%}
 <tspan data-value="{{ r.value }}" data-src="{{ key }}">{{ r.display }}</tspan>
 {%- endmacro %}
+{% macro src(key, label='') -%}
+{% set r = results[key] -%}
+<a class="src" href="{{ source_url(key) }}" title="Source of {{ key }}">{% if label %}{{ label }}{% elif r.source.startswith('rule:') %}method rule{% elif r.source.startswith('computed:') %}formula{% else %}<span data-ui-ordinal>{{ r.source.rsplit('/', 1)[-1] }}</span>{% endif %}</a>
+{%- endmacro %}
+{% macro lsrc(key, label='') -%}
+{% set r = results[key] -%}
+<a class="src" href="/sources#k-{{ key }}" title="Source of {{ key }}">{% if label %}{{ label }}{% elif r.source.startswith('rule:') %}method rule{% elif r.source.startswith('computed:') %}formula{% else %}<span data-ui-ordinal>{{ r.source.rsplit('/', 1)[-1] }}</span>{% endif %}</a>
+{%- endmacro %}

@@ -1096,3 +1096,72 @@
 .rv.pg-results .mg .lab{overflow-wrap:anywhere}
 @media (max-width:760px){.rv.pg-tryit .parts.n3 .seg a .role{display:none}.rv.pg-tryit .parts.n3 .lab{display:none}}
 @media (max-width:760px){.rv.pg-results .bdt{min-width:0;font-size:14px}.rv.pg-results .bdt td+td,.rv.pg-results .bdt th+th{padding-left:8px}}
+/* Overview (T-B12): the near miss beside the catch, honestly labelled. */
+.rv.pg-landing .hero-r{min-width:0}
+.rv.pg-landing .shot-cap .src{margin-left:4px}
+.rv.pg-landing .nearmiss{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;margin:12px 0 0;padding:0 0 12px;border-bottom:1px solid var(--rule)}
+.rv.pg-landing .nearmiss .nm-img img{display:block;width:72px;height:72px;object-fit:cover;background:#cfd1d1}
+.rv.pg-landing .nearmiss figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted);line-height:1.45}
+.rv.pg-landing .nearmiss .nm-h{color:var(--ink);font-size:15px}
+.rv.pg-landing .nearmiss .nm-h b{font-weight:600}
+.rv.pg-landing .nearmiss .nm-h .sq{margin-right:8px}
+.rv.pg-landing .nearmiss a:not(.nm-img){color:var(--ink);text-decoration:underline;text-decoration-color:#c3c9cc;text-underline-offset:3px}
+/* T-B12: sources, one trust ladder, blind inspector check, phone stepper. */
+.rv .srcs{font-size:13px;color:var(--muted)}
+.rv .srcs .src,.rv .msrc .src{white-space:nowrap}
+.rv.pg-results .shead .srcs{align-self:end;text-align:right}
+.rv.pg-results .two .src{display:inline-block;margin:0 0 8px;font-size:13px}
+.rv.pg-results .claims li .src{margin-left:auto}
+.rv.pg-results .prc-m{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.rv.pg-results .prc-m .lab{color:var(--muted)}
+.rv.pg-evidence .cpnote{margin:8px 0 0;font-size:15px;color:var(--ink2);max-width:80ch}
+.rv.pg-evidence .cpnote .srcs{display:inline;margin-left:4px}
+.rv.pg-evidence .lvls4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--line)}
+.rv.pg-evidence .lvls4>li{padding:18px 20px 20px 0;min-width:0}
+.rv.pg-evidence .lvls4>li+li{border-left:1px solid var(--rule);padding-left:20px}
+.rv.pg-evidence .lvls4 h3{font-size:19px;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.rv.pg-evidence .lvls4 p{margin:0;color:var(--muted);font-size:15px}
+.rv.pg-evidence .lvls4 .gate{font-size:14px;color:var(--ink2);margin-top:10px}
+.rv.pg-evidence .lvls4 li[data-rung=Manual]{background:var(--m0);padding-left:16px}
+.rv.pg-evidence .mnum .msrc{flex-basis:100%;font-size:13px}
+.rv.pg-tryit .regf .v .sep{color:var(--m3);margin:0 4px}
+.rv.pg-tryit .regf .v [data-ui-ordinal]{font-weight:600}
+.rv.pg-tryit .srcs{margin-top:0}
+.rv.pg-tryit .defs>*{min-width:0}
+.rv.pg-tryit .defs .lab{overflow-wrap:anywhere}
+.rv.pg-tryit .view .ph.real:not(.tall) img{aspect-ratio:1/1;height:auto;object-fit:cover;background:#16191b}
+.rv.pg-tryit .flow .mstamp5{margin:10px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.rv.pg-tryit .flow .truth.hidden{background:#fff;border:1px dashed #b7bec2}
+.rv.pg-tryit .flow .truth.hidden b{font-weight:400;color:var(--ink2)}
+.rv.pg-tryit .flow .truth .call{flex-basis:100%;font-size:14px;color:var(--ink2)}
+.rv.pg-tryit .dstep,.rv.pg-tryit .dbar{display:none}
+@media (max-width:760px){
+.rv.pg-tryit .dots{display:none}
+.rv.pg-tryit .fhead{flex-direction:column;align-items:stretch;gap:8px}
+.rv.pg-tryit .dstep{display:block;margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.rv.pg-tryit .dbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.rv.pg-tryit .dbar i{display:block;height:4px;background:var(--rule)}
+.rv.pg-tryit .dbar i.done{background:var(--ink)}
+.rv.pg-tryit .dbar i.now{background:var(--acc)}
+.rv.pg-tryit .fhead .chip.replay{align-self:flex-start}
+.rv.pg-tryit .shd .lab{display:none}
+.rv.pg-evidence .lvls4{grid-template-columns:1fr}
+.rv.pg-evidence .lvls4>li+li{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+.rv.pg-evidence .lvls4 li[data-rung=Manual]{padding-left:12px;padding-right:12px}
+.rv.pg-results .shead .srcs{text-align:left}
+}
+/* Sources page (uses the Evidence page styles). */
+.rv.pg-sources .srcidx{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 0 8px;font-size:14px}
+.rv.pg-sources .srcidx a{color:var(--ink2)}
+.rv.pg-sources .srct{width:100%;border-collapse:collapse;font-size:14px}
+.rv.pg-sources .srct td{vertical-align:top;overflow-wrap:anywhere}
+.rv.pg-sources .srct code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.rv.pg-sources .srct tr:target{background:#fff4ec}
+.rv.pg-sources .srcg{scroll-margin-top:16px}
+.rv.pg-sources .srct tr{scroll-margin-top:16px}
+@media (min-width:1081px){.rv.pg-landing .hero .heatkey{gap:6px}.rv.pg-landing .hero .heatkey i{width:24px}.rv.pg-landing .hero .ph.real .pfoot{padding-right:26px}}
+@media (max-width:760px){.rv.pg-tryit .pick{gap:8px;padding-right:6px}.rv.pg-tryit .pick img{width:44px;height:44px}.rv.pg-tryit .pick .o{white-space:nowrap}}
+.rv.pg-sources .srct th,.rv.pg-sources .srct td{padding:10px 20px 10px 0;text-align:left}
+.rv.pg-sources .srct th.r,.rv.pg-sources .srct td.r{text-align:right;padding-right:28px;white-space:nowrap}
+.rv.pg-sources .srct td:first-child{width:30%}
+@media (max-width:760px){.rv.pg-sources .srct{min-width:640px}}

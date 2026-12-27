@@ -17,10 +17,42 @@ ROUTES = [("/", "Overview"), ("/results", "Results & method"),
 # Try it: one guided flow, five steps, each a plain server URL (/try?step=N).
 TRY_STEPS = [(1, "Register part"), (2, "Good pieces"), (3, "Defect examples"), (4, "Earn trust"), (5, "Inspector check")]
 CHOICES = {"accept": "Accept", "retake": "Retake", "reject": "Reject"}
-LADDER = ["Manual", "Collecting", "Shadowing", "Assisting"]
+# One trust ladder, same names, order and words on every page (Overview, Try it step 4, Evidence).
+LADDER_NOTES = [
+    ("Manual", "The inspector checks every piece. VisureX only records."),
+    ("Collecting", "VisureX gathers good pieces to compare against."),
+    ("Shadowing", "VisureX scores each piece in silence. Its calls are compared with the inspector's, never shown."),
+    ("Assisting", "VisureX shows \"Look here\" to the inspector, who still decides."),
+]
+LADDER = [name for name, _ in LADDER_NOTES]
 EXPLORE = {"screw": "MVTec screw", "ksdd2": "KolektorSDD2"}
 TYPE_NAMES = {"manipulated_front": "Manipulated front", "scratch_head": "Scratch head", "scratch_neck": "Scratch neck",
               "thread_side": "Thread side", "thread_top": "Thread top"}
+
+
+REPOSITORY_URL = "https://github.com/basavarajnaduvinamani/vizurex-edge-ai"
+
+
+def source_url(values, key):
+    """Where a number comes from: its file at the recorded commit, or its row on /sources for a rule or formula."""
+    row = values[key]
+    if row["source"].startswith(("rule:", "computed:")):
+        return "/sources#k-" + key
+    return REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]
+
+
+def source_rows(values):
+    """Every results.json key for the /sources page: grouped by its first part, in key order."""
+    groups = {}
+    for key in sorted(values):
+        row = values[key]
+        kind = "file" if not row["source"].startswith(("rule:", "computed:")) else row["source"].split(":", 1)[0]
+        text = row["source"].split(":", 1)[1] if kind != "file" else row["source"]
+        groups.setdefault(key.split(".", 1)[0], []).append(dict(
+            key=key, kind=kind, text=text, label=row.get("label", ""), commit=row["source_commit"],
+            link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
+            else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
+    return groups
 
 
 def live_run(values):
@@ -56,13 +88,17 @@ def trust_status(values):
 
 def build_router(ident, env):
     router = APIRouter()
+    # Every template (also the htmx partial) can link a number to its source.
+    env.globals["source_url"] = lambda key: source_url(load_results(), key)
+    env.globals["ladder_notes"] = dict(LADDER_NOTES)
+    env.globals["ladder"] = LADDER
 
     def render(step, title, template="reviewer/stub.html", page="stub", **extra):
         extra.setdefault("pack", load_pack())
+        values = load_results()
         return HTMLResponse(env.get_template(template).render(
-            step=step, title=title, page=page, routes=ROUTES, results=load_results(), paper_url=PAPER_URL, **extra,
-            repository_url="https://github.com/basavarajnaduvinamani/vizurex-edge-ai",
-            evidence_url=lambda key: "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/" + load_results()[key]["source_commit"] + "/" + load_results()[key]["source"]))
+            step=step, title=title, page=page, routes=ROUTES, results=values, paper_url=PAPER_URL, **extra,
+            repository_url=REPOSITORY_URL, evidence_url=lambda key: source_url(values, key)))
 
     @router.get("/")
     def landing():
@@ -114,7 +150,7 @@ def build_router(ident, env):
 
     @router.get("/try")
     def try_it(request: Request, step: str = "1", sample: str = "", view: str = "heat", part: str = "screw",
-               choice: str = ""):
+               choice: str = "", reveal: str = ""):
         values = load_results()
         n = int(step) if step.isdigit() and 1 <= int(step) <= len(TRY_STEPS) else 1
         others = demo_parts(values)
@@ -126,6 +162,8 @@ def build_router(ident, env):
         extra = dict(
             n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=selected, mode="img" if view == "img" else "heat",
             parts=parts, kp=pack.info["prefix"], choice=choice if choice in CHOICES else "", choices=CHOICES,
+            # The ground-truth label stays hidden until the inspector decides (or a link asks to show it).
+            revealed=choice in CHOICES or reveal == "1",
             ref_names=ref_names, ref_images=ref_images, trust=trust_status(values), live=live_run(values))
         if request.headers.get("HX-Request") == "true":
             # htmx swap: only the flow block (hx-select picks #flow from it).
@@ -137,6 +175,11 @@ def build_router(ident, env):
     def evidence():
         checks = json.loads(CHECKS.read_text(encoding="utf-8"))
         return render(4, "Evidence", "reviewer/evidence.html", "evidence", checks=checks)
+
+    @router.get("/sources")
+    def sources():
+        values = load_results()
+        return render(0, "Sources", "reviewer/sources.html", "evidence pg-sources", groups=source_rows(values))
 
     @router.post("/reviewer/enter")
     def enter(request: Request):
