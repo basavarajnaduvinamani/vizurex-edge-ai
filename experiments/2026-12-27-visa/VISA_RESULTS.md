@@ -1,0 +1,13 @@
+# VisA results
+
+Smoke run, not pre-registered. One seed (0); no claim of stability across seeds or partner validation.
+Official 1cls split. Floor(20% train normals), RNG seed 0, held out for calibration; references from the remaining pool. DINOv2 ViT-S/14 FP32, long side 448 with centred black padding, ImageNet normalization; cosine 1-NN, mean top ceil(1% of 1024)=11 patches. No masking or augmentation. Same method/split recipe as the KolektorSDD2 smoke; 3% conformal threshold rank ceil((n_cal+1)*0.97), strict >.
+
+|category|k|AUROC [95% stratified bootstrap CI]|caught/defects|false alarms/good|cal n|
+|---|---|---|---|---|---|
+|pcb1|16|0.8569000000000001 [0.8004824999999999, 0.903315]|25/100|5/100|180|
+|pcb1|8|0.8588 [0.801495, 0.9071]|24/100|3/100|180|
+
+CI: 1000 stratified bootstrap resamples, seed 20261227. Recall lower and false-alarm upper bounds are one-sided 95% Clopper-Pearson. These do not include reference-seed variability. Incomplete categories have no result. Timing sums separately measured encoder and warm search; n and scope are in CSV/JSON. Scores, exact splits, reference filenames and execution commits are retained.
+
+Dataset: Zou et al., Spot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation (ECCV 2022); official amazon-science/spot-diff archive, CC BY 4.0. Method follows AnomalyDINO (Damm et al., WACV 2025); this is an external-data smoke, not a novel method.
