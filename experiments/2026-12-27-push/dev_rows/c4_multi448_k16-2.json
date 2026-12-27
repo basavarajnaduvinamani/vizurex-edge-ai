@@ -1,0 +1,35 @@
+{
+  "config": {
+    "name": "c4_multi448_k16",
+    "family": "dino",
+    "size": 448,
+    "k": 16,
+    "multi": true
+  },
+  "seed": 2,
+  "auroc": 0.8424072265625,
+  "pauc": 0.6294070512820513,
+  "recall": 0.4140625,
+  "tau": 0.2856465280056,
+  "fa": 0.046875,
+  "gpu_ms_median": 110.73514999588951,
+  "hybrid_cpu_search_ms_median": null,
+  "timing_n": 20,
+  "peak_gpu_mb": 199.21240234375,
+  "cpu_search_fallback": false,
+  "n_good": 64,
+  "n_synthetic_defects": 128,
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\experiments\\2026-12-27-push\\dev_search.py --worker C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-27-push\\dev\\configs\\c4_multi448_k16.json --seed 2",
+  "execution_commit": "ce05dcfc3cb7b5651f7595367891cdeacf3c2b28",
+  "ood_sanity": {
+    "metal_nut": {
+      "n": 93,
+      "above_dev_threshold": 93
+    },
+    "grid": {
+      "n": 57,
+      "above_dev_threshold": 57
+    }
+  },
+  "ood_caveat": "Cross-category defects compared against screw references; this is an OOD sanity check, not transfer accuracy."
+}
