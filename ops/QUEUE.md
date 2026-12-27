@@ -8,10 +8,10 @@
 | T-BOTTLE | ops/tasks/T-BOTTLE.md (Codex, GPU, ~20 min) | DONE |
 | T-REFS | ops/tasks/T-REFS.md (Codex, ~10 min) | DONE |
 | T-PREVIEW3 | ops/tasks/T-PREVIEW3.md (Codex, while KSDD2 runs) | DONE |
-| T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | TODO |
-| T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | PAUSE |
+| T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | DONE |
+| T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | TODO |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B5 | ops/tasks/T-B5.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B6 | ops/tasks/T-B6.md (CLAUDE builds; Codex skip) | CLAUDE |
-| T-B7 | ops/tasks/T-B7.md (Codex: final preview deploy + PR; WAIT until Claude sets TODO after bottle + KSDD2 are on the pages) | WAIT |
+| T-B7 | ops/tasks/T-B7.md (Codex: final preview deploy of build/reviewer-v1 at dd28e85 + PR; preview only, no production) | TODO |
 Done: T-B1, T-ASSETS, T-B2 (Codex); T-B3, T-B8 (Claude).
