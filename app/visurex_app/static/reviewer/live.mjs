@@ -22,25 +22,39 @@ async function sha256(bytes) {
 }
 
 /** Fetch one file, or its .partN chunks, checking sha256 where bank.json lists one. */
-async function fetchEntry(base, entry, fallback, progress) {
+export async function fetchEntry(base, entry, fallback, progress = () => {}) {
   const spec = typeof entry === 'string' ? { file: entry } : (entry || { file: fallback });
   const file = spec.file || spec.name || spec.path || fallback;
   let parts = (spec.parts || spec.chunks || []).map((p) => (typeof p === 'string' ? { file: p } : p));
   const grab = async (name) => {
-    const response = await fetch(base + name);
-    if (!response.ok) return null;
-    const reader = response.body.getReader();
-    const chunks = [];
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(value);
-      progress(value.length);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      let received = 0, reader;
+      try {
+        const response = await fetch(base + name, { signal: controller.signal });
+        if (!response.ok) return null;
+        reader = response.body.getReader();
+        const chunks = [];
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);received += value.length;
+          progress(value.length);
+        }
+        const out = new Uint8Array(received);
+        let at = 0;
+        for (const c of chunks) { out.set(c, at); at += c.length; }
+        return out;
+      } catch (error) {
+        if (received) progress(-received); // A failed partial body is not retained.
+        if (reader) await reader.cancel().catch(() => {});
+        if (attempt === 1) throw error;
+        await new Promise(resolve => setTimeout(resolve, 250));
+      } finally {
+        clearTimeout(timer);
+      }
     }
-    const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
-    let at = 0;
-    for (const c of chunks) { out.set(c, at); at += c.length; }
-    return out;
   };
   const check = async (bytes, want, name) => {
     if (!want) return;
