@@ -52,7 +52,9 @@ def source_rows(values):
             key=key, kind=kind, text=text, label=row.get("label", ""), commit=row["source_commit"],
             link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
             else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
-    return groups
+    order = ["mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "explore", "breakdown", "latency",
+             "model", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
+    return dict(sorted(groups.items(), key=lambda g: (order.index(g[0]) if g[0] in order else len(order), g[0])))
 
 
 def live_run(values):

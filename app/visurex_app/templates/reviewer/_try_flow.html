@@ -18,8 +18,7 @@
 <span class="checks"><label><input type="checkbox" checked> Thread</label><label><input type="checkbox" checked> Head</label><label><input type="checkbox" checked> Shank</label></span></fieldset>
 <button class="btn pri" type="submit">Register <span class="ar">→</span></button>
 </form>
-<p class="aside srcs">{{ lsrc('try.setup.views', 'Setup rule') }}</p>
-<p class="aside">On a real bench the owner registers each part once: its name, the photos taken of every piece, and what to check. The next steps show what the model learns from.</p>
+<p class="aside">On a real bench the owner registers each part once: its name, the photos taken of every piece, and what to check. The next steps show what the model learns from. {{ lsrc('try.setup.views', 'Setup rule') }}</p>
 </div>
 {% elif n == 2 %}
 <p class="cap">These are the {{ num('calib.references') }} good pieces the model compares against.</p>

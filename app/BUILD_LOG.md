@@ -135,3 +135,7 @@ Added a plant capture and tag path, changeover checks, pedal enforcement and fla
 ## T-B11
 
 Results: pre-registered screw miss as a result card at the top; threshold explorer, per-defect-type recall and latency card that appear when their experiment files exist; misses gallery from the demo pack. Try it: KolektorSDD2 tab from static/demo/ksdd2/, and the in-browser live run (self-hosted onnxruntime-web, WebGPU then WASM) gated on parity.json. Fixture site (e2e/fixture_site.py) shows every part with data present.
+
+## T-B12
+
+Reviewer panel fixes: every number links to its source (new /sources page lists every results.json key with its file at commit, or its rule or formula); one trust ladder (Manual › Collecting › Shadowing › Assisting) on Overview, Try it and Evidence; Evidence explains 29/29 and 0/59 with generated Clopper-Pearson bounds; pre-registered card names its model and run commit; honest exploratory caveat; Try it step 5 is blind until the inspector decides (server param, works without JS); phone stepper labelled; square step-5 frame; near miss on the Overview hero; conveyor drawing cleaned; empty "Published, not ours" removed. Playwright checks sourced numbers and 390 px width on every route.
