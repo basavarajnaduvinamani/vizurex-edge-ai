@@ -12,6 +12,7 @@
 | T-PREVIEW3 | ops/tasks/T-PREVIEW3.md (Codex, while KSDD2 runs) | DONE |
 | T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | DONE |
 | T-INDUSTRY | ops/tasks/T-INDUSTRY.md (Codex; PRIORITY, before T-PUSH) | TODO |
+| T-B7b | Final protected preview of build/reviewer-v1 at its LATEST head (now 367d584; all T-B9..T-B19 integrated, 518 tests green). Do T-LIVE parts 1-3 first if quick, then deploy; if parity still fails, deploy anyway with live button hidden. Comment URL. | TODO |
 | T-LIVE | ops/tasks/T-LIVE.md (Codex; PRIORITY NOW, before finishing T-VISA) | TODO |
 | T-VISA | ops/tasks/T-VISA.md (Codex; replaces MPDD) | DONE |
 | T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | TODO |
