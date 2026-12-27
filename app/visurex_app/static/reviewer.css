@@ -1481,3 +1481,17 @@
 }
 .rv .tool .tscroll{overflow-x:auto;max-width:100%}
 @media (max-width:760px){.rv .mcard .tscroll .t{min-width:760px}}
+/* Results (T-B17): VisA smoke-run block — summary tiles, sorted bars, per-category table. */
+.rv.pg-results .visa .tag{margin-bottom:10px}
+.rv.pg-results .visa .vsum{margin-bottom:24px}
+.rv.pg-results .visa .vsum .nf .big{font-size:52px;margin:14px 0 8px}
+.rv.pg-results .visa .tscroll{overflow-x:auto;margin-top:16px}
+.rv.pg-results .vst{width:100%;min-width:760px;border-collapse:collapse}
+.rv.pg-results .vst td+td,.rv.pg-results .vst th+th{padding-left:16px}
+.rv.pg-results .vst td,.rv.pg-results .vst th{white-space:nowrap}
+.rv.pg-results .vst .hl{color:var(--acc-ink);font-weight:600}
+.rv.pg-results .vst .dim{color:var(--muted)}
+.rv.pg-results .vst tr.tot td{border-top:1.5px solid var(--line)}
+.rv.pg-results .vst tr.tot small{display:block;color:var(--muted);font-size:12px}
+.rv.pg-results .visa .cav{margin-top:16px}
+@media (max-width:760px){.rv.pg-results .visa .vsum .nf .big{font-size:44px}}

@@ -1,0 +1,3 @@
+category,k,seed,image_auroc,caught,defects,false_alarms,good,device
+chewinggum,16,0,0.976,85,100,0,50,C:\Users\someone
+fryum,16,0,0.918,60,100,1,50,C:\Users\someone

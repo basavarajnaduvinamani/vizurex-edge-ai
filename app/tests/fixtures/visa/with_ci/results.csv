@@ -1,0 +1,7 @@
+category,k,seed,image_auroc,caught,defects,false_alarms,good,recall,recall_lower95,false_alarm_rate,far_upper95,threshold,calibration_n,device,command,execution_commit,label,auroc_ci_lower95,auroc_ci_upper95
+candle,16,0,0.95,62,100,4,100,0.62,0.53,0.04,0.09,0.2,180,NVIDIA Someone Laptop,"C:\Users\someone\venv\python.exe benchmark.py --category candle",71aacd8,"smoke run, not pre-registered",0.91,0.97
+candle,8,0,0.93,60,100,3,100,0.6,0.5,0.03,0.07,0.2,180,NVIDIA Someone Laptop,"C:\Users\someone\venv\python.exe benchmark.py",71aacd8,smoke,0.90,0.96
+macaroni2,16,0,0.74,25,100,4,100,0.25,0.18,0.04,0.09,0.2,180,NVIDIA Someone Laptop,/home/someone/run.sh,71aacd8,smoke,0.67,0.81
+macaroni2,8,0,0.71,0,100,3,100,0,0,0.03,0.07,0.2,180,NVIDIA Someone Laptop,/home/someone/run.sh,71aacd8,smoke,0.64,0.78
+pcb1,16,0,0.86,25,100,5,100,0.25,0.18,0.05,0.1,0.2,180,NVIDIA Someone Laptop,/home/someone/run.sh,71aacd8,smoke,0.80,0.90
+pcb1,8,0,0.86,24,100,3,100,0.24,0.17,0.03,0.07,0.2,180,NVIDIA Someone Laptop,/home/someone/run.sh,71aacd8,smoke,0.80,0.91

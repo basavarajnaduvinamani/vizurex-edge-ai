@@ -126,7 +126,7 @@ def source_rows(values):
             key=key, kind=kind, text=text, label=row.get("label", ""), commit=row["source_commit"],
             link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
             else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
-    order = ["mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "explore", "breakdown", "latency",
+    order = ["mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "visa", "explore", "breakdown", "latency",
              "model", "card", "tools", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
     return dict(sorted(groups.items(), key=lambda g: (order.index(g[0]) if g[0] in order else len(order), g[0])))
 
@@ -298,6 +298,9 @@ def build_router(ident, env):
         # Hardest of 15: every MVTec category, lowest AUROC first.
         cats = sorted((k for k in values if k.startswith("mvtec.cat.")), key=lambda k: (values[k]["value"], k))
         ksdd2 = [c for c in ("k8", "k16", "k64", "full") if f"ksdd2.{c}.auroc" in values]
+        # T-B17 VisA smoke run: per-category k=16 AUROC, lowest first; empty when its results are not merged.
+        visa = sorted((k for k in values if k.startswith("visa.cat.") and k.endswith(".auroc")),
+                      key=lambda k: (values[k]["value"], k)) if "visa.macro_auroc_k16" in values else []
         # Threshold explorer: only datasets whose per-image scores are merged (results.json and explorer.json).
         explorer = reviewer_data.load_explorer() or {}
         explore = [d for d in EXPLORE if f"explore.{d}.threshold" in values and d in explorer]
@@ -305,7 +308,7 @@ def build_router(ident, env):
         pack = load_pack()
         misses = [s for s in pack.samples if not s["good"] and not s["flagged"]] if pack.state == "ok" else []
         latency = latency_rows(values)
-        return render(2, "Results & method", "reviewer/results.html", "results", path="/results", cats=cats, ksdd2=ksdd2,
+        return render(2, "Results & method", "reviewer/results.html", "results", path="/results", cats=cats, ksdd2=ksdd2, visa=visa,
                       explore=explore, explore_names=EXPLORE, types=types, type_names=TYPE_NAMES, misses=misses,
                       latency=latency, pack=pack)
 

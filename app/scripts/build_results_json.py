@@ -233,6 +233,132 @@ def ksdd2(add, code_sha):
             add(f"ksdd2.{c}.{field}", int(row[field]), str(int(row[field])), source, caveat=label)
 
 
+# ---- T-B17: VisA (third dataset), single-seed smoke run ----
+VISA_CSV = "experiments/2026-12-27-visa/results.csv"
+VISA_LABEL = "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run"
+VISA_NAMES = {"candle": "Candle", "capsules": "Capsules", "cashew": "Cashew", "chewinggum": "Chewing gum",
+              "fryum": "Fryum", "macaroni1": "Macaroni 1", "macaroni2": "Macaroni 2", "pcb1": "PCB 1",
+              "pcb2": "PCB 2", "pcb3": "PCB 3", "pcb4": "PCB 4", "pipe_fryum": "Pipe fryum"}
+# Only these numeric columns are read; device, command, commit, note and label text never leave the CSV.
+VISA_COLUMNS = {
+    "k": ("k",), "seed": ("seed",), "auroc": ("image_auroc", "auroc"),
+    "auroc_ci_lo": ("auroc_ci_lower95", "auroc_ci_lo"), "auroc_ci_hi": ("auroc_ci_upper95", "auroc_ci_hi"),
+    "caught": ("caught",), "defects": ("defects", "n_defect"), "false_alarms": ("false_alarms",),
+    "good": ("good", "n_good"), "calibration_n": ("calibration_n",),
+}
+
+
+def _pmf(n, j, p):
+    """Binomial pmf in log space, so large pooled counts do not overflow."""
+    if p <= 0:
+        return 1.0 if j == 0 else 0.0
+    if p >= 1:
+        return 1.0 if j == n else 0.0
+    return math.exp(math.lgamma(n + 1) - math.lgamma(j + 1) - math.lgamma(n - j + 1)
+                    + j * math.log(p) + (n - j) * math.log1p(-p))
+
+
+def cp_lower(x, n):
+    """One-sided 95% Clopper-Pearson lower bound (log-space, any n)."""
+    if x == 0:
+        return 0.0
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        p = (lo + hi) / 2
+        if sum(_pmf(n, j, p) for j in range(x, n + 1)) > .05:
+            hi = p
+        else:
+            lo = p
+    return (lo + hi) / 2
+
+
+def cp_upper(x, n):
+    """One-sided 95% Clopper-Pearson upper bound (log-space, any n)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        p = (lo + hi) / 2
+        if sum(_pmf(n, j, p) for j in range(x + 1)) > .05:
+            lo = p
+        else:
+            hi = p
+    return (lo + hi) / 2
+
+
+def visa(add, path=None):
+    """Per-category VisA rows at k=16 (seed 0) and the macro means, from results.csv; nothing when it is absent."""
+    rel = path or VISA_CSV
+    file = ROOT / rel
+    if not file.is_file():
+        return
+    with file.open(encoding="utf-8") as handle:
+        table = list(csv.DictReader(handle))
+    if not table:
+        return
+    header = set(table[0])
+    cols = {k: next((c for c in names if c in header), None) for k, names in VISA_COLUMNS.items()}
+    missing = [k for k, c in cols.items() if c is None and not k.startswith("auroc_ci") and k != "calibration_n"]
+    if missing:
+        raise ValueError(f"{rel}: add columns {missing} or map them in VISA_COLUMNS")
+    by_k = {}
+    for row in table:
+        cat = row["category"].strip().lower()
+        if cat not in VISA_NAMES:
+            raise ValueError(f"Unknown VisA category {cat!r}")
+        k = int(float(row[cols["k"]]))
+        if k in by_k.setdefault(cat, {}):
+            raise ValueError(f"Duplicate VisA row {cat} k={k}")
+        by_k[cat][k] = row
+    cats = sorted(c for c in by_k if 16 in by_k[c])
+    if not cats:
+        return
+    seeds = {int(float(by_k[c][16][cols["seed"]])) for c in cats}
+    add("visa.status", "done", "Smoke run", rel, caveat=VISA_LABEL, label="exploratory")
+    add("visa.n_categories", len(cats), str(len(cats)), rel, n="categories", label="exploratory", caveat=VISA_LABEL)
+    add("visa.seeds", len(seeds), str(len(seeds)), rel, label="exploratory", caveat=VISA_LABEL)
+    add("visa.seed", min(seeds), str(min(seeds)), rel, label="exploratory", caveat=VISA_LABEL)
+    totals = dict(caught=0, defects=0, false_alarms=0, good=0)
+    for cat in cats:
+        row, P = by_k[cat][16], f"visa.cat.{cat}."
+        num = {k: float(row[c]) for k, c in cols.items() if c and str(row[c]).strip() != ""}
+        counts = {k: int(num[k]) for k in totals}
+        assert counts["caught"] <= counts["defects"] and counts["false_alarms"] <= counts["good"], cat
+        n = f'{counts["good"]} good, {counts["defects"]} defective'
+        meta = dict(label="exploratory", caveat=VISA_LABEL)
+        for field in ("auroc", "auroc_ci_lo", "auroc_ci_hi"):
+            if field in num:
+                assert 0 <= num[field] <= 1, (cat, field)
+                add(P + field, num[field], f"{num[field]:.3f}", rel, n=n, name=VISA_NAMES[cat], **meta)
+        for field, value in counts.items():
+            totals[field] += value
+            add(P + field, value, str(value), rel, **meta)
+        recall, fa = counts["caught"] / counts["defects"], counts["false_alarms"] / counts["good"]
+        lb, ub = cp_lower(counts["caught"], counts["defects"]), cp_upper(counts["false_alarms"], counts["good"])
+        add(P + "recall", recall, f"{recall * 100:.1f}%", rel, n=f'{counts["defects"]} defective', **meta)
+        add(P + "recall_lb95", lb, f"{lb * 100:.1f}%", rel, n=f'{counts["defects"]} defective', **meta)
+        add(P + "fa_rate", fa, f"{fa * 100:.1f}%", rel, n=f'{counts["good"]} good', **meta)
+        add(P + "fa_ub95", ub, f"{ub * 100:.1f}%", rel, n=f'{counts["good"]} good', **meta)
+        if 8 in by_k[cat]:
+            v = float(by_k[cat][8][cols["auroc"]])
+            add(P + "auroc_k8", v, f"{v:.3f}", rel, n=n, name=VISA_NAMES[cat], **meta)
+    meta = dict(label="exploratory", caveat=VISA_LABEL)
+    macro = sum(float(by_k[c][16][cols["auroc"]]) for c in cats) / len(cats)
+    add("visa.macro_auroc_k16", macro, f"{macro:.3f}", rel, n=f"{len(cats)} categories, 1 seed", **meta)
+    if all(8 in by_k[c] for c in cats):
+        m8 = sum(float(by_k[c][8][cols["auroc"]]) for c in cats) / len(cats)
+        add("visa.macro_auroc_k8", m8, f"{m8:.3f}", rel, n=f"{len(cats)} categories, 1 seed", **meta)
+    ranked = sorted(cats, key=lambda c: (float(by_k[c][16][cols["auroc"]]), c))
+    add("visa.hardest", ranked[0], VISA_NAMES[ranked[0]], rel, **meta)
+    add("visa.easiest", ranked[-1], VISA_NAMES[ranked[-1]], rel, **meta)
+    for field, value in totals.items():
+        add("visa.k16." + field, value, str(value), rel, n=f"pooled over {len(cats)} categories", **meta)
+    recall, fa = totals["caught"] / totals["defects"], totals["false_alarms"] / totals["good"]
+    lb, ub = cp_lower(totals["caught"], totals["defects"]), cp_upper(totals["false_alarms"], totals["good"])
+    add("visa.k16.recall", recall, f"{recall * 100:.1f}%", rel, n=f'{totals["defects"]} defective, pooled', **meta)
+    add("visa.k16.recall_lb95", lb, f"{lb * 100:.1f}%", rel, n=f'{totals["defects"]} defective, pooled', **meta)
+    add("visa.k16.fa_rate", fa, f"{fa * 100:.1f}%", rel, n=f'{totals["good"]} good, pooled', **meta)
+    add("visa.k16.fa_ub95", ub, f"{ub * 100:.1f}%", rel, n=f'{totals["good"]} good, pooled', **meta)
+
+
 # ---- T-B11: per-image scores (threshold explorer) and per-defect-type recall ----
 BREAKDOWN_DIR = "experiments/2026-12-27-breakdown"
 EXPLORER = ROOT / "app/visurex_app/reviewer/explorer.json"
@@ -762,6 +888,7 @@ def generate():
     demo_part(add, KSDD2_DEMO, "kdemo.", None)
     mvtec_categories(add, summary, s2)
     ksdd2(add, code_sha)
+    visa(add)
     generate.explorer = breakdown(add)
     latency(add)
     live(add)
