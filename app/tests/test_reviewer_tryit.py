@@ -178,7 +178,7 @@ def test_trust_status_capped_at_shadowing():
 def test_step5_inspector_check(pack):
     text = flow(get("/try?step=5").text)
     assert len(re.findall(r'<a class="pick"', text)) == 6
-    assert "Look here: thread top" in text and 'src="/static/demo/mvtec_screw/thread_top_000_overlay_768.webp"' in text
+    assert "thread_top_000" in text and 'src="/static/demo/mvtec_screw/thread_top_000_overlay_768.webp"' in text
     assert re.findall(r'role="button" aria-pressed="(true|false)">(Accept|Retake|Reject)<', text) == [
         ("false", "Accept"), ("false", "Retake"), ("false", "Reject")]
     assert "Nothing is saved" in text

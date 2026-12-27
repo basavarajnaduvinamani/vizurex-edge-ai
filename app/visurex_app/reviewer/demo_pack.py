@@ -175,7 +175,7 @@ def load_pack(folder=None, part="screw", axis=None):
             image_full=url + row["original"], heatmap_full=url + row["overlay"],
             score=row["image_score"], threshold=row["threshold"],
             outcome=("Flagged" if flagged else ("Not flagged" if good else "Missed")),
-            tag=("Look here: " + REGION.get(kind, kind.replace("_", " "))) if flagged else "Looks normal",
+            tag="Look here" if flagged else "Looks normal",
             # 0.10-0.30 score axis of the mock-up meters, in whole percent for CSS classes.
             bar=max(0, min(100, round((row["image_score"] - .1) / .2 * 100))),
             mark=max(0, min(100, round((row["threshold"] - .1) / .2 * 100))),

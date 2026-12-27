@@ -173,7 +173,7 @@ def test_ksdd2_tab_hidden_without_pack(tmp_path, monkeypatch):
     monkeypatch.setattr(demo_pack, "KSDD2_DIR", tmp_path / "missing")
     text = get("/try?step=5")
     assert 'data-part="ksdd2"' not in text and "data-licence" not in text
-    assert "Look here: thread top" in get("/try?step=5&part=ksdd2")
+    assert "thread_top_000" in get("/try?step=5&part=ksdd2")
 
 
 def test_ksdd2_tab_shows_with_pack_and_licence(kpack):

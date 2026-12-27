@@ -174,7 +174,7 @@ def test_bottle_tab_hidden_without_pack(tmp_path, monkeypatch):
     text = TestClient(app).get("/try?step=5").text
     assert 'class="parts"' not in text and "Bottle" not in text
     # Asking for the bottle without a pack falls back to the screw.
-    assert "Look here: thread top" in TestClient(app).get("/try?step=5&part=bottle").text
+    assert "thread_top_000" in TestClient(app).get("/try?step=5&part=bottle").text
 
 
 def test_bottle_tab_shows_with_pack(bottle):
@@ -190,7 +190,7 @@ def test_bottle_tab_shows_with_pack(bottle):
 def test_bottle_page_uses_bottle_keys(bottle):
     text = TestClient(app).get("/try?step=5&part=bottle").text
     assert 'aria-current="page">Bottle' in text
-    assert "Look here: broken large" in text
+    assert "broken_large_000" in text
     assert 'data-src="bottle.samples.missed">1<' in text and 'data-src="bottle.samples.defects">3<' in text
     assert "this model misses" in text
     # The fixture pack has no WebP copies, so the page falls back to the original files.
@@ -202,6 +202,6 @@ def test_bottle_page_uses_bottle_keys(bottle):
 
 def test_screw_page_unchanged_with_bottle(bottle):
     text = TestClient(app).get("/try?step=5").text
-    assert "Look here: thread top" in text and "data-live-run" not in text
+    assert "thread_top_000" in text and "data-live-run" not in text
     assert 'data-src="samples.missed">' in text and "part=bottle&" not in text
     check_numbers(text, bottle)

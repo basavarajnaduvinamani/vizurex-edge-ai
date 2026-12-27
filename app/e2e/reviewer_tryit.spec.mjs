@@ -33,7 +33,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       await expect(page.locator('[data-honesty]')).toHaveText(CHIP);
       if (n === 4) await expect(page.locator('.status')).toHaveText(/Shadowing — requirements not met/);
     }
-    await expect(page.locator('.verdict')).toHaveText('Look here: thread top');
+    await expect(page.locator('.verdict')).toHaveText('Look here');
     await page.locator('.pick[data-id="scratch_head_000"]').click();
     await expect(page.locator('.verdict')).toHaveText('Looks normal');
     // Blind until the inspector decides: no label, no outcome.
