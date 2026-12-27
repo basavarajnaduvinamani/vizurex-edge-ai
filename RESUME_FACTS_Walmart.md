@@ -1,4 +1,4 @@
-# VisureX mailbox checkpoint — 27 December 2026
+# VisureX mailbox checkpoint â€” 27 December 2026
 
 This supplements the historical RESUME_FACTS_VisureX.md; it does not replace earlier results. KSDD2 is now complete (twelve conditions; source be236a3). Experiment sources below are on exp/2026-12-27-ksdd2; asset sources are on assets/2026-12-27. No factory deployment is established by this work.
 
@@ -29,3 +29,7 @@ SDE: Published a protected guided-demo preview and verified its routes, referenc
 1. Why keep the missed defects visible? They show the limitation that determines whether inspection assistance is appropriate.
 2. How was leakage controlled? References and calibration were split before inference; defective training images were excluded and official test labels did not set the threshold.
 3. What is the weakest gap? Public benchmark results do not establish performance on the partner's parts or smart-glasses captures.
+
+## Final reviewer preview checkpoint
+
+Protected preview at c79jrp0go, snapshot78c1af5; draftPR12, no merge. 340Python passes/3optional skips,32static passes,3local and3hosted tour passes. Single cold mobile LCP1796.781ms and102449bytes, no CI. Source: ops/reports/T-B7.md and build/reports/shots/T-B7/. Data-gated T-INDUSTRY additions are pending, not built by this checkpoint.

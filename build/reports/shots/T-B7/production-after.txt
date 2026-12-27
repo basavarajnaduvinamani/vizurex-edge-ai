@@ -1,0 +1,20 @@
+Vercel CLI 65.9.0 (Node.js 22.14.0)
+! --prod is deprecated. Use --environment production.
+> Production deployments for basavarajnaduvinamani34-1831/visurex-onboarding [349ms]
+
+  Age     Project                                             Deployment                                                                       Status      Environment     Duration     Username                         
+  6d      basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-pug2sz61w-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      13s          basavarajnaduvinamani34-1831     
+  6d      basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      14s          basavarajnaduvinamani34-1831     
+  7d      basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-asdalyc1c-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      12s          basavarajnaduvinamani34-1831     
+  7d      basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-7c3666m5t-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      14s          basavarajnaduvinamani34-1831     
+  7d      basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-jvbwzukal-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      6s           basavarajnaduvinamani34-1831     
+  48d     basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-b0v1qksos-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      4s           basavarajnaduvinamani34-1831     
+  48d     basavarajnaduvinamani34-1831/visurex-onboarding     https://visurex-onboarding-pdl8ot4gd-basavarajnaduvinamani34-1831.vercel.app     ● Ready     Production      4s           basavarajnaduvinamani34-1831     
+
+https://visurex-onboarding-pug2sz61w-basavarajnaduvinamani34-1831.vercel.app
+https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app
+https://visurex-onboarding-asdalyc1c-basavarajnaduvinamani34-1831.vercel.app
+https://visurex-onboarding-7c3666m5t-basavarajnaduvinamani34-1831.vercel.app
+https://visurex-onboarding-jvbwzukal-basavarajnaduvinamani34-1831.vercel.app
+https://visurex-onboarding-b0v1qksos-basavarajnaduvinamani34-1831.vercel.app
+https://visurex-onboarding-pdl8ot4gd-basavarajnaduvinamani34-1831.vercel.app
