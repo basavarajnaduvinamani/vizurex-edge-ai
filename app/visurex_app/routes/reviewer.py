@@ -9,6 +9,9 @@ from ..reviewer import load_results
 from ..reviewer import demo_pack
 from ..reviewer.demo_pack import load_pack
 from ..reviewer.testset import PAGE_SIZE, load_testset
+from ..reviewer import sampling
+from datetime import datetime, timezone
+from ..exports import csv_table
 import hashlib
 import os
 import random
@@ -79,6 +82,13 @@ def page_meta(page, values, n=None):
                    "Each number links to its source.",
         "evidence": f"What a VisureX check must pass before it assists an inspector: {caught} of {caught} defects "
                     f"caught and 0 of {good} good parts flagged on a held-out test. Every real part is Manual today.",
+        "sampling": "Plan a lot sample with the public-domain MIL-STD-105E tables (single sampling, normal "
+                    "inspection, level II) and see how imperfect inspection bends the OC curve. VisureX changes "
+                    "who looks at a sampled piece, never n or Ac.",
+        "model": "Model card of the VisureX Try-it model: backbone, input, references, threshold, results with "
+                 "intervals per dataset, latency and known limits, every number from results.json.",
+        "record": "A demo inspection record from Try it: each piece, the inspector's call, VisureX's call and "
+                  "whether they agree. Demo record, not a plant result.",
         "sources": "Every number on the VisureX reviewer preview with its source file, rule or formula, and the "
                    "commit it was read at.",
     }
@@ -117,7 +127,7 @@ def source_rows(values):
             link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
             else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
     order = ["mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "explore", "breakdown", "latency",
-             "model", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
+             "model", "card", "tools", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
     return dict(sorted(groups.items(), key=lambda g: (order.index(g[0]) if g[0] in order else len(order), g[0])))
 
 
@@ -165,6 +175,98 @@ def trust_status(values):
     met = defects_met and good_met
     return dict(rung="Shadowing", met=met, defects_met=defects_met, good_met=good_met, ladder=LADDER,
                 label="Shadowing — requirements not met" if not met else "Shadowing — replay only, not a live run")
+
+
+# ---- T-B16 tools ----------------------------------------------------------------------------
+# VisureX's sourced bounds the tools start from: one-sided 95% lower bound on the catch rate and upper
+# bound on the false-alarm rate (Clopper-Pearson), per dataset.
+BOUNDS = {
+    "ksdd2": ("KolektorSDD2, full pool (published)", "ksdd2.full.recall_lb95", "ksdd2.full.fa_ub95"),
+    "screw": ("MVTec screw, Try-it model (exploratory)", "explore.screw.recall_lb95", "explore.screw.fa_ub95"),
+}
+TOOL_PAGES = {"sampling", "model"}
+
+
+def bounds_options(values):
+    return [dict(key=k, name=name, r=values[rk]["value"], f=values[fk]["value"], rk=rk, fk=fk)
+            for k, (name, rk, fk) in BOUNDS.items() if rk in values and fk in values]
+
+
+def percent_arg(text, default, lo, hi):
+    """A percent from the query string (e.g. "1.5"), clamped; the default (a fraction) when unreadable."""
+    try:
+        value = float(text) / 100
+    except (TypeError, ValueError):
+        return default
+    return default if value != value else min(hi, max(lo, value))
+
+
+def ladder_state(values, p, r, f):
+    options = bounds_options(values)
+    start = options[0] if options else dict(r=0.9, f=0.05)
+    pv = percent_arg(p, values["tools.example_p"]["value"], 0.001, 0.5)
+    rv = percent_arg(r, start["r"], 0, 1)
+    fv = percent_arg(f, start["f"], 0, 0.5)
+    defects, good = values["evidence.assist_defective"]["value"], values["evidence.assist_good"]["value"]
+    out = sampling.trust_ladder(pv, rv, fv, defects, good)
+    show = dict(pieces=sampling.count(out["pieces"]), good_seen=sampling.count(out["good_seen"]),
+                pass_defects=sampling.pct(out["pass_defects"]), pass_good=sampling.pct(out["pass_good"]),
+                joint=sampling.pct(out["joint"]), attempts=sampling.times(out["attempts"]))
+    fmt = lambda v: f"{v * 100:.1f}".rstrip("0").rstrip(".")
+    presets = [dict(name=o["name"], rk=o["rk"], fk=o["fk"], href="/evidence?" + urlencode(
+        dict(p=fmt(pv), r=fmt(o["r"]), f=fmt(o["f"]))) + "#sim") for o in options]
+    # A check exactly at the bar's own bounds (the best the 29 / 59 counts can prove).
+    lb, ub = values["evidence.assist_recall_lb95"]["value"], values["evidence.assist_fa_ub95"]["value"]
+    presets.append(dict(name="A check at the bar’s own bounds", rk="evidence.assist_recall_lb95",
+                        fk="evidence.assist_fa_ub95",
+                        href="/evidence?" + urlencode(dict(p=fmt(pv), r=fmt(lb), f=fmt(ub))) + "#sim"))
+    return dict(p=fmt(pv), r=fmt(rv), f=fmt(fv), out=show, defects=defects, good=good, presets=presets)
+
+
+def sampling_state(values, lot, aql, bounds):
+    try:
+        lot_n = int(float(lot)) if lot else values["tools.example_lot"]["value"]
+    except ValueError:
+        lot_n = values["tools.example_lot"]["value"]
+    lot_n = min(10_000_000, max(2, lot_n))
+    try:
+        aql_s = sampling.normal_aql(aql) if aql else sampling.normal_aql(values["tools.example_aql"]["value"])
+    except ValueError:
+        aql_s = sampling.normal_aql(values["tools.example_aql"]["value"])
+    options = bounds_options(values)
+    chosen = next((o for o in options if o["key"] == bounds), options[0])
+    plan = sampling.lot_plan(lot_n, aql_s)
+    a = float(aql_s) / 100
+    r, f = chosen["r"], chosen["f"]
+    acc = lambda p: sampling.pct(sampling.accept_probability(sampling.observed_rate(p, r, f), plan["n"], plan["ac"]))
+    shown = dict(good_lot=acc(0), aql_perfect=sampling.pct(sampling.accept_probability(a, plan["n"], plan["ac"])),
+                 aql_seen=acc(a))
+    oc = sampling.oc_svg(plan["n"], plan["ac"], r, f)
+    rows = [dict(p=sampling.pct(p, 2), perfect=sampling.pct(x), seen=sampling.pct(y))
+            for (p, x), (_, y) in list(zip(oc["points"], oc["seen_points"]))[::6]]
+    return dict(lot=lot_n, aql=aql_s, aqls=sampling.AQLS, plan=plan, options=options, chosen=chosen, shown=shown,
+                oc=oc, oc_rows=rows, box=sampling.OC_BOX, table=sampling.TABLE_II_A, letters=sampling.LETTERS,
+                table_i=sampling.TABLE_I, table_json=json.dumps(sampling.table_json(), separators=(",", ":")))
+
+
+def record_rows(pack, rows, kp, values, stamp):
+    """Try it, end of the inspector check: one record row per piece (B3)."""
+    sha = values.get(kp + "model.pack_sha8", {}).get("display", "")
+    out = []
+    for r in rows:
+        sample = r["s"]
+        call = CHOICES.get(r["choice"], "")
+        vx = "Look here" if sample["flagged"] else "Looks normal"
+        if r["code"] == "t":
+            agree = "No call (retake)"
+        else:
+            agree = "Agree" if (r["code"] == "r") == bool(sample["flagged"]) else "Disagree"
+        out.append(dict(piece=r["piece"], inspector=call, visurex=vx, agreement=agree, sha=sha,
+                        threshold=f"{float(sample['threshold']):.4f}", key=kp + "tryit." + sample["id"], stamp=stamp))
+    return out
+
+
+RECORD_COLUMNS = ("Piece", "Inspector call", "VisureX call", "Agreement", "Model sha8", "Threshold", "Recorded (UTC)")
 
 
 def build_router(ident, env):
@@ -417,11 +519,59 @@ def build_router(ident, env):
         return render(3, extra["page_title"], "reviewer/try.html", "tryit", path=f"/try?step={n}", **extra)
 
     @router.get("/evidence")
-    def evidence():
+    def evidence(p: str = "", r: str = "", f: str = ""):
         checks = json.loads(CHECKS.read_text(encoding="utf-8"))
         checks["checks"] = [dict(key=key, name=name, status="Manual", test="Not started", caught="—", good_flagged="—")
                             for key, name in SCREW_CHECKS]
-        return render(4, "Evidence", "reviewer/evidence.html", "evidence", path="/evidence", checks=checks)
+        return render(4, "Evidence", "reviewer/evidence.html", "evidence", path="/evidence", checks=checks,
+                      sim=ladder_state(load_results(), p, r, f))
+
+    @router.get("/sampling")
+    def sampling_page(lot: str = "", aql: str = "", bounds: str = ""):
+        return render(0, "Lot-sampling planner", "reviewer/sampling.html", "results pg-sampling", path="/sampling",
+                      tool="sampling", s=sampling_state(load_results(), lot, aql, bounds))
+
+    @router.get("/model")
+    def model_card():
+        values = load_results()
+        return render(0, "Model card", "reviewer/model.html", "results pg-model", path="/model", tool="model",
+                      latency=latency_rows(values), live=live_run(values))
+
+    def record_state(part, d):
+        values = load_results()
+        others = demo_parts(values)
+        pack = others[part] if part in others else load_pack()
+        if pack.state != "ok" or not pack.samples:
+            return None
+        state = blind_state(pack, "p1", d, "", "", "heat")
+        if not state["tally"]:
+            return None
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return pack, values, record_rows(pack, state["rows"], pack.info["prefix"], values, stamp), stamp, state
+
+    @router.get("/try/record.csv")
+    def record_csv(part: str = "screw", d: str = ""):
+        found = record_state(part, d)
+        if not found:
+            return Response("Decide every piece first.", status_code=404, media_type="text/plain")
+        pack, values, rows, stamp, _ = found
+        head = [("Demo record, not a plant result",), (f"VisureX Try it · {pack.info['dataset']} {pack.info['noun']}",)]
+        body = csv_table(RECORD_COLUMNS, [(r["piece"], r["inspector"], r["visurex"], r["agreement"], r["sha"],
+                                           r["threshold"], r["stamp"]) for r in rows], preamble=head)
+        name = f"visurex-demo-record-{pack.part}-{stamp[:10]}.csv"
+        return Response(body, media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
+
+    @router.get("/try/record")
+    def record_page(part: str = "screw", d: str = ""):
+        found = record_state(part, d)
+        if not found:
+            return RedirectResponse("/try?step=5" + (f"&part={quote(part)}" if part != "screw" else ""), 303)
+        pack, values, rows, stamp, state = found
+        q = urlencode([("part", pack.part), ("d", d)]) if pack.part != "screw" else urlencode([("d", d)])
+        return render(0, "Inspection record", "reviewer/record.html", "results pg-record", path="/try/record",
+                      tool="record", rec=rows, stamp=stamp, rpack=pack, tally=state["tally"], q=q,
+                      kp=pack.info["prefix"])
 
     @router.get("/sources")
     def sources():

@@ -1,0 +1,44 @@
+{% extends 'reviewer/base.html' %}
+{% from 'reviewer/_num.html' import num, src, xm, caveat with context %}
+{% block main %}
+<main id="main-content" class="wrap tool mcard"><div class="phead"><div><span class="tag dash">Exploratory model · not a claim</span><h1>Model card</h1></div>
+<p>The model behind Try it, as its export describes it. Every number below is read from results.json and links to its source. Encoder {{ num('card.encoder_sha8') }} · exported at commit {{ num('card.export_commit') }} on {{ num('card.created') }}.</p></div>
+{% call caveat() %}Settings ({{ num('card.input_px') }} px, k={{ num('card.k') }}) were chosen after the published run. The pre-registered run and the published baseline below are the evidence.{% endcall %}
+<section class="blk mc2" aria-labelledby="mc-model"><div><h2 id="mc-model">Model</h2>
+<dl class="kv num">
+<div><dt>Backbone</dt><dd>{{ num('card.backbone') }}<small>DINOv{{ num('text.2') }} ViT-S/{{ num('text.14') }} via timm, frozen; no training on any part</small></dd></div>
+<div><dt>Input</dt><dd>Resize to {{ num('card.resize_px') }} px, centre crop {{ num('card.input_px') }} px, ImageNet normalisation<small>{{ num('card.patch_grid') }} × {{ num('card.patch_grid') }} patches of {{ num('text.14') }} px, {{ num('card.dim') }} features each</small></dd></div>
+<div><dt>References</dt><dd>k = {{ num('card.k') }} known-good screws, seed {{ num('card.seed') }}<small>{{ num('card.bank_patches') }} reference patches in the bank (sha {{ num('card.bank_sha8') }})</small></dd></div>
+<div><dt>Score</dt><dd>{{ num('card.metric') }} distance to the nearest reference patch; image score = mean of the top {{ num('card.top_patches') }} patches ({{ num('card.top_frac') }})</dd></div>
+<div><dt>Threshold</dt><dd>{{ num('card.threshold') }}<small>rank {{ num('card.calibration_rank') }} of {{ num('card.calibration_n') }} held-out good-image scores; set on good images only, never on the test set</small></dd></div>
+<div><dt>Export</dt><dd>ONNX opset {{ num('card.opset') }}, {{ num('card.precision') }}, encoder {{ num('card.encoder_sha8') }}<small>{{ src('card.encoder_sha8', 'bank.json') }} · method after AnomalyDINO (<span data-ui-ordinal>Damm et al., WACV 2025</span>)</small></dd></div></dl></div>
+<div><h2 id="mc-data">Data</h2>
+<dl class="kv num">
+<div><dt>MVTec AD screw</dt><dd>{{ num('screw.test_good') }} good and {{ num('screw.test_defective') }} defective test images<small>Lab photos, hand-made defects; <span data-ui-ordinal>MVTec AD (CC BY-NC-SA 4.0)</span>. {{ src('screw.test_good') }}</small></dd></div>
+<div><dt><bdi data-ui-ordinal>KolektorSDD2</bdi></dt><dd>{{ num('ksdd2.full.n_good') }} good and {{ num('ksdd2.full.n_defect') }} defective test images<small>Real production line; same method with its own references (full pool), not this screw bank. {{ src('ksdd2.full.n_good') }}</small></dd></div>
+<div><dt>Partner plant parts</dt><dd>None tested yet</dd></div></dl></div></section>
+
+<section class="blk" aria-labelledby="mc-res"><div class="shead"><div><h2 id="mc-res">Results with intervals</h2><p class="sub">Catch rate with its one-sided {{ num('text.95pct') }} lower bound, false-alarm rate with its upper bound (Clopper-Pearson), and image AUROC where it was measured. Lower bounds and upper bounds are what the counts can prove.</p></div></div>
+<div class="tscroll" tabindex="0" role="region" aria-label="Results with intervals, table"><table class="t num"><thead><tr><th>Dataset · run</th><th>Model</th><th class="r">Caught</th><th class="r">Catch rate · lower bound</th><th class="r">Good flagged</th><th class="r">False alarms · upper bound</th><th class="r">AUROC</th></tr></thead><tbody>
+<tr><td><b>Screw · pre-registered</b><small>median of {{ num('prereg.seeds') }} seeds, {{ num('prereg.status') }}</small></td><td>{{ num('prereg.model_px') }} px · k={{ num('prereg.model_k') }} · {{ num('prereg.model_rotation') }}</td><td class="r">{{ num('prereg.caught') }} / {{ num('screw.test_defective') }}</td><td class="r">{{ num('prereg.recall') }} · {{ num('prereg.recall_lb95') }}</td><td class="r">{{ num('prereg.false_alarms') }} / {{ num('screw.test_good') }}</td><td class="r">{{ num('prereg.false_alarm_rate') }} · {{ num('prereg.fa_ub95') }}</td><td class="r">—</td></tr>
+<tr><td><b>Screw · this model</b> {{ xm() }}<small>seed {{ num('card.seed') }}, breakdown file</small></td><td>{{ num('card.input_px') }} px · k={{ num('card.k') }}</td><td class="r">{{ num('explore.screw.caught') }} / {{ num('explore.screw.n_defect') }}</td><td class="r">{{ num('explore.screw.recall') }} · {{ num('explore.screw.recall_lb95') }}</td><td class="r">{{ num('explore.screw.false_alarms') }} / {{ num('explore.screw.n_good') }}</td><td class="r">{{ num('explore.screw.fa_rate') }} · {{ num('explore.screw.fa_ub95') }}</td><td class="r">{{ num('probe.screw_auroc_vits448_k16') }}<small>mean of {{ num('text.3') }} seeds</small></td></tr>
+<tr><td><b>Screw · published baseline</b><small>mean of {{ num('text.3') }} seeds</small></td><td>{{ num('text.224') }} px · k={{ num('text.8') }}</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">{{ num('screw.auroc_k8') }}</td></tr>
+<tr><td><b><bdi data-ui-ordinal>KolektorSDD2</bdi> · full pool</b><small>{{ num('ksdd2.full.seeds') }} seeds</small></td><td>{{ num('card.input_px') }} px · all good references</td><td class="r">—</td><td class="r">{{ num('ksdd2.full.recall') }} · {{ num('ksdd2.full.recall_lb95') }}</td><td class="r">—</td><td class="r">{{ num('ksdd2.full.false_alarm_rate') }} · {{ num('ksdd2.full.fa_ub95') }}</td><td class="r">{{ num('ksdd2.full.auroc') }}<small>{{ num('ksdd2.full.auroc_ci_lo') }} to {{ num('ksdd2.full.auroc_ci_hi') }}</small></td></tr>
+</tbody></table></div>
+<p class="srcs">{{ src('prereg.caught', 'confirmatory.csv') }} · {{ src('explore.screw.caught', 'screw breakdown') }} · {{ src('probe.screw_auroc_vits448_k16', 'per_seed.csv') }} · {{ src('screw.auroc_k8', 'summary.json') }} · {{ src('ksdd2.full.recall', 'results.csv') }}</p></section>
+
+{% if latency %}<section class="blk lat" aria-labelledby="mc-lat" data-claims="not"><div class="shead"><div><span class="tag dash">Development laptop, scoring only, not end-to-end capture · not a claim</span><h2 id="mc-lat">Latency</h2><p class="sub">Time to score one image already in memory. Not the plant laptop, not a phone, not camera capture.</p></div>{{ src('latency.' ~ latency[0] ~ '.p50_ms') }}</div>
+<dl class="kv num">{% for r in latency %}{% set k = 'latency.' ~ r %}<div><dt>{{ results[k ~ '.kind'].display }}{% if (k ~ '.runtime') in results %} · {{ num(k ~ '.runtime') }}{% endif %}</dt><dd><span data-ui-ordinal>p50</span> {{ num(k ~ '.p50_ms') }} ms · <span data-ui-ordinal>p95</span> {{ num(k ~ '.p95_ms') }} ms{% if (k ~ '.hardware') in results %}<small>{{ num(k ~ '.hardware') }}</small>{% endif %}</dd></div>{% endfor %}</dl></section>{% endif %}
+
+<section class="claims mclim" aria-label="Known limits"><div class="no" data-claims="not"><h2><i></i>Known limits</h2><ul>
+<li><span>{{ num('screw.test_good') }} good test images cannot prove a false-alarm rate ≤ {{ num('text.5pct') }}<small>{{ num('text.0') }} of {{ num('screw.test_good') }} flagged still leaves a {{ num('fa.0_of_41_upper95') }} upper bound</small></span>{{ src('fa.0_of_41_upper95') }}</li>
+<li><span>The pre-registered screw run missed its bar<small>{{ num('prereg.seeds_passed') }} of {{ num('prereg.seeds') }} seeds passed; the bar is not lowered</small></span>{{ src('prereg.seeds_passed') }}</li>
+<li><span>This model misses about half the screw defects<small>{{ num('explore.screw.caught') }} of {{ num('explore.screw.n_defect') }} caught at the threshold; thread side and head scratches are weakest</small></span>{{ src('explore.screw.caught') }}</li>
+<li><span>No result on real plant parts</span></li>
+<li><span>Latency only on a development laptop</span></li>
+{% if 'live.browser_max_diff' in results and not live %}<li><span>The in-browser run is hidden<small>On the served images it differs from the recorded scores by up to {{ num('live.browser_max_diff') }} (bar {{ num('live.parity_limit') }}): the scores were recorded on the original lossless files, the site serves compressed copies</small></span>{{ src('live.browser_max_diff') }}</li>{% endif %}
+</ul></div></section>
+<p class="tooln">Related: <a href="/results">Results &amp; method</a> · <a href="/sources">All sources</a> · <a href="/sampling">Lot-sampling planner</a></p>
+</main>
+{% endblock %}
+{% block footer %}Model card from results.json, {{ src('card.backbone', 'bank.json') }}. Benchmark data: <span data-ui-ordinal>MVTec AD (CC BY-NC-SA 4.0)</span>, <span data-ui-ordinal>KolektorSDD2 (CC BY-NC-SA 4.0)</span>. <a class="src" href="/sources">All sources</a>.{% endblock %}

@@ -17,12 +17,19 @@ def _cell(value):
     return value
 
 
-def csv_bytes(rows):
+def csv_table(columns, rows, preamble=()):
+    """CSV with a header row (UTF-8 with BOM for Excel); cells that a spreadsheet would run as a formula are
+    quoted. preamble: rows written before the header (e.g. a stamp line)."""
     stream = StringIO(newline="")
     writer = csv.writer(stream)
-    writer.writerow(REGISTER_COLUMNS)
+    writer.writerows(tuple(map(_cell, row)) for row in preamble)
+    writer.writerow(columns)
     writer.writerows(tuple(map(_cell, row)) for row in rows)
     return stream.getvalue().encode("utf-8-sig")
+
+
+def csv_bytes(rows):
+    return csv_table(REGISTER_COLUMNS, rows)
 
 
 def xlsx_bytes(rows):

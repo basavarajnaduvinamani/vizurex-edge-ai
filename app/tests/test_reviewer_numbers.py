@@ -16,7 +16,9 @@ from app.visurex_app.reviewer import load_results
 
 REVIEWER_ROUTES = ["/", "/results"] + [f"/try?step={n}" for n in range(1, 6)] + [
     "/try?step=5&sample=scratch_head_000&view=img&choice=reject", "/try?step=5&sample=good_000&reveal=1",
-    "/try?step=5&piece=p3&d=rrartr", "/try?step=5&part=bottle&piece=p2", "/evidence", "/sources"]
+    "/try?step=5&piece=p3&d=rrartr", "/try?step=5&part=bottle&piece=p2", "/evidence", "/sources",
+    "/evidence?p=2&r=95&f=1", "/sampling", "/sampling?lot=5&aql=0.65&bounds=screw", "/sampling?lot=900000&aql=6.5",
+    "/model", "/try/record?d=rrartr"]
 
 
 def piece_key(ref):
@@ -64,11 +66,20 @@ class VisibleNumbers(HTMLParser):
         self.values = values
         self.stack = []
         self.text = []
+        self.calc, self.ids = set(), set()
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         ignored = bool(self.stack and self.stack[-1][1])
         ignored |= tag in ("script", "style") or "data-ui-ordinal" in attrs
+        # T-B16 tools: a number computed on the page from the visitor's inputs or a cited table carries
+        # data-calc="<id>", the id of the formula or table source shown on the same page (checked below);
+        # a formula itself (data-formula) is notation, not a figure.
+        if "data-calc" in attrs:
+            self.calc.add(attrs["data-calc"])
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        ignored |= "data-calc" in attrs or "data-formula" in attrs
         key = attrs.get("data-src") if tag in ("data", "tspan") else None
         if tag == "data" and "data-psrc" in attrs:
             # Opaque piece number: still a results.json value, checked against the key the piece maps to.
@@ -110,6 +121,7 @@ def test_reviewer_visible_numbers(route, tmp_path, monkeypatch):
         pytest.skip(f"{route} still renders the existing demo, reviewer route not built")
     parser = VisibleNumbers(load_results())
     parser.feed(response.text)
+    assert parser.calc <= parser.ids, f"data-calc without its formula or source on the page: {parser.calc - parser.ids}"
     text = " ".join(parser.text)
     match = re.search(r".{0,45}\d.{0,45}", text)
     assert match is None, f"Unattributed number on {route}: {match.group()}"

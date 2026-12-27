@@ -537,6 +537,60 @@ def live(add, folder=None):
     add("live.download_mb", mb, f"{mb:.0f}", brel, label="computed", inputs={"model_bytes": total, "runtime_bytes": RUNTIME_BYTES})
 
 
+def model_card(add):
+    """T-B16 /model: the Try-it model as bank.json describes it (the exported encoder, bank and rule)."""
+    rel = LIVE_DIR + "/bank.json"
+    path = ROOT / rel
+    if not path.is_file():
+        return
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    pre = meta.get("preprocess", {})
+    agg = meta.get("aggregation", {})
+    rows = [
+        ("card.backbone", meta.get("model"), meta.get("model")),
+        ("card.input_px", int(meta["input_shape"][-1]), str(meta["input_shape"][-1])),
+        ("card.resize_px", int(pre["resize"]), str(pre["resize"])),
+        ("card.k", int(meta["k"]), str(meta["k"])),
+        ("card.bank_patches", int(meta["shape"][0]), str(meta["shape"][0])),
+        ("card.dim", int(meta["shape"][1]), str(meta["shape"][1])),
+        ("card.patch_grid", int(meta["patch_grid"][0]), str(meta["patch_grid"][0])),
+        ("card.metric", meta["metric"], meta["metric"]),
+        ("card.top_patches", int(meta["top_patches"]), str(meta["top_patches"])),
+        ("card.top_frac", float(agg.get("frac", 0)), f"{float(agg.get('frac', 0)) * 100:.0f}%"),
+        ("card.threshold", float(meta["threshold"]), f"{float(meta['threshold']):.4f}"),
+        ("card.calibration_n", int(meta["calibration_n"]), str(meta["calibration_n"])),
+        ("card.calibration_rank", int(meta["calibration_rank"]), str(meta["calibration_rank"])),
+        ("card.seed", int(meta["seed"]), str(meta["seed"])),
+        ("card.opset", int(meta["opset"]), str(meta["opset"])),
+        ("card.precision", meta["precision"], meta["precision"]),
+        ("card.encoder_sha8", meta["encoder"]["sha256"][:8], meta["encoder"]["sha256"][:8]),
+        ("card.bank_sha8", meta["bank"]["sha256"][:8], meta["bank"]["sha256"][:8]),
+        ("card.export_commit", meta["execution_commit"], meta["execution_commit"][:7]),
+        ("card.created", meta["created_at"][:10], meta["created_at"][:10]),
+    ]
+    for key, value, display in rows:
+        add(key, value, display, rel, label="exploratory")
+
+
+def tools(add, values, code_sha):
+    """T-B16 tools on /evidence and /sampling: the VisureX bounds they start from, and their example inputs."""
+    # Screw exploratory (the Try-it model): one-sided 95% Clopper-Pearson bounds on its breakdown counts.
+    if "explore.screw.caught" in values:
+        src = values["explore.screw.caught"]["source"]
+        caught, n_def = values["explore.screw.caught"]["value"], values["explore.screw.n_defect"]["value"]
+        fa, n_good = values["explore.screw.false_alarms"]["value"], values["explore.screw.n_good"]["value"]
+        lb, ub = lower_bound(caught, n_def), upper_bound(fa, n_good)
+        add("explore.screw.recall_lb95", lb, f"{lb * 100:.1f}%", src, label="exploratory",
+            n=f"{caught} of {n_def} caught", inputs={"x": caught, "n": n_def, "confidence": .95})
+        add("explore.screw.fa_ub95", ub, f"{ub * 100:.1f}%", src, label="exploratory",
+            n=f"{fa} of {n_good} good flagged", inputs={"x": fa, "n": n_good, "confidence": .95})
+    add("tools.table_source", "MIL-STD-105E", "MIL-STD-105E", "app/visurex_app/reviewer/sampling.py", label="rule")
+    rule = "rule:T-B16 example input for the tools (not a plant figure)"
+    add("tools.example_p", 0.01, "1%", rule, label="rule", commit=code_sha)
+    add("tools.example_lot", 5000, "5000", rule, label="rule", commit=code_sha)
+    add("tools.example_aql", 1.0, "1.0", rule, label="rule", commit=code_sha)
+
+
 TESTSETS = (("screw", "app/visurex_app/static/demo/mvtec_screw/testset/testset.json"),
             ("ksdd2", "app/visurex_app/static/demo/ksdd2/testset/testset.json"))
 
@@ -711,6 +765,8 @@ def generate():
     generate.explorer = breakdown(add)
     latency(add)
     live(add)
+    model_card(add)
+    tools(add, values, code_sha)
     for part, rel in TESTSETS:
         testset(add, part, rel)
 

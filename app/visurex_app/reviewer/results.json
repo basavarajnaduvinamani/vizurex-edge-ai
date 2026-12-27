@@ -891,6 +891,166 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 0
   },
+  "card.backbone": {
+    "display": "vit_small_patch14_dinov2.lvd142m",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "vit_small_patch14_dinov2.lvd142m"
+  },
+  "card.bank_patches": {
+    "display": "16384",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 16384
+  },
+  "card.bank_sha8": {
+    "display": "3ba1d488",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "3ba1d488"
+  },
+  "card.calibration_n": {
+    "display": "304",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 304
+  },
+  "card.calibration_rank": {
+    "display": "296",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 296
+  },
+  "card.created": {
+    "display": "2026-12-27",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "2026-12-27"
+  },
+  "card.dim": {
+    "display": "384",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 384
+  },
+  "card.encoder_sha8": {
+    "display": "e20a2f17",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "e20a2f17"
+  },
+  "card.export_commit": {
+    "display": "a57b541",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "a57b5414b74dd7877566dde7bd0153626f455e77"
+  },
+  "card.input_px": {
+    "display": "448",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 448
+  },
+  "card.k": {
+    "display": "16",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 16
+  },
+  "card.metric": {
+    "display": "cosine",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "cosine"
+  },
+  "card.opset": {
+    "display": "17",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 17
+  },
+  "card.patch_grid": {
+    "display": "32",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 32
+  },
+  "card.precision": {
+    "display": "float32",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": "float32"
+  },
+  "card.resize_px": {
+    "display": "512",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 512
+  },
+  "card.seed": {
+    "display": "0",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 0
+  },
+  "card.threshold": {
+    "display": "0.2157",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 0.2156924307346344
+  },
+  "card.top_frac": {
+    "display": "1%",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 0.01
+  },
+  "card.top_patches": {
+    "display": "11",
+    "label": "exploratory",
+    "n": "",
+    "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
+    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "value": 11
+  },
   "evidence.assist_defective": {
     "display": "29",
     "label": "rule",
@@ -1031,6 +1191,19 @@
     "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
     "value": 0.024390243902439025
   },
+  "explore.screw.fa_ub95": {
+    "display": "11.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 41,
+      "x": 1
+    },
+    "label": "exploratory",
+    "n": "1 of 41 good flagged",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.11055312897984332
+  },
   "explore.screw.false_alarms": {
     "display": "1",
     "label": "exploratory",
@@ -1086,6 +1259,19 @@
     "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
     "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
     "value": 0.5042016806722689
+  },
+  "explore.screw.recall_lb95": {
+    "display": "42.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 119,
+      "x": 60
+    },
+    "label": "exploratory",
+    "n": "60 of 119 caught",
+    "source": "experiments/2026-12-27-breakdown/screw_exploratory_scores.csv",
+    "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
+    "value": 0.42519059373772805
   },
   "explore.screw.threshold": {
     "display": "0.2157",
@@ -3344,6 +3530,38 @@
     "source": "rule:T-B3 approved mockup presentation and fixed method",
     "source_commit": "632883252821be558021525527df47f503409f8c",
     "value": 0.95
+  },
+  "tools.example_aql": {
+    "display": "1.0",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B16 example input for the tools (not a plant figure)",
+    "source_commit": "632883252821be558021525527df47f503409f8c",
+    "value": 1.0
+  },
+  "tools.example_lot": {
+    "display": "5000",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B16 example input for the tools (not a plant figure)",
+    "source_commit": "632883252821be558021525527df47f503409f8c",
+    "value": 5000
+  },
+  "tools.example_p": {
+    "display": "1%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B16 example input for the tools (not a plant figure)",
+    "source_commit": "632883252821be558021525527df47f503409f8c",
+    "value": 0.01
+  },
+  "tools.table_source": {
+    "display": "MIL-STD-105E",
+    "label": "rule",
+    "n": "",
+    "source": "app/visurex_app/reviewer/sampling.py",
+    "source_commit": "",
+    "value": "MIL-STD-105E"
   },
   "try.setup.checks": {
     "display": "5",
