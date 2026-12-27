@@ -11,5 +11,5 @@
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B5 | ops/tasks/T-B5.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B6 | ops/tasks/T-B6.md (CLAUDE builds; Codex skip) | CLAUDE |
-| T-B7 | ops/tasks/T-B7.md (Codex: final preview deploy + PR, only after T-B6 status is DONE) | TODO |
+| T-B7 | ops/tasks/T-B7.md (Codex: final preview deploy + PR; WAIT until Claude sets TODO after bottle + KSDD2 are on the pages) | WAIT |
 Done: T-B1, T-ASSETS, T-B2 (Codex); T-B3, T-B8 (Claude).
