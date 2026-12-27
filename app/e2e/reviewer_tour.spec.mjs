@@ -20,7 +20,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     await page.goto('/');
     await page.getByRole('link', { name: /Start the 5-minute review/ }).click();
     await expect(page).toHaveURL(/\/results$/);
-    for (const value of ['0.956', '0.83', 'bf4c170']) await expect(page.locator('main')).toContainText(value);
+    for (const value of ['0.956', '0.830', 'bf4c170']) await expect(page.locator('main')).toContainText(value);
 
     await page.locator('.next').getByRole('link', { name: /Next: Try it/ }).click();
     await expect(page).toHaveURL(/\/try$/);

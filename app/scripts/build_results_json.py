@@ -557,7 +557,7 @@ def generate():
         row = next(r for r in summary["category_results"] if
                    (r["category"], r["method"], r["k"]) == ("screw", method, "8"))
         value = row["image_auroc"]["mean"]
-        add(key, value, f"{value:.2f}", s2, n="3 seeds")
+        add(key, value, f"{value:.3f}", s2, n="3 seeds")
 
     probe = "experiments/2026-12-27-probe/per_seed.csv"
     with (ROOT / probe).open(encoding="utf-8") as handle:
@@ -565,7 +565,7 @@ def generate():
     selected = [r for r in rows if r["method"] == "ViT-S-14-448" and r["k"] == "16"]
     assert sorted(int(r["seed"]) for r in selected) == [0, 1, 2]
     value = sum(float(r["auroc"]) for r in selected) / len(selected)
-    add("probe.screw_auroc_vits448_k16", value, f"{value:.2f}", probe,
+    add("probe.screw_auroc_vits448_k16", value, f"{value:.3f}", probe,
         label="exploratory", n="3 seeds",
         caveat="Settings (448 px, k=16) chosen after the published run; threshold still set on train-good images.")
     for field, count, key in (("n_good", 41, "screw.test_good"),

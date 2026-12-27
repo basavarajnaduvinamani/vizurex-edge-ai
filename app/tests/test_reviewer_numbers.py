@@ -52,8 +52,8 @@ def test_sources_and_rounding():
             decimals = len(number.split(".")[1]) if "." in number else 0
             assert number == f"{value * (100 if percent else 1):.{decimals}f}", key
     for key, expected in (("mvtec.macro_auroc_k8", "0.956"),
-                          ("screw.auroc_k8", "0.83"),
-                          ("screw.patchcore_auroc_k8", "0.63"),
+                          ("screw.auroc_k8", "0.830"),
+                          ("screw.patchcore_auroc_k8", "0.627"),
                           ("prereg.commit", "bf4c170")):
         assert values[key]["display"] == expected
 

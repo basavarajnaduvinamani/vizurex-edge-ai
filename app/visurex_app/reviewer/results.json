@@ -1450,7 +1450,7 @@
   },
   "probe.screw_auroc_vits448_k16": {
     "caveat": "Settings (448 px, k=16) chosen after the published run; threshold still set on train-good images.",
-    "display": "0.94",
+    "display": "0.937",
     "label": "exploratory",
     "n": "3 seeds",
     "source": "experiments/2026-12-27-probe/per_seed.csv",
@@ -1506,7 +1506,7 @@
     "value": 6
   },
   "screw.auroc_k8": {
-    "display": "0.83",
+    "display": "0.830",
     "label": "published",
     "n": "3 seeds",
     "source": "docs/sprint/S2_RESULTS/summary.json",
@@ -1514,7 +1514,7 @@
     "value": 0.8296782127485139
   },
   "screw.patchcore_auroc_k8": {
-    "display": "0.63",
+    "display": "0.627",
     "label": "published",
     "n": "3 seeds",
     "source": "docs/sprint/S2_RESULTS/summary.json",
