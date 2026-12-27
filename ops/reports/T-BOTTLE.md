@@ -13,3 +13,5 @@ Assets pushed at bef041d on assets/2026-12-27. Build merge deferred because Clau
 Fixed filenames, no cherry-picking. k=16 seed 0, 193 independent train-good calibration images; conformal rank 189, alpha .03. Five display cases are not an accuracy estimate. Original/overlay dimensions verified; broken-small overlay visually reviewed. Generator b77289d; output bef041d.
 
 Follow-up d6dfae9: reference manifest uses browser-safe forward slashes; latest assets branch includes both commits.
+
+Integration verified: assets head d6dfae9 is an ancestor of build/reviewer-v1; merge d0f16bc, generated results at 32c08ef.

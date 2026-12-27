@@ -36,3 +36,5 @@ Pushed bef041d; build merge deferred to Claude lock holder. Exact original saved
 Reference WebPs: 480x480, q80, all below 80 KB. Six original images and six overlays: 960x960, q80. Source filenames and seed/k are in refs/refs.json.
 
 Follow-up d6dfae9: reference manifest uses browser-safe forward slashes; latest assets branch includes both commits.
+
+Integration verified on build/reviewer-v1 at 32c08ef (merge d0f16bc).
