@@ -20,3 +20,7 @@ Weakest gap: live model/data-gated additions remain queued.
 Next upgrade: complete T-INDUSTRY assets and re-verify the final preview.
 
 Follow-up final preview: T-B15 has released build at58af997, but latest assets baf2c46 is not an ancestor of build/reviewer-v1. Waiting for the named asset merger (Claude) before the final candidate gate/deploy; initial c79jrp0go preview remains verified.
+
+## Final follow-up pending (27 Dec, 2026-12-27T15:35:08.594416+00:00)
+
+Latest fetched build is6867b96 (T-B16 A regenerate results, commit14:49:31Z). Claude lock still names T-B16; no T-B7b task/status or release exists. Final preview remains blocked on the handoff, not claimed green. Earlier78c1af5 protected preview remains verified. VisA assets51cb95b are complete but not ancestors of this build. Production unchanged. Following protocol step4/next-task handling, resume independent T-PUSH checkpoints while waiting; return to the final-preview card when Claude releases it.
