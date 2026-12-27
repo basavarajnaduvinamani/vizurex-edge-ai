@@ -33,3 +33,13 @@ SDE: Published a protected guided-demo preview and verified its routes, referenc
 ## Final reviewer preview checkpoint
 
 Protected preview at c79jrp0go, snapshot78c1af5; draftPR12, no merge. 340Python passes/3optional skips,32static passes,3local and3hosted tour passes. Single cold mobile LCP1796.781ms and102449bytes, no CI. Source: ops/reports/T-B7.md and build/reports/shots/T-B7/. Data-gated T-INDUSTRY additions are pending, not built by this checkpoint.
+
+## VisA smoke checkpoint
+
+|Fact|Number/status|Source|
+|---|---|---|
+|External-data smoke coverage|12 categories, k8/k16 seed0,24 conditions; saved-score/split checks passed|assets51cb95b: experiments/2026-12-27-visa/validation.json|
+|Uncertainty|1000 stratified bootstrap samples per AUROC; one-sided95% recall/FAR bounds; no seed-stability claim|experiments/2026-12-27-visa/benchmark.py; rows/*.json|
+|Data provenance|Official VisA1cls split,10,821 images; CC BY4.0|experiments/2026-12-27-visa/1cls.csv; download_receipt.json; LICENSE-DATASET|
+
+Pre-doc extension: Ran a labelled exploratory external-data smoke across all VisA categories, preserving misses, false alarms, exact splits and confidence bounds. Do not say factory-ready, novel method, partner validation, or independent confirmatory study.
