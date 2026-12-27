@@ -22,13 +22,43 @@ CACHE=ROOT/"artifacts/2026-12-27-push/dev"
 sys.path.insert(0,str(ROOT/"src"))
 from visurex_fewshot.backbones import DinoV2Backbone, PatchCoreBackbone
 from visurex_fewshot.detector import DetectorConfig,KShotPatchNN
+from patchcore.sampler import ApproximateGreedyCoresetSampler
+
+
+class CachedNormSampler(ApproximateGreedyCoresetSampler):
+    """Cache only the immutable bank norm; retain the inherited arithmetic."""
+    def _compute_batchwise_differences(self,a,b):
+        key=(a.data_ptr(),tuple(a.shape),a.device)
+        if getattr(self,"_key",None)!=key:
+            self._key=key
+            self._norm=a.unsqueeze(1).bmm(a.unsqueeze(2)).reshape(-1,1)
+        bn=b.unsqueeze(1).bmm(b.unsqueeze(2)).reshape(1,-1)
+        return (-2*a.mm(b.T)+self._norm+bn).clamp(0,None).sqrt()
+
+
+def sampler_smoke():
+    source=np.random.default_rng(42).normal(size=(400,384)).astype("float32")
+    sampled=[]
+    for cls in (ApproximateGreedyCoresetSampler,CachedNormSampler):
+        np.random.seed(7)
+        torch.manual_seed(7)
+        with torch.inference_mode():
+            sampled.append(cls(.1,torch.device("cuda")).run(source))
+    assert np.array_equal(*sampled)
+    write_json(EXP/"dev_sampler_smoke.json",dict(n=400,retained=40,seed=7,identical=True))
 
 
 def write_json(path, value):
     path.parent.mkdir(parents=True,exist_ok=True)
     temporary=path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value,indent=2)+"\n",encoding="utf8")
-    temporary.replace(path)
+    for attempt in range(10):
+        try:
+            temporary.replace(path)
+            break
+        except PermissionError:
+            if attempt==9: raise
+            time.sleep(.1*(attempt+1))
 
 
 def safe_path(path):
@@ -198,7 +228,16 @@ def work(config,seed,device="cuda"):
     detector=KShotPatchNN(settings,seed=seed,device=torch.device(device),num_workers=4)
     print("FIT",config["name"],seed,bank.shape,device,flush=True)
     fallback=device=="cpu"
-    detector.fit(bank,tuple(pm["grid"]))
+    # A frozen random projection does not need an autograd graph. This keeps
+    # identical arithmetic while avoiding retention of the full GPU bank.
+    import patchcore.sampler
+    original_sampler=patchcore.sampler.ApproximateGreedyCoresetSampler
+    patchcore.sampler.ApproximateGreedyCoresetSampler=CachedNormSampler
+    try:
+        with torch.inference_mode():
+            detector.fit(bank,tuple(pm["grid"]))
+    finally:
+        patchcore.sampler.ApproximateGreedyCoresetSampler=original_sampler
     del bank
     if config.get("mask"):
         sys.path.insert(0,str(ROOT/"artifacts/anomalydino-probe"))
@@ -258,6 +297,8 @@ CONFIGS=[
 
 
 def run(config,seed,deadline):
+    if (EXP/"dev_rows"/f'{config["name"]}-{seed}.json').exists():
+        return True
     config_file=CACHE/"configs"/(config["name"]+".json")
     write_json(config_file,config)
     log=CACHE/"logs"/f'{config["name"]}-{seed}.log'
@@ -266,11 +307,18 @@ def run(config,seed,deadline):
     if remaining<30:return False
     command=[sys.executable,"-B",str(Path(__file__).resolve()),"--worker",str(config_file),"--seed",str(seed)]
     try:
-        with log.open("w") as stream:
-            result=subprocess.run(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=min(600,remaining))
-        status=dict(returncode=result.returncode,command=command)
-    except subprocess.TimeoutExpired:
-        status=dict(error="TIMEOUT",limit_seconds=min(600,remaining),command=command)
+        with log.open("a") as stream:
+            process=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT)
+            while process.poll() is None:
+                time.sleep(5)
+                if time.monotonic()>=deadline or time.time()-log.stat().st_mtime>900:
+                    process.terminate()
+                    process.wait()
+                    break
+        status=dict(returncode=process.returncode,command=command,
+                    stopped_by_watchdog=process.returncode!=0)
+    except OSError as error:
+        status=dict(error=str(error),command=command)
     write_json(log.with_suffix(".status.json"),status)
     return (EXP/"dev_rows"/f'{config["name"]}-{seed}.json').exists()
 
@@ -279,7 +327,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--worker",type=Path)
     parser.add_argument("--seed",type=int)
+    parser.add_argument("--sampler-smoke",action="store_true")
     args=parser.parse_args()
+    if args.sampler_smoke:
+        sampler_smoke()
+        return
     if args.worker:
         config=json.loads(args.worker.read_text())
         cpu_fallback=False
@@ -294,14 +346,15 @@ def main():
             work(config,args.seed,device="cpu")
         return
     setup()
-    logs=list((CACHE/"logs").glob("*.log"))
-    began=min((p.stat().st_ctime for p in logs),default=time.time())
-    deadline=time.monotonic()+max(0,7200-(time.time()-began))
+    # The owner-directed KSDD2 pause must not consume this process's active
+    # work budget. A generous active cap plus stall watchdog replaces the old
+    # ten-minute worker cap, which could interrupt a valid full coreset fit.
+    deadline=time.monotonic()+6*3600
     for config in CONFIGS:
         for seed in (0,1,2):
             run(config,seed,deadline)
             if time.monotonic()>=deadline:
-                print("Global two-hour budget exhausted",flush=True)
+                print("Active process budget exhausted; checkpoints preserved",flush=True)
                 return
     rows=[json.loads(p.read_text()) for p in (EXP/"dev_rows").glob("*.json")]
     complete=[c for c in CONFIGS if len([r for r in rows if r["config"]["name"]==c["name"]])==3]
