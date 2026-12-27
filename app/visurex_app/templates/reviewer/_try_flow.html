@@ -65,6 +65,16 @@
 <div class="insp"><span class="lab">Inspector</span><div class="acts" role="group" aria-label="Inspector decision">{% for key, label in choices.items() %}<a class="btn{% if key == choice %} on{% endif %}" href="/try?step=5&amp;sample={{ sel.id }}{{ pq }}{{ vq }}&amp;choice={{ key }}" hx-swap="outerHTML show:none" role="button" aria-pressed="{{ 'true' if key == choice else 'false' }}">{{ label }}</a>{% endfor %}</div>
 <p class="chosen" aria-live="polite">{% if choice %}You chose <b>{{ choices[choice] }}</b>. Shown here only; nothing is saved.{% else %}VisureX advises; the inspector decides. Nothing is saved.{% endif %}</p></div>
 <div class="truth"><span class="k"{% if pack.part == 'ksdd2' %} data-ui-ordinal{% endif %}>{{ pack.info.short }} label</span><b>{{ sel.truth }}</b><span class="out {{ sel.result_class }}">{{ sel.result }}</span></div>
+{% if live and pack.part == 'screw' %}<div class="live" data-live data-model="{{ live.model }}" data-bytes="{{ live.bytes }}" data-src="{{ sel.image_full }}" data-recorded="{{ sel.score }}" data-threshold="{{ sel.threshold }}" hidden>
+<div class="lrow"><span class="lab">Live run</span><span class="lab">Optional</span></div>
+<button class="btn" type="button" data-live-run>Run the model in your browser</button>
+<div class="live-warn" data-live-warn role="group" aria-label="Download warning" hidden><p><b>About {{ num('live.download_mb') }} MB download, use Wi-Fi.</b> The model and runtime download once into this browser. Nothing is uploaded.</p><div class="acts"><button class="btn pri" type="button" data-live-go>Download and run</button><button class="btn" type="button" data-live-cancel>Cancel</button></div></div>
+<progress class="live-bar" data-live-bar max="1" value="0" hidden></progress>
+<p class="live-status" data-live-status aria-live="polite" hidden></p>
+<div class="live-out" data-live-out aria-live="polite" hidden></div>
+<label class="live-up"><span>Or try your own photo</span><input type="file" accept="image/*" data-live-file></label>
+<p class="note ood">Out of distribution: this model only knows MVTec screws. Your photo stays in this browser.</p>
+<p class="note">The exported model matched the recorded score on all {{ num('live.parity_n') }} samples (largest difference {{ num('live.parity_max_diff') }}, bar {{ num('live.parity_limit') }}). Runs on WebGPU, or WASM where WebGPU is missing.</p></div>{% endif %}
 </div></div>
 {% endif %}
 {% endif %}

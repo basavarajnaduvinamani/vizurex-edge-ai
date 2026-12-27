@@ -23,6 +23,16 @@ TYPE_NAMES = {"manipulated_front": "Manipulated front", "scratch_head": "Scratch
               "thread_side": "Thread side", "thread_top": "Thread top"}
 
 
+def live_run(values):
+    """The in-browser run, only when the model pack is on disk and parity.json passed on every sample."""
+    if values.get("live.parity_ok", {}).get("value") != "true" or "live.download_mb" not in values:
+        return None
+    if not (demo_pack.PACK_DIR / "model" / "bank.json").is_file():
+        return None
+    return dict(model=demo_pack.URL + "model/",
+                bytes=values["live.model_bytes"]["value"] + values["live.runtime_bytes"]["value"])
+
+
 def latency_rows(values):
     """Latency rows present in results.json (latency.<slug>.p50_ms), in generator order."""
     rows = [k.split(".")[1] for k in values if k.startswith("latency.") and k.endswith(".p50_ms")]
@@ -116,7 +126,7 @@ def build_router(ident, env):
         extra = dict(
             n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=selected, mode="img" if view == "img" else "heat",
             parts=parts, kp=pack.info["prefix"], choice=choice if choice in CHOICES else "", choices=CHOICES,
-            ref_names=ref_names, ref_images=ref_images, trust=trust_status(values))
+            ref_names=ref_names, ref_images=ref_images, trust=trust_status(values), live=live_run(values))
         if request.headers.get("HX-Request") == "true":
             # htmx swap: only the flow block (hx-select picks #flow from it).
             return HTMLResponse(env.get_template("reviewer/_try_flow.html").render(

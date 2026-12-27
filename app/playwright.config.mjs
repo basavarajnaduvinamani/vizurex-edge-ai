@@ -11,6 +11,7 @@ const baseURL = remoteBaseURL || `http://127.0.0.1:${port}`;
 const plantDir = mkdtempSync(join(tmpdir(), 'visurex-plant-e2e-'));
 const benchDir = mkdtempSync(join(tmpdir(), 'visurex-bench-e2e-'));
 const decisionDir = mkdtempSync(join(tmpdir(), 'visurex-decision-e2e-'));
+const fixtureDir = mkdtempSync(join(tmpdir(), 'visurex-fixture-e2e-'));
 
 export default defineConfig({
   testDir: './e2e',
@@ -46,6 +47,17 @@ export default defineConfig({
     command: `python e2e/seed_plant.py --decision && python -m visurex_app serve --mode plant --port ${port + 3}`,
     url: `http://127.0.0.1:${port + 3}/healthz`,
     env: { VISUREX_DATA_DIR: decisionDir },
+    reuseExistingServer: false,
+  }, {
+    // T-B11 "data present" site: fixture model, KolektorSDD2 pack, breakdown and latency data.
+    command: `node scripts/copy_ort.mjs && python e2e/fixture_site.py ${join(fixtureDir, 'site')} && python -m visurex_app serve --mode demo --port ${port + 4}`,
+    url: `http://127.0.0.1:${port + 4}/healthz`,
+    env: {
+      VISUREX_DATA_DIR: fixtureDir,
+      VISUREX_DB: join(fixtureDir, 'demo.sqlite'),
+      VISUREX_DEMO_DIR: join(fixtureDir, 'site/demo'),
+      VISUREX_REVIEWER_DIR: join(fixtureDir, 'site/reviewer'),
+    },
     reuseExistingServer: false,
   }],
 });

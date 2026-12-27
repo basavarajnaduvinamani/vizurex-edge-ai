@@ -38,6 +38,9 @@ app.add_middleware(SessionMiddleware, secret_key=os.environ.get("VISUREX_SESSION
 app.add_middleware(SecurityHeaders, demo=True)
 DEMO_ASSETS = HERE / "visurex_app"
 env = Environment(loader=FileSystemLoader(DEMO_ASSETS / "templates"), autoescape=select_autoescape())
+if os.environ.get("VISUREX_DEMO_DIR"):
+    # Browser tests: serve a fixture demo folder (packs, model) in place of static/demo.
+    app.mount("/static/demo", StaticFiles(directory=os.environ["VISUREX_DEMO_DIR"]), name="demo-fixture")
 app.mount("/static", StaticFiles(directory=DEMO_ASSETS / "static"), name="demo-static")
 CLASSIC = Path(os.environ.get("VISUREX_CLASSIC", ROOT / "artifacts/onboarding/dist"))
 

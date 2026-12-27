@@ -26,10 +26,21 @@ shutil.copyfile(root / "app/requirements.txt", stage / "requirements.txt")
 (stage / "index.py").write_text("from app.main import app\n", encoding="utf-8")
 pack = root / "app/visurex_app/static/demo-pack"
 runtime = root / "app/visurex_app/static/ort"
+live_model = root / "app/visurex_app/static/demo/mvtec_screw/model"
 if (pack / "manifest.json").is_file() and (runtime / "ort.min.js").is_file():
     shutil.copytree(pack, stage / "public/static/demo-pack")
-    shutil.copytree(runtime, stage / "public/static/ort")
     shutil.copyfile(pack / "manifest.json", stage / "app/visurex_app/demo_pack_manifest.json")
+if (live_model / "bank.json").is_file():
+    # Try-it live run (T-B11): the model files and the self-hosted runtime go to the static CDN,
+    # not into the Python function; the function keeps bank.json and parity.json for the page.
+    if not (runtime / "ort.webgpu.min.mjs").is_file():
+        raise SystemExit("Run `npm run build:ort` in app/ first: the live run needs the self-hosted runtime")
+    shutil.copytree(live_model, stage / "public/static/demo/mvtec_screw/model")
+    for heavy in stage.glob("app/visurex_app/static/demo/mvtec_screw/model/*"):
+        if heavy.name not in ("bank.json", "parity.json"):
+            heavy.unlink()
+if (runtime / "ort.min.js").is_file():
+    shutil.copytree(runtime, stage / "public/static/ort")
 shutil.copytree(classic, stage / "public/classic", ignore=shutil.ignore_patterns(
     "vercel.json", "README.md", "node_modules", ".vercel"))
 source = root / "deploy/onboarding"

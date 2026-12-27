@@ -49,6 +49,10 @@ data/interim/
 *.pt
 *.pth
 *.onnx
+# Shipped browser assets (T-B11): the live-run model pack, the kNN graph, test fixtures.
+!app/visurex_app/static/demo/mvtec_screw/model/*.onnx
+!app/visurex_app/static/reviewer/knn_min.onnx
+!app/tests/fixtures/live_model/*.onnx
 
 # Archives and local caches
 *.zip

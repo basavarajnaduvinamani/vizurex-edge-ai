@@ -1,6 +1,7 @@
 {% extends 'reviewer/base.html' %}
 {% block scripts %}<meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"scrollIntoViewOnBoost":false}'>
-<script src="/static/htmx.min.js" defer></script>{% endblock %}
+<script src="/static/htmx.min.js" defer></script>{% if live %}
+<script type="module" src="/static/reviewer/live.mjs"></script>{% endif %}{% endblock %}
 {% block main %}
 <main id="main-content" class="wrap tryflow"><div class="phead"><div><span class="tag">Demo · MVTec AD sample</span><h1>Try it</h1></div>
 <p>Set up a part, see what the model compares against, see why it is not trusted yet, then check pieces the way an inspector would. Each step takes a few seconds.</p></div>

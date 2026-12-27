@@ -229,3 +229,86 @@ def test_latency_missing_columns_fail_loudly(tmp_path, monkeypatch):
     monkeypatch.setattr(gen, "ROOT", tmp_path)
     with pytest.raises(ValueError, match="p50"):
         gen.latency(lambda *a, **k: None, "l.csv")
+
+
+# ---- E. live run in the browser --------------------------------------------
+
+LIVE_FIX = FIXTURES / "live_model"
+
+
+@pytest.fixture
+def live_pack(tmp_path, monkeypatch):
+    folder = tmp_path / "mvtec_screw"
+    shutil.copytree(demo_pack.PACK_DIR, folder, ignore=shutil.ignore_patterns("model"))
+    shutil.copytree(LIVE_FIX, folder / "model")
+    monkeypatch.setattr(demo_pack, "PACK_DIR", folder)
+    return folder
+
+
+def test_live_absent_keeps_replay_unchanged():
+    if (demo_pack.PACK_DIR / "model" / "bank.json").is_file():
+        pytest.skip("the real model pack is merged")
+    text = get("/try?step=5")
+    assert "data-live" not in text and "live.mjs" not in text
+    assert re.findall(r'<script[^>]*src="([^"]+)"', text) == ["/static/htmx.min.js"]
+    assert "Replay of a recorded run — no live model" in text
+
+
+def test_live_present_and_parity_passed_shows_the_runner(live_pack, monkeypatch):
+    values = with_results(monkeypatch, collect(gen.live, "app/tests/fixtures/live_model"))
+    assert values["live.parity_ok"]["value"] == "true" and values["live.parity_n"]["value"] == 6
+    text = get("/try?step=5")
+    assert re.findall(r'<script[^>]*src="([^"]+)"', text) == ["/static/htmx.min.js", "/static/reviewer/live.mjs"]
+    panel = re.search(r'<div class="live" data-live.*?Runs on WebGPU', text, re.S).group()
+    assert 'data-model="/static/demo/mvtec_screw/model/"' in panel and " hidden>" in panel
+    assert "Run the model in your browser" in panel
+    assert re.search(r'About <data value="[^"]+" data-src="live.download_mb">\d+</data> MB download, use Wi-Fi\.', panel)
+    assert "Out of distribution: this model only knows MVTec screws." in panel
+    # The chip still says replay: only a finished browser run changes it (client side).
+    assert "Replay of a recorded run — no live model" in text
+    # Bottle has no live model: no panel there.
+    check_numbers(text, values)
+    # Every step carries the module so the panel binds after htmx swaps.
+    assert "/static/reviewer/live.mjs" in get("/try?step=1")
+
+
+@pytest.mark.parametrize("mutate", ["fail", "five", "missing"])
+def test_live_hidden_when_parity_fails_or_files_missing(live_pack, monkeypatch, tmp_path, mutate):
+    model = tmp_path / "fix"
+    shutil.copytree(LIVE_FIX, model)
+    parity = json.loads((model / "parity.json").read_text())
+    if mutate == "fail":
+        parity["rows"][2]["abs_diff"] = 0.0021
+    elif mutate == "five":
+        parity["rows"] = parity["rows"][:5]
+    (model / "parity.json").write_text(json.dumps(parity))
+    if mutate == "missing":
+        (model / "bank.bin.part1").unlink()
+        monkeypatch.setattr(gen, "ROOT", tmp_path)
+        monkeypatch.setattr(gen, "source_commit", lambda path: "0" * 40)
+        with pytest.raises(ValueError, match="missing"):
+            gen.live(lambda *a, **k: None, "fix")
+        return
+    monkeypatch.setattr(gen, "ROOT", tmp_path)
+    monkeypatch.setattr(gen, "source_commit", lambda path: "0" * 40)
+    values = with_results(monkeypatch, collect(gen.live, "fix"))
+    assert values["live.parity_ok"]["value"] == "false"
+    text = get("/try?step=5")
+    assert "data-live" not in text and "live.mjs" not in text
+
+
+def test_parity_reader_accepts_common_layouts():
+    assert gen.parity_diffs([{"sample": "a", "recorded": 0.2, "onnx": 0.2004}]) == pytest.approx([0.0004])
+    assert gen.parity_diffs({"a": {"abs_diff": 0.0001}, "b": {"diff": -0.0002}}) == pytest.approx([0.0001, 0.0002])
+    assert gen.parity_diffs({"samples": [{"python_score": 1, "ort_score": 1.5}], "max_abs_diff": 0.5}) == [0.5]
+    with pytest.raises(ValueError):
+        gen.parity_diffs([{"sample": "a"}])
+
+
+def test_ort_is_self_hosted_and_listed():
+    copy = (ROOT / "app/scripts/copy_ort.mjs").read_text(encoding="utf-8")
+    for name in ("ort.webgpu.min.mjs", "ort-wasm-simd-threaded.jsep.wasm", "ort-wasm-simd-threaded.jsep.mjs"):
+        assert name in copy
+    live = (ROOT / "app/visurex_app/static/reviewer/live.mjs").read_text(encoding="utf-8")
+    assert "'/static/ort/ort.webgpu.min.mjs'" in live and "://" not in live
+    assert (ROOT / "app/visurex_app/static/reviewer/knn_min.onnx").is_file()

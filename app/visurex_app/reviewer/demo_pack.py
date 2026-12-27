@@ -8,9 +8,11 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 import hashlib
 import json
+import os
 from pathlib import Path
 
-DEMO = Path(__file__).resolve().parents[1] / "static/demo"
+# VISUREX_DEMO_DIR: a fixture demo folder for the browser tests (served at /static/demo by app/main.py).
+DEMO = Path(os.environ.get("VISUREX_DEMO_DIR") or Path(__file__).resolve().parents[1] / "static/demo")
 PACK_DIR = DEMO / "mvtec_screw"
 BOTTLE_DIR = DEMO / "mvtec_bottle"
 KSDD2_DIR = DEMO / "ksdd2"
