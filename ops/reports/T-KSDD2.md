@@ -17,3 +17,5 @@ Runtime issue: one seed1 checkpoint replacement hit a transient Windows Permissi
 Real production images (KolektorSDD2), non-commercial licence; not our partner's parts.
 
 Full seed0 completed and pushed at 08ba999: AUROC 0.9667988610941631 [0.9391811572096808, 0.986150345739272], caught 88/110, false alarms 18/894; threshold 0.1464163213968277; component median 206.10820000001695ms (n=20). Recall one-sided lower95 0.7268895741372267; FAR upper95 0.02971122057037957. This still misses 22 defective images and does not establish factory readiness. Seeds1/2 remain in progress.
+
+Full seed1 completed and pushed at 9c4bd2b: AUROC 0.9677140532845231 [0.9411894956274153, 0.9863862619483424], caught 88/110, false alarms 16/894; threshold 0.145673006772995; component median 205.7978499942692ms (n=20). Source rows/kfull_seed1.json. Full seed2 now running.
