@@ -1,0 +1,6100 @@
+{
+  "category": "pipe_fryum",
+  "seed": 0,
+  "pool": [
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/000.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/004.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/005.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/008.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/010.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/011.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/015.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/018.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/019.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/020.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/021.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/022.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/024.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/025.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/026.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/027.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/028.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/029.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/030.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/032.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/033.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/034.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/036.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/037.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/038.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/040.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/041.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/042.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/043.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/044.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/045.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/046.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/047.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/048.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/049.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/051.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/052.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/053.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/054.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/056.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/057.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/058.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/059.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/060.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/061.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/063.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/064.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/065.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/066.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/067.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/068.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/070.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/071.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/072.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/074.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/075.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/076.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/077.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/078.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/079.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/080.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/081.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/082.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/083.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/085.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/086.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/088.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/090.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/091.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/092.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/094.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/095.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/096.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/097.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/099.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/100.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/101.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/102.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/103.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/105.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/106.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/107.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/108.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/110.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/111.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/112.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/113.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/114.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/115.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/117.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/118.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/119.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/120.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/121.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/122.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/124.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/125.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/126.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/127.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/128.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/129.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/132.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/133.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/134.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/135.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/136.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/137.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/138.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/139.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/140.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/141.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/142.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/144.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/145.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/146.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/149.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/150.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/151.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/152.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/153.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/154.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/155.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/157.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/158.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/159.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/160.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/161.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/162.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/163.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/164.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/167.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/168.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/169.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/170.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/171.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/174.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/175.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/177.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/178.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/180.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/182.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/183.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/184.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/186.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/187.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/188.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/189.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/190.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/191.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/193.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/194.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/195.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/196.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/197.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/198.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/200.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/202.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/204.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/205.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/208.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/209.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/210.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/211.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/212.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/214.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/215.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/216.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/217.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/218.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/219.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/220.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/221.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/223.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/224.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/225.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/226.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/229.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/233.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/234.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/235.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/236.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/237.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/238.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/240.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/241.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/242.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/243.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/248.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/249.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/250.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/252.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/253.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/255.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/256.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/257.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/258.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/261.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/263.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/264.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/265.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/266.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/267.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/268.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/270.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/271.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/273.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/274.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/277.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/278.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/279.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/281.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/282.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/283.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/285.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/286.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/287.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/288.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/291.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/292.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/293.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/294.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/295.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/296.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/300.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/301.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/302.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/303.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/304.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/305.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/306.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/308.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/310.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/312.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/314.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/315.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/316.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/318.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/319.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/320.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/321.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/322.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/326.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/327.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/329.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/330.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/331.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/332.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/333.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/334.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/338.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/339.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/343.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/346.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/347.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/348.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/349.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/350.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/353.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/354.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/355.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/356.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/357.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/358.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/359.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/360.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/361.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/364.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/365.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/368.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/370.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/371.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/372.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/376.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/378.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/379.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/380.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/381.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/382.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/383.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/385.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/386.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/387.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/388.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/391.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/394.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/395.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/396.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/397.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/399.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/401.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/404.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/407.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/408.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/409.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/410.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/411.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/412.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/414.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/415.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/416.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/417.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/418.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/419.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/420.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/421.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/422.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/423.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/424.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/425.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/426.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/427.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/428.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/430.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/431.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/432.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/433.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/434.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/436.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/437.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/439.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/440.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/442.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/443.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/444.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/445.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/447.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/448.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/449.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/450.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/451.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/454.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/455.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/457.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/458.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/463.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/464.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/465.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/466.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/468.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/470.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/471.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/472.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/473.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/474.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/475.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/476.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/478.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/479.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/480.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/481.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/483.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/486.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/488.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/489.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/490.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/493.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/494.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/495.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/498.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/499.JPG",
+      "mask": ""
+    }
+  ],
+  "calibration": [
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/001.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/002.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/003.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/007.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/009.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/014.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/016.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/017.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/031.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/035.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/039.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/055.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/062.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/069.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/073.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/109.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/116.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/123.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/131.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/147.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/156.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/165.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/172.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/173.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/176.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/179.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/185.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/192.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/199.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/201.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/203.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/206.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/207.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/222.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/227.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/230.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/231.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/232.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/246.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/247.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/251.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/254.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/259.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/262.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/269.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/275.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/280.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/289.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/290.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/297.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/298.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/299.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/311.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/313.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/317.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/323.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/325.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/328.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/335.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/336.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/340.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/341.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/345.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/351.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/362.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/363.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/366.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/373.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/374.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/375.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/390.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/393.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/403.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/406.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/413.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/429.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/438.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/441.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/452.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/453.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/456.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/459.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/462.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/469.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/477.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/485.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/491.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/492.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/496.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/497.JPG",
+      "mask": ""
+    }
+  ],
+  "test": [
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/000.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/000.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/001.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/001.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/002.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/002.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/003.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/003.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/004.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/004.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/005.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/005.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/006.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/006.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/007.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/007.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/008.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/008.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/009.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/009.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/010.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/010.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/011.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/011.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/012.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/012.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/013.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/013.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/014.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/014.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/015.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/015.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/016.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/016.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/017.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/017.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/018.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/018.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/019.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/019.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/020.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/020.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/021.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/021.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/022.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/022.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/023.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/023.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/024.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/024.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/025.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/025.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/026.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/026.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/027.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/027.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/028.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/028.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/029.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/029.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/030.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/030.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/031.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/031.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/032.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/032.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/033.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/033.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/034.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/034.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/035.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/035.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/036.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/036.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/037.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/037.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/038.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/038.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/039.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/039.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/040.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/040.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/041.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/041.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/042.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/042.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/043.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/043.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/044.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/044.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/045.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/045.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/046.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/046.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/047.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/047.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/048.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/048.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/049.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/049.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/050.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/050.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/051.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/051.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/052.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/052.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/053.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/053.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/054.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/054.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/055.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/055.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/056.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/056.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/057.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/057.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/058.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/058.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/059.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/059.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/060.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/060.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/061.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/061.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/062.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/062.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/063.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/063.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/064.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/064.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/065.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/065.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/066.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/066.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/067.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/067.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/068.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/068.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/069.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/069.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/070.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/070.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/071.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/071.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/072.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/072.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/073.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/073.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/074.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/074.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/075.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/075.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/076.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/076.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/077.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/077.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/078.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/078.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/079.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/079.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/080.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/080.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/081.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/081.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/082.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/082.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/083.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/083.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/084.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/084.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/085.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/085.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/086.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/086.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/087.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/087.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/088.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/088.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/089.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/089.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/090.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/090.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/091.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/091.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/092.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/092.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/093.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/093.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/094.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/094.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/095.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/095.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/096.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/096.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/097.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/097.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/098.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/098.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/099.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/099.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/006.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/012.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/013.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/023.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/050.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/084.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/087.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/089.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/093.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/098.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/104.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/130.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/143.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/148.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/166.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/181.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/213.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/228.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/239.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/244.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/245.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/260.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/272.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/276.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/284.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/307.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/309.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/324.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/337.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/342.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/344.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/352.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/367.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/369.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/377.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/384.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/389.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/392.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/398.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/400.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/402.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/405.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/435.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/446.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/460.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/461.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/467.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/482.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/484.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/487.JPG",
+      "mask": ""
+    }
+  ],
+  "references": {
+    "8": [
+      5,
+      14,
+      27,
+      96,
+      109,
+      181,
+      225,
+      300
+    ],
+    "16": [
+      5,
+      14,
+      26,
+      61,
+      93,
+      107,
+      177,
+      179,
+      217,
+      220,
+      230,
+      262,
+      287,
+      293,
+      324,
+      348
+    ]
+  },
+  "selected_pool_indices": [
+    5,
+    14,
+    26,
+    27,
+    61,
+    93,
+    96,
+    107,
+    109,
+    177,
+    179,
+    181,
+    217,
+    220,
+    225,
+    230,
+    262,
+    287,
+    293,
+    300,
+    324,
+    348
+  ],
+  "feature_rows": [
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/011.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/026.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/041.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/042.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/081.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/121.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/125.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/138.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/140.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/233.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/235.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/237.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/291.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/294.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/302.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/308.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/358.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/397.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/409.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/417.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/445.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/480.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/001.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/002.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/003.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/007.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/009.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/014.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/016.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/017.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/031.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/035.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/039.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/055.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/062.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/069.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/073.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/109.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/116.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/123.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/131.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/147.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/156.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/165.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/172.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/173.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/176.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/179.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/185.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/192.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/199.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/201.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/203.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/206.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/207.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/222.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/227.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/230.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/231.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/232.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/246.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/247.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/251.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/254.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/259.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/262.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/269.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/275.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/280.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/289.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/290.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/297.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/298.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/299.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/311.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/313.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/317.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/323.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/325.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/328.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/335.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/336.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/340.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/341.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/345.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/351.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/362.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/363.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/366.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/373.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/374.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/375.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/390.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/393.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/403.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/406.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/413.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/429.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/438.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/441.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/452.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/453.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/456.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/459.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/462.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/469.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/477.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/485.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/491.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/492.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/496.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "train",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/497.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/000.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/000.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/001.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/001.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/002.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/002.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/003.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/003.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/004.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/004.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/005.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/005.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/006.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/006.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/007.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/007.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/008.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/008.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/009.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/009.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/010.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/010.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/011.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/011.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/012.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/012.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/013.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/013.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/014.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/014.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/015.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/015.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/016.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/016.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/017.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/017.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/018.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/018.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/019.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/019.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/020.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/020.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/021.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/021.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/022.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/022.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/023.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/023.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/024.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/024.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/025.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/025.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/026.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/026.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/027.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/027.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/028.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/028.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/029.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/029.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/030.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/030.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/031.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/031.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/032.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/032.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/033.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/033.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/034.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/034.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/035.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/035.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/036.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/036.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/037.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/037.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/038.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/038.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/039.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/039.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/040.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/040.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/041.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/041.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/042.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/042.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/043.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/043.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/044.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/044.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/045.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/045.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/046.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/046.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/047.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/047.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/048.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/048.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/049.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/049.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/050.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/050.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/051.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/051.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/052.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/052.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/053.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/053.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/054.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/054.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/055.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/055.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/056.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/056.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/057.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/057.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/058.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/058.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/059.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/059.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/060.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/060.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/061.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/061.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/062.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/062.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/063.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/063.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/064.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/064.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/065.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/065.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/066.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/066.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/067.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/067.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/068.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/068.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/069.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/069.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/070.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/070.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/071.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/071.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/072.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/072.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/073.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/073.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/074.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/074.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/075.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/075.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/076.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/076.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/077.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/077.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/078.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/078.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/079.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/079.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/080.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/080.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/081.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/081.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/082.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/082.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/083.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/083.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/084.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/084.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/085.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/085.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/086.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/086.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/087.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/087.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/088.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/088.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/089.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/089.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/090.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/090.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/091.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/091.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/092.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/092.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/093.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/093.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/094.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/094.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/095.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/095.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/096.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/096.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/097.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/097.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/098.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/098.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "anomaly",
+      "image": "pipe_fryum/Data/Images/Anomaly/099.JPG",
+      "mask": "pipe_fryum/Data/Masks/Anomaly/099.png"
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/006.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/012.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/013.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/023.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/050.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/084.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/087.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/089.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/093.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/098.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/104.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/130.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/143.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/148.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/166.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/181.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/213.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/228.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/239.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/244.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/245.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/260.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/272.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/276.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/284.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/307.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/309.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/324.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/337.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/342.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/344.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/352.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/367.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/369.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/377.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/384.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/389.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/392.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/398.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/400.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/402.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/405.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/435.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/446.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/460.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/461.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/467.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/482.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/484.JPG",
+      "mask": ""
+    },
+    {
+      "object": "pipe_fryum",
+      "split": "test",
+      "label": "normal",
+      "image": "pipe_fryum/Data/Images/Normal/487.JPG",
+      "mask": ""
+    }
+  ]
+}
