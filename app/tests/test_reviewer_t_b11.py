@@ -312,3 +312,45 @@ def test_ort_is_self_hosted_and_listed():
     live = (ROOT / "app/visurex_app/static/reviewer/live.mjs").read_text(encoding="utf-8")
     assert "'/static/ort/ort.webgpu.min.mjs'" in live and "://" not in live
     assert (ROOT / "app/visurex_app/static/reviewer/knn_min.onnx").is_file()
+
+
+# ---- G. speed and staying on the domain -------------------------------------
+
+PAGES = ["/", "/results", "/evidence"] + [f"/try?step={n}" for n in range(1, 6)]
+
+
+@pytest.mark.parametrize("route", PAGES)
+def test_only_citations_leave_the_domain(route):
+    text = get(route)
+    for tag in re.findall(r"<a\b[^>]*>", text):
+        href = re.search(r'href="([^"]*)"', tag)
+        if not href or href.group(1).startswith(("/", "#")):
+            continue
+        assert href.group(1).startswith("https://"), tag
+        assert re.search(r'class="[^"]*\bsrc\b', tag), f"external link that is not a citation on {route}: {tag}"
+    for attr in re.findall(r'<(?:img|script|link|source)\b[^>]*\s(?:src|href)="([^"]*)"', text):
+        assert attr.startswith("/"), attr
+
+
+def test_landing_and_results_prefetch_try():
+    for route in ("/", "/results"):
+        assert '<link rel="prefetch" href="/try">' in get(route)
+
+
+@pytest.mark.parametrize("route", ["/", "/results"] + [f"/try?step={n}" for n in range(1, 6)])
+def test_images_have_size_and_try_images_are_webp(route):
+    text = get(route)
+    for tag in re.findall(r"<img\b[^>]*>", text):
+        assert re.search(r'\swidth="\d+"', tag) and re.search(r'\sheight="\d+"', tag), tag
+        src = re.search(r'src="([^"]*)"', tag).group(1)
+        if src.startswith("/static/demo/mvtec_screw/"):
+            assert src.endswith(".webp"), src
+
+
+def test_below_the_fold_images_are_lazy():
+    text = get("/results")
+    for tag in re.findall(r"<img\b[^>]*>", text):
+        assert 'loading="lazy"' in tag, tag
+    for step in (2, 3):
+        for tag in re.findall(r"<img\b[^>]*>", get(f"/try?step={step}")):
+            assert 'loading="lazy"' in tag, tag
