@@ -276,6 +276,9 @@ def generate():
             value = float(median[field]) if "95" in key else int(median[field])
             display = f"{value*100:.1f}%" if "95" in key else str(value)
             add(key, value, display, result_path, label="published")
+        add("prereg.seeds", len(primary), str(len(primary)), result_path, label="published")
+        seeds_passed = sum(r["passed"] == "True" for r in primary)
+        add("prereg.seeds_passed", seeds_passed, str(seeds_passed), result_path, label="published")
         for key, field, count in (("prereg.recall", "recall", 119),
                                   ("prereg.false_alarm_rate", "false_alarm_rate", 41)):
             value = float(median[field])
@@ -286,6 +289,12 @@ def generate():
         raise ValueError(f"Copy the discovered confirmatory evidence first: {found}")
     else:
         add("prereg.status", "pending", "Pending", prereg, label="rule", commit=sha)
+
+    # The pass bar fixed in PREREG.md section 5 before the run (never lowered after it).
+    add("prereg.bar_caught", 108, "108", prereg, label="rule", commit=sha)
+    add("prereg.bar_recall", 0.90, "90%", prereg, label="rule", commit=sha)
+    add("prereg.bar_recall_lb", 0.80, "80%", prereg, label="rule", commit=sha)
+    add("prereg.bar_fa", 2, "2", prereg, label="rule", commit=sha)
 
     manifest_path = "docs/platform/release_manifest.json"
     manifest = json.loads((ROOT / manifest_path).read_text())
