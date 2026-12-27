@@ -4649,5 +4649,5 @@
   "caveat": "Replay gallery, not new independent validation; live browser resampling can differ.",
   "created_at": "2026-12-27T13:57:20.528129+00:00",
   "execution_commit": "1ae7b4b4bdee9e1b3fd04a8ec1f9b7a0b2d54ea8",
-  "command": "experiments/2026-12-27-industry/testset_pack.py --workspace C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development --ksdd-data C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/ksdd2-download/extracted --ksdd-bank C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/2026-12-27-ksdd2/bank_kfull_seed1.npy"
+  "command": "experiments/2026-12-27-industry/testset_pack.py --workspace <workspace> --ksdd-data <workspace>/artifacts/ksdd2-download/extracted --ksdd-bank <workspace>/artifacts/2026-12-27-ksdd2/bank_kfull_seed1.npy"
 }

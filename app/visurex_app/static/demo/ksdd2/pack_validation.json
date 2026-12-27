@@ -3,6 +3,6 @@
   "all_scores_within_1e5": true,
   "max_abs_diff": 0.0,
   "all_webps_under120KB": true,
-  "command": "experiments/2026-12-27-industry/ksdd2_pack.py --eval C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/ksdd2-worktree/experiments/2026-12-27-ksdd2 --data C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/ksdd2-download/extracted --bank C:/Users/Viraj/OneDrive/Desktop/vizurex-edge-ai/development/artifacts/2026-12-27-ksdd2/bank_kfull_seed1.npy",
+  "command": "experiments/2026-12-27-industry/ksdd2_pack.py --eval <workspace>/artifacts/ksdd2-worktree/experiments/2026-12-27-ksdd2 --data <workspace>/artifacts/ksdd2-download/extracted --bank <workspace>/artifacts/2026-12-27-ksdd2/bank_kfull_seed1.npy",
   "execution_commit": "4437eecf2fa9f64b26024d3f21de403e737aabbf"
 }
