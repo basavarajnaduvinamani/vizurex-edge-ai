@@ -14,9 +14,12 @@ from pathlib import Path
 DEST = Path(__file__).resolve().parents[1] / "visurex_app/static/reviewer.css"
 HAND = "/* ==== hand-written (kept by build_reviewer_css.py) ==== */"
 PAGES = ["landing", "results", "tryit", "evidence"]
-FONTS = """@font-face{font-family:"VX";font-weight:400;font-display:swap;src:url(/static/fonts/barlow-400.woff2) format("woff2")}
-@font-face{font-family:"VX";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-600.woff2) format("woff2")}
-@font-face{font-family:"VXC";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-condensed-600.woff2) format("woff2")}"""
+FONTS = """@font-face{font-family:"VX";font-weight:400;font-display:swap;src:url(/static/fonts/barlow-400.woff2?v=1) format("woff2")}
+@font-face{font-family:"VX";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-600.woff2?v=1) format("woff2")}
+@font-face{font-family:"VXC";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-condensed-600.woff2?v=1) format("woff2")}
+@font-face{font-family:"VX-fb";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");size-adjust:95.9%;ascent-override:104.3%;descent-override:20.9%;line-gap-override:0%}
+@font-face{font-family:"VX-fb";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:91.4%;ascent-override:109.4%;descent-override:21.9%;line-gap-override:0%}
+@font-face{font-family:"VXC-fb";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:78.2%;ascent-override:127.9%;descent-override:25.6%;line-gap-override:0%}"""
 
 
 def parse(css):

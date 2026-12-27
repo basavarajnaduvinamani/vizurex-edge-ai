@@ -3,17 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <title>{% block title %}{{ title }} | VisureX{% endblock %}</title>
-<link rel="preload" href="/static/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/reviewer.css">
+{% set desc = description or 'VisureX photographs small metal parts from four sides, compares every view with known-good parts and shows the inspector where to look. The inspector decides.' %}
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisureX">
+<meta property="og:title" content="{{ title }} | VisureX">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content='{{ canonical or (site_url ~ "/") }}'>
+<meta property="og:image" content='{{ site_url }}/static/og.png?v={{ asset_v }}'>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VisureX: a real MVTec screw photo with its heatmap and the line Visual inspection that earns trust, one check at a time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }} | VisureX">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content='{{ site_url }}/static/og.png?v={{ asset_v }}'>
+<link rel="icon" href="/static/favicon.svg?v={{ asset_v }}" type="image/svg+xml">
+<link rel="icon" href="/static/icons/favicon-32.png?v={{ asset_v }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v={{ asset_v }}" sizes="180x180">
+<link rel="manifest" href="/static/manifest.webmanifest?v={{ asset_v }}">
+<link rel="preload" href="/static/fonts/barlow-400.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/barlow-600.woff2?v=1" as="font" type="font/woff2" crossorigin>
+{% if page in ('landing', 'tryit') %}<link rel="preload" href="/static/fonts/barlow-condensed-600.woff2?v=1" as="font" type="font/woff2" crossorigin>
+{% endif %}<link rel="stylesheet" href="/static/reviewer.css?v={{ asset_v }}">
 {% if page in ('landing', 'results') %}<link rel="prefetch" href="/try">
-<link rel="prefetch" href="/static/htmx.min.js" as="script">{% endif %}
+<link rel="prefetch" href="/static/htmx.min.js?v={{ asset_v }}" as="script">{% endif %}
 {% block scripts %}{% endblock %}
 </head>
 <body class="rv pg-{{ page }}">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 {% include "reviewer/_nav.html" %}
 {% block main %}{% endblock %}
-<footer><div class="wrap"><span>{% block footer %}{% endblock %}</span><span><a class="src" href="/sources">Sources</a> · VisureX · reviewer preview</span></div></footer>
+<footer><div class="wrap"><span class="ft-l">{% block footer %}{% endblock %}</span><span class="ft-r"><a class="src" href="/sources">Sources</a> · VisureX · reviewer preview</span></div></footer>
 </body></html>

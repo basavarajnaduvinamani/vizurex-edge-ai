@@ -1,9 +1,12 @@
 /* Generated from the final B2 mock-ups by app/scripts/build_reviewer_css.py. */
-@font-face{font-family:"VX";font-weight:400;font-display:swap;src:url(/static/fonts/barlow-400.woff2) format("woff2")}
-@font-face{font-family:"VX";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-600.woff2) format("woff2")}
-@font-face{font-family:"VXC";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"VX";font-weight:400;font-display:swap;src:url(/static/fonts/barlow-400.woff2?v=1) format("woff2")}
+@font-face{font-family:"VX";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-600.woff2?v=1) format("woff2")}
+@font-face{font-family:"VXC";font-weight:600;font-display:swap;src:url(/static/fonts/barlow-condensed-600.woff2?v=1) format("woff2")}
+@font-face{font-family:"VX-fb";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");size-adjust:95.9%;ascent-override:104.3%;descent-override:20.9%;line-gap-override:0%}
+@font-face{font-family:"VX-fb";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:91.4%;ascent-override:109.4%;descent-override:21.9%;line-gap-override:0%}
+@font-face{font-family:"VXC-fb";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:78.2%;ascent-override:127.9%;descent-override:25.6%;line-gap-override:0%}
 /* shared by all four pages */
-.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence){--bg:#fff;--ink:#14181b;--ink2:#2c3337;--muted:#5a6368;--faint:#868f94;--rule:#dde1e3;--line:#14181b;--frame:#f1f2f2; --acc:#c2410c;--acc-ink:#a3360a;--acc-tint:#fcefe8;--m0:#f6f7f7;--m1:#cdd2d5;--m2:#b4bbbf;--m3:#929a9f;--m4:#737c81; --sans:"VX",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--cond:"VXC","VX",system-ui,sans-serif}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence){--bg:#fff;--ink:#14181b;--ink2:#2c3337;--muted:#5a6368;--faint:#868f94;--rule:#dde1e3;--line:#14181b;--frame:#f1f2f2; --acc:#c2410c;--acc-ink:#a3360a;--acc-tint:#fcefe8;--m0:#f6f7f7;--m1:#cdd2d5;--m2:#b4bbbf;--m3:#929a9f;--m4:#737c81; --sans:"VX","VX-fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--cond:"VXC","VXC-fb","VX","VX-fb",system-ui,sans-serif}
 .rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) *{box-sizing:border-box}
 .rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence){-webkit-text-size-adjust:100%}
 .rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence){margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
@@ -835,7 +838,7 @@
 
 /* ==== hand-written (kept by build_reviewer_css.py) ==== */
 /* Shared tokens for reviewer pieces shown inside the classic app (bench banner). */
-.rv{--bg:#fff;--ink:#14181b;--ink2:#2c3337;--muted:#5a6368;--faint:#868f94;--rule:#dde1e3;--line:#14181b;--acc:#c2410c;--acc-ink:#a3360a;--m0:#f6f7f7;--sans:"VX",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rv{--bg:#fff;--ink:#14181b;--ink2:#2c3337;--muted:#5a6368;--faint:#868f94;--rule:#dde1e3;--line:#14181b;--acc:#c2410c;--acc-ink:#a3360a;--m0:#f6f7f7;--sans:"VX","VX-fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .rv .reviewer-banner{padding:10px 24px;border-bottom:1px solid var(--rule);font:400 15px/1.5 var(--sans);color:var(--ink)}
 .rv .reviewer-banner form{display:inline}
 .rv .reviewer-banner button{margin-left:12px;min-height:44px}
@@ -1290,3 +1293,86 @@
 .rv.pg-error main{padding-bottom:64px}
 @media (max-width:760px){.rv.pg-error .errlinks{grid-template-columns:1fr}.rv.pg-error .errlinks li{border-left:1px solid var(--rule)}}
 .rv.pg-tryit .mstamp5.cav{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline}
+/* ==== T-B15 finish polish ==== */
+/* Fallback faces sized to Barlow (size-adjust, ascent/descent) so the swap to the web font does not shift lines. */
+.rv.rv{--sans:"VX","VX-fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--cond:"VXC","VXC-fb","VX","VX-fb",system-ui,sans-serif}
+/* Type: pretty paragraphs, balanced headings; tabular figures wherever numbers line up. */
+.rv p,.rv span,.rv small,.rv li,.rv dd,.rv figcaption{text-wrap:pretty}
+.rv h1,.rv h2,.rv h3{text-wrap:balance}
+.rv td,.rv .chip,.rv .lab,.rv .num,.rv data,.rv .prog,.rv .tl{font-variant-numeric:tabular-nums}
+/* File paths keep their real case and spacing inside uppercase label strips. */
+.rv .ph .meta em,.rv .fpath{text-transform:none;letter-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:400;font-size:11px}
+.rv.pg-tryit .view .h .cl .fpath{font-size:12px;color:var(--ink2)}
+/* Contrast: --faint only on text of 18px and up; small text uses --muted. */
+.rv.pg-landing .steps b em,.rv.pg-landing .flow b em,.rv.pg-results .path em,.rv.pg-evidence .why li em,.rv.pg-landing .fr .s .s-w,.rv.pg-landing .fr .s .s-c{color:var(--muted)}
+.rv .ph .meta em{color:inherit}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) .xm{color:var(--ink2);border-color:var(--m4);background:var(--m0)}
+.rv.pg-landing .mstamp .xm{background:transparent}
+@keyframes t0{0%,0%{color:var(--muted)}1%,96%{color:var(--ink)}100%{color:var(--muted)}}
+@keyframes t1{0%,11.99%{color:var(--muted)}13%,96%{color:var(--ink)}100%{color:var(--muted)}}
+@keyframes t2{0%,37.99%{color:var(--muted)}39%,96%{color:var(--ink)}100%{color:var(--muted)}}
+@keyframes t3{0%,55.99%{color:var(--muted)}57%,96%{color:var(--ink)}100%{color:var(--muted)}}
+@keyframes t4{0%,67.99%{color:var(--muted)}69%,96%{color:var(--ink)}100%{color:var(--muted)}}
+@keyframes t3a{0%,55.99%{color:var(--muted)}57%,96%{color:var(--acc-ink)}100%{color:var(--muted)}}
+/* Footer: the rule spans the content width, not the padding; long left text wraps beside the right block. */
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) footer .wrap{border-top:0;position:relative;flex-wrap:nowrap;align-items:baseline}
+.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) footer .wrap::before{content:"";position:absolute;top:0;left:48px;right:48px;height:1px;background:var(--rule)}
+.rv footer .ft-l{flex:1 1 auto;min-width:0;max-width:78ch}
+.rv footer .ft-r{flex:none;white-space:nowrap;margin-left:auto}
+.rv footer .ft-l:empty{display:none}
+@media (max-width:760px){.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) footer .wrap{flex-wrap:wrap}.rv:is(.pg-landing,.pg-results,.pg-tryit,.pg-evidence) footer .wrap::before{left:20px;right:20px}.rv footer .ft-r{margin-left:0}}
+/* External links: a quiet arrow after the text. */
+.rv a[data-ext]::after{content:"\2197" / " (opens another site)";display:inline-block;margin-left:2px;font-size:.85em;text-decoration:none;color:currentColor}
+/* Landing: one primary CTA, a secondary into Try it, the tour length once. */
+.rv.pg-landing .ctanote{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.rv.pg-landing .hero .side p.ctanote{margin:10px 0 0;font-size:14px}
+/* Try it, step 1: tighter checks grid, the legend on the first row. */
+.rv.pg-tryit .regf .checks{display:grid;grid-template-columns:repeat(2,max-content);column-gap:32px;row-gap:0}
+.rv.pg-tryit .regf .checks label{min-height:40px}
+.rv.pg-tryit .regf fieldset.row legend{padding-top:10px;line-height:20px}
+@media (max-width:760px){.rv.pg-tryit .regf .checks{grid-template-columns:repeat(2,minmax(0,max-content));column-gap:20px}.rv.pg-tryit .regf .checks label{min-height:44px}.rv.pg-tryit .regf fieldset.row legend{padding-top:0}}
+/* Step 4: the current rung keeps its bullet and is marked by an inset frame, not a heavy top border. */
+.rv.pg-tryit .rung.now,.rv.pg-tryit .ladder .rung.now{border-top:1px solid var(--rule);border-left:0;box-shadow:inset 0 0 0 2px var(--ink)}
+.rv.pg-tryit .rung.now b::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:8px;vertical-align:1px}
+@media (max-width:760px){.rv.pg-tryit .rung.now,.rv.pg-tryit .ladder .rung.now{border-top:0;border-left:1px solid var(--rule)}.rv.pg-tryit .ladder .rung.now:first-child{border-top:1px solid var(--rule)}}
+.rv.pg-tryit .reqs th.r,.rv.pg-tryit .reqs td.r{text-align:right;padding-right:28px}
+.rv.pg-tryit .reqs .stc{white-space:nowrap}
+.rv.pg-tryit .reqs .stv,.rv.pg-evidence .st,.rv.pg-evidence .st.bench{font-weight:600}
+.rv.pg-tryit .reqs .stv.not{color:var(--acc-ink)}
+.rv.pg-tryit .reqs .stn{color:var(--muted);margin-left:8px}
+.rv.pg-tryit .reqs .stn::before{content:"· ";color:var(--m3)}
+/* Replay chip: the dashed frame says it; no extra hollow square. */
+.rv.pg-tryit .chip.replay::before{content:none}
+.rv.pg-tryit .chip.replay.is-live::before{content:"";width:8px;height:8px;flex:none}
+/* Step 5: "Pick" with a pointer, "Tap" on touch. */
+.rv.pg-tryit .cap .tc{display:none}
+@media (hover:none){.rv.pg-tryit .cap .hv{display:none}.rv.pg-tryit .cap .tc{display:inline}}
+@media (max-width:760px){.rv.pg-tryit .cap .prog{display:flex;width:max-content;margin:8px 0 0}}
+.rv.pg-tryit .picks[role=radiogroup] .pick:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rv.pg-tryit #step-h:focus,.rv.pg-tryit .truth:focus{outline:none}
+.rv.pg-tryit #step-h:focus-visible,.rv.pg-tryit .truth:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* Evidence: the miss numbers as a real dl, the source line under it. */
+.rv.pg-evidence .mnumw .msrc{margin:10px 0 0;font-size:13px}
+/* Sources: rows and links at least 44px tall to tap on a phone. */
+@media (max-width:760px){.rv.pg-sources .srct td{padding-top:12px;padding-bottom:12px;line-height:20px}.rv.pg-sources .srct a.src{display:inline-block;padding:12px 0;margin:-12px 0}.rv.pg-sources .srcidx a{min-height:44px;display:inline-flex;align-items:center}}
+/* Scroll regions are focusable for keyboard scrolling. */
+.rv .tscroll:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* Error page: the footer sits at the bottom of a short page. */
+.rv.pg-error{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.rv.pg-error main{flex:1 0 auto}
+/* Print: content and sources only. */
+@media print{
+  .rv header.top nav,.rv header.top .hr,.rv .skip-link,.rv .ctas,.rv .ctanote,.rv .replay,.rv #replay,.rv .rigr,.rv .dots,.rv .dbar,.rv .dstep,.rv .snav,.rv .next,.rv .acts,.rv .nextp,.rv .seg,.rv .parts,.rv .sets,.rv .pager,.rv .mc-l,.rv [data-live],.rv .thx-ctl,.rv .thx-tabs,.rv .chip.replay{display:none!important}
+  .rv{font-size:11pt;color:#000}
+  .rv .wrap{max-width:none;padding:0}
+  .rv .mc-b{display:block!important}
+  .rv a[data-ext]::after{content:" (" attr(href) ")";font-size:8pt;color:#333;word-break:break-all}
+  .rv a.src[href^="/"]::after{content:" (" attr(href) ")";font-size:8pt;color:#333}
+  .rv section,.rv figure,.rv .nf,.rv .req,.rv .rung,.rv .tally,.rv .truth,.rv .res,.rv .smc,.rv .mg,.rv .pick,.rv .claims>div,.rv tr,.rv .lvls4 li{break-inside:avoid}
+  .rv h1,.rv h2,.rv h3{break-after:avoid}
+  .rv footer .wrap::before{left:0;right:0}
+  .rv .tscroll{overflow:visible}
+}
+.rv a.src[data-ext]{white-space:nowrap}
+.rv.pg-sources a.src[data-ext]{white-space:normal}
+.rv.pg-sources .srct a[data-ext]::after{content:none}

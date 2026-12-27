@@ -1,6 +1,6 @@
 {
   "note": "Per-check status on real parts. The check list itself is SCREW_CHECKS in routes/reviewer.py (the same list Try it step 1 registers). Status and counts are words, not numbers; any number added later must come through results.json.",
   "group": "Countersunk screw on real plant parts",
-  "group_note": "bench rig from January",
+  "group_note": "bench rig from",
   "benchmark": {"name": "MVTec AD screw", "status": "Benchmark only", "link": "/results"}
 }

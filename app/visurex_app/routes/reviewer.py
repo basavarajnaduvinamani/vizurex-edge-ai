@@ -9,6 +9,8 @@ from ..reviewer import load_results
 from ..reviewer import demo_pack
 from ..reviewer.demo_pack import load_pack
 from ..reviewer.testset import PAGE_SIZE, load_testset
+import hashlib
+import os
 import random
 import re
 
@@ -24,8 +26,8 @@ CHOICES = {"accept": "Accept", "retake": "Retake", "reject": "Reject"}
 LADDER_NOTES = [
     ("Manual", "The inspector checks every piece. VisureX only records."),
     ("Collecting", "VisureX gathers good pieces to compare against."),
-    ("Shadowing", "VisureX scores each piece in silence. Its calls are compared with the inspector's, never shown."),
-    ("Assisting", "VisureX shows \"Look here\" to the inspector, who still decides."),
+    ("Shadowing", "VisureX scores each piece in silence. Its calls are compared with the inspector’s, never shown."),
+    ("Assisting", "VisureX shows “Look here” to the inspector, who still decides."),
 ]
 LADDER = [name for name, _ in LADDER_NOTES]
 EXPLORE = {"screw": "MVTec screw", "ksdd2": "KolektorSDD2"}
@@ -37,10 +39,62 @@ TYPE_NAMES = dict(SCREW_CHECKS)
 # Blind check decisions in the query string: one letter per piece (p1..pN), "-" for not decided yet.
 DECISION_CODES = {"accept": "a", "retake": "t", "reject": "r"}
 CODE_CHOICES = {v: k for k, v in DECISION_CODES.items()}
-IMAGE_KINDS = {"image": "image", "heat": "heatmap", "full": "image_full"}
+# Served kinds: the 768 px default, 160 px thumbnails (picker) and 1024 px copies (viewer srcset).
+IMAGE_KINDS = {"image": "image", "heat": "heatmap", "full": "image_full", "thumb": "image_sm",
+               "image1024": "image_lg", "heat1024": "heat_lg"}
 
 
 REPOSITORY_URL = "https://github.com/basavarajnaduvinamani/vizurex-edge-ai"
+# Absolute base for og:url and og:image (social previews need absolute URLs).
+SITE_URL = os.environ.get("VISUREX_SITE_URL", "https://visurex-demo.vercel.app").rstrip("/")
+STATIC = Path(__file__).resolve().parents[1] / "static"
+EXTERNAL_LINK = re.compile(r'<a (?![^>]*\brel=)([^>]*\bhref="https?://)')
+
+
+def asset_version():
+    """Short content hash of the stylesheet, scripts and icons: the ?v= query that lets /static be cached
+    as immutable (vercel.json) while a changed file still reaches every browser at once."""
+    digest = hashlib.sha256()
+    files = [STATIC / "reviewer.css", STATIC / "htmx.min.js", *sorted((STATIC / "reviewer").glob("*.mjs")),
+             *sorted((STATIC / "icons").glob("*")), STATIC / "og.png"]
+    for path in files:
+        if path.is_file():
+            digest.update(path.name.encode() + path.read_bytes())
+    return digest.hexdigest()[:10]
+
+
+def mark_external(html):
+    """Every link that leaves the site gets rel="noopener" and the class the CSS uses for its \u2197 mark."""
+    return EXTERNAL_LINK.sub(r'<a rel="noopener" data-ext \1', html)
+
+
+def page_meta(page, values, n=None):
+    """Meta description per page (also og:description); numbers come from results.json."""
+    caught, good = values["evidence.assist_defective"]["display"], values["evidence.assist_good"]["display"]
+    text = {
+        "landing": "VisureX photographs small metal parts from four sides, compares every view with known-good "
+                   "parts and shows the inspector where to look. The inspector decides.",
+        "results": f"Public benchmark results for VisureX: image AUROC {values['mvtec.macro_auroc_k8']['display']} "
+                   f"on MVTec AD, a pre-registered screw run published as a miss, and every miss shown. "
+                   "Each number links to its source.",
+        "evidence": f"What a VisureX check must pass before it assists an inspector: {caught} of {caught} defects "
+                    f"caught and 0 of {good} good parts flagged on a held-out test. Every real part is Manual today.",
+        "sources": "Every number on the VisureX reviewer preview with its source file, rule or formula, and the "
+                   "commit it was read at.",
+    }
+    tasks = {
+        1: "Register a part the way a QC bench owner would: name, views per piece and the checks to run.",
+        2: f"The {values['calib.references']['display']} known-good screws the VisureX model compares every "
+           "piece against, picked at random, not by score.",
+        3: "The defective screws used to test VisureX, never to train it. First file of each MVTec defect folder.",
+        4: "Why this sample check is not trusted yet: the trust ladder from Manual to Assisting, and the counts "
+           "it still misses.",
+        5: "Check real MVTec screw pieces like an inspector: VisureX says Looks normal or Look here, the label "
+           "stays hidden until you decide.",
+    }
+    if page == "tryit":
+        return tasks.get(n, tasks[1])
+    return text.get(page.split()[-1].replace("pg-", ""), text["landing"])
 
 
 def source_url(values, key):
@@ -116,12 +170,17 @@ def build_router(ident, env):
     env.globals["ladder_notes"] = dict(LADDER_NOTES)
     env.globals["ladder"] = LADDER
 
-    def render(step, title, template="reviewer/stub.html", page="stub", **extra):
+    env.globals["asset_v"] = asset_version()
+    env.globals["site_url"] = SITE_URL
+
+    def render(step, title, template="reviewer/stub.html", page="stub", path="/", **extra):
         extra.setdefault("pack", load_pack())
         values = load_results()
-        return HTMLResponse(env.get_template(template).render(
+        extra.setdefault("description", page_meta(page, values, extra.get("n")))
+        return HTMLResponse(mark_external(env.get_template(template).render(
             step=step, title=title, page=page, routes=ROUTES, results=values, paper_url=PAPER_URL, **extra,
-            repository_url=REPOSITORY_URL, evidence_url=lambda key: source_url(values, key)))
+            canonical=SITE_URL + path, repository_url=REPOSITORY_URL,
+            evidence_url=lambda key: source_url(values, key))))
 
     @router.get("/")
     def landing():
@@ -140,7 +199,7 @@ def build_router(ident, env):
         pack = load_pack()
         misses = [s for s in pack.samples if not s["good"] and not s["flagged"]] if pack.state == "ok" else []
         latency = latency_rows(values)
-        return render(2, "Results & method", "reviewer/results.html", "results", cats=cats, ksdd2=ksdd2,
+        return render(2, "Results & method", "reviewer/results.html", "results", path="/results", cats=cats, ksdd2=ksdd2,
                       explore=explore, explore_names=EXPLORE, types=types, type_names=TYPE_NAMES, misses=misses,
                       latency=latency, pack=pack)
 
@@ -191,7 +250,7 @@ def build_router(ident, env):
         """Step-5 images under opaque names: the URL says which piece, never which defect."""
         pack = part_pack(part) if part in demo_pack.PARTS else None
         sample = pack.piece(piece) if pack and pack.state == "ok" else None
-        if not sample or kind not in IMAGE_KINDS:
+        if not sample or kind not in IMAGE_KINDS or not sample.get(IMAGE_KINDS[kind]):
             return Response(status_code=404)
         name = sample[IMAGE_KINDS[kind]].rsplit("/", 1)[-1]
         path = demo_pack.part_dir(part) / name
@@ -251,9 +310,15 @@ def build_router(ident, env):
         """"Pick any test image": files under the opaque test id, never under their dataset name."""
         ts = load_testset(part) if part in ("screw", "ksdd2") else None
         item = ts.get(tid) if ts else None
-        if not item or kind not in ("image", "heat", "full"):
+        if not item or kind not in ("image", "heat", "full", "thumb"):
             return Response(status_code=404)
-        path = ts.folder / item["files"][kind]
+        if kind == "thumb":
+            # 160 px copy from scripts/build_thumbs.py when present, else the image itself.
+            name = item["files"]["image"]
+            small = ts.folder / (str(Path(name).with_suffix("")) + "_160.webp")
+            path = small if small.is_file() else ts.folder / name
+        else:
+            path = ts.folder / item["files"][kind]
         media = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
         return FileResponse(path, media_type=media.get(path.suffix.lower(), "application/octet-stream"),
                             headers={"Cache-Control": "public, max-age=86400"})
@@ -331,7 +396,7 @@ def build_router(ident, env):
             n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=None, mode="img" if view == "img" else "heat",
             parts=parts, kp=pack.info["prefix"], choice="", choices=CHOICES, revealed=False,
             checks=SCREW_CHECKS,
-            ref_names=ref_names, ref_images=ref_images, trust=trust_status(values), live=live_run(values))
+            ref_names=ref_names, ref_images=ref_images, ref_thumbs=demo_pack.ref_thumbs(ref_images), trust=trust_status(values), live=live_run(values))
         testset = load_testset(pack.part) if n == 5 and pack.part in ("screw", "ksdd2") else None
         extra["testset"] = testset
         if testset and which == "test":
@@ -339,23 +404,26 @@ def build_router(ident, env):
         if pack.state == "ok" and pack.samples:
             # The ground-truth label stays hidden until the inspector decides (or a link asks to show it).
             extra.update(blind_state(pack, piece, d, choice, reveal, view))
+        # Page title per task, also set by the htmx swap (data-title on #flow, read by try.mjs).
+        extra["page_title"] = f"{TRY_STEPS[n - 1][1]} · Try it"
         if request.headers.get("HX-Request") == "true":
             # htmx swap: only the flow block (hx-select picks #flow from it).
-            return HTMLResponse(env.get_template("reviewer/_try_flow.html").render(
-                results=values, routes=ROUTES, **extra))
-        return render(3, "Try it", "reviewer/try.html", "tryit", **extra)
+            return HTMLResponse(mark_external(env.get_template("reviewer/_try_flow.html").render(
+                results=values, routes=ROUTES, **extra)))
+        return render(3, extra["page_title"], "reviewer/try.html", "tryit", path=f"/try?step={n}", **extra)
 
     @router.get("/evidence")
     def evidence():
         checks = json.loads(CHECKS.read_text(encoding="utf-8"))
         checks["checks"] = [dict(key=key, name=name, status="Manual", test="Not started", caught="—", good_flagged="—")
                             for key, name in SCREW_CHECKS]
-        return render(4, "Evidence", "reviewer/evidence.html", "evidence", checks=checks)
+        return render(4, "Evidence", "reviewer/evidence.html", "evidence", path="/evidence", checks=checks)
 
     @router.get("/sources")
     def sources():
         values = load_results()
-        return render(0, "Sources", "reviewer/sources.html", "evidence pg-sources", groups=source_rows(values))
+        return render(0, "Sources", "reviewer/sources.html", "evidence pg-sources", path="/sources",
+                      groups=source_rows(values))
 
     @router.post("/reviewer/enter")
     def enter(request: Request):

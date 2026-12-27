@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from openpyxl import Workbook
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from .db import session
@@ -40,6 +41,41 @@ app.add_middleware(DemoGuard, writes=30 if HOSTED else int(os.environ.get("VISUR
 app.add_middleware(SessionMiddleware, secret_key=os.environ.get("VISUREX_SESSION_KEY", secrets.token_hex(32)),
                    same_site="lax", https_only=BEHIND_PROXY)
 app.add_middleware(SecurityHeaders, demo=True)
+# Text responses (pages, CSS, JS, JSON) go out gzip-compressed when the browser accepts it; Vercel's edge
+# adds Brotli in front. Images and fonts are already compressed and stay below the size test or skip it.
+BINARY = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".onnx", ".wasm", ".bin")
+
+
+class TextGZip:
+    """gzip for text only: images, fonts, model and runtime binaries are passed through untouched."""
+    def __init__(self, app):
+        self.app, self.gzip = app, GZipMiddleware(app, minimum_size=1024)
+
+    async def __call__(self, scope, receive, send):
+        path = scope.get("path", "").lower() if scope["type"] == "http" else ""
+        if path and not path.endswith(BINARY) and not path.startswith(("/try/img/", "/try/test/")):
+            return await self.gzip(scope, receive, send)
+        return await self.app(scope, receive, send)
+
+
+app.add_middleware(TextGZip)
+STATIC_IMMUTABLE = "public, max-age=31536000, immutable"
+
+
+def static_cache(path, query):
+    """Cache-Control for /static, the same rule as vercel.json: versioned (?v=) files and fonts are
+    immutable for a year; everything else is cached for a day."""
+    if "v=" in query or path.startswith("/static/fonts/"):
+        return STATIC_IMMUTABLE
+    return "public, max-age=86400"
+
+
+@app.middleware("http")
+async def static_cache_headers(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/static/") and response.status_code == 200:
+        response.headers["Cache-Control"] = static_cache(request.url.path, request.url.query)
+    return response
 DEMO_ASSETS = HERE / "visurex_app"
 env = Environment(loader=FileSystemLoader(DEMO_ASSETS / "templates"), autoescape=select_autoescape())
 if os.environ.get("VISUREX_DEMO_DIR"):
@@ -88,6 +124,8 @@ def error_page(code):
     heading, text = ERRORS.get(code, ("Something went wrong", "This page could not be shown. The four review pages below still work."))
     return HTMLResponse(env.get_template("reviewer/error.html").render(
         code=code, heading=heading, text=text, title=heading, page="evidence pg-error", step=0,
+        description="This page is not part of the VisureX reviewer preview. The review has four pages: "
+                    "Overview, Results & method, Try it and Evidence.",
         routes=[("/", "Overview"), ("/results", "Results & method"), ("/try", "Try it"), ("/evidence", "Evidence")]),
         status_code=code, headers={"Cache-Control": "no-store"})
 
@@ -181,6 +219,14 @@ def home(request: Request):
 def favicon():
     # Browsers ask for /favicon.ico on every page; answer with the SVG mark instead of a 404.
     return FileResponse(DEMO_ASSETS / "static/favicon.svg", media_type="image/svg+xml",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/apple-touch-icon.png", include_in_schema=False)
+@app.get("/apple-touch-icon-precomposed.png", include_in_schema=False)
+def apple_touch_icon():
+    # iOS asks for the root path even when the page links /static/icons/apple-touch-icon.png.
+    return FileResponse(DEMO_ASSETS / "static/icons/apple-touch-icon.png", media_type="image/png",
                         headers={"Cache-Control": "public, max-age=86400"})
 
 
