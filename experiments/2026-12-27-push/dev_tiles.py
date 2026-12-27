@@ -1,4 +1,4 @@
-"""Score fixed native tiles once against all seeds, avoiding a >26GB feature cache."""
+"""Score fixed native tiles once against all seeds without a near-capacity feature cache."""
 from datetime import datetime, timezone
 import gc
 import json

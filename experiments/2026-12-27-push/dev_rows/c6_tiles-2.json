@@ -1,0 +1,45 @@
+{
+  "config": {
+    "name": "c6_tiles",
+    "family": "patchcore",
+    "size": 512,
+    "k": "all",
+    "coreset": true,
+    "tile": true
+  },
+  "seed": 2,
+  "auroc": 0.98040771484375,
+  "pauc": 0.9625651041666667,
+  "recall": 0.9453125,
+  "tau": 0.6282186508178711,
+  "fa": 0.046875,
+  "gpu_ms_median": 1732.027099991683,
+  "hybrid_cpu_search_ms_median": null,
+  "timing_n": 20,
+  "timing_median_ci95": [
+    1708.1636999937473,
+    1760.068350005895
+  ],
+  "peak_gpu_mb": 1048.60302734375,
+  "cpu_search_fallback": false,
+  "n_good": 64,
+  "n_synthetic_defects": 128,
+  "command": "dev_search.py --worker <c6_tiles config> --seed <first incomplete seed>; all three fixed seeds scored together",
+  "execution_commit": "fbb6e3517ca56e31aaa719b71c8581e0f3fd67b3",
+  "source_execution_commits": [
+    "fbb6e3517ca56e31aaa719b71c8581e0f3fd67b3"
+  ],
+  "ood_sanity": {
+    "metal_nut": {
+      "n": 93,
+      "above_dev_threshold": 93
+    },
+    "grid": {
+      "n": 57,
+      "above_dev_threshold": 57
+    }
+  },
+  "ood_caveat": "Cross-category defects compared against screw references, not transfer accuracy.",
+  "execution_note": "One image embedded once then scored against three fixed-seed banks; scores checkpointed every ten images; no giant tiled-feature cache.",
+  "memory_scope": "Encoder and all three seed banks co-resident; conservative shared-process peak, not comparable to a single-bank deployment."
+}
