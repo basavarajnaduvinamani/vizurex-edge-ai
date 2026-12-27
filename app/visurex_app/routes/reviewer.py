@@ -153,7 +153,8 @@ def parity_scores():
         rows = json.loads(path.read_text(encoding="utf-8")).get("rows", [])
     except (OSError, ValueError):
         return {}
-    return {r["sample"]: float(r["recorded"]) for r in rows if "sample" in r and "recorded" in r}
+    return {r["sample"]: float(r.get("recorded_score", r.get("recorded")))
+            for r in rows if "sample" in r and r.get("recorded_score", r.get("recorded")) is not None}
 
 
 def latency_rows(values):

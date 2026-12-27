@@ -27,3 +27,7 @@ Sources: T-LIVE-chunk-integrity.json, T-LIVE-runtime-chunks.json, T-LIVE-transpo
 ## Bounded transport retry
 
 The first small-chunk preview stalled/reset on encoder.onnx.part10 (2MiB), so size alone was not the full explanation. No platform limit is asserted. Download reads now have a30s timeout and at most two attempts; partial failed bytes are discarded from progress, and checksum mismatches remain fatal (never accepted/retried silently). Three focused regression cases verify recovery after a partial read, the retry bound and checksum rejection. Static suite52/52 and affected browser flows3/3 pass. This is the final hosted transport attempt for this card; any remaining delivery issue will be recorded BLOCKED.
+
+## Production export-schema guard
+
+The retry candidate completed the hosted model download and ran inference, but the checker caught a missing recorded comparison. Root cause: parity_scores() read only the tiny fixture's recorded key; the real exporter writes recorded_score. The reader now accepts both without changing any saved value, threshold or tolerance. Three regression cases cover the real schema, legacy zero scores and actual rendered data-recorded binding. Model/metadata plus new-schema checks:39 passed/1 optional skip. The hosted checker now rejects a missing attribute before downloading instead of letting Number(null) become0. This is a source-contract fix, not another model or transport change.
