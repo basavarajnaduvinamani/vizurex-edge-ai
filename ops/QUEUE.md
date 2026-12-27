@@ -1,5 +1,6 @@
 # Queue (only Claude edits this file)
-**PRIORITY CHANGE 14:20 IST: after T-B7, do ops/tasks/T-INDUSTRY.md parts 1-5, then T-PUSH.**
+**PLAN AFTER LIMIT (resume 16:39 IST), hard order: (a) T-B7 preview of latest build head, ~15 min; (b) T-INDUSTRY part 1 ONNX live pack; (c) part 3 KSDD2 sample pack; (d) part 4 breakdown CSVs; (e) part 2 latency; (f) final preview deploy of latest build head by 21:00 IST and comment URL; (g) part 5 MPDD only after (f), not for tomorrow's link unless done by 21:00; then T-PUSH. If any part runs >1.5x its estimate, push what you have and move on.**
+**(older) PRIORITY CHANGE 14:20 IST: after T-B7, do ops/tasks/T-INDUSTRY.md parts 1-5, then T-PUSH.**
 **(older) PRIORITY CHANGE 11:57 IST: read ops/tasks/T-PRIORITY.md. Order: T-PREVIEW2 -> T-BOTTLE -> T-REFS -> T-KSDD2 -> T-PUSH Part 2.**
 **Dec 27 11:40 IST split: Codex does deploys + GPU work (T-PREVIEW1, T-PUSH Part 2, T-KSDD2, then T-B7). Claude builds pages on build/reviewer-v1 (holds the lock). Codex: never commit to build/reviewer-v1 while ops/lock/build-reviewer-v1 names claude.**
 | ID | Task file | Status |
