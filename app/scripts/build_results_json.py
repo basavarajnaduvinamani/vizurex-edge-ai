@@ -109,6 +109,9 @@ def generate():
     encoder = next(f for f in manifest["files"] if f["path"] == "dinov2-vits14.onnx")
     add("model.encoder_bytes", encoder["bytes"], str(encoder["bytes"]), manifest_path)
     add("model.encoder_sha8", encoder["sha256"][:8], encoder["sha256"][:8], manifest_path)
+    megabytes = encoder["bytes"] / 1e6
+    add("model.encoder_mb", megabytes, f"{megabytes:.0f}", manifest_path)
+    add("model.encoder_mb1", megabytes, f"{megabytes:.1f}", manifest_path)
 
     script = "app/scripts/build_results_json.py"
     # Code provenance is the last commit that actually touched this generator.
@@ -136,15 +139,42 @@ def generate():
         sample = json.loads(asset.read_text())
         samples.append(sample)
         stem = asset.stem
+        rel = asset.relative_to(ROOT).as_posix()
         for field in ("image_score", "threshold"):
             add(f"tryit.{stem}.{field}", sample[field], f"{sample[field]:.4f}",
-                asset.relative_to(ROOT).as_posix(), label="exploratory")
+                rel, label="exploratory")
+        add(f"tryit.{stem}.score", sample["image_score"], f"{sample['image_score']:.4f}", rel, label="exploratory")
+        add(f"tryit.{stem}.flagged", "true" if sample["flagged"] else "false", "Yes" if sample["flagged"] else "No", rel, label="exploratory")
+        gap = abs(sample["image_score"] - sample["threshold"])
+        add(f"tryit.{stem}.gap", gap, f"{gap:.4f}", "computed:abs(image_score - threshold)", label="computed",
+            commit=source_commit(rel), inputs={"file": rel})
+        add(f"tryit.{stem}.gap_pct", gap / sample["threshold"], f"{gap / sample['threshold'] * 100:.1f}%",
+            "computed:abs(image_score - threshold) / threshold", label="computed",
+            commit=source_commit(rel), inputs={"file": rel})
     if samples:
         asset = asset_root / "thread_top_000.json"
         sample = json.loads(asset.read_text())
         for field in ("k", "img_size"):
             add(f"model.pack_{field}", sample[field], str(sample[field]),
                 asset.relative_to(ROOT).as_posix(), label="exploratory")
+        rel = asset.relative_to(ROOT).as_posix()
+        add("tryit.threshold", sample["threshold"], f"{sample['threshold']:.4f}", rel, label="exploratory")
+        add("model.pack_sha8", sample["encoder_sha8"], sample["encoder_sha8"], rel, label="exploratory")
+        add("model.recipe_k", sample["k"], str(sample["k"]), rel, label="exploratory")
+        add("model.recipe_px", sample["img_size"], str(sample["img_size"]), rel, label="exploratory")
+        add("model.pack_date", sample["date"][:10], sample["date"][:10], rel, label="exploratory")
+        pack_commit = source_commit(rel)
+        add("model.pack_commit", pack_commit, pack_commit[:7], rel, label="exploratory")
+        calib_path = asset_root / "calibration.json"
+        calib = json.loads(calib_path.read_text())
+        crel = calib_path.relative_to(ROOT).as_posix()
+        add("calib.n", len(calib["calibration"]), str(len(calib["calibration"])), crel, label="exploratory")
+        add("calib.rank", calib["rank"], str(calib["rank"]), crel, label="exploratory")
+        add("calib.alpha", calib["alpha"], f"{calib['alpha'] * 100:.0f}%", crel, label="exploratory")
+        add("calib.references", len(calib["references"]), str(len(calib["references"])), crel, label="exploratory")
+        add("calib.seed", calib["seed"], str(calib["seed"]), crel, label="exploratory")
+        add("samples.total", len(samples), str(len(samples)), "computed:demo_pack_counts", label="computed",
+            commit=pack_commit)
         for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
                            ("samples.caught", sum(s["flagged"] and s["defect_type"] != "good" for s in samples)),
                            ("samples.missed", sum(not s["flagged"] and s["defect_type"] != "good" for s in samples)),
@@ -156,7 +186,7 @@ def generate():
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
                  "0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5,
                  "8": 8, "14": 14, "16": 16, "224": 224, "448": 448,
-                 "26": 26, "2026": 2026, "000": "000", "001": "001"}
+                 "26": 26, "2026": 2026, "1024": 1024, "0.13": .13, "0.27": .27, "000": "000", "001": "001"}
     for display, value in constants.items():
         add("text." + display.replace(".", "_").replace("%", "pct"),
             value, display, "rule:T-B3 approved mockup presentation and fixed method",
