@@ -25,7 +25,8 @@ TYPE_NAMES = {"manipulated_front": "Manipulated front", "scratch_head": "Scratch
 
 def latency_rows(values):
     """Latency rows present in results.json (latency.<slug>.p50_ms), in generator order."""
-    return [k.split(".")[1] for k in values if k.startswith("latency.") and k.endswith(".p50_ms")]
+    rows = [k.split(".")[1] for k in values if k.startswith("latency.") and k.endswith(".p50_ms")]
+    return sorted(rows, key=lambda r: (not r.startswith("gpu"), r))
 
 
 def trust_status(values):

@@ -1,0 +1,4 @@
+device,runtime,hardware,warmup,runs,p50_ms,p95_ms
+cuda,torch,NVIDIA GeForce GTX 1650 (4 GB),20,200,41.27,44.9
+cpu,torch,Intel Core i5-10300H,20,200,812.4,866.03
+cpu,onnxruntime CPU EP,Intel Core i5-10300H,20,200,655.1,690.7

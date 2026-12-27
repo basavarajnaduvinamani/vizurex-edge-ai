@@ -200,3 +200,32 @@ def test_ksdd2_pack_ignores_non_sample_json(tmp_path, monkeypatch):
     (folder / "manifest.json").write_text('{"files": []}', encoding="utf-8")
     pack = demo_pack.load_pack(folder, part="ksdd2", axis=(0.2, 0.7))
     assert pack.state == "ok" and len(pack.samples) == 4
+
+
+# ---- F. latency card -------------------------------------------------------
+
+def test_latency_absent_hides_card(monkeypatch):
+    with_results(monkeypatch, {}, drop=("latency.",))
+    text = get("/results")
+    assert section(text, "lat") is None and "data-latency" not in text
+
+
+def test_latency_present_shows_gpu_then_cpu(monkeypatch):
+    keys = collect(gen.latency, "app/tests/fixtures/latency/latency.csv")
+    values = with_results(monkeypatch, keys, drop=("latency.",))
+    assert values["latency.gpu_torch.p50_ms"]["display"] == "41.3"
+    text = get("/results")
+    block = section(text, "lat")
+    assert "Dev laptop, scoring only, not end-to-end capture" in block
+    assert re.findall(r'data-lat="(\w+)"', block) == ["gpu_torch", "cpu_onnxruntime_cpu_ep", "cpu_torch"]
+    for key in ("latency.gpu_torch.p50_ms", "latency.gpu_torch.p95_ms", "latency.cpu_torch.p95_ms"):
+        assert f'data-src="{key}">{values[key]["display"]}<' in block
+    assert 'data-src="latency.gpu_torch.runs">200<' in block
+    check_numbers(text, values)
+
+
+def test_latency_missing_columns_fail_loudly(tmp_path, monkeypatch):
+    (tmp_path / "l.csv").write_text("device,mean_ms\ncpu,3\n", encoding="utf-8")
+    monkeypatch.setattr(gen, "ROOT", tmp_path)
+    with pytest.raises(ValueError, match="p50"):
+        gen.latency(lambda *a, **k: None, "l.csv")
