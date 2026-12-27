@@ -896,7 +896,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "vit_small_patch14_dinov2.lvd142m"
   },
   "card.bank_patches": {
@@ -904,7 +904,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 16384
   },
   "card.bank_sha8": {
@@ -912,7 +912,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "3ba1d488"
   },
   "card.calibration_n": {
@@ -920,7 +920,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 304
   },
   "card.calibration_rank": {
@@ -928,7 +928,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 296
   },
   "card.created": {
@@ -936,7 +936,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "2026-12-27"
   },
   "card.dim": {
@@ -944,7 +944,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 384
   },
   "card.encoder_sha8": {
@@ -952,7 +952,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "e20a2f17"
   },
   "card.export_commit": {
@@ -960,7 +960,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "a57b5414b74dd7877566dde7bd0153626f455e77"
   },
   "card.input_px": {
@@ -968,7 +968,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 448
   },
   "card.k": {
@@ -976,7 +976,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 16
   },
   "card.metric": {
@@ -984,7 +984,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "cosine"
   },
   "card.opset": {
@@ -992,7 +992,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 17
   },
   "card.patch_grid": {
@@ -1000,7 +1000,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 32
   },
   "card.precision": {
@@ -1008,7 +1008,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "float32"
   },
   "card.resize_px": {
@@ -1016,7 +1016,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 512
   },
   "card.seed": {
@@ -1024,7 +1024,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 0
   },
   "card.threshold": {
@@ -1032,7 +1032,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 0.2156924307346344
   },
   "card.top_frac": {
@@ -1040,7 +1040,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 0.01
   },
   "card.top_patches": {
@@ -1048,7 +1048,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 11
   },
   "evidence.assist_defective": {
@@ -2546,7 +2546,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
-    "source_commit": "a093b2d3ddb4dd0cc19aad49c1473968fa63a92d",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "wasm"
   },
   "live.browser_max_diff": {
@@ -2554,7 +2554,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
-    "source_commit": "a093b2d3ddb4dd0cc19aad49c1473968fa63a92d",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 3.020871769399136e-07
   },
   "live.browser_n": {
@@ -2562,7 +2562,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
-    "source_commit": "a093b2d3ddb4dd0cc19aad49c1473968fa63a92d",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 6
   },
   "live.browser_parity_ok": {
@@ -2570,28 +2570,28 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/browser_parity.json",
-    "source_commit": "a093b2d3ddb4dd0cc19aad49c1473968fa63a92d",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": "true"
   },
   "live.download_mb": {
     "display": "137",
     "inputs": {
-      "model_bytes": 112966714,
+      "model_bytes": 112975980,
       "runtime_bytes": 24315687
     },
     "label": "computed",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
-    "value": 137.282401
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
+    "value": 137.291667
   },
   "live.model_bytes": {
-    "display": "112966714",
+    "display": "112975980",
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
-    "value": 112966714
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
+    "value": 112975980
   },
   "live.parity_limit": {
     "display": "0.001",
@@ -2630,7 +2630,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:onnxruntime-web 1.21.0 dist sizes (ort.webgpu.min.mjs + jsep .mjs/.wasm), pinned in app/package.json",
-    "source_commit": "e36a12601eb8f956638887c8aaa2338d3fe0a779",
+    "source_commit": "65279d1da749c18ec95f7f98c2b68e9dd7bb5a4a",
     "value": 24315687
   },
   "model.encoder_bytes": {
