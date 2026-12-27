@@ -1,0 +1,13 @@
+{% extends 'reviewer/base.html' %}
+{% block scripts %}<meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"scrollIntoViewOnBoost":false}'>
+<script src="/static/htmx.min.js?v={{ asset_v }}" defer></script>
+<script type="module" src="/static/reviewer/try.mjs?v={{ asset_v }}"></script>{% if live %}
+<meta name="vx-live-model" content="{{ live.model }}"><meta name="vx-live-bytes" content="{{ live.bytes }}">
+<script type="module" src="/static/reviewer/live.mjs?v={{ asset_v }}"></script>{% endif %}{% endblock %}
+{% block main %}
+<main id="main-content" class="wrap tryflow"><div class="phead"><div><span class="tag">Demo · MVTec AD sample</span><h1>Try it</h1></div>
+<p>Set up a part, see what the model compares against, see why it is not trusted yet, then check pieces the way an inspector would. Each step takes a few seconds.</p></div>
+{% include 'reviewer/_try_flow.html' %}
+</main>
+{% endblock %}
+{% block footer %}Sample images: <span data-ui-ordinal>MVTec AD (CC BY-NC-SA 4.0)</span>{% if parts|selectattr(0, 'equalto', 'ksdd2')|list %} and <span data-ui-ordinal>KolektorSDD2 (CC BY-NC-SA 4.0)</span>{% endif %}, non-commercial benchmark use. Every number links to its source.{% endblock %}

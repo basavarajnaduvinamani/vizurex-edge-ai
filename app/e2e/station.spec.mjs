@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 test('lead runs the sample re-placement trial', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/welcome');
   await page.getByRole('button', { name: /Sign in as Meera/ }).click();
   await page.getByText('More', { exact: true }).click();
   await page.getByRole('link', { name: 'Station', exact: true }).click();

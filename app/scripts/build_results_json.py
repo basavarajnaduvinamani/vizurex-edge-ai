@@ -1,0 +1,794 @@
+"""Generate reviewer numbers from versioned experiment records."""
+import csv
+import json
+import math
+import re
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+DEST = ROOT / "app/visurex_app/reviewer/results.json"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def source_commit(path):
+    return git("log", "-1", "--format=%H", "--", path)
+
+
+def upper_bound(x, n):
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        p = (lo + hi) / 2
+        cdf = sum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in range(x+1))
+        if cdf > .05:
+            lo = p
+        else:
+            hi = p
+    return (lo + hi) / 2
+
+
+def lower_bound(x, n):
+    """One-sided 95% Clopper-Pearson lower bound on a rate after x successes in n trials."""
+    if x == 0:
+        return 0.0
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        p = (lo + hi) / 2
+        tail = sum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in range(x, n+1))
+        if tail > .05:
+            hi = p
+        else:
+            lo = p
+    return (lo + hi) / 2
+
+
+def demo_part(add, folder, prefix, stamp_id):
+    """Keys for one Try-it demo pack. The screw pack keeps its unprefixed keys."""
+    asset_root = ROOT / folder
+    P = prefix
+    samples = []
+    for asset in sorted(asset_root.glob("*.json")):
+        if asset.name == "calibration.json":
+            continue
+        sample = json.loads(asset.read_text())
+        if not isinstance(sample, dict) or "image_score" not in sample:
+            continue  # a manifest or notes file beside the samples
+        samples.append(sample)
+        stem = asset.stem
+        rel = asset.relative_to(ROOT).as_posix()
+        for field in ("image_score", "threshold"):
+            add(f"{P}tryit.{stem}.{field}", sample[field], f"{sample[field]:.4f}",
+                rel, label="exploratory")
+        add(f"{P}tryit.{stem}.score", sample["image_score"], f"{sample['image_score']:.4f}", rel, label="exploratory")
+        add(f"{P}tryit.{stem}.flagged", "true" if sample["flagged"] else "false", "Yes" if sample["flagged"] else "No", rel, label="exploratory")
+        gap = abs(sample["image_score"] - sample["threshold"])
+        add(f"{P}tryit.{stem}.gap", gap, f"{gap:.4f}", "computed:abs(image_score - threshold)", label="computed",
+            commit=source_commit(rel), inputs={"file": rel})
+        add(f"{P}tryit.{stem}.gap_pct", gap / sample["threshold"], f"{gap / sample['threshold'] * 100:.1f}%",
+            "computed:abs(image_score - threshold) / threshold", label="computed",
+            commit=source_commit(rel), inputs={"file": rel})
+    if samples:
+        if stamp_id is None:
+            # First defective sample in file order (the page default), else the first file.
+            stems = [a.stem for a in sorted(asset_root.glob("*.json")) if a.name != "calibration.json"
+                     and "image_score" in json.loads(a.read_text())]
+            stamp_id = next((a for a in stems if json.loads((asset_root / (a + ".json")).read_text())["defect_type"]
+                             != "good"), stems[0])
+        asset = asset_root / (stamp_id + ".json")
+        sample = json.loads(asset.read_text())
+        for field in ("k", "img_size"):
+            add(f"{P}model.pack_{field}", sample[field], str(sample[field]),
+                asset.relative_to(ROOT).as_posix(), label="exploratory")
+        rel = asset.relative_to(ROOT).as_posix()
+        add(P + "tryit.threshold", sample["threshold"], f"{sample['threshold']:.4f}", rel, label="exploratory")
+        add(P + "model.pack_sha8", sample["encoder_sha8"], sample["encoder_sha8"], rel, label="exploratory")
+        add(P + "model.recipe_k", sample["k"], str(sample["k"]), rel, label="exploratory")
+        add(P + "model.recipe_px", sample["img_size"], str(sample["img_size"]), rel, label="exploratory")
+        add(P + "model.pack_date", sample["date"][:10], sample["date"][:10], rel, label="exploratory")
+        pack_commit = source_commit(rel)
+        add(P + "model.pack_commit", pack_commit, pack_commit[:7], rel, label="exploratory")
+        calib_path = asset_root / "calibration.json"
+        calib = json.loads(calib_path.read_text()) if calib_path.is_file() else None
+        crel = calib_path.relative_to(ROOT).as_posix()
+        if calib is not None:
+            add(P + "calib.n", len(calib["calibration"]), str(len(calib["calibration"])), crel, label="exploratory")
+            add(P + "calib.rank", calib["rank"], str(calib["rank"]), crel, label="exploratory")
+            add(P + "calib.alpha", calib["alpha"], f"{calib['alpha'] * 100:.0f}%", crel, label="exploratory")
+            add(P + "calib.references", len(calib["references"]), str(len(calib["references"])), crel, label="exploratory")
+            add(P + "calib.seed", calib["seed"], str(calib["seed"]), crel, label="exploratory")
+        add(P + "samples.total", len(samples), str(len(samples)), "computed:demo_pack_counts", label="computed",
+            commit=pack_commit)
+        for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
+                           ("samples.caught", sum(s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.missed", sum(not s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.false_alarms", sum(s["flagged"] and s["defect_type"] == "good" for s in samples)),
+                           ("samples.good", sum(s["defect_type"] == "good" for s in samples))):
+            add(P + key, value, str(value), "computed:demo_pack_counts", label="computed",
+                commit=source_commit(asset.relative_to(ROOT).as_posix()))
+        if prefix:
+            # Score-strip axis for a non-screw pack: every score and the threshold, padded by 0.01.
+            points = [s["image_score"] for s in samples] + [s["threshold"] for s in samples]
+            lo = math.floor(min(points) * 100 - 1) / 100
+            hi = math.ceil(max(points) * 100 + 1) / 100
+            for key, value in (("axis.lo", max(0.0, lo)), ("axis.hi", hi)):
+                add(P + key, value, f"{value:.2f}", "computed:floor/ceil(min/max(scores, threshold) -/+ 0.01)",
+                    label="computed", commit=pack_commit, inputs={"folder": folder})
+            from PIL import Image
+            with Image.open(asset_root / sample["original"]) as image:
+                px = max(image.size)
+            add(P + "image_px", px, str(px), asset_root.relative_to(ROOT).as_posix() + "/" + sample["original"],
+                label="exploratory")
+
+
+CATEGORY_NAMES = {"metal_nut": "metal nut"}
+
+
+def mvtec_categories(add, summary, s2):
+    """Per-category image AUROC of the published baseline (DINOv2 ViT-S/14, k=8)."""
+    rows = [r for r in summary["category_results"]
+            if (r["method"], r["k"]) == ("dinov2_vits14", "8")]
+    assert len(rows) == len({r["category"] for r in rows}) == 15
+    add("mvtec.n_categories", len(rows), str(len(rows)), s2, n="categories")
+    for row in rows:
+        value = row["image_auroc"]["mean"]
+        add(f'mvtec.cat.{row["category"]}.auroc_k8', value, f"{value:.3f}", s2, n="3 seeds",
+            name=CATEGORY_NAMES.get(row["category"], row["category"]), group=row["group"],
+            std=row["image_auroc"]["std"])
+
+
+KSDD2_DIR = "experiments/2026-12-27-ksdd2"
+KSDD2_DEMO = "app/visurex_app/static/demo/ksdd2"
+KSDD2_JSON = "app/visurex_app/data/ksdd2_results.json"
+KSDD2_CONDITIONS = ("k8", "k16", "k64", "full")
+# Accepted column names in the experiment CSV (first match wins).
+KSDD2_COLUMNS = {
+    "condition": ("condition", "config", "k"),
+    "seed": ("seed",),
+    "auroc": ("auroc", "image_auroc"),
+    "auroc_ci_lo": ("auroc_ci_lower95", "auroc_ci_lo", "auroc_ci95_lo", "auroc_lo", "ci_lo"),
+    "auroc_ci_hi": ("auroc_ci_upper95", "auroc_ci_hi", "auroc_ci95_hi", "auroc_hi", "ci_hi"),
+    "recall": ("recall", "defect_recall"),
+    "recall_lb95": ("recall_lb95", "recall_lower95", "recall_cp_lb95"),
+    "false_alarm_rate": ("false_alarm_rate", "fa_rate", "far"),
+    "fa_ub95": ("fa_ub95", "false_alarm_ub95", "fa_upper95", "fa_cp_ub95", "far_upper95"),
+    "n_good": ("n_good", "test_good", "good"),
+    "n_defect": ("n_defect", "n_defective", "test_defective", "defects"),
+}
+
+
+def ksdd2_condition(raw):
+    text = str(raw).strip().lower().replace("=", "").replace(" ", "")
+    if text.startswith(("full", "all")):
+        return "full"
+    text = text.removeprefix("k")
+    if text.isdigit() and "k" + text in KSDD2_CONDITIONS:
+        return "k" + text
+    raise ValueError(f"Unknown KolektorSDD2 condition {raw!r}")
+
+
+def ksdd2_rows():
+    """Per-condition rows from the JSON drop-in file or the experiment CSV, else None."""
+    if (ROOT / KSDD2_JSON).is_file():
+        data = json.loads((ROOT / KSDD2_JSON).read_text(encoding="utf-8"))
+        rows = []
+        for row in data["conditions"]:
+            lo, hi = row["auroc_ci95"]
+            rows.append(dict(row, condition=ksdd2_condition(row["condition"]), auroc_ci_lo=lo, auroc_ci_hi=hi,
+                             seeds=row.get("seeds", 1)))
+        return KSDD2_JSON, rows
+    folder = ROOT / KSDD2_DIR
+    for path in sorted(folder.glob("*.csv")) if folder.is_dir() else []:
+        with path.open(encoding="utf-8") as handle:
+            table = list(csv.DictReader(handle))
+        if not table:
+            continue
+        header = set(table[0])
+        columns = {k: next((c for c in names if c in header), None) for k, names in KSDD2_COLUMNS.items()}
+        if not columns["auroc"]:
+            continue
+        missing = [k for k, c in columns.items() if c is None and k != "seed"]
+        if missing:
+            raise ValueError(f"{path.name}: add columns {missing} or map them in KSDD2_COLUMNS")
+        groups = {}
+        for row in table:
+            groups.setdefault(ksdd2_condition(row[columns["condition"]]), []).append(row)
+        rows = []
+        for condition, group in groups.items():
+            # One seed reports the whole condition: the median seed by AUROC, so CI and rates stay paired.
+            group = sorted(group, key=lambda r: float(r[columns["auroc"]]))
+            pick = group[(len(group) - 1) // 2]
+            out = {k: float(pick[c]) for k, c in columns.items() if c and k not in ("condition", "seed")}
+            out.update(condition=condition, seeds=len(group), n_good=int(out["n_good"]), n_defect=int(out["n_defect"]))
+            if columns["seed"]:
+                out["seed"] = pick[columns["seed"]]
+            rows.append(out)
+        return path.relative_to(ROOT).as_posix(), rows
+    return None, None
+
+
+def ksdd2(add, code_sha):
+    label = "real production images (KolektorSDD2), non-commercial licence; not our partner's parts"
+    source, rows = ksdd2_rows()
+    if not rows:
+        add("ksdd2.status", "running", "Running", "rule:T-KSDD2 dispatched; no results merged yet",
+            label="rule", commit=code_sha)
+        return
+    add("ksdd2.status", "done", "Done", source, label="published", caveat=label)
+    for row in rows:
+        c = row["condition"]
+        for field in ("auroc", "auroc_ci_lo", "auroc_ci_hi"):
+            value = float(row[field])
+            assert 0 <= value <= 1, (c, field)
+            add(f"ksdd2.{c}.{field}", value, f"{value:.3f}", source, n=f'{row["n_good"]} good, {row["n_defect"]} defective',
+                caveat=label, seeds=row["seeds"])
+        for field in ("recall", "recall_lb95", "false_alarm_rate", "fa_ub95"):
+            value = float(row[field])
+            assert 0 <= value <= 1, (c, field)
+            add(f"ksdd2.{c}.{field}", value, f"{value*100:.1f}%", source,
+                n=f'{row["n_defect" if "recall" in field else "n_good"]} test images', caveat=label, seeds=row["seeds"])
+        for field in ("n_good", "n_defect", "seeds"):
+            add(f"ksdd2.{c}.{field}", int(row[field]), str(int(row[field])), source, caveat=label)
+
+
+# ---- T-B11: per-image scores (threshold explorer) and per-defect-type recall ----
+BREAKDOWN_DIR = "experiments/2026-12-27-breakdown"
+EXPLORER = ROOT / "app/visurex_app/reviewer/explorer.json"
+BD_COLUMNS = {
+    "score": ("image_score", "score", "anomaly_score", "s"),
+    "label": ("label", "is_defect", "is_defective", "defective", "y_true", "gt", "target", "anomaly"),
+    "type": ("defect_type", "type", "defect", "category", "folder"),
+    "threshold": ("threshold", "tau", "calibrated_threshold", "thr"),
+    "dataset": ("dataset", "part", "data"),
+    "model": ("model", "method", "recipe", "condition", "config"),
+    "seed": ("seed",),
+    "file": ("file", "path", "image", "filename", "name"),
+    "recall": ("recall", "defect_recall"),
+    "caught": ("caught", "tp", "n_caught", "flagged"),
+    "n": ("n", "n_defect", "n_defective", "count", "total"),
+}
+TRUE = {"1", "true", "yes", "defect", "defective", "bad", "ng", "anomaly", "anomalous"}
+FALSE = {"0", "false", "no", "good", "ok", "normal"}
+
+
+def bd_columns(header):
+    return {k: next((c for c in names if c in header), None) for k, names in BD_COLUMNS.items()}
+
+
+def bd_dataset(path, row, columns):
+    text = (row[columns["dataset"]] if columns["dataset"] else path.stem).lower()
+    if "ksdd" in text or "kolektor" in text:
+        return "ksdd2"
+    if "screw" in text:
+        return "screw"
+    return None
+
+
+def bd_model(text):
+    """exp: the exploratory 448 px, k=16 model behind Try it; base: the published 224 px, k=8 baseline."""
+    t = str(text).lower()
+    if any(w in t for w in ("baseline", "published", "l0", "224")):
+        return "base"
+    if any(w in t for w in ("explor", "448")):
+        return "exp"
+    return None
+
+
+def bd_label(row, columns):
+    if columns["label"]:
+        raw = str(row[columns["label"]]).strip().lower()
+        if raw in TRUE:
+            return 1
+        if raw in FALSE:
+            return 0
+        raise ValueError(f"Unreadable label {raw!r}")
+    return int(str(row[columns["type"]]).strip().lower() not in ("good", "ok", "normal"))
+
+
+def pick_group(groups, dataset):
+    """One score set per dataset: the Try-it model (448 px, k=16, seed 0) for screw, the full pool seed 1 for KSDD2."""
+    def rank(key):
+        model, seed = (str(x).lower() for x in key)
+        if dataset == "screw":
+            return (bd_model(model) != "exp", "16" not in model, seed not in ("0", ""), key)
+        return (not model.startswith(("full", "all")) and model != "", seed not in ("1", ""), key)
+    return sorted(groups, key=rank)[0]
+
+
+def breakdown(add, folder=None):
+    """Read the breakdown CSVs when present. Returns explorer data (or None) and adds results keys."""
+    folder = ROOT / (folder or BREAKDOWN_DIR)
+    explorer = {}
+    per_type = {}
+    for path in sorted(folder.glob("*.csv")) if folder.is_dir() else []:
+        with path.open(encoding="utf-8") as handle:
+            table = list(csv.DictReader(handle))
+        if not table:
+            continue
+        columns = bd_columns(set(table[0]))
+        rel = path.relative_to(ROOT).as_posix()
+        if columns["score"] and (columns["label"] or columns["type"]):
+            if not columns["threshold"]:
+                raise ValueError(f"{path.name}: add a threshold column or map it in BD_COLUMNS")
+            groups = {}
+            for row in table:
+                dataset = bd_dataset(path, row, columns)
+                if dataset is None:
+                    raise ValueError(f"{path.name}: cannot tell screw from KolektorSDD2; add a dataset column")
+                key = (row[columns["model"]] if columns["model"] else "", row[columns["seed"]] if columns["seed"] else "")
+                groups.setdefault(dataset, {}).setdefault(key, []).append(row)
+            for dataset, by_group in groups.items():
+                if dataset in explorer:
+                    continue
+                key = pick_group(by_group, dataset)
+                rows = by_group[key]
+                thresholds = {round(float(r[columns["threshold"]]), 9) for r in rows}
+                assert len(thresholds) == 1, f"{path.name}: one calibrated threshold per score set, got {len(thresholds)}"
+                tau = float(rows[0][columns["threshold"]])
+                points = sorted((round(float(r[columns["score"]]), 6), bd_label(r, columns)) for r in rows)
+                explorer[dataset] = dict(source=rel, source_commit=source_commit(rel), model=plain_label(key[0]), seed=plain_label(key[1]),
+                                         threshold=tau, scores=[list(p) for p in points])
+                label = "exploratory" if dataset == "screw" else "published"
+                P = f"explore.{dataset}."
+                n_good = sum(1 for _, y in points if y == 0)
+                n_def = len(points) - n_good
+                caught = sum(1 for s, y in points if y == 1 and s > tau)
+                fa = sum(1 for s, y in points if y == 0 and s > tau)
+                add(P + "threshold", tau, f"{tau:.4f}", rel, label=label)
+                for name, value in (("n_good", n_good), ("n_defect", n_def), ("caught", caught), ("false_alarms", fa)):
+                    add(P + name, value, str(value), rel, label=label)
+                add(P + "recall", caught / n_def, f"{caught / n_def * 100:.1f}%", rel, label=label, n=f"{n_def} defective")
+                add(P + "fa_rate", fa / n_good, f"{fa / n_good * 100:.1f}%", rel, label=label, n=f"{n_good} good")
+                lo, hi = points[0][0], points[-1][0]
+                add(P + "min", lo, f"{lo:.4f}", rel, label=label)
+                add(P + "max", hi, f"{hi:.4f}", rel, label=label)
+                desc = " · ".join(x for x in (plain_label(key[0]), f"seed {plain_label(key[1])}" if plain_label(key[1]) else "") if x)
+                if desc:
+                    add(P + "model", desc, desc, rel, label=label)
+        elif columns["type"] and (columns["recall"] or (columns["caught"] and columns["n"])):
+            for row in table:
+                if columns["dataset"] and bd_dataset(path, row, columns) != "screw":
+                    continue
+                model = bd_model(row[columns["model"]]) if columns["model"] else "exp"
+                kind = str(row[columns["type"]]).strip().lower().replace(" ", "_")
+                if model is None or kind in ("good", "all", "total", "overall"):
+                    continue
+                caught = int(float(row[columns["caught"]])) if columns["caught"] else None
+                n = int(float(row[columns["n"]])) if columns["n"] else None
+                recall = float(row[columns["recall"]]) if columns["recall"] else caught / n
+                per_type.setdefault((model, kind), []).append(dict(recall=recall, caught=caught, n=n, src=rel))
+    for (model, kind), seeds in sorted(per_type.items()):
+        rel = seeds[0]["src"]
+        P = f"breakdown.{model}.{kind}."
+        mean = sum(s["recall"] for s in seeds) / len(seeds)
+        label = "exploratory" if model == "exp" else "published"
+        add(P + "recall", mean, f"{mean * 100:.0f}%", rel, label=label, n=f"{len(seeds)} seeds" if len(seeds) > 1 else "")
+        add(P + "seeds", len(seeds), str(len(seeds)), rel, label=label)
+        if len(seeds) > 1:
+            lo, hi = min(s["recall"] for s in seeds), max(s["recall"] for s in seeds)
+            add(P + "recall_lo", lo, f"{lo * 100:.0f}%", rel, label=label)
+            add(P + "recall_hi", hi, f"{hi * 100:.0f}%", rel, label=label)
+        if seeds[0]["n"] is not None:
+            add(P + "n", seeds[0]["n"], str(seeds[0]["n"]), rel, label=label)
+        if all(s["caught"] is not None for s in seeds) and len(seeds) == 1:
+            add(P + "caught", seeds[0]["caught"], str(seeds[0]["caught"]), rel, label=label)
+    return explorer or None
+
+
+# ---- T-B11 F: scoring latency on the dev laptop (T-INDUSTRY-2) ----
+LATENCY_CSV = "experiments/2026-12-27-latency/latency.csv"
+LAT_COLUMNS = {
+    "device": ("device", "target", "kind", "processor"),
+    "runtime": ("runtime", "provider", "execution_provider", "ep", "backend", "engine", "framework"),
+    "hardware": ("hardware", "hardware_string", "device_name", "gpu_name", "cpu_name", "name"),
+    "p50": ("p50_ms", "p50", "median_ms", "latency_p50_ms"),
+    "p95": ("p95_ms", "p95", "latency_p95_ms"),
+    "runs": ("runs", "n_runs", "timed_runs", "n", "iterations"),
+    "warmup": ("warmup", "n_warmup", "warmup_runs"),
+}
+
+
+def plain_label(text):
+    """A short text label from a data file (runtime, hardware, model name), or "" when it looks like a path,
+    an address or a command line: those can carry a person's name (C:\\Users\\<name>, /home/<name>) and are
+    never shown. Only numbers and these short labels are read from the latency and breakdown files."""
+    t = str(text or "").strip()
+    if not t or len(t) > 80 or re.search(r"[\\/@]|^[A-Za-z]:|\.(py|exe|json|csv)\b|--", t):
+        return ""
+    return t
+
+
+def slug(text):
+    return "".join(c if c.isalnum() else "_" for c in str(text).lower()).strip("_") or "x"
+
+
+def latency(add, path=None):
+    rel = path or LATENCY_CSV
+    file = ROOT / rel
+    if not file.is_file():
+        return
+    with file.open(encoding="utf-8") as handle:
+        table = list(csv.DictReader(handle))
+    if not table:
+        return
+    columns = {k: next((c for c in names if c in table[0]), None) for k, names in LAT_COLUMNS.items()}
+    missing = [k for k in ("p50", "p95") if not columns[k]]
+    if missing or not (columns["device"] or columns["runtime"] or columns["hardware"]):
+        raise ValueError(f"{rel}: add columns {missing or ['device']} or map them in LAT_COLUMNS")
+    seen = set()
+    for row in table:
+        text = " ".join(str(row[columns[k]]) for k in ("device", "runtime", "hardware") if columns[k]).lower()
+        kind = "gpu" if any(w in text for w in ("gpu", "cuda", "nvidia", "gtx", "rtx", "tensorrt")) else "cpu"
+        runtime = plain_label(row[columns["runtime"]]) if columns["runtime"] else ""
+        key = kind + ("_" + slug(runtime) if runtime else "")
+        while key in seen:
+            key += "_2"
+        seen.add(key)
+        P = f"latency.{key}."
+        add(P + "kind", kind.upper(), kind.upper(), rel, label="exploratory")
+        for field in ("p50", "p95"):
+            value = float(row[columns[field]])
+            add(P + field + "_ms", value, f"{value:.1f}", rel, label="exploratory",
+                caveat="dev laptop, scoring only, not end-to-end capture")
+        if runtime:
+            add(P + "runtime", runtime, runtime, rel, label="exploratory")
+        hw = plain_label(row[columns["hardware"]]) if columns["hardware"] else ""
+        if hw:
+            add(P + "hardware", hw, hw, rel, label="exploratory")
+        for field in ("runs", "warmup"):
+            if columns[field] and str(row[columns[field]]).strip():
+                value = int(float(row[columns[field]]))
+                add(P + field, value, str(value), rel, label="exploratory")
+
+
+# ---- T-B11 E: in-browser live run (T-INDUSTRY-1 model pack) ----
+LIVE_DIR = "app/visurex_app/static/demo/mvtec_screw/model"
+# onnxruntime-web 1.21.0 (pinned in app/package.json), self-hosted under /static/ort/:
+# ort.webgpu.min.mjs + ort-wasm-simd-threaded.jsep.mjs + ort-wasm-simd-threaded.jsep.wasm.
+RUNTIME_BYTES = 347693 + 53602 + 23914392
+PARITY_LIMIT = 0.001
+DIFF_KEYS = ("abs_diff", "absdiff", "diff", "|diff|", "delta", "abs_error", "error")
+RECORDED_KEYS = ("recorded", "recorded_score", "expected", "reference", "python", "python_score", "torch",
+                 "pytorch", "torch_score", "image_score")
+ONNX_KEYS = ("onnx", "onnx_score", "onnxruntime", "onnxruntime_score", "ort", "ort_score", "score_onnx")
+
+
+def parity_diffs(data):
+    """|diff| per image from parity.json, whatever its exact layout (list, {rows: [...]}, or {sample: row})."""
+    if isinstance(data, dict):
+        inner = next((data[k] for k in ("rows", "samples", "images", "results", "parity", "per_image")
+                      if isinstance(data.get(k), (list, dict))), None)
+        data = inner if inner is not None else {k: v for k, v in data.items() if isinstance(v, dict)}
+        if isinstance(data, dict):
+            data = list(data.values())
+    diffs = []
+    for row in data:
+        diff = next((row[k] for k in DIFF_KEYS if k in row), None)
+        if diff is None:
+            rec = next((row[k] for k in RECORDED_KEYS if k in row), None)
+            got = next((row[k] for k in ONNX_KEYS if k in row), None)
+            if rec is None or got is None:
+                raise ValueError(f"parity.json row without a diff or a recorded/onnx pair: {sorted(row)}")
+            diff = float(got) - float(rec)
+        diffs.append(abs(float(diff)))
+    return diffs
+
+
+def file_entry(meta, name, default):
+    """(file name, [part names]) for the encoder or the bank, as bank.json lists it."""
+    entry = meta.get(name) or (meta.get("files") or {}).get(name) or default
+    if isinstance(entry, str):
+        return entry, []
+    file = entry.get("file") or entry.get("name") or entry.get("path") or default
+    parts = entry.get("parts") or entry.get("chunks") or []
+    return file, [p if isinstance(p, str) else (p.get("file") or p.get("name") or p.get("path")) for p in parts]
+
+
+def live(add, folder=None):
+    rel_dir = folder or LIVE_DIR
+    root = ROOT / rel_dir
+    bank_json, parity_json = root / "bank.json", root / "parity.json"
+    if not (bank_json.is_file() and parity_json.is_file()):
+        return
+    meta = json.loads(bank_json.read_text(encoding="utf-8"))
+    prel = parity_json.relative_to(ROOT).as_posix()
+    brel = bank_json.relative_to(ROOT).as_posix()
+    diffs = parity_diffs(json.loads(parity_json.read_text(encoding="utf-8")))
+    worst = max(diffs) if diffs else float("inf")
+    ok = len(diffs) >= 6 and worst <= PARITY_LIMIT
+    add("live.parity_ok", "true" if ok else "false", "Yes" if ok else "No", prel, label="exploratory")
+    add("live.parity_n", len(diffs), str(len(diffs)), prel, label="exploratory")
+    if diffs:
+        add("live.parity_max_diff", worst, f"{worst:.6f}", prel, label="exploratory")
+    add("live.parity_limit", PARITY_LIMIT, f"{PARITY_LIMIT:.3f}", "rule:T-INDUSTRY-1 parity bar |diff| <= 0.001",
+        label="rule", commit=source_commit(prel))
+    total = bank_json.stat().st_size
+    for name, default in (("encoder", "encoder.onnx"), ("bank", "bank.bin")):
+        file, parts = file_entry(meta, name, default)
+        if not parts and not (root / file).is_file():
+            parts = sorted((p.name for p in root.glob(file + ".part*")), key=lambda n: int(n.rsplit("part", 1)[1]))
+        paths = [root / p for p in parts] if parts else [root / file]
+        missing = [p.name for p in paths if not p.is_file()]
+        if missing:
+            raise ValueError(f"{brel}: listed files are missing: {missing}")
+        total += sum(p.stat().st_size for p in paths)
+    add("live.model_bytes", total, str(total), brel, label="exploratory")
+    # T-B16: the browser run itself, in headless Chromium (scripts/live_parity.mjs), on the served images.
+    # The button shows only when every recorded image matches its recorded score within the bar there too.
+    browser = root / "browser_parity.json"
+    if browser.is_file():
+        bp = json.loads(browser.read_text(encoding="utf-8"))
+        brel_p = browser.relative_to(ROOT).as_posix()
+        bdiffs = [abs(float(r["live"]) - float(r["recorded"])) for r in bp.get("rows", []) if r.get("recorded") is not None]
+        bworst = max(bdiffs) if bdiffs else float("inf")
+        bok = ok and len(bdiffs) >= 6 and bworst <= PARITY_LIMIT
+        add("live.browser_parity_ok", "true" if bok else "false", "Yes" if bok else "No", brel_p, label="exploratory")
+        add("live.browser_n", len(bdiffs), str(len(bdiffs)), brel_p, label="exploratory")
+        if bdiffs:
+            add("live.browser_max_diff", bworst, f"{bworst:.4f}", brel_p, label="exploratory")
+        if bp.get("ep"):
+            add("live.browser_ep", bp["ep"], {"wasm": "WASM", "webgpu": "WebGPU"}.get(bp["ep"], bp["ep"]), brel_p, label="exploratory")
+    add("live.runtime_bytes", RUNTIME_BYTES, str(RUNTIME_BYTES),
+        "rule:onnxruntime-web 1.21.0 dist sizes (ort.webgpu.min.mjs + jsep .mjs/.wasm), pinned in app/package.json",
+        label="rule", commit=source_commit(brel))
+    mb = (total + RUNTIME_BYTES) / 1e6
+    add("live.download_mb", mb, f"{mb:.0f}", brel, label="computed", inputs={"model_bytes": total, "runtime_bytes": RUNTIME_BYTES})
+
+
+def model_card(add):
+    """T-B16 /model: the Try-it model as bank.json describes it (the exported encoder, bank and rule)."""
+    rel = LIVE_DIR + "/bank.json"
+    path = ROOT / rel
+    if not path.is_file():
+        return
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    pre = meta.get("preprocess", {})
+    agg = meta.get("aggregation", {})
+    rows = [
+        ("card.backbone", meta.get("model"), meta.get("model")),
+        ("card.input_px", int(meta["input_shape"][-1]), str(meta["input_shape"][-1])),
+        ("card.resize_px", int(pre["resize"]), str(pre["resize"])),
+        ("card.k", int(meta["k"]), str(meta["k"])),
+        ("card.bank_patches", int(meta["shape"][0]), str(meta["shape"][0])),
+        ("card.dim", int(meta["shape"][1]), str(meta["shape"][1])),
+        ("card.patch_grid", int(meta["patch_grid"][0]), str(meta["patch_grid"][0])),
+        ("card.metric", meta["metric"], meta["metric"]),
+        ("card.top_patches", int(meta["top_patches"]), str(meta["top_patches"])),
+        ("card.top_frac", float(agg.get("frac", 0)), f"{float(agg.get('frac', 0)) * 100:.0f}%"),
+        ("card.threshold", float(meta["threshold"]), f"{float(meta['threshold']):.4f}"),
+        ("card.calibration_n", int(meta["calibration_n"]), str(meta["calibration_n"])),
+        ("card.calibration_rank", int(meta["calibration_rank"]), str(meta["calibration_rank"])),
+        ("card.seed", int(meta["seed"]), str(meta["seed"])),
+        ("card.opset", int(meta["opset"]), str(meta["opset"])),
+        ("card.precision", meta["precision"], meta["precision"]),
+        ("card.encoder_sha8", meta["encoder"]["sha256"][:8], meta["encoder"]["sha256"][:8]),
+        ("card.bank_sha8", meta["bank"]["sha256"][:8], meta["bank"]["sha256"][:8]),
+        ("card.export_commit", meta["execution_commit"], meta["execution_commit"][:7]),
+        ("card.created", meta["created_at"][:10], meta["created_at"][:10]),
+    ]
+    for key, value, display in rows:
+        add(key, value, display, rel, label="exploratory")
+
+
+def tools(add, values, code_sha):
+    """T-B16 tools on /evidence and /sampling: the VisureX bounds they start from, and their example inputs."""
+    # Screw exploratory (the Try-it model): one-sided 95% Clopper-Pearson bounds on its breakdown counts.
+    if "explore.screw.caught" in values:
+        src = values["explore.screw.caught"]["source"]
+        caught, n_def = values["explore.screw.caught"]["value"], values["explore.screw.n_defect"]["value"]
+        fa, n_good = values["explore.screw.false_alarms"]["value"], values["explore.screw.n_good"]["value"]
+        lb, ub = lower_bound(caught, n_def), upper_bound(fa, n_good)
+        add("explore.screw.recall_lb95", lb, f"{lb * 100:.1f}%", src, label="exploratory",
+            n=f"{caught} of {n_def} caught", inputs={"x": caught, "n": n_def, "confidence": .95})
+        add("explore.screw.fa_ub95", ub, f"{ub * 100:.1f}%", src, label="exploratory",
+            n=f"{fa} of {n_good} good flagged", inputs={"x": fa, "n": n_good, "confidence": .95})
+    add("tools.table_source", "MIL-STD-105E", "MIL-STD-105E", "app/visurex_app/reviewer/sampling.py", label="rule")
+    rule = "rule:T-B16 example input for the tools (not a plant figure)"
+    add("tools.example_p", 0.01, "1%", rule, label="rule", commit=code_sha)
+    add("tools.example_lot", 5000, "5000", rule, label="rule", commit=code_sha)
+    add("tools.example_aql", 1.0, "1.0", rule, label="rule", commit=code_sha)
+
+
+TESTSETS = (("screw", "app/visurex_app/static/demo/mvtec_screw/testset/testset.json"),
+            ("ksdd2", "app/visurex_app/static/demo/ksdd2/testset/testset.json"))
+
+
+def testset(add, part, rel):
+    """Try it "Pick any test image" (T-B14): counts and threshold of an exported test set, when present.
+    Uses the page's own reader (visurex_app/reviewer/testset.py) so page and numbers agree."""
+    path = ROOT / rel
+    if not path.is_file():
+        return
+    import sys
+    sys.path.insert(0, str(ROOT / "app"))
+    from visurex_app.reviewer.testset import parse
+    items, threshold = parse(json.loads(path.read_text(encoding="utf-8")), part, path.parent)
+    P = f"testset.{part}."
+    good = sum(i["good"] for i in items)
+    defects = len(items) - good
+    caught = sum(i["flagged"] and not i["good"] for i in items)
+    false_alarms = sum(i["flagged"] and i["good"] for i in items)
+    add(P + "n", len(items), str(len(items)), rel, label="exploratory", n=f"{good} good, {defects} defective")
+    add(P + "good", good, str(good), rel, label="exploratory")
+    add(P + "defects", defects, str(defects), rel, label="exploratory")
+    add(P + "caught", caught, str(caught), rel, label="exploratory")
+    add(P + "false_alarms", false_alarms, str(false_alarms), rel, label="exploratory")
+    add(P + "threshold", threshold, f"{threshold:.4f}", rel, label="exploratory")
+
+
+def generate():
+    values = {}
+
+    def add(key, value, display, source, label="published", n="", commit=None, **extra):
+        values[key] = dict(value=value, display=display, source=source,
+                           source_commit=commit or source_commit(source),
+                           n=n, label=label, **extra)
+
+    s2 = "docs/sprint/S2_RESULTS/summary.json"
+    summary = json.loads((ROOT / s2).read_text())
+    macro = next(r for r in summary["macro"] if
+                 (r["group"], r["method"], r["k"]) == ("all", "dinov2_vits14", "8"))
+    add("mvtec.macro_auroc_k8", macro["mean"], f'{macro["mean"]:.3f}', s2,
+        n=f'{len(macro["categories"])} categories, 3 seeds', ci95=macro["ci95"])
+    for method, key in (("dinov2_vits14", "screw.auroc_k8"),
+                        ("patchcore_wrn50", "screw.patchcore_auroc_k8")):
+        row = next(r for r in summary["category_results"] if
+                   (r["category"], r["method"], r["k"]) == ("screw", method, "8"))
+        value = row["image_auroc"]["mean"]
+        add(key, value, f"{value:.3f}", s2, n="3 seeds")
+
+    probe = "experiments/2026-12-27-probe/per_seed.csv"
+    with (ROOT / probe).open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    selected = [r for r in rows if r["method"] == "ViT-S-14-448" and r["k"] == "16"]
+    assert sorted(int(r["seed"]) for r in selected) == [0, 1, 2]
+    value = sum(float(r["auroc"]) for r in selected) / len(selected)
+    add("probe.screw_auroc_vits448_k16", value, f"{value:.3f}", probe,
+        label="exploratory", n="3 seeds",
+        caveat="Settings (448 px, k=16) chosen after the published run; threshold still set on train-good images.")
+    for field, count, key in (("n_good", 41, "screw.test_good"),
+                              ("n_defect", 119, "screw.test_defective")):
+        assert {int(r[field]) for r in rows} == {count}
+        add(key, count, str(count), probe, label="exploratory", n="test images")
+
+    prereg = "experiments/2026-12-27-probe/PREREG.md"
+    sha = git("rev-parse", "bf4c170")
+    add("prereg.commit", sha, sha[:7], prereg, label="rule", commit=sha)
+    date = git("show", "-s", "--format=%cI", sha).replace("+00:00", "Z")
+    shown = date[:10] + " " + date[11:16] + " UTC"
+    add("prereg.committed_utc", date, shown, prereg, label="rule", commit=sha)
+    refs = git("for-each-ref", "--format=%(refname:short)",
+               "refs/remotes/origin/exp", "refs/remotes/origin/prereg").splitlines()
+    found = []
+    for ref in refs:
+        for path in git("ls-tree", "-r", "--name-only", ref).splitlines():
+            name = Path(path).name.lower()
+            if ("confirm" in name or "prereg_result" in name) and name.endswith((".md", ".csv", ".json")):
+                found.append(dict(branch=ref, path=path))
+    result_path = "experiments/2026-12-27-push/confirmatory.csv"
+    if found and (ROOT / result_path).is_file():
+        with (ROOT / result_path).open(encoding="utf-8") as handle:
+            primary = [r for r in csv.DictReader(handle)
+                       if r["size"] == "448" and r["k"] == "8"]
+        assert sorted(int(r["seed"]) for r in primary) == [0, 1, 2]
+        passed = sum(r["passed"] == "True" for r in primary) >= 2
+        status = "pass" if passed else "miss"
+        add("prereg.status", status, status.capitalize(), result_path, label="published")
+        median = sorted(primary, key=lambda r: float(r["recall"]))[1]
+        for key, field in (("prereg.caught", "caught"), ("prereg.false_alarms", "false_alarms"),
+                           ("prereg.recall_lb95", "recall_lb95"), ("prereg.fa_ub95", "fa_ub95")):
+            value = float(median[field]) if "95" in key else int(median[field])
+            display = f"{value*100:.1f}%" if "95" in key else str(value)
+            add(key, value, display, result_path, label="published")
+        add("prereg.seeds", len(primary), str(len(primary)), result_path, label="published")
+        # The model behind the pre-registered run, read from the confirmatory rows themselves.
+        assert len({(r["size"], r["rotation"], r["k"], r["execution_commit"]) for r in primary}) == 1
+        add("prereg.model_px", int(median["size"]), median["size"], result_path, label="published")
+        add("prereg.model_k", int(median["k"]), median["k"], result_path, label="published")
+        rotation = median["rotation"] == "True"
+        add("prereg.model_rotation", "true" if rotation else "false", "rotation" if rotation else "no rotation",
+            result_path, label="published")
+        run = median["execution_commit"]
+        add("prereg.run_commit", run, run[:7], result_path, label="published")
+        seeds_passed = sum(r["passed"] == "True" for r in primary)
+        add("prereg.seeds_passed", seeds_passed, str(seeds_passed), result_path, label="published")
+        for key, field, count in (("prereg.recall", "recall", 119),
+                                  ("prereg.false_alarm_rate", "false_alarm_rate", 41)):
+            value = float(median[field])
+            add(key, value, f"{value*100:.1f}%", result_path, n=f"{count} test images",
+                bounds=dict(recall_lb95=float(median["recall_lb95"]),
+                            fa_ub95=float(median["fa_ub95"])))
+    elif found:
+        raise ValueError(f"Copy the discovered confirmatory evidence first: {found}")
+    else:
+        add("prereg.status", "pending", "Pending", prereg, label="rule", commit=sha)
+
+    # The pass bar fixed in PREREG.md section 5 before the run (never lowered after it).
+    add("prereg.bar_caught", 108, "108", prereg, label="rule", commit=sha)
+    add("prereg.bar_recall", 0.90, "90%", prereg, label="rule", commit=sha)
+    add("prereg.bar_recall_lb", 0.80, "80%", prereg, label="rule", commit=sha)
+    add("prereg.bar_fa", 2, "2", prereg, label="rule", commit=sha)
+
+    manifest_path = "docs/platform/release_manifest.json"
+    manifest = json.loads((ROOT / manifest_path).read_text())
+    encoder = next(f for f in manifest["files"] if f["path"] == "dinov2-vits14.onnx")
+    add("model.encoder_bytes", encoder["bytes"], str(encoder["bytes"]), manifest_path)
+    add("model.encoder_sha8", encoder["sha256"][:8], encoder["sha256"][:8], manifest_path)
+    megabytes = encoder["bytes"] / 1e6
+    add("model.encoder_mb", megabytes, f"{megabytes:.0f}", manifest_path)
+    add("model.encoder_mb1", megabytes, f"{megabytes:.1f}", manifest_path)
+
+    script = "app/scripts/build_results_json.py"
+    # Code provenance is the last commit that actually touched this generator.
+    code_sha = source_commit(script) or git("rev-parse", "HEAD")
+    for x in (0, 1, 2):
+        upper = upper_bound(x, 41)
+        if x == 0:
+            assert abs(upper - .0705) < .0005
+        add(f"fa.{x}_of_41_upper95", upper, f"{upper*100:.1f}%",
+            "computed:clopper_pearson_upper_one_sided_95", label="computed",
+            n="41 good images", commit=code_sha, inputs={"x": x, "n": 41, "confidence": .95})
+        observed = x / 41
+        add(f"fa.{x}_of_41_observed", observed, f"{observed*100:.1f}%",
+            "computed:observed_rate", label="computed", n="41 good images",
+            commit=code_sha, inputs={"x": x, "n": 41})
+    for key, value in (("evidence.assist_defective", 29), ("evidence.assist_good", 59)):
+        add(key, value, str(value), "rule:REVAMP_PLAN v7.2 §8b (1F-16, 1F-17)",
+            label="rule", commit=code_sha)
+    # What the Assisting bar proves: one-sided 95% Clopper-Pearson bounds at x = n caught and 0 of n flagged.
+    # Shown rounded the safe way: the lower bound down, the upper bound up.
+    lb = lower_bound(29, 29)
+    assert abs(lb - .05 ** (1 / 29)) < 1e-9
+    add("evidence.assist_recall_lb95", lb, f"{math.floor(lb * 100):.0f}%",
+        "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)", label="computed",
+        n="29 defective", commit=code_sha, inputs={"x": 29, "n": 29, "confidence": .95}, exact=round(lb, 6))
+    ub = upper_bound(0, 59)
+    assert abs(ub - (1 - .05 ** (1 / 59))) < 1e-9
+    add("evidence.assist_fa_ub95", ub, f"{math.ceil(ub * 100):.0f}%",
+        "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)", label="computed",
+        n="59 good", commit=code_sha, inputs={"x": 0, "n": 59, "confidence": .95}, exact=round(ub, 6))
+
+    # Try it step 1: the simulated part setup (nothing is saved; owner-approved T-B10 copy).
+    add("try.setup.views", 4, "4", "rule:T-B10 simulated part setup (owner-approved)", label="rule", commit=code_sha)
+    # The checks are the five MVTec AD screw defect types (SCREW_CHECKS in app/visurex_app/routes/reviewer.py, T-B13).
+    add("try.setup.checks", 5, "5", "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
+        label="rule", commit=code_sha)
+
+    demo_part(add, "app/visurex_app/static/demo/mvtec_screw", "", "thread_top_000")
+    demo_part(add, "app/visurex_app/static/demo/mvtec_bottle", "bottle.", None)
+    # KolektorSDD2 Try-it tab (T-B11 D): only when T-INDUSTRY-3 has exported static/demo/ksdd2/.
+    demo_part(add, KSDD2_DEMO, "kdemo.", None)
+    mvtec_categories(add, summary, s2)
+    ksdd2(add, code_sha)
+    generate.explorer = breakdown(add)
+    latency(add)
+    live(add)
+    model_card(add)
+    tools(add, values, code_sha)
+    for part, rel in TESTSETS:
+        testset(add, part, rel)
+
+    # Presentation constants from the approved task and fixed protocol.
+    constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95,
+                 "0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5,
+                 "8": 8, "14": 14, "16": 16, "64": 64, "224": 224, "448": 448,
+                 "26": 26, "2026": 2026, "1024": 1024, "0.13": .13, "0.27": .27, "000": "000", "001": "001"}
+    for display, value in constants.items():
+        add("text." + display.replace(".", "_").replace("%", "pct"),
+            value, display, "rule:T-B3 approved mockup presentation and fixed method",
+            label="rule", commit=code_sha)
+    add("probe.commit_short", source_commit(probe), source_commit(probe)[:7], probe)
+    return values
+
+
+if __name__ == "__main__":
+    values = generate()
+    if generate.explorer:
+        EXPLORER.write_text(json.dumps(generate.explorer, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+    elif EXPLORER.is_file():
+        EXPLORER.unlink()
+    DEST.write_text(json.dumps(values, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    for key, row in sorted(values.items()):
+        print(f'{key} | {row["display"]} | {row["source"]}')

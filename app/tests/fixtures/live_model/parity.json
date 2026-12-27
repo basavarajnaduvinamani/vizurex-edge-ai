@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "sample": "good_000",
+      "recorded": 0.373665,
+      "onnx": 0.373665,
+      "abs_diff": 0.0
+    },
+    {
+      "sample": "good_001",
+      "recorded": 0.285106,
+      "onnx": 0.285106,
+      "abs_diff": 0.0
+    },
+    {
+      "sample": "manipulated_front_000",
+      "recorded": 0.340167,
+      "onnx": 0.340167,
+      "abs_diff": 0.0
+    },
+    {
+      "sample": "scratch_head_000",
+      "recorded": 0.286943,
+      "onnx": 0.286943,
+      "abs_diff": 0.0
+    },
+    {
+      "sample": "thread_side_000",
+      "recorded": 0.265367,
+      "onnx": 0.265367,
+      "abs_diff": 0.0
+    },
+    {
+      "sample": "thread_top_000",
+      "recorded": 0.32575,
+      "onnx": 0.32575,
+      "abs_diff": 0.0
+    }
+  ]
+}

@@ -6,7 +6,7 @@ from secrets import token_urlsafe
 import os
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -85,6 +85,10 @@ def create_app(settings: Settings) -> FastAPI:
         app.include_router(register_router)
         app.include_router(station_router)
         app.include_router(today_router)
+
+        @app.get("/favicon.ico", include_in_schema=False)
+        def plant_favicon():
+            return FileResponse(assets / "static/favicon.svg", media_type="image/svg+xml")
 
         @app.get("/", response_class=HTMLResponse)
         def plant_home():

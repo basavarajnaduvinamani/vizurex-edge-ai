@@ -1,0 +1,21 @@
+model,seed,defect_type,n,caught,recall
+ViT-S-14-448 k16 (exploratory),0,manipulated_front,24,15,0.625000
+ViT-S-14-448 k16 (exploratory),0,scratch_head,24,15,0.625000
+ViT-S-14-448 k16 (exploratory),0,scratch_neck,25,16,0.640000
+ViT-S-14-448 k16 (exploratory),0,thread_side,23,20,0.869565
+ViT-S-14-448 k16 (exploratory),0,thread_top,23,23,1.000000
+ViT-S-14-448 k16 (exploratory),1,manipulated_front,24,19,0.791667
+ViT-S-14-448 k16 (exploratory),1,scratch_head,24,7,0.291667
+ViT-S-14-448 k16 (exploratory),1,scratch_neck,25,7,0.280000
+ViT-S-14-448 k16 (exploratory),1,thread_side,23,13,0.565217
+ViT-S-14-448 k16 (exploratory),1,thread_top,23,20,0.869565
+ViT-S-14-448 k16 (exploratory),2,manipulated_front,24,7,0.291667
+ViT-S-14-448 k16 (exploratory),2,scratch_head,24,6,0.250000
+ViT-S-14-448 k16 (exploratory),2,scratch_neck,25,14,0.560000
+ViT-S-14-448 k16 (exploratory),2,thread_side,23,23,1.000000
+ViT-S-14-448 k16 (exploratory),2,thread_top,23,19,0.826087
+published baseline 224 k8,0,manipulated_front,24,14,0.583333
+published baseline 224 k8,0,scratch_head,24,17,0.708333
+published baseline 224 k8,0,scratch_neck,25,16,0.640000
+published baseline 224 k8,0,thread_side,23,5,0.217391
+published baseline 224 k8,0,thread_top,23,19,0.826087

@@ -1,0 +1,143 @@
+{
+  "created_utc": "2026-12-27T14:40:08.822Z",
+  "base": "http://127.0.0.1:8790",
+  "model": "/static/demo/mvtec_screw/model/",
+  "bar": 0.001,
+  "browser": "158.0.8127.88",
+  "runs": [
+    {
+      "ep": "wasm",
+      "load_ms": 2213.600000000093,
+      "rows": [
+        {
+          "sample": "good_000",
+          "recorded": 0.14997798204421997,
+          "url": "/static/demo/mvtec_screw/good_000.jpg",
+          "live": 0.1460587138479406,
+          "ms": 4044.600000000093,
+          "width": 1024,
+          "height": 1024,
+          "abs_diff": 0.003919268196279357,
+          "passed": false
+        },
+        {
+          "sample": "good_001",
+          "recorded": 0.15642274916172028,
+          "url": "/static/demo/mvtec_screw/good_001.jpg",
+          "live": 0.16406799446452747,
+          "ms": 2900.7999999998137,
+          "width": 1024,
+          "height": 1024,
+          "abs_diff": 0.007645245302807191,
+          "passed": false
+        },
+        {
+          "sample": "manipulated_front_000",
+          "recorded": 0.17129845917224884,
+          "url": "/static/demo/mvtec_screw/manipulated_front_000.jpg",
+          "live": 0.17373794317245483,
+          "ms": 3044,
+          "width": 1024,
+          "height": 1024,
+          "abs_diff": 0.0024394840002059937,
+          "passed": false
+        },
+        {
+          "sample": "scratch_head_000",
+          "recorded": 0.21249175071716309,
+          "url": "/static/demo/mvtec_screw/scratch_head_000.jpg",
+          "live": 0.21129578893834894,
+          "ms": 4544.200000000186,
+          "width": 1024,
+          "height": 1024,
+          "abs_diff": 0.0011959617788141474,
+          "passed": false
+        },
+        {
+          "sample": "thread_side_000",
+          "recorded": 0.17242811620235443,
+          "url": "/static/demo/mvtec_screw/thread_side_000.jpg",
+          "live": 0.1651557981967926,
+          "ms": 3340.600000000093,
+          "width": 1024,
+          "height": 1024,
+          "abs_diff": 0.007272318005561829,
+          "passed": false
+        },
+        {
+          "sample": "thread_top_000",
+          "recorded": 0.2575720548629761,
+          "url": "/static/demo/mvtec_screw/thread_top_000.jpg",
+          "live": 0.26092044060880487,
+          "ms": 4431.200000000186,
+          "width": 1024,
+          "height": 1024,
+          "abs_diff": 0.003348385745828797,
+          "passed": false
+        }
+      ],
+      "all_pass": false,
+      "max_abs_diff": 0.007645245302807191
+    },
+    {
+      "ep": "webgpu",
+      "error": "software WebGPU adapter only (google swiftshader)",
+      "all_pass": false,
+      "max_abs_diff": null
+    }
+  ],
+  "diagnosis": {
+    "summary": "Browser pipeline matches Python ONNX Runtime on the same served JPEG to <=3e-7 (Pillow-exact resize in JS). The 0.001 bar against the recorded scores fails because the recorded scores were computed on the original lossless MVTec PNGs, and the pack serves only lossy JPEG/WebP copies; the same Python pipeline on the served JPEG differs from the recorded score by up to 0.0076. Fix: ship the six original PNGs in the pack (field 'original') and rerun this harness.",
+    "python_onnx_on_served_jpg": [
+      {
+        "sample": "good_000",
+        "python_onnx": 0.1460588574409485,
+        "browser_wasm": 0.1460587138479406,
+        "abs_browser_vs_python": 1.4359300787303297e-07,
+        "recorded": 0.14997798204421997,
+        "abs_python_vs_recorded": 0.003919124603271484
+      },
+      {
+        "sample": "good_001",
+        "python_onnx": 0.1640678346157074,
+        "browser_wasm": 0.16406799446452747,
+        "abs_browser_vs_python": 1.5984882006936374e-07,
+        "recorded": 0.15642274916172028,
+        "abs_python_vs_recorded": 0.007645085453987122
+      },
+      {
+        "sample": "manipulated_front_000",
+        "python_onnx": 0.17373795807361603,
+        "browser_wasm": 0.17373794317245483,
+        "abs_browser_vs_python": 1.4901161193847656e-08,
+        "recorded": 0.17129845917224884,
+        "abs_python_vs_recorded": 0.0024394989013671875
+      },
+      {
+        "sample": "scratch_head_000",
+        "python_onnx": 0.21129606664180756,
+        "browser_wasm": 0.21129578893834894,
+        "abs_browser_vs_python": 2.777034586176619e-07,
+        "recorded": 0.21249175071716309,
+        "abs_python_vs_recorded": 0.0011956840753555298
+      },
+      {
+        "sample": "thread_side_000",
+        "python_onnx": 0.16515587270259857,
+        "browser_wasm": 0.1651557981967926,
+        "abs_browser_vs_python": 7.450580596923828e-08,
+        "recorded": 0.17242811620235443,
+        "abs_python_vs_recorded": 0.007272243499755859
+      },
+      {
+        "sample": "thread_top_000",
+        "python_onnx": 0.26092055439949036,
+        "browser_wasm": 0.26092044060880487,
+        "abs_browser_vs_python": 1.1379068548533766e-07,
+        "recorded": 0.2575720548629761,
+        "abs_python_vs_recorded": 0.0033484995365142822
+      }
+    ],
+    "python_command": "Pillow 12.3 Image.resize((512,512), BILINEAR), crop [32:480], /255, ImageNet normalise, onnxruntime 1.29 CPU, cosine 1-NN, mean of top 11 patches"
+  }
+}

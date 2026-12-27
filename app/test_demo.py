@@ -1,3 +1,4 @@
+# The original demo sign-in remains at /welcome.
 from fastapi.testclient import TestClient
 
 from app.domain import decide, ncr_from_inspection, RuleError
@@ -18,7 +19,7 @@ def test_seed_loads(client):
     assert len(state["lots"]) == 16
     assert sum(lot["status"] == "On hold" for lot in state["lots"].values()) == 2
     assert len(state["queue"]) == 4
-    assert client.get("/").text.count("Sign in as") == 5
+    assert client.get("/welcome").text.count("Sign in as") == 5
     assert client.post("/signin/owner").status_code == 200
 
 

@@ -9,7 +9,7 @@ test('sample workspace loads with local type and tokens', async ({ page }) => {
   });
   page.on('pageerror', (error) => errors.push(error.message));
 
-  const response = await page.goto('/');
+  const response = await page.goto('/welcome');
   expect(response.status()).toBe(200);
   await expect(page.locator('[data-demo-band]')).toBeVisible();
   await expect(page.locator('body')).toHaveCSS('font-family', /IBM Plex Sans/);

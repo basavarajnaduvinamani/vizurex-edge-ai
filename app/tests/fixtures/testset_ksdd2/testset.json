@@ -1,0 +1,82 @@
+[
+ {
+  "id": "t001",
+  "label": "defective",
+  "score": 0.5461,
+  "threshold": 0.42,
+  "image": "img/d.jpg",
+  "overlay": "img/d_o.jpg"
+ },
+ {
+  "id": "t002",
+  "label": "good",
+  "score": 0.2942,
+  "threshold": 0.42,
+  "image": "img/g.jpg",
+  "overlay": "img/g_o.jpg"
+ },
+ {
+  "id": "t003",
+  "label": "defective",
+  "score": 0.5463,
+  "threshold": 0.42,
+  "image": "img/d.jpg",
+  "overlay": "img/d_o.jpg"
+ },
+ {
+  "id": "t004",
+  "label": "good",
+  "score": 0.2944,
+  "threshold": 0.42,
+  "image": "img/g.jpg",
+  "overlay": "img/g_o.jpg"
+ },
+ {
+  "id": "t005",
+  "label": "defective",
+  "score": 0.5465,
+  "threshold": 0.42,
+  "image": "img/d.jpg",
+  "overlay": "img/d_o.jpg"
+ },
+ {
+  "id": "t006",
+  "label": "good",
+  "score": 0.2946,
+  "threshold": 0.42,
+  "image": "img/g.jpg",
+  "overlay": "img/g_o.jpg"
+ },
+ {
+  "id": "t007",
+  "label": "defective",
+  "score": 0.5467,
+  "threshold": 0.42,
+  "image": "img/d.jpg",
+  "overlay": "img/d_o.jpg"
+ },
+ {
+  "id": "t008",
+  "label": "good",
+  "score": 0.2948,
+  "threshold": 0.42,
+  "image": "img/g.jpg",
+  "overlay": "img/g_o.jpg"
+ },
+ {
+  "id": "t009",
+  "label": "defective",
+  "score": 0.5469,
+  "threshold": 0.42,
+  "image": "img/d.jpg",
+  "overlay": "img/d_o.jpg"
+ },
+ {
+  "id": "t010",
+  "label": "good",
+  "score": 0.295,
+  "threshold": 0.42,
+  "image": "img/g.jpg",
+  "overlay": "img/g_o.jpg"
+ }
+]

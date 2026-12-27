@@ -1,0 +1,55 @@
+{
+  "note": "Test fixture, not the real model.",
+  "encoder": {
+    "file": "encoder.onnx",
+    "sha256": "890344c90937a22240083f4092e9bdbd0fe89d6f49e185b58a08a02b5bfd4557",
+    "bytes": 19074
+  },
+  "bank": {
+    "file": "bank.bin",
+    "sha256": "8f912e623af4a4b39ffc11e6409fa5ac1318c2954a20babb00519b1e2fd04e56",
+    "bytes": 768,
+    "parts": [
+      {
+        "file": "bank.bin.part0",
+        "sha256": "52886a0ff96d6a59b07436a89051edc7d81b60a17b4ece87568c963221554863",
+        "bytes": 384
+      },
+      {
+        "file": "bank.bin.part1",
+        "sha256": "e35caf4c19f492157b8c82a7fb2f9c37f7d28b21636d883bfbf3e1f603916c9f",
+        "bytes": 384
+      }
+    ]
+  },
+  "shape": [
+    24,
+    8
+  ],
+  "dtype": "float32",
+  "patch_grid": [
+    2,
+    2
+  ],
+  "output": "patches",
+  "metric": "cosine",
+  "aggregation": {
+    "rule": "max"
+  },
+  "threshold": 0.3063462972640991,
+  "preprocess": {
+    "resize": 28,
+    "crop": null,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "interpolation": "bilinear"
+  }
+}

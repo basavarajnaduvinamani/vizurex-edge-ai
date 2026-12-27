@@ -1,0 +1,246 @@
+{
+ "note": "Test fixture, not the exported test set.",
+ "threshold": 0.2157,
+ "items": [
+  {
+   "id": "t001",
+   "label": "defective",
+   "defect_type": "scratch_head",
+   "score": 0.183888,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t002",
+   "label": "defective",
+   "defect_type": "thread_side",
+   "score": 0.261336,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t003",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.175643,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t004",
+   "label": "defective",
+   "defect_type": "manipulated_front",
+   "score": 0.292246,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t005",
+   "label": "defective",
+   "defect_type": "thread_top",
+   "score": 0.205245,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t006",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.23,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t007",
+   "label": "defective",
+   "defect_type": "thread_side",
+   "score": 0.265428,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t008",
+   "label": "defective",
+   "defect_type": "scratch_neck",
+   "score": 0.255599,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t009",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.151209,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t010",
+   "label": "defective",
+   "defect_type": "thread_top",
+   "score": 0.25895,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t011",
+   "label": "defective",
+   "defect_type": "scratch_head",
+   "score": 0.221568,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t012",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.184426,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t013",
+   "label": "defective",
+   "defect_type": "scratch_neck",
+   "score": 0.185392,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t014",
+   "label": "defective",
+   "defect_type": "manipulated_front",
+   "score": 0.199025,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t015",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.193102,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t016",
+   "label": "defective",
+   "defect_type": "scratch_head",
+   "score": 0.216544,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t017",
+   "label": "defective",
+   "defect_type": "thread_side",
+   "score": 0.203852,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t018",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.1863,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t019",
+   "label": "defective",
+   "defect_type": "manipulated_front",
+   "score": 0.252116,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t020",
+   "label": "defective",
+   "defect_type": "thread_top",
+   "score": 0.189461,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t021",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.168593,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t022",
+   "label": "defective",
+   "defect_type": "thread_side",
+   "score": 0.25632,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t023",
+   "label": "defective",
+   "defect_type": "scratch_neck",
+   "score": 0.191443,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t024",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.175619,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t025",
+   "label": "defective",
+   "defect_type": "thread_top",
+   "score": 0.185993,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t026",
+   "label": "defective",
+   "defect_type": "scratch_head",
+   "score": 0.213819,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t027",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.135825,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  },
+  {
+   "id": "t028",
+   "label": "defective",
+   "defect_type": "scratch_neck",
+   "score": 0.196575,
+   "image": "img/s.jpg",
+   "overlay": "img/s_o.jpg"
+  },
+  {
+   "id": "t029",
+   "label": "defective",
+   "defect_type": "manipulated_front",
+   "score": 0.29714,
+   "image": "img/d.jpg",
+   "overlay": "img/d_o.jpg"
+  },
+  {
+   "id": "t030",
+   "label": "good",
+   "defect_type": "good",
+   "score": 0.158257,
+   "image": "img/g.jpg",
+   "overlay": "img/g_o.jpg"
+  }
+ ]
+}

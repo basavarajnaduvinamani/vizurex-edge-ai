@@ -1,3 +1,4 @@
+# The original demo sign-in remains at /welcome.
 import subprocess
 import sys
 
@@ -18,7 +19,7 @@ def test_healthz(mode, tmp_path):
         path = tmp_path / "demo" if mode == "demo" else tmp_path
         assert (path / "visurex.sqlite").is_file()
         if mode == "demo":
-            assert client.get("/").status_code == 200
+            assert client.get("/welcome").status_code == 200
 
 
 @pytest.mark.parametrize("mode", [None, "invalid"])
