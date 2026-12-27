@@ -12,6 +12,7 @@ const plantDir = mkdtempSync(join(tmpdir(), 'visurex-plant-e2e-'));
 const benchDir = mkdtempSync(join(tmpdir(), 'visurex-bench-e2e-'));
 const decisionDir = mkdtempSync(join(tmpdir(), 'visurex-decision-e2e-'));
 const fixtureDir = mkdtempSync(join(tmpdir(), 'visurex-fixture-e2e-'));
+const hostedDir = mkdtempSync(join(tmpdir(), 'visurex-hosted-e2e-'));
 
 export default defineConfig({
   testDir: './e2e',
@@ -57,6 +58,16 @@ export default defineConfig({
       VISUREX_DB: join(fixtureDir, 'demo.sqlite'),
       VISUREX_DEMO_DIR: join(fixtureDir, 'site/demo'),
       VISUREX_REVIEWER_DIR: join(fixtureDir, 'site/reviewer'),
+    },
+    reuseExistingServer: false,
+  }, {
+    // T-B14 hosted reviewer build (as on Vercel): old demo routes closed, branded error pages.
+    command: `python -m visurex_app serve --mode demo --port ${port + 5}`,
+    url: `http://127.0.0.1:${port + 5}/healthz`,
+    env: {
+      VISUREX_HOSTED: '1',
+      VISUREX_DATA_DIR: hostedDir,
+      VISUREX_DB: join(hostedDir, 'demo.sqlite'),
     },
     reuseExistingServer: false,
   }],
