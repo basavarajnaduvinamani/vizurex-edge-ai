@@ -13,6 +13,8 @@ Official 1cls split. Floor(20% train normals), RNG seed 0, held out for calibrat
 |pcb1|8|0.8588 [0.801495, 0.9071]|24/100|3/100|180|
 |pcb2|16|0.8466999999999999 [0.7925750000000001, 0.8964274999999999]|26/100|4/100|180|
 |pcb2|8|0.8288000000000001 [0.7728900000000001, 0.8788149999999999]|30/100|5/100|180|
+|pcb3|16|0.8931683168316832 [0.8484059405940594, 0.9348539603960396]|23/100|1/101|181|
+|pcb3|8|0.8826732673267327 [0.8335618811881189, 0.9274381188118812]|27/100|3/101|181|
 
 CI: 1000 stratified bootstrap resamples, seed 20261227. Recall lower and false-alarm upper bounds are one-sided 95% Clopper-Pearson. These do not include reference-seed variability. Incomplete categories have no result. Timing sums separately measured encoder and warm search; n and scope are in CSV/JSON. Scores, exact splits, reference filenames and execution commits are retained.
 
