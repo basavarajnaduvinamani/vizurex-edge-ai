@@ -1,0 +1,11 @@
+# KolektorSDD2 results
+
+Real production images (KolektorSDD2), non-commercial licence; not our partner's parts.
+
+Fixed protocol and split are in PROTOCOL.md and split.json. Train: 2,331 images (2,085 normal, 246 defective excluded). Test: 1,004 (894 normal, 110 defective). Calibration: 417; reference pool: 1,668. Two exact archive copies excluded by canonical numeric filenames.
+
+|k|seed|AUROC [95% bootstrap CI]|caught/110|false alarms/894|component median ms (n=20)|
+|---|---|---|---|---|---|
+|16|0|0.9589282082570674 [0.9310644193613992, 0.9794338519422413]|73/110|17/894|70.38135000038892|
+
+Incomplete conditions have no reported result. GPU timing is the sum of separately measured encoder and warm-search components; decode/resize excluded. Bounds and exact commands/commits are in per-condition JSON. No partner deployment is implied.
