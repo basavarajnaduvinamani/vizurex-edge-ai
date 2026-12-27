@@ -903,3 +903,105 @@
 .rv.pg-tryit .parts .seg a .role{font-weight:400;margin-left:4px}
 @media (max-width:760px){.rv.pg-tryit .parts .seg a{padding:0 10px;font-size:13px}}
 .rv.pg-results .kst td,.rv.pg-results .kst th{white-space:nowrap}
+/* Try it (T-B10): one guided flow, five steps, progress dots, honesty chip. */
+.rv.pg-tryit .flow{border-top:1.5px solid var(--line)}
+.rv.pg-tryit .fhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.rv.pg-tryit .dots{display:flex;gap:4px;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+.rv.pg-tryit .dots a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 0;text-decoration:none;color:var(--muted);font-size:14px}
+.rv.pg-tryit .dots i{display:block;width:12px;height:12px;border:1.5px solid var(--m3);background:#fff;flex:none}
+.rv.pg-tryit .dots li.done i{background:var(--ink);border-color:var(--ink)}
+.rv.pg-tryit .dots li.now i{background:var(--acc);border-color:var(--acc)}
+.rv.pg-tryit .dots li.now a{color:var(--ink);font-weight:600}
+.rv.pg-tryit .dots li+li a::before{content:"";display:block;width:16px;height:1.5px;background:var(--rule);margin-right:4px}
+.rv.pg-tryit .dots .dn{display:none}
+.rv.pg-tryit .chip.replay{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink);border:1.5px dashed var(--ink);background:#fff}
+.rv.pg-tryit .chip.replay::before{content:"";width:8px;height:8px;border:1.5px solid var(--ink);flex:none}
+.rv.pg-tryit .step{padding:8px 0 0}
+.rv.pg-tryit .shd{margin-bottom:16px}
+.rv.pg-tryit .shd h2{margin-top:4px}
+.rv.pg-tryit .cap{margin:0 0 16px;color:var(--ink2)}
+.rv.pg-tryit .cap .tag{margin-right:10px}
+.rv.pg-tryit .tryflow .phead{padding-top:32px;padding-bottom:20px}
+.rv.pg-tryit .tryflow h1{font-size:40px;margin-top:10px}
+.rv.pg-tryit .flow .work{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.rv.pg-tryit .aside{margin:20px 0 0;color:var(--muted);font-size:15px;max-width:62ch}
+.rv.pg-tryit .pending{margin:0 0 16px;padding:12px 16px;border:1px dashed #b7bec2;color:var(--ink2);font-size:15px}
+.rv.pg-tryit .s1{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.rv.pg-tryit .s1 .aside{margin:0}
+.rv.pg-tryit .regf{display:flex;flex-direction:column;gap:14px;align-items:flex-start;border:1px solid var(--rule);padding:20px 24px}
+.rv.pg-tryit .regf .row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px;width:100%;margin:0;padding:0;border:0}
+.rv.pg-tryit .regf .k{font-size:14px;color:var(--muted);padding:0}
+.rv.pg-tryit .regf legend.k{float:left;width:150px}
+.rv.pg-tryit .regf input[type=text]{font:400 16px var(--sans);color:var(--ink);height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--m0);width:100%}
+.rv.pg-tryit .regf .v{font-weight:600;font-size:18px}
+.rv.pg-tryit .checks{display:flex;gap:16px;flex-wrap:wrap}
+.rv.pg-tryit .checks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px}
+.rv.pg-tryit .checks input{width:18px;height:18px;accent-color:var(--ink)}
+.rv.pg-tryit .regf .btn{margin-top:6px}
+.rv.pg-tryit .refs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.rv.pg-tryit .refs figure,.rv.pg-tryit .defs figure{margin:0}
+.rv.pg-tryit .refs img,.rv.pg-tryit .refs .frame{display:block;width:100%;aspect-ratio:1/1;height:auto;background:#cfd1d1;object-fit:cover}
+.rv.pg-tryit .refs .frame{background:var(--m0);border:1px dashed #b7bec2}
+.rv.pg-tryit .refs figcaption{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv.pg-tryit .defs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rv.pg-tryit .defs img{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#cfd1d1}
+.rv.pg-tryit .defs figcaption{display:flex;flex-direction:column;gap:4px;align-items:flex-start;margin-top:8px}
+.rv.pg-tryit .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 20px;padding:0;list-style:none;border-left:1px solid var(--rule)}
+.rv.pg-tryit .rung{padding:14px 16px 16px;border:1px solid var(--rule);border-left:0;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink2)}
+.rv.pg-tryit .rung b{font-size:18px;color:var(--ink)}
+.rv.pg-tryit .rung.past b::before{content:"";display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:8px;vertical-align:1px}
+.rv.pg-tryit .rung.now{border-top:3px solid var(--ink);background:var(--m0)}
+.rv.pg-tryit .rung .here{font-size:13px;font-weight:600;color:var(--ink)}
+.rv.pg-tryit .rung .target{font-size:13px;color:var(--ink);border-top:1px dashed #b7bec2;padding-top:6px;margin-top:auto}
+.rv.pg-tryit .status{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rv.pg-tryit .status b{font-size:22px}
+.rv.pg-tryit .reqs{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.rv.pg-tryit .reqs th{text-align:left;font-weight:400;color:var(--muted);font-size:14px;padding:8px 12px 8px 0;border-bottom:1.5px solid var(--line)}
+.rv.pg-tryit .reqs td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.rv.pg-tryit .tscroll{overflow-x:auto}
+.rv.pg-tryit .picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.rv.pg-tryit .pick{display:flex;align-items:center;gap:10px;min-height:64px;padding:4px 10px 4px 4px;border:1.5px solid var(--rule);text-decoration:none;color:var(--ink2);font-size:14px}
+.rv.pg-tryit .pick img{width:56px;height:56px;flex:none;background:#cfd1d1}
+.rv.pg-tryit .pick b{display:block;color:var(--ink);font-weight:600}
+.rv.pg-tryit .pick .o{font-size:13px;color:var(--muted)}
+.rv.pg-tryit .pick[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rv.pg-tryit .flow .honest{margin-bottom:16px}
+.rv.pg-tryit .flow .rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);margin-top:16px}
+.rv.pg-tryit .flow .rd .fld{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.rv.pg-tryit .flow .rd .fld+.fld{border-left:1px solid var(--rule)}
+.rv.pg-tryit .flow .rd .k{font-size:13px;color:var(--muted)}
+.rv.pg-tryit .flow .rd .v{font-size:22px;font-weight:600}
+.rv.pg-tryit .flow .gap{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.rv.pg-tryit .insp{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule)}
+.rv.pg-tryit .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.rv.pg-tryit .acts .btn{min-width:96px}
+.rv.pg-tryit .acts .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rv.pg-tryit .chosen{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.rv.pg-tryit .flow .truth{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--m0);font-size:15px}
+.rv.pg-tryit .flow .truth .k{font-size:13px;color:var(--muted)}
+.rv.pg-tryit .flow .truth .out{margin-left:auto;font-size:13px;font-weight:600;padding:2px 8px;border:1px solid var(--ink)}
+.rv.pg-tryit .snav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:32px;padding-top:20px;border-top:1.5px solid var(--line)}
+@media (max-width:1100px){.rv.pg-tryit .picks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+.rv.pg-tryit .dots .dl{display:none}
+.rv.pg-tryit .dots li.now .dl{display:inline}
+.rv.pg-tryit .dots li+li a::before{width:8px}
+.rv.pg-tryit .s1{grid-template-columns:1fr;gap:16px}
+.rv.pg-tryit .regf{padding:16px}
+.rv.pg-tryit .regf .row{grid-template-columns:1fr;gap:4px}
+.rv.pg-tryit .regf legend.k{float:none;width:auto;margin-bottom:4px}
+.rv.pg-tryit .regf .btn{width:100%}
+.rv.pg-tryit .refs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rv.pg-tryit .refs figcaption{display:none}
+.rv.pg-tryit .defs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rv.pg-tryit .ladder{grid-template-columns:1fr;border-left:0}
+.rv.pg-tryit .rung{border-left:1px solid var(--rule);border-top:0}
+.rv.pg-tryit .rung:first-child{border-top:1px solid var(--rule)}
+.rv.pg-tryit .rung.now{border-top:0;border-left:3px solid var(--ink)}
+.rv.pg-tryit .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv.pg-tryit .acts .btn{flex:1;min-width:0}
+.rv.pg-tryit .snav .btn.pri{flex:1}
+.rv.pg-tryit .flow .work{grid-template-columns:1fr}
+.rv.pg-tryit .flow .ph.real .pfoot>span:first-child{display:none}
+.rv.pg-tryit .tryflow h1{font-size:34px}
+}

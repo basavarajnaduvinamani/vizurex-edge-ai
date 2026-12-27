@@ -13,12 +13,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     for (const value of ['0.956', '0.83', 'bf4c170']) await expect(page.locator('main')).toContainText(value);
 
     await page.locator('.next').getByRole('link', { name: /Next: Try it/ }).click();
-    await expect(page).toHaveURL(/\/sample-check$/);
-    await expect(page.locator('.rsample:not([hidden]) .verdict')).toBeVisible({ timeout: 2000 });
+    await expect(page).toHaveURL(/\/try$/);
+    await expect(page.locator('[data-honesty]')).toBeVisible({ timeout: 2000 });
+    await page.goto('/try?step=5');
+    await expect(page.locator('.verdict')).toBeVisible({ timeout: 2000 });
     await expect(page.locator('#vimg')).toBeVisible({ timeout: 2000 });
-    await expect(page.locator('.stamp')).toBeVisible({ timeout: 2000 });
 
-    await page.locator('.next').getByRole('link', { name: /Next: Evidence/ }).click();
+    await page.locator('.snav').getByRole('link', { name: /Next: Evidence/ }).click();
     await expect(page).toHaveURL(/\/evidence$/);
     for (const value of ['29', '59', 'Manual']) await expect(page.locator('main')).toContainText(value);
 
@@ -50,7 +51,8 @@ test('reviewer tour with the keyboard only', async ({ page }) => {
   await go(/Start the 5-minute review/);
   await expect(page).toHaveURL(/\/results$/);
   await go(/Next: Try it/);
-  await expect(page).toHaveURL(/\/sample-check$/);
+  await expect(page).toHaveURL(/\/try$/);
+  await page.goto('/try?step=5');
   await go(/Next: Evidence/);
   await expect(page).toHaveURL(/\/evidence$/);
   await go(/Finish review/);

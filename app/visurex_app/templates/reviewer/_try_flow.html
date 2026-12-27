@@ -1,0 +1,73 @@
+{% from 'reviewer/_num.html' import num with context %}
+<div id="flow" class="flow" data-step="{{ n }}" hx-boost="true" hx-target="#flow" hx-select="#flow" hx-swap="outerHTML">
+<div class="fhead">
+<ol class="dots" aria-label="Steps">{% for i, label in steps %}<li class="{{ 'done' if i < n else ('now' if i == n else '') }}"><a href="/try?step={{ i }}"{% if i == n %} aria-current="step"{% endif %}><i aria-hidden="true"></i><span class="dl"><span class="dn" data-ui-ordinal>{{ i }}</span> {{ label }}</span></a></li>{% endfor %}</ol>
+<span class="chip replay" data-honesty>Replay of a recorded run — no live model</span>
+</div>
+<section class="step" aria-labelledby="step-h">
+<div class="shd"><span class="lab" data-ui-ordinal>Step {{ n }} of {{ steps|length }}</span><h2 id="step-h">{{ steps[n - 1][1] }}</h2></div>
+{% if n == 1 %}
+<div class="s1">
+<form class="regf" action="/try" method="get">
+<input type="hidden" name="step" value="2">
+<span class="tag dash">Simulated setup: nothing is saved</span>
+<label class="row"><span class="k">Part</span><input type="text" value="Countersunk screw (MVTec AD sample)" readonly></label>
+<div class="row"><span class="k">Views per piece</span><span class="v num">{{ num('try.setup.views') }}</span></div>
+<fieldset class="row"><legend class="k">Checks <span class="lab">({{ num('try.setup.checks') }})</span></legend>
+<span class="checks"><label><input type="checkbox" checked> Thread</label><label><input type="checkbox" checked> Head</label><label><input type="checkbox" checked> Shank</label></span></fieldset>
+<button class="btn pri" type="submit">Register <span class="ar">→</span></button>
+</form>
+<p class="aside">On a real bench the owner registers each part once: its name, the photos taken of every piece, and what to check. The next steps show what the model learns from.</p>
+</div>
+{% elif n == 2 %}
+<p class="cap">These are the {{ num('calib.references') }} good pieces the model compares against.</p>
+{% if ref_images %}
+<div class="refs" data-refs="present">{% for src in ref_images %}<figure><img src="{{ src }}" width="480" height="480" loading="lazy" decoding="async" alt="Good screw, MVTec train-good reference {{ loop.index }}"><figcaption data-ui-ordinal>{{ ('train/good/' ~ ref_names[loop.index0]) if loop.index0 < ref_names|length else '' }}</figcaption></figure>{% endfor %}</div>
+{% else %}
+<p class="pending" data-refs="absent">Reference images loading from pack. No image is shown until the real files are in this build.</p>
+<div class="refs empty" aria-hidden="true">{% for name in ref_names %}<figure><span class="frame"></span><figcaption data-ui-ordinal>train/good/{{ name }}</figcaption></figure>{% endfor %}</div>
+{% endif %}
+<p class="aside">Picked at random (seed {{ num('calib.seed') }}) from MVTec train-good images, not by score. The other {{ num('calib.n') }} good images set the threshold.</p>
+{% elif n == 3 %}
+<p class="cap"><span class="tag dash">Used to test, never to train</span> The {{ num('samples.defects') }} defective screws in this replay. The model never saw them while learning.</p>
+{% if screw.state == 'ok' %}<div class="defs">{% for s in screw.samples if not s.good %}<figure><img src="{{ s.image }}" width="768" height="768" loading="lazy" decoding="async" alt="Screw from the MVTec {{ s.truth|replace('Defective · ', '') }} test folder"><figcaption><b>{{ s.name }}</b><span class="lab" data-ui-ordinal>{{ s.file }}</span><span class="tag">used to test, never to train</span></figcaption></figure>{% endfor %}</div>
+{% else %}<p class="pending">Demo pack {{ 'failed its hash check' if screw.state == 'hash' else 'pending' }}. No image is shown.</p>{% endif %}
+<p class="aside">First file of each MVTec defect folder, not picked by score.</p>
+{% elif n == 4 %}
+{% set notes = {'Manual': 'The inspector checks every piece. VisureX only records.', 'Collecting': 'VisureX gathers good pieces to compare against.', 'Shadowing': 'VisureX scores each piece in silence. Its calls are compared with the inspector\'s, never shown.', 'Assisting': 'VisureX shows "Look here" to the inspector, who still decides.'} %}
+<ol class="ladder">{% for r in trust.ladder %}<li class="rung{% if r == trust.rung %} now{% elif loop.index0 < trust.ladder.index(trust.rung) %} past{% endif %}" data-rung="{{ r }}"><b>{{ r }}</b><span>{{ notes[r] }}</span>{% if r == 'Assisting' %}<span class="target">Target: catch {{ num('evidence.assist_defective') }} of {{ num('evidence.assist_defective') }} defects, flag {{ num('text.0') }} of {{ num('evidence.assist_good') }} good pieces</span>{% elif r == trust.rung %}<span class="here">This sample check</span>{% endif %}</li>{% endfor %}</ol>
+<div class="status" data-status="{{ trust.rung }}"><span class="lab">This sample check</span><b>{{ trust.label }}</b></div>
+<div class="tscroll"><table class="reqs"><thead><tr><th>Requirement to assist</th><th>Target</th><th>This replay</th><th></th></tr></thead><tbody>
+<tr data-req="defects"><td>Defects caught</td><td class="num">{{ num('evidence.assist_defective') }} of {{ num('evidence.assist_defective') }}</td><td class="num">{{ num('samples.caught') }} of {{ num('samples.defects') }}</td><td>{% if trust.defects_met %}Met{% else %}<b>Not met</b>: {{ num('samples.missed') }} missed{% endif %}</td></tr>
+<tr data-req="good"><td>Good pieces flagged</td><td class="num">{{ num('text.0') }} of {{ num('evidence.assist_good') }}</td><td class="num">{{ num('samples.false_alarms') }} of {{ num('samples.good') }}</td><td>{% if trust.good_met %}Met{% else %}<b>Not met</b>: needs {{ num('evidence.assist_good') }} good pieces{% endif %}</td></tr>
+</tbody></table></div>
+<p class="aside">One miss or one false alarm keeps a check off Assisting. A replay never moves a part up the ladder.</p>
+{% else %}
+{% if parts|length > 1 %}<nav class="parts" aria-label="Part"><span class="lab">Part</span><span class="seg">{% for key, info in parts %}<a href="/try?step=5{% if key != 'screw' %}&amp;part={{ key }}{% endif %}" data-part="{{ key }}" hx-swap="outerHTML show:none"{% if key == pack.part %} aria-current="page"{% endif %}>{{ info.tab }} <span class="role">({{ info.role }})</span></a>{% endfor %}</span></nav>{% endif %}
+{% if pack.state != 'ok' or not sel %}
+<p class="pending" data-pack-state="{{ pack.state }}">Demo pack {{ 'failed its hash check' if pack.state == 'hash' else 'pending' }}. No result is shown.</p>
+{% else %}
+{% set k = kp ~ 'tryit.' ~ sel.id %}{% set pq = '&part=' ~ pack.part if pack.part != 'screw' else '' %}{% set vq = '&view=img' if mode == 'img' else '' %}{% set noun = pack.info.noun %}
+<p class="cap">Tap a piece. VisureX says <b>Looks normal</b> or <b>Look here</b>; you decide.</p>
+<div class="picks" role="list">{% for s in pack.samples %}<a class="pick" role="listitem" href="/try?step=5&amp;sample={{ s.id }}{{ pq }}{{ vq }}" hx-swap="outerHTML show:none" data-id="{{ s.id }}"{% if s.id == sel.id %} aria-current="true"{% endif %}><img src="{{ s.image }}" alt="" width="56" height="56"><span><b{% if s.good %} data-ui-ordinal{% endif %}>{{ s.name }}</b><span class="o"><i class="sq {{ 'look' if s.flagged else ('miss' if not s.good else 'ok') }}"></i>{{ s.outcome }}</span></span></a>{% endfor %}</div>
+<p class="honest">Misses stay in: this model misses {{ num(kp ~ 'samples.missed') }} of these {{ num(kp ~ 'samples.defects') }} defects at the current threshold.</p>
+<div class="work" data-sel="{{ sel.id }}">
+<div class="view"><div class="h"><span class="cl" data-ui-ordinal>MVTec {{ noun }} · {{ sel.file|replace(noun ~ '/', '', 1) }}</span><span class="seg" role="group" aria-label="Display"><a href="/try?step=5&amp;sample={{ sel.id }}{{ pq }}&amp;view=img" hx-swap="outerHTML show:none" role="button" aria-pressed="{{ 'true' if mode == 'img' else 'false' }}">Image</a><a href="/try?step=5&amp;sample={{ sel.id }}{{ pq }}" hx-swap="outerHTML show:none" role="button" aria-pressed="{{ 'true' if mode == 'heat' else 'false' }}">Heatmap</a></span></div>
+<div class="ph real"><div class="meta"><span>{% if sel.good %}Good · <em>no defect</em>{% else %}Defective · <em>{{ sel.truth|replace('Defective · ', '') }}</em>{% endif %}</span><span>{{ 'Heatmap on' if mode == 'heat' else 'Original photo' }}</span></div>
+<img id="vimg" src="{{ sel.heatmap if mode == 'heat' else sel.image }}" width="768" height="768" alt="{{ ('Good ' ~ noun if sel.good else noun|capitalize ~ ' from the MVTec ' ~ sel.truth|replace('Defective · ', '') ~ ' test folder') ~ (', with heatmap' if mode == 'heat' else '') }}">
+<div class="pfoot"><span>Coloured: patches above the threshold</span><span class="heatkey">Above threshold <i></i></span></div></div></div>
+<div class="res"><span class="lab">VisureX says</span>
+<div class="verdict {{ 'look' if sel.flagged else 'calm' }}"><i></i><span>{{ sel.tag }}</span></div>
+<p>{{ sel.note }}</p>
+<div class="rd num"><div class="fld"><span class="k">Score</span><span class="v">{{ num(k ~ '.score') }}</span></div><div class="fld"><span class="k">Threshold</span><span class="v">{{ num(k ~ '.threshold') }}</span></div><div class="fld"><span class="k">Flagged</span><span class="v">{{ num(k ~ '.flagged') }}</span></div></div>
+<p class="gap num">{% if sel.flagged %}<b>{{ num(k ~ '.gap') }}</b> above the threshold{% elif sel.near %}<b>Near miss:</b> {{ num(k ~ '.gap') }} under the threshold. Not flagged.{% else %}<b>{{ num(k ~ '.gap') }}</b> under the threshold{% endif %}</p>
+<div class="insp"><span class="lab">Inspector</span><div class="acts" role="group" aria-label="Inspector decision">{% for key, label in choices.items() %}<a class="btn{% if key == choice %} on{% endif %}" href="/try?step=5&amp;sample={{ sel.id }}{{ pq }}{{ vq }}&amp;choice={{ key }}" hx-swap="outerHTML show:none" role="button" aria-pressed="{{ 'true' if key == choice else 'false' }}">{{ label }}</a>{% endfor %}</div>
+<p class="chosen" aria-live="polite">{% if choice %}You chose <b>{{ choices[choice] }}</b>. Shown here only; nothing is saved.{% else %}VisureX advises; the inspector decides. Nothing is saved.{% endif %}</p></div>
+<div class="truth"><span class="k">MVTec label</span><b>{{ sel.truth }}</b><span class="out {{ sel.result_class }}">{{ sel.result }}</span></div>
+</div></div>
+{% endif %}
+{% endif %}
+</section>
+<div class="snav">{% if n > 1 %}<a class="btn" href="/try?step={{ n - 1 }}"><span class="ar">←</span> Back</a>{% else %}<span></span>{% endif %}
+{% if n > 1 and n < steps|length %}<a class="btn pri" href="/try?step={{ n + 1 }}">Next: {{ steps[n][1] }} <span class="ar">→</span></a>{% elif n == steps|length %}<a class="btn pri" href="/evidence" hx-boost="false">Next: Evidence <span class="ar">→</span></a>{% endif %}</div>
+</div>

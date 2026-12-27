@@ -1,22 +1,71 @@
 import { expect, test } from '@playwright/test';
 
-test('try-it shows the precomputed result within 2 s on a cold load', async ({ page }) => {
-  const onnx = [];
-  page.on('request', (request) => { if (/\.onnx(\?|$)|ort\.min\.js|scorer\.mjs/.test(request.url())) onnx.push(request.url()); });
-  const started = Date.now();
-  await page.goto('/sample-check');
-  await expect(page.locator('.rsample:not([hidden]) .verdict')).toHaveText('Look here: thread top', { timeout: 2000 });
-  await expect(page.locator('#vimg')).toBeVisible({ timeout: 2000 });
-  expect(Date.now() - started).toBeLessThan(2000);
-  await expect(page.locator('.stamp .id')).toContainText('11058928');
+const CHIP = 'Replay of a recorded run — no live model';
 
-  // Switch to a miss and to the plain photo without a reload.
-  await page.getByRole('radio', { name: /Scratch head/ }).click();
-  await expect(page.locator('.rsample:not([hidden]) .verdict')).toHaveText('Looks normal');
-  await expect(page.locator('.rsample:not([hidden]) .out')).toHaveText('Missed');
-  await page.getByRole('button', { name: 'Image' }).click();
-  await expect(page.locator('#vimg')).toHaveAttribute('src', /scratch_head_000_768\.webp$/);
-  await page.getByRole('radio', { name: /Scratch head/ }).press('ArrowRight');
-  await expect(page.getByRole('radio', { name: /Thread side/ })).toHaveAttribute('aria-checked', 'true');
-  expect(onnx).toEqual([]);
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test(`try-it walks five steps with htmx swaps at ${width}x${height}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width, height } });
+    const page = await context.newPage();
+    const heavy = [];
+    const external = [];
+    page.on('request', (r) => {
+      if (/\.onnx(\?|$)|ort\.min\.js|scorer\.mjs/.test(r.url())) heavy.push(r.url());
+      if (!r.url().startsWith(baseURL)) external.push(r.url());
+    });
+    await page.goto('/try');
+    await expect(page.locator('#flow')).toHaveAttribute('data-step', '1');
+    await expect(page.locator('[data-honesty]')).toHaveText(CHIP);
+    await expect(page.locator('input[type=text]')).toHaveValue('Countersunk screw (MVTec AD sample)');
+    // Wait for htmx so the clicks below are swaps, not full loads.
+    await page.waitForFunction(() => window.htmx !== undefined);
+    await page.evaluate(() => { window.__noReload = true; });
+
+    await page.getByRole('button', { name: /Register/ }).click();
+    await expect(page.locator('#flow')).toHaveAttribute('data-step', '2');
+    await expect(page).toHaveURL(/\/try\?step=2$/);
+    await expect(page.locator('#flow')).toContainText('good pieces the model compares against');
+    await expect(page.locator('[data-honesty]')).toHaveText(CHIP);
+
+    for (const [n, name] of [[3, 'Defect examples'], [4, 'Earn trust'], [5, 'Inspector check']]) {
+      await page.locator('.snav').getByRole('link', { name: new RegExp('Next: ' + name) }).click();
+      await expect(page.locator('#flow')).toHaveAttribute('data-step', String(n));
+      await expect(page).toHaveURL(new RegExp('step=' + n));
+      await expect(page.locator('[data-honesty]')).toHaveText(CHIP);
+      if (n === 4) await expect(page.locator('.status')).toHaveText(/Shadowing — requirements not met/);
+    }
+    await expect(page.locator('.verdict')).toHaveText('Look here: thread top');
+    await page.locator('.pick', { hasText: 'Scratch head' }).click();
+    await expect(page.locator('.verdict')).toHaveText('Looks normal');
+    await expect(page.locator('.truth .out')).toHaveText('Missed');
+    await page.getByRole('button', { name: 'Image' }).click();
+    await expect(page.locator('#vimg')).toHaveAttribute('src', /scratch_head_000_768\.webp$/);
+    await page.getByRole('button', { name: 'Reject' }).click();
+    await expect(page.getByRole('button', { name: 'Reject' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.chosen')).toContainText('nothing is saved');
+    // Still the same document: every step was an htmx swap.
+    expect(await page.evaluate(() => window.__noReload)).toBe(true);
+    if (width === 390) {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    }
+    await page.locator('.snav').getByRole('link', { name: /Next: Evidence/ }).click();
+    await expect(page).toHaveURL(/\/evidence$/);
+    expect(heavy).toEqual([]);
+    expect(external).toEqual([]);
+    await context.close();
+  });
+}
+
+test('try-it works without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/try');
+  await page.getByRole('button', { name: /Register/ }).click();
+  await expect(page).toHaveURL(/\/try\?step=2$/);
+  await page.locator('.dots').getByRole('link', { name: /Inspector check/ }).click();
+  await expect(page).toHaveURL(/\/try\?step=5$/);
+  await page.getByRole('button', { name: 'Accept' }).click();
+  await expect(page.getByRole('button', { name: 'Accept' })).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/sample-check');
+  await expect(page).toHaveURL(/\/try$/);
+  await context.close();
 });

@@ -29,7 +29,7 @@ test('phone results uses the stacked chart', async ({ browser }) => {
 });
 
 test('try-it part switcher shows only parts with a pack', async ({ page }) => {
-  await page.goto('/sample-check');
+  await page.goto('/try?step=5');
   const nav = page.locator('nav.parts');
   if (await nav.count() === 0) {
     await expect(page.getByText('Bottle (easy contrast)')).toHaveCount(0);
@@ -37,6 +37,5 @@ test('try-it part switcher shows only parts with a pack', async ({ page }) => {
   }
   await nav.getByRole('link', { name: /Bottle/ }).click();
   await expect(page).toHaveURL(/part=bottle/);
-  await expect(page.locator('.sbar')).toContainText('bottle test set');
-  await expect(page.locator('.tnote')).toContainText('This model misses');
+  await expect(page.locator('.honest')).toContainText('this model misses');
 });

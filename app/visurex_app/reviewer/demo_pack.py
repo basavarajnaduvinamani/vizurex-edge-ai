@@ -67,6 +67,37 @@ def part_dir(part):
     return PACK_DIR if part == "screw" else BOTTLE_DIR
 
 
+def asset_url(folder, url, name):
+    """Prefer a WebP copy of a pack file when one is present: NAME_768.webp, then NAME.webp, then NAME."""
+    stem = Path(name).stem
+    for candidate in (stem + "_768.webp", stem + ".webp", name):
+        if (Path(folder) / candidate).is_file():
+            return url + candidate
+    return url + name
+
+
+REFS_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
+
+
+def load_refs(folder=None):
+    """Reference images (the k good train pieces) exported beside the pack, if present.
+
+    Returns (names, images): names are the MVTec source files from calibration.json;
+    images are the served URLs of refs/ref_NN.* (WebP preferred), empty when not exported.
+    """
+    folder = Path(folder or PACK_DIR)
+    calib = folder / "calibration.json"
+    names = json.loads(calib.read_text(encoding="utf-8")).get("references", []) if calib.is_file() else []
+    refs = folder / "refs"
+    images = []
+    if refs.is_dir():
+        stems = sorted({p.stem for p in refs.glob("ref_*") if p.suffix.lower() in REFS_SUFFIXES})
+        for stem in stems:
+            path = next(refs / (stem + s) for s in REFS_SUFFIXES if (refs / (stem + s)).is_file())
+            images.append(URL + "refs/" + path.name)
+    return names, images
+
+
 def generic_note(noun, good, flagged):
     if good:
         return (f"A good {noun} flagged: a false alarm. The inspector decides." if flagged else
@@ -105,8 +136,8 @@ def load_pack(folder=None, part="screw", axis=None):
             name=("Good " + number) if good else NAME.get(kind, kind.replace("_", " ").capitalize()),
             region=REGION.get(kind, kind.replace("_", " ")),
             file=row.get("file", "").replace("data/raw/mvtec_ad/", ""),
-            image=url + Path(row["original"]).stem + "_768.webp",
-            heatmap=url + Path(row["overlay"]).stem + "_768.webp",
+            image=asset_url(folder, url, row["original"]),
+            heatmap=asset_url(folder, url, row["overlay"]),
             image_full=url + row["original"], heatmap_full=url + row["overlay"],
             score=row["image_score"], threshold=row["threshold"],
             outcome=("Flagged" if flagged else ("Not flagged" if good else "Missed")),

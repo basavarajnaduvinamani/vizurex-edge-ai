@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from app.main import app
 
 PKG = ROOT / "app/visurex_app"
-PAGES = ["/", "/results", "/sample-check", "/evidence"]
+PAGES = ["/", "/results"] + [f"/try?step={n}" for n in range(1, 6)] + ["/evidence"]
 DENY = set((Path(__file__).parent / "fixtures/site_denylist.sha256").read_text().split())
 DENY_RE = [r"pilot\s*\d", r"plant name"]
 DEMO_PEOPLE = ["ananya", "meera", "dev", "kiran", "asha"]
@@ -162,8 +162,8 @@ def test_labels(pages, route):
         assert LICENCE in text, route
     if route == "/":
         assert "not built" in text
-    if route == "/sample-check":
-        assert "precomputed" in text and "Latency: not yet measured" in text
+    if route.startswith("/try"):
+        assert "Replay of a recorded run — no live model" in text
 
 
 @pytest.mark.parametrize("route", PAGES)

@@ -171,36 +171,37 @@ def bottle(monkeypatch):
 
 def test_bottle_tab_hidden_without_pack(tmp_path, monkeypatch):
     monkeypatch.setattr(demo_pack, "BOTTLE_DIR", tmp_path / "missing")
-    text = TestClient(app).get("/sample-check").text
+    text = TestClient(app).get("/try?step=5").text
     assert 'class="parts"' not in text and "Bottle" not in text
     # Asking for the bottle without a pack falls back to the screw.
-    assert "Look here: thread top" in TestClient(app).get("/sample-check?part=bottle").text
+    assert "Look here: thread top" in TestClient(app).get("/try?step=5&part=bottle").text
 
 
 def test_bottle_tab_shows_with_pack(bottle):
-    text = TestClient(app).get("/sample-check").text
+    text = TestClient(app).get("/try?step=5").text
     nav = re.search(r'<nav class="parts".*?</nav>', text, re.S).group()
     assert re.findall(r'data-part="(\w+)"', nav) == ["screw", "bottle"]
     assert "Screw <span class=\"role\">(hardest)</span>" in nav and "(easy contrast)" in nav
-    assert 'data-part="screw" aria-current="page"' in nav
+    assert 'data-part="screw"' in nav and 'aria-current="page">Screw' in nav
+    # The switch is secondary: only the inspector step shows it.
+    assert 'class="parts"' not in TestClient(app).get("/try?step=3").text
 
 
 def test_bottle_page_uses_bottle_keys(bottle):
-    text = TestClient(app).get("/sample-check?part=bottle").text
-    assert 'data-part="bottle" aria-current="page"' in text
-    assert "MVTec AD bottle test set" in text and "Look here: broken large" in text
+    text = TestClient(app).get("/try?step=5&part=bottle").text
+    assert 'aria-current="page">Bottle' in text
+    assert "Look here: broken large" in text
     assert 'data-src="bottle.samples.missed">1<' in text and 'data-src="bottle.samples.defects">3<' in text
-    assert "This model misses" in text
-    assert 'data-src="bottle.image_px">900<' in text
-    assert "/static/demo/mvtec_bottle/broken_large_000_overlay_768.webp" in text
+    assert "this model misses" in text
+    # The fixture pack has no WebP copies, so the page falls back to the original files.
+    assert "/static/demo/mvtec_bottle/broken_large_000_overlay.png" in text
     assert "&amp;part=bottle" in text and "&amp;amp;" not in text
-    assert "data-live-run" not in text and "screw pack only" in text
-    assert 'data-noun="bottle"' in text
+    assert "data-live-run" not in text
     check_numbers(text, bottle)
 
 
 def test_screw_page_unchanged_with_bottle(bottle):
-    text = TestClient(app).get("/sample-check").text
-    assert "Look here: thread top" in text and "data-live-run" in text
+    text = TestClient(app).get("/try?step=5").text
+    assert "Look here: thread top" in text and "data-live-run" not in text
     assert 'data-src="samples.missed">' in text and "part=bottle&" not in text
     check_numbers(text, bottle)

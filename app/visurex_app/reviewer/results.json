@@ -524,6 +524,14 @@
     "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
     "value": 4
   },
+  "samples.false_alarms": {
+    "display": "0",
+    "label": "computed",
+    "n": "",
+    "source": "computed:demo_pack_counts",
+    "source_commit": "32f6ee2c478f02704cfce92dae7e05eaab58b2c7",
+    "value": 0
+  },
   "samples.good": {
     "display": "2",
     "label": "computed",
@@ -851,6 +859,22 @@
     "source": "rule:T-B3 approved mockup presentation and fixed method",
     "source_commit": "d9c683e495564d3f995c7f0308112e2750ba090c",
     "value": 0.95
+  },
+  "try.setup.checks": {
+    "display": "3",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B10 simulated part setup (owner-approved)",
+    "source_commit": "d9c683e495564d3f995c7f0308112e2750ba090c",
+    "value": 3
+  },
+  "try.setup.views": {
+    "display": "4",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B10 simulated part setup (owner-approved)",
+    "source_commit": "d9c683e495564d3f995c7f0308112e2750ba090c",
+    "value": 4
   },
   "tryit.good_000.flagged": {
     "display": "No",

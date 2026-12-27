@@ -1,7 +1,7 @@
 """Read-only reviewer pages and explicit entry into the seeded demo."""
 import json
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from ..reviewer import load_results
@@ -11,7 +11,27 @@ from ..reviewer.demo_pack import load_pack
 CHECKS = Path(__file__).resolve().parents[1] / "reviewer/checks.json"
 PAPER_URL = "https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_Detection_CVPR_2019_paper.html"
 ROUTES = [("/", "Overview"), ("/results", "Results & method"),
-          ("/sample-check", "Try it"), ("/evidence", "Evidence")]
+          ("/try", "Try it"), ("/evidence", "Evidence")]
+
+# Try it: one guided flow, five steps, each a plain server URL (/try?step=N).
+TRY_STEPS = [(1, "Register part"), (2, "Good pieces"), (3, "Defect examples"), (4, "Earn trust"), (5, "Inspector check")]
+CHOICES = {"accept": "Accept", "retake": "Retake", "reject": "Reject"}
+LADDER = ["Manual", "Collecting", "Shadowing", "Assisting"]
+
+
+def trust_status(values):
+    """Where the recorded sample check stands on the trust ladder, from results.json counts.
+
+    A replay of a recorded run is never Assisting: the highest it can show is Shadowing.
+    """
+    caught, defects = values["samples.caught"]["value"], values["samples.defects"]["value"]
+    false_alarms, good = values["samples.false_alarms"]["value"], values["samples.good"]["value"]
+    need_defects, need_good = values["evidence.assist_defective"]["value"], values["evidence.assist_good"]["value"]
+    defects_met = defects >= need_defects and caught == defects
+    good_met = good >= need_good and false_alarms == 0
+    met = defects_met and good_met
+    return dict(rung="Shadowing", met=met, defects_met=defects_met, good_met=good_met, ladder=LADDER,
+                label="Shadowing — requirements not met" if not met else "Shadowing — replay only, not a live run")
 
 
 def build_router(ident, env):
@@ -36,24 +56,44 @@ def build_router(ident, env):
         ksdd2 = [c for c in ("k8", "k16", "k64", "full") if f"ksdd2.{c}.auroc" in values]
         return render(2, "Results & method", "reviewer/results.html", "results", cats=cats, ksdd2=ksdd2)
 
-    @router.get("/sample-check")
-    def sample_check(request: Request, sample: str = "", view: str = "heat", engine: str = "", part: str = "screw"):
-        if engine:
-            # The old browser-scoring page stays reachable (tests and the e2e spec use it).
-            return RedirectResponse("/sample-check/classic?engine=" + quote(engine), 307)
-        values = load_results()
-        # The bottle tab exists only when its pack and its results.json keys are both present.
+    def demo_parts(values):
+        """Screw pack, plus the bottle pack only when its files and results.json keys are both present."""
         bottle = None
         if "bottle.axis.lo" in values:
             bottle = load_pack(part="bottle", axis=(values["bottle.axis.lo"]["value"], values["bottle.axis.hi"]["value"]))
             if bottle.state == "pending":
                 bottle = None
-        pack = bottle if part == "bottle" and bottle else load_pack()
+        return bottle
+
+    @router.get("/sample-check")
+    def sample_check(sample: str = "", part: str = "", engine: str = ""):
+        if engine:
+            # The old browser-scoring page stays reachable for its own tests; Try it never links to it.
+            return RedirectResponse("/sample-check/classic?engine=" + quote(engine), 307)
+        query = [("step", "5")] if sample or part else []
+        query += [(k, v) for k, v in (("sample", sample), ("part", part)) if v]
+        return RedirectResponse("/try" + ("?" + urlencode(query) if query else ""), 307)
+
+    @router.get("/try")
+    def try_it(request: Request, step: str = "1", sample: str = "", view: str = "heat", part: str = "screw",
+               choice: str = ""):
+        values = load_results()
+        n = int(step) if step.isdigit() and 1 <= int(step) <= len(TRY_STEPS) else 1
+        bottle = demo_parts(values)
+        screw = load_pack()
+        pack = bottle if n == 5 and part == "bottle" and bottle else screw
         selected = pack.get(sample) or next(iter(pack.samples), None)
-        mode = "img" if view == "img" else "heat"
         parts = [("screw", demo_pack.PARTS["screw"])] + ([("bottle", demo_pack.PARTS["bottle"])] if bottle else [])
-        return render(3, "Try it", "reviewer/tryit.html", "tryit", pack=pack, sel=selected, mode=mode, parts=parts,
-                      kp=pack.info["prefix"])
+        ref_names, ref_images = demo_pack.load_refs()
+        extra = dict(
+            n=n, steps=TRY_STEPS, pack=pack, screw=screw, sel=selected, mode="img" if view == "img" else "heat",
+            parts=parts, kp=pack.info["prefix"], choice=choice if choice in CHOICES else "", choices=CHOICES,
+            ref_names=ref_names, ref_images=ref_images, trust=trust_status(values))
+        if request.headers.get("HX-Request") == "true":
+            # htmx swap: only the flow block (hx-select picks #flow from it).
+            return HTMLResponse(env.get_template("reviewer/_try_flow.html").render(
+                results=values, routes=ROUTES, **extra))
+        return render(3, "Try it", "reviewer/try.html", "tryit", **extra)
 
     @router.get("/evidence")
     def evidence():

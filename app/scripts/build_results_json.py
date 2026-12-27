@@ -84,6 +84,7 @@ def demo_part(add, folder, prefix, stamp_id):
         for key, value in (("samples.defects", sum(s["defect_type"] != "good" for s in samples)),
                            ("samples.caught", sum(s["flagged"] and s["defect_type"] != "good" for s in samples)),
                            ("samples.missed", sum(not s["flagged"] and s["defect_type"] != "good" for s in samples)),
+                           ("samples.false_alarms", sum(s["flagged"] and s["defect_type"] == "good" for s in samples)),
                            ("samples.good", sum(s["defect_type"] == "good" for s in samples))):
             add(P + key, value, str(value), "computed:demo_pack_counts", label="computed",
                 commit=source_commit(asset.relative_to(ROOT).as_posix()))
@@ -312,6 +313,10 @@ def generate():
     for key, value in (("evidence.assist_defective", 29), ("evidence.assist_good", 59)):
         add(key, value, str(value), "rule:REVAMP_PLAN v7.2 §8b (1F-16, 1F-17)",
             label="rule", commit=code_sha)
+
+    # Try it step 1: the simulated part setup (nothing is saved; owner-approved T-B10 copy).
+    add("try.setup.views", 4, "4", "rule:T-B10 simulated part setup (owner-approved)", label="rule", commit=code_sha)
+    add("try.setup.checks", 3, "3", "rule:T-B10 simulated part setup (owner-approved)", label="rule", commit=code_sha)
 
     demo_part(add, "app/visurex_app/static/demo/mvtec_screw", "", "thread_top_000")
     demo_part(add, "app/visurex_app/static/demo/mvtec_bottle", "bottle.", None)

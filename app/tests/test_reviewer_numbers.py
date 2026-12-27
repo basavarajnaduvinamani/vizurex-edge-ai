@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT))
 from app.main import app
 from app.visurex_app.reviewer import load_results
 
-REVIEWER_ROUTES = ["/", "/results", "/sample-check", "/evidence"]
+REVIEWER_ROUTES = ["/", "/results"] + [f"/try?step={n}" for n in range(1, 6)] + [
+    "/try?step=5&sample=scratch_head_000&view=img&choice=reject", "/evidence"]
 
 
 def test_generator_is_deterministic():
