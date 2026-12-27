@@ -124,9 +124,38 @@ def test_overview_names_the_best_result_from_keys():
     line = re.search(r'<p class="best" data-best data-src-scope>(.*?)</p>', text, re.S).group(1)
     plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", line))
     assert plain == ("Best result so far: KolektorSDD2 (real production images), {} of {} defects caught, {} of {} good "
-                     "flagged (source). The pre-registered screw test missed its bar.").format(
+                     "flagged (source). The pre-registered screw test missed its bar. Pre-registered KolektorSDD2 "
+                     "check: passed its bar, {} of {} never-scored defects caught; public data, below the product "
+                     "bar.").format(
         *(values[k]["display"] for k in ("explore.ksdd2.caught", "ksdd2.full.n_defect",
-                                          "explore.ksdd2.false_alarms", "ksdd2.full.n_good")))
+                                          "explore.ksdd2.false_alarms", "ksdd2.full.n_good",
+                                          "kconfirm.caught", "kconfirm.n_defect")))
     assert 'href="/results#ksdd2"' in line and 'href="/results#prereg"' in line
+    assert 'href="/results#kconfirm"' in line
     results = get("/results")
     assert 'id="ksdd2"' in results and 'id="prereg"' in results
+
+
+def test_kolektor_confirmation_card_mirrors_the_screw_card():
+    """The pre-registered KolektorSDD2 result sits beside the screw MISS at the top of /results, with its caveats."""
+    values = load_results()
+    assert values["kconfirm.status"]["value"] == "pass"
+    for key, display in (("kconfirm.caught", "188"), ("kconfirm.n_defect", "246"), ("kconfirm.recall", "76.4%"),
+                         ("kconfirm.recall_lb95", "71.5%"), ("kconfirm.false_alarms", "18"),
+                         ("kconfirm.n_good", "894"), ("kconfirm.false_alarm_rate", "2.0%"),
+                         ("kconfirm.fa_ub95", "3.0%"), ("kconfirm.bar_caught", "185"), ("kconfirm.bar_fa", "33"),
+                         ("kconfirm.threshold", "0.14642"), ("kconfirm.seed", "0"),
+                         ("kconfirm.prereg_commit", "da58145"), ("kconfirm.run_commit", "58ee896"),
+                         ("kconfirm.result_commit", "cad7b8a"), ("kconfirm.product_recall", "90%")):
+        assert values[key]["display"] == display, key
+    text = get("/results")
+    assert text.index('id="prereg"') < text.index('id="kconfirm"') < text.index('id="benchmark"')
+    card = re.search(r'<section class="blk prc kcf".*?</section>', text, re.S).group()
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", card))
+    assert ("Pre-registered check on 246 never-scored KolektorSDD2 defects: 188 of 246 caught (95% lower bound "
+            "71.5%), 18 of 894 good flagged. Normal images were seen earlier. Public data, not partner parts.") in plain
+    for phrase in ("not fresh", "Public data, not partner parts", "below the product bar of 90% recall",
+                   "still stands as a miss", "One run, no tuning"):
+        assert phrase in plain, phrase
+    sources = get("/sources")
+    assert 'id="g-kconfirm"' in sources and "Pre-registered KolektorSDD2 check" in sources

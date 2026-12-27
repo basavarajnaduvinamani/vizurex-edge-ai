@@ -21,8 +21,8 @@ function watch(page, base) {
 test('this build: pre-registered card on top, misses gallery, nothing hidden data shows', async ({ page, baseURL }) => {
   const seen = watch(page, baseURL);
   await page.goto('/results');
-  await expect(page.locator('section.prc')).toContainText('Published anyway');
-  await expect(page.locator('section.prc')).toContainText('Median seed caught');
+  await expect(page.locator('section#prereg')).toContainText('Published anyway');
+  await expect(page.locator('section#prereg')).toContainText('Median seed caught');
   await expect(page.locator('.mgal figure')).toHaveCount(3);
   await page.goto('/try?step=5');
   await expect(page.locator('[data-honesty]')).toHaveText(REPLAY);

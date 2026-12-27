@@ -1605,3 +1605,4 @@
 /* Pre-registered KolektorSDD2 check: caveats under the counts, same card as the screw run. */
 .rv.pg-results .kcf{padding-top:12px}
 .rv.pg-results .prc-cv{grid-column:1/-1;margin:0;padding-left:18px;font-size:14px;color:var(--ink2);display:grid;gap:4px}
+.rv.pg-results .kcf .prc-h p+p{margin-top:8px}
