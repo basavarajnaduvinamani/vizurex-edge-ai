@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import numpy as np
-from PIL import Image
+from PIL import Image,WebPImagePlugin
 from matplotlib import colormaps
 import torch
 from torchvision.transforms import functional as TF
