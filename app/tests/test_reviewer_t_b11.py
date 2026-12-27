@@ -178,7 +178,7 @@ def test_ksdd2_tab_hidden_without_pack(tmp_path, monkeypatch):
 
 def test_ksdd2_tab_shows_with_pack_and_licence(kpack):
     text = get("/try?step=5")
-    nav = re.search(r'<nav class="parts".*?</nav>', text, re.S).group()
+    nav = re.search(r'<nav class="parts[^"]*".*?</nav>', text, re.S).group()
     assert 'data-part="ksdd2"' in nav and "(real production)" in nav
     assert "data-licence" not in text  # licence line only on the KolektorSDD2 tab
     text = get("/try?step=5&part=ksdd2")
