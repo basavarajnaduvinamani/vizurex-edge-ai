@@ -214,8 +214,17 @@ def fit_detector(config,seed,pool,grid,device):
         coreset_fraction=.1 if config.get('coreset') else None,
         masking=bool(config.get('mask')))
     detector=KShotPatchNN(settings,seed=seed,device=torch.device(device),num_workers=4)
-    key=hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()[:12]
+    identity={k:v for k,v in config.items() if k not in ('name','mask','tile')}
+    key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:12]
     cached=CACHE/'banks'/f'{key}-{seed}.npy'
+    if not cached.exists():
+        # Early rows used a display-name-based cache key. Reuse that same bank
+        # when only the query mask/tiling changes, without a duplicate refit.
+        for base in CONFIGS:
+            if {k:v for k,v in base.items() if k!='name'}==identity:
+                legacy=hashlib.sha256(json.dumps(base,sort_keys=True).encode()).hexdigest()[:12]
+                legacy_path=CACHE/'banks'/f'{legacy}-{seed}.npy'
+                if legacy_path.exists(): cached=legacy_path;break
     print('FIT',config['name'],seed,reference.shape,device,flush=True)
     if cached.exists() and device=='cuda':
         bank=np.load(cached)
