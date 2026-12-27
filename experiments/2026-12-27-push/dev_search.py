@@ -314,15 +314,19 @@ def run(config,seed,deadline):
     command=[sys.executable,"-B",str(Path(__file__).resolve()),"--worker",str(config_file),"--seed",str(seed)]
     try:
         with log.open("a") as stream:
+            stream.write('\nRESUME '+datetime.now(timezone.utc).isoformat()+'\n')
+            stream.flush()
             process=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT)
+            stopped=False
             while process.poll() is None:
                 time.sleep(5)
                 if time.monotonic()>=deadline or time.time()-log.stat().st_mtime>900:
                     process.terminate()
                     process.wait()
+                    stopped=True
                     break
         status=dict(returncode=process.returncode,command=command,
-                    stopped_by_watchdog=process.returncode!=0)
+                    stopped_by_watchdog=stopped)
     except OSError as error:
         status=dict(error=str(error),command=command)
     write_json(log.with_suffix(".status.json"),status)
