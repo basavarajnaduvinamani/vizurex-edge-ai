@@ -30,6 +30,7 @@
 {% endif %}<link rel="stylesheet" href="/static/reviewer.css?v={{ asset_v }}">
 {% if page in ('landing', 'results') %}<link rel="prefetch" href="/try">
 <link rel="prefetch" href="/static/htmx.min.js?v={{ asset_v }}" as="script">{% endif %}
+<script type="module" src="/static/reviewer/nav.mjs?v={{ asset_v }}"></script>
 {% block scripts %}{% endblock %}
 </head>
 <body class="rv pg-{{ page }}">

@@ -220,7 +220,20 @@ def ladder_state(values, p, r, f):
     presets.append(dict(name="A check at the bar’s own bounds", rk="evidence.assist_recall_lb95",
                         fk="evidence.assist_fa_ub95",
                         href="/evidence?" + urlencode(dict(p=fmt(pv), r=fmt(lb), f=fmt(ub))) + "#sim"))
-    return dict(p=fmt(pv), r=fmt(rv), f=fmt(fv), out=show, defects=defects, good=good, presets=presets)
+    measured = [(o["r"], o["f"]) for o in options]
+    return dict(p=fmt(pv), r=fmt(rv), f=fmt(fv), out=show, defects=defects, good=good, presets=presets,
+                takeaway=ladder_takeaway(out["joint"], rv, fv, measured),
+                measured=";".join(f"{a:.6f},{b:.6f}" for a, b in measured))
+
+
+def ladder_takeaway(joint, r, f, measured):
+    """T-B18: one line under the pass chance, only when it is below 1% (static/reviewer/tools.mjs says the same).
+    "Today's measured bounds" only when r and f are one of VisureX's sourced bounds (to 0.05 points)."""
+    if not joint < 0.01:
+        return ""
+    near = any(abs(r - a) < 0.0006 and abs(f - b) < 0.0006 for a, b in measured)
+    lead = "At today’s measured bounds" if near else "At these rates"
+    return f"{lead}, reaching Assisting is effectively out of reach; that is intended."
 
 
 def sampling_state(values, lot, aql, bounds):
@@ -238,14 +251,21 @@ def sampling_state(values, lot, aql, bounds):
     plan = sampling.lot_plan(lot_n, aql_s)
     a = float(aql_s) / 100
     r, f = chosen["r"], chosen["f"]
-    acc = lambda p: sampling.pct(sampling.accept_probability(sampling.observed_rate(p, r, f), plan["n"], plan["ac"]))
-    shown = dict(good_lot=acc(0), aql_perfect=sampling.pct(sampling.accept_probability(a, plan["n"], plan["ac"])),
-                 aql_seen=acc(a))
+    pa = lambda q: sampling.accept_probability(q, plan["n"], plan["ac"])
+    # Three readings of the same plan (T-B18): perfect inspection; every VisureX flag counted as a reject
+    # (no inspector review); VisureX flags and the inspector reviews each flag (false alarms cleared,
+    # misses escape unseen).
+    shown = dict(good_lot=sampling.pct(pa(sampling.observed_rate(0, r, f))),
+                 good_lot_review=sampling.pct(pa(sampling.observed_rate_reviewed(0, r))),
+                 aql_perfect=sampling.pct(pa(a)), aql_seen=sampling.pct(pa(sampling.observed_rate(a, r, f))),
+                 aql_review=sampling.pct(pa(sampling.observed_rate_reviewed(a, r))))
     oc = sampling.oc_svg(plan["n"], plan["ac"], r, f)
-    rows = [dict(p=sampling.pct(p, 2), perfect=sampling.pct(x), seen=sampling.pct(y))
-            for (p, x), (_, y) in list(zip(oc["points"], oc["seen_points"]))[::6]]
+    oc_sm = sampling.oc_svg(plan["n"], plan["ac"], r, f, sampling.OC_BOX_SM)
+    rows = [dict(p=sampling.pct(p, 2), perfect=sampling.pct(x), seen=sampling.pct(y), review=sampling.pct(z))
+            for (p, x), (_, y), (_, z) in list(zip(oc["points"], oc["seen_points"], oc["review_points"]))[::6]]
     return dict(lot=lot_n, aql=aql_s, aqls=sampling.AQLS, plan=plan, options=options, chosen=chosen, shown=shown,
-                oc=oc, oc_rows=rows, box=sampling.OC_BOX, table=sampling.TABLE_II_A, letters=sampling.LETTERS,
+                oc=oc, oc_sm=oc_sm, oc_rows=rows, box=sampling.OC_BOX, table=sampling.TABLE_II_A,
+                letters=sampling.LETTERS,
                 table_i=sampling.TABLE_I, table_json=json.dumps(sampling.table_json(), separators=(",", ":")))
 
 

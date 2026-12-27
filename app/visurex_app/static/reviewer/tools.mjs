@@ -27,6 +27,8 @@ export function binomCdf(k, n, p) {
 }
 
 export const observedRate = (p, r, f) => p * r + (1 - p) * f;
+/** Inspector reviews every VisureX flag: false alarms cleared, misses escape unseen (T-B18). */
+export const observedRateReviewed = (p, r) => p * r;
 export const acceptProbability = (p, n, ac) => binomCdf(ac, n, p);
 
 /** Trust-ladder simulator: defects of defects caught and 0 of good flagged on one held-out test. */
@@ -36,6 +38,13 @@ export function trustLadder(p, r, f, defects = 29, good = 59) {
   const passGood = (1 - f) ** good;
   const joint = passDefects * passGood;
   return { pieces, goodSeen: p > 0 ? pieces * (1 - p) : Infinity, passDefects, passGood, joint, attempts: joint > 0 ? 1 / joint : Infinity };
+}
+
+/** One line under the pass chance, only below 1% (same rule as ladder_takeaway in routes/reviewer.py). */
+export function ladderTakeaway(joint, r, f, measured = []) {
+  if (!(joint < 0.01)) return '';
+  const near = measured.some(([a, b]) => Math.abs(r - a) < 0.0006 && Math.abs(f - b) < 0.0006);
+  return `${near ? 'At today\u2019s measured bounds' : 'At these rates'}, reaching Assisting is effectively out of reach; that is intended.`;
 }
 
 /** Table I + Table II-A lookup with arrows followed (table: the JSON the server embeds from sampling.py). */
@@ -59,7 +68,7 @@ export function lotPlan(table, lot, aql) {
   return { code, letter, n, ac: cell[0], re: cell[1], arrow, full, lot };
 }
 
-/** OC curve points [[p, P_accept]], x from 0 to top. */
+/** OC curve points [[p, P_accept]], x from 0 to top (r and f: catch and false-alarm rate of the look). */
 export function ocPoints(n, ac, r = 1, f = 0, top = null, steps = 60) {
   let t = top;
   if (t == null) {
@@ -92,6 +101,7 @@ function bindLadder(root) {
   const form = root.querySelector('form');
   const out = (k) => root.querySelector(`[data-out="${k}"]`);
   const defects = Number(root.dataset.defects), good = Number(root.dataset.good);
+  const measured = (root.dataset.measured || '').split(';').filter(Boolean).map((x) => x.split(',').map(Number));
   const pairs = ['p', 'r', 'f'].map((k) => [k, form.querySelector(`input[type=range][name=${k}]`), form.querySelector(`input[type=number][data-for=${k}]`)]);
   const read = () => Object.fromEntries(pairs.map(([k, range]) => [k, Number(range.value) / 100]));
   const show = () => {
@@ -103,6 +113,12 @@ function bindLadder(root) {
     out('pass_good').textContent = pct(t.passGood);
     out('joint').textContent = pct(t.joint);
     out('attempts').textContent = times(t.attempts);
+    const tk = out('takeaway');
+    if (tk) {
+      const text = ladderTakeaway(t.joint, r, f, measured);
+      tk.textContent = text;
+      tk.hidden = !text;
+    }
     const url = new URL(location.href);
     for (const [k, range] of pairs) url.searchParams.set(k, range.value);
     history.replaceState(null, '', url.pathname + url.search + '#sim');
@@ -120,14 +136,16 @@ function bindLadder(root) {
 }
 
 function drawOC(svg, plan, bounds) {
-  const W = 640, H = 300, L = 56, R = 16, T = 16, B = 44;
+  const [W, H, L, R, T, B] = (svg.dataset.box || '640,300,56,16,16,44').split(',').map(Number);
   const perfect = ocPoints(plan.n, plan.ac);
   const top = perfect[perfect.length - 1][0];
   const seen = ocPoints(plan.n, plan.ac, bounds.r, bounds.f, top);
+  const review = ocPoints(plan.n, plan.ac, bounds.r, 0, top);
   const X = (p) => L + (p / top) * (W - L - R), Y = (a) => T + (1 - a) * (H - T - B);
   const path = (pts) => pts.map(([p, a], i) => `${i ? 'L' : 'M'}${X(p).toFixed(1)},${Y(a).toFixed(1)}`).join('');
   svg.querySelector('[data-curve=perfect]').setAttribute('d', path(perfect));
   svg.querySelector('[data-curve=seen]').setAttribute('d', path(seen));
+  svg.querySelector('[data-curve=review]').setAttribute('d', path(review));
   // The server drew five tick labels; move and relabel them (no new SVG nodes needed).
   const ticks = [...svg.querySelectorAll('[data-xticks] text')];
   for (let i = 0; i <= 4 && i < ticks.length; i++) {
@@ -137,7 +155,7 @@ function drawOC(svg, plan, bounds) {
     t.setAttribute('text-anchor', i === 0 ? 'start' : i === 4 ? 'end' : 'middle');
     t.textContent = pct(p, top < 0.05 ? 1 : 0);
   }
-  svg.setAttribute('aria-label', `Operating characteristic of n ${plan.n}, Ac ${plan.ac}: probability of accepting a lot against its defect rate, perfect inspection and inspection with catch rate ${pct(bounds.r)} and false-alarm rate ${pct(bounds.f)}.`);
+  svg.setAttribute('aria-label', `Operating characteristic of n ${plan.n}, Ac ${plan.ac}: probability of accepting a lot against its defect rate; perfect inspection, every VisureX flag counted as a reject (catch rate ${pct(bounds.r)}, false-alarm rate ${pct(bounds.f)}), and VisureX flags reviewed by the inspector (false alarms cleared, misses escape).`);
 }
 
 function bindSampling(root) {
@@ -146,7 +164,7 @@ function bindSampling(root) {
   const lotBox = form.querySelector('[name=lot]'), aqlBox = form.querySelector('[name=aql]');
   const boundBoxes = [...form.querySelectorAll('[name=bounds]')];
   const out = (k) => root.querySelector(`[data-out="${k}"]`);
-  const svg = root.querySelector('svg[data-oc]');
+  const svgs = [...root.querySelectorAll('svg[data-oc]')];
   const show = () => {
     const lot = Math.floor(Number(lotBox.value));
     const plan = lot >= 2 ? lotPlan(table, lot, aqlBox.value) : null;
@@ -166,8 +184,10 @@ function bindSampling(root) {
     out('good_lot').textContent = pct(acceptProbability(observedRate(0, bounds.r, bounds.f), plan.n, plan.ac));
     out('aql_perfect').textContent = pct(acceptProbability(aql, plan.n, plan.ac));
     out('aql_seen').textContent = pct(acceptProbability(observedRate(aql, bounds.r, bounds.f), plan.n, plan.ac));
+    out('good_lot_review').textContent = pct(acceptProbability(observedRateReviewed(0, bounds.r), plan.n, plan.ac));
+    out('aql_review').textContent = pct(acceptProbability(observedRateReviewed(aql, bounds.r), plan.n, plan.ac));
     out('aql_shown').textContent = aqlBox.value + '%';
-    drawOC(svg, plan, bounds);
+    for (const svg of svgs) drawOC(svg, plan, bounds);
     for (const row of root.querySelectorAll('[data-tl] tr[data-letter]')) {
       row.toggleAttribute('data-on', row.dataset.letter === plan.letter);
       // Highlight the cell in use: column of the chosen AQL (cells after Code and n).

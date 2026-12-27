@@ -29,7 +29,7 @@ test('planner: lot and AQL give the table plan, the curve redraws, arrows explai
   await page.goto('/sampling');
   await expect(page.locator('[data-out=n]')).toHaveText('200');
   await expect(page.locator('[data-out=ac]')).toHaveText('5');
-  const d0 = await page.locator('[data-curve=seen]').getAttribute('d');
+  const d0 = await page.locator('svg.oc-lg [data-curve=seen]').getAttribute('d');
   await page.locator('#lot').fill('1000');
   await page.locator('#aql').selectOption('0.15');
   await expect(page.locator('[data-out=code]')).toHaveText('J');
@@ -39,7 +39,7 @@ test('planner: lot and AQL give the table plan, the curve redraws, arrows explai
   await expect(page.locator('[data-out=arrow]')).toContainText('code letter K');
   await expect(page.locator('[data-out=n]')).toHaveText('125');
   await page.locator('input[value=screw]').check();
-  await expect(page.locator('[data-curve=seen]')).not.toHaveAttribute('d', d0);
+  await expect(page.locator('svg.oc-lg [data-curve=seen]')).not.toHaveAttribute('d', d0);
   await expect(page.locator('[data-tl] tr[data-letter=K][data-on] td.cur')).toHaveCount(1);
   await expect(page.locator('[data-ti] tr[data-letter=J][data-on]')).toHaveCount(1);
   await page.locator('#lot').fill('3');

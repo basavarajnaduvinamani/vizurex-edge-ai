@@ -179,22 +179,40 @@ def times(x):
     return f"{x:.1f}" if x < 10 else f"{round(x):,}"
 
 
-OC_BOX = dict(W=640, H=300, L=56, R=16, T=16, B=44)
+OC_BOX = dict(W=640, H=300, L=56, R=16, T=16, B=44, FS=13)
+# T-B18: the phone draws its own chart (narrower, taller box) so it is at least 300 px tall with
+# ticks readable at 390 px; the browser redraws both from data-box.
+OC_BOX_SM = dict(W=360, H=340, L=46, R=14, T=14, B=46, FS=13)
 
 
-def oc_svg(n, ac, r, f):
-    """Server-drawn OC curves (the page redraws them in the browser): SVG paths and x ticks."""
-    W, H, L, R, T, B = (OC_BOX[k] for k in "WHLRTB")
+def observed_rate_reviewed(p, r):
+    """Inspector reviews every VisureX flag: false alarms are cleared, misses pass unseen (p_obs = p*r)."""
+    return p * r
+
+
+def oc_svg(n, ac, r, f, box=None):
+    """Server-drawn OC curves (the page redraws them in the browser): SVG paths and x ticks.
+
+    perfect: every defect seen, no false alarm (q = p).
+    seen:    every VisureX flag counted as a reject, no inspector review (q = p*r + (1-p)*f).
+    review:  VisureX flags, the inspector reviews each flag; false alarms cleared, misses escape (q = p*r)."""
+    box = box or OC_BOX
+    W, H, L, R, T, B = (box[k] for k in "WHLRTB")
     perfect = oc_points(n, ac)
     top = perfect[-1][0]
     seen = oc_points(n, ac, r, f, top)
+    review = oc_points(n, ac, r, 0.0, top)
 
     def path(points):
         return "".join(f"{'L' if i else 'M'}{L + p / top * (W - L - R):.1f},{T + (1 - a) * (H - T - B):.1f}"
                        for i, (p, a) in enumerate(points))
     ticks = [(f"{L + (top * i / 4) / top * (W - L - R):.1f}", pct(top * i / 4, 1 if top < 0.05 else 0),
               "start" if i == 0 else "end" if i == 4 else "middle") for i in range(5)]
-    return dict(perfect=path(perfect), seen=path(seen), ticks=ticks, top=top, points=perfect, seen_points=seen)
+    ys = [(f"{T + (i / 4) * (H - T - B):.1f}", f"{T + (i / 4) * (H - T - B) + 4:.1f}", f"{100 - i * 25}%")
+          for i in range(5)]
+    return dict(perfect=path(perfect), seen=path(seen), review=path(review), ticks=ticks, ys=ys, top=top,
+                points=perfect, seen_points=seen, review_points=review, box=box,
+                data_box=",".join(str(box[k]) for k in "WHLRTB"))
 
 
 def table_json():

@@ -34,6 +34,8 @@ test.describe('data present (fixture site)', () => {
 
   test('threshold explorer works with the keyboard and labels post-hoc positions', async ({ page }) => {
     await page.goto('/results');
+    // T-B18: the explorer is folded behind its summary (headline number shown); open it first.
+    await page.locator('#explorer-tool > summary').click();
     const panel = page.locator('.thx-panel[data-ds="screw"]');
     const range = panel.locator('input[type=range]');
     await expect(range).toBeVisible();
