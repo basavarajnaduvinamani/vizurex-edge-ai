@@ -96,26 +96,21 @@ def main():
     print('ONNX_VALIDATE_START',flush=True)
     onnx.checker.check_model(str(encoder))
     print('ONNX_VALIDATE_DONE',flush=True)
-    options=ort.SessionOptions();options.intra_op_num_threads=4;options.inter_op_num_threads=1
-    print('ORT_SESSION_START',flush=True)
-    session=ort.InferenceSession(str(encoder),sess_options=options,providers=['CPUExecutionProvider'])
-    print('ORT_SESSION_DONE',flush=True)
-    rows=[]
+    prepared=[]
+    cache=ROOT/'artifacts/industry-parity-inputs'
+    cache.mkdir(parents=True,exist_ok=True)
     for path in sorted(PACK.glob('*.json')):
         if path.name=='calibration.json':continue
         record=json.loads(path.read_text())
         if 'image_score' not in record:continue
         original=ROOT/record['file']
         print('PARITY_START',path.stem,flush=True)
-        value=score(session.run(None,{'images':tensor(original).numpy()})[0],bank)
+        np.save(cache/(path.stem+'.npy'),tensor(original).numpy())
         served=PACK/(path.stem+'.webp')
-        served_value=score(session.run(None,{'images':tensor(served).numpy()})[0],bank)
-        row=dict(sample=path.stem,source=record['file'],recorded_score=record['image_score'],
-                 onnx_score=value,abs_diff=abs(value-record['image_score']),
-                 passed=abs(value-record['image_score'])<=.001,
-                 served_webp_score=served_value,served_webp_abs_diff=abs(served_value-record['image_score']))
-        rows.append(row);print(json.dumps(row),flush=True)
-    assert len(rows)==6
+        np.save(cache/(path.stem+'-served.npy'),tensor(served).numpy())
+        prepared.append(dict(sample=path.stem,source=record['file'],recorded_score=record['image_score'],
+            input=str(cache/(path.stem+'.npy')),served_input=str(cache/(path.stem+'-served.npy'))))
+    assert len(prepared)==6
     save(OUT/'bank.json',dict(encoder=entry(encoder),bank=entry(OUT/'bank.bin'),shape=list(bank.shape),
         patch_grid=[32,32],input='images',output='patch_tokens',input_shape=[1,3,448,448],
         metric='cosine',aggregation=dict(rule='mean_top_frac',frac=.01,rounding='ceil'),
@@ -127,11 +122,11 @@ def main():
         model='vit_small_patch14_dinov2.lvd142m',execution_commit=commit,
         legacy_recorded_pack_stamp='11058928 (historical browser-release identifier; not this encoder checksum)',
         source_command=subprocess.list2cmdline(sys.argv),created_at=datetime.now(timezone.utc).isoformat()))
-    save(OUT/'parity.json',dict(rows=rows,all_pass=all(r['passed'] for r in rows),tolerance=.001,
-        scope='ONNX Runtime CPU on original PNG files versus recorded GPU Python scores; not browser parity',
-        served_diagnostic='Lossy WebP diagnostic uses Pillow/torchvision resize; browser Canvas can also differ.',
+    save(cache/'request.json',dict(samples=prepared,
         versions=dict(torch=torch.__version__,timm=timm.__version__,onnx=onnx.__version__,onnxruntime=ort.__version__),
         execution_commit=commit,command=subprocess.list2cmdline(sys.argv)))
+    subprocess.run([sys.executable,'-u','-B',str(Path(__file__).with_name('parity_cpu.py')),
+                    str(OUT),str(cache/'request.json')],check=True,timeout=300)
     (OUT/'README.md').write_text('Fixed exploratory DINOv2 ViT-S/14 448px,16 normal references,seed0. '
         'Cosine1NN,mean top ceil(1% of1024)=11 patches. Threshold is copied unchanged from normal-only calibration. '
         'Encoder SHA256 and bank layout are in bank.json. '
@@ -140,6 +135,6 @@ def main():
         'DINOv2 pretrained weights: Meta/DINOv2 via timm (Apache-2.0); method follows AnomalyDINO (Damm et al.,WACV2025). '
         'MVTec AD image-derived demo bank is research/non-commercial material; parent dataset licence CC BY-NC-SA4.0. '
         'No partner data or glasses results are included.\n',encoding='utf8')
-    print('PARITY',all(r['passed'] for r in rows),flush=True)
+    print('PARITY',json.loads((OUT/'parity.json').read_text())['all_pass'],flush=True)
 
 if __name__=='__main__':main()
