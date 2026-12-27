@@ -1,0 +1,35 @@
+{
+  "config": {
+    "name": "c2_patchcore512",
+    "family": "patchcore",
+    "size": 512,
+    "k": "all",
+    "coreset": true
+  },
+  "seed": 1,
+  "auroc": 0.97296142578125,
+  "pauc": 0.9236278044871795,
+  "recall": 0.8828125,
+  "tau": 0.3670835494995117,
+  "fa": 0.046875,
+  "gpu_ms_median": 506.0492500051623,
+  "hybrid_cpu_search_ms_median": null,
+  "timing_n": 20,
+  "peak_gpu_mb": 2056.3125,
+  "cpu_search_fallback": false,
+  "n_good": 64,
+  "n_synthetic_defects": 128,
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\experiments\\2026-12-27-push\\dev_search.py --worker C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\2026-12-27-push\\dev\\configs\\c2_patchcore512.json --seed 1",
+  "execution_commit": "7e394e0ee8c5adb6baf6afa255398757bfcb2b96",
+  "ood_sanity": {
+    "metal_nut": {
+      "n": 93,
+      "above_dev_threshold": 93
+    },
+    "grid": {
+      "n": 57,
+      "above_dev_threshold": 57
+    }
+  },
+  "ood_caveat": "Cross-category defects compared against screw references; this is an OOD sanity check, not transfer accuracy."
+}

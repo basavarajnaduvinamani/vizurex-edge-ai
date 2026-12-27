@@ -1,0 +1,60 @@
+{
+  "complete": false,
+  "conditions": 7,
+  "groups": [
+    {
+      "config": "c1_dino448_k16",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mean_auroc": 0.9007568359375,
+      "auroc_ci": [
+        0.8660481770833334,
+        0.9327463785807292
+      ],
+      "mean_pauc": 0.6928418803418803,
+      "pauc_ci": [
+        0.5496127136752137,
+        0.8415819477831196
+      ],
+      "delta_pauc_vs_baseline": 0.0,
+      "paired_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "recall_by_seed": [
+        0.5546875,
+        0.734375,
+        0.6953125
+      ],
+      "false_alarm_by_seed": [
+        0.046875,
+        0.046875,
+        0.046875
+      ],
+      "gpu_median_ms_by_seed": [
+        108.02349998266436,
+        108.69330001878552,
+        108.24019998835865
+      ],
+      "cpu_fallback_by_seed": [
+        false,
+        false,
+        false
+      ],
+      "peak_gpu_mb": 111.1396484375
+    }
+  ],
+  "winner": null,
+  "command": "experiments/2026-12-27-push/dev_finalize.py summary",
+  "execution_commit": "7ae70fc63cf648f119f05c16a496515cc383911f",
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 20261227,
+    "clusters": 64,
+    "rule": "paired resampling of source-image clusters; each cluster has one good and two synthetic images; average over fixed seeds0/1/2"
+  },
+  "limits": "Exploratory dev selection, not multiplicity-adjusted or confirmatory. No prospective power target was registered. Synthetic defects are not real screw defects; no screw test images were opened."
+}
