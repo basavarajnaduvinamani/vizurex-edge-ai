@@ -13,12 +13,12 @@
 | T-KSDD2 | ops/tasks/T-KSDD2.md + split answer in ops/tasks/T-KSDD2-CLARIFY.md (Codex, GPU; PRIORITY, finish by 20:00 IST) | DONE |
 | T-INDUSTRY | ops/tasks/T-INDUSTRY.md (Codex; PRIORITY, before T-PUSH) | TODO |
 | T-B7b | Final protected preview of build/reviewer-v1 at its LATEST head (now 367d584; all T-B9..T-B19 integrated, 518 tests green). Do T-LIVE parts 1-3 first if quick, then deploy; if parity still fails, deploy anyway with live button hidden. Comment URL. | TODO |
-| T-CONFIRM | ops/tasks/T-CONFIRM.md (Codex, GPU; after T-B7b) | TODO |
+| T-CONFIRM | ops/tasks/T-CONFIRM.md | DONE (PASS 188/246, 18/894) |
 | T-LIVE | ops/tasks/T-LIVE.md (Codex; PRIORITY NOW, before finishing T-VISA) | TODO |
 | T-VISA | ops/tasks/T-VISA.md (Codex; replaces MPDD) | DONE |
-| T-ACC | ops/tasks/T-ACC.md (Codex GPU; after T-CONFIRM; owner GO) | TODO |
+| T-ACC | ops/tasks/T-ACC.md (Codex GPU; PRIORITY NOW, owner GO; before T-PUSH) | TODO |
 | T-PROD | ops/tasks/T-PROD.md (Codex; ON HOLD until owner CONFIRMS) | HOLD |
-| T-PUSH | experiments/2026-12-27-push/TASK.md Part 2 (pause after current candidate; resume after T-KSDD2) | TODO |
+| T-PUSH | PAUSED: do T-ACC first (T-ACC supersedes the ensemble search) | PAUSED |
 | T-B4 | ops/tasks/T-B4.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B5 | ops/tasks/T-B5.md (CLAUDE builds; Codex skip) | CLAUDE |
 | T-B6 | ops/tasks/T-B6.md (CLAUDE builds; Codex skip) | CLAUDE |
