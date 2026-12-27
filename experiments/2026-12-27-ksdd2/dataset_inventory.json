@@ -1,0 +1,35 @@
+{
+  "source": "https://www.vicos.si/resources/kolektorsdd2/",
+  "download": "https://data.vicos.si/datasets/KSDD/KolektorSDD2.zip",
+  "archive_bytes": 853126555,
+  "sha256": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+  "counts": {
+    "train": {
+      "total": 2331,
+      "defective": 246,
+      "good": 2085
+    },
+    "test": {
+      "total": 1004,
+      "defective": 110,
+      "good": 894
+    }
+  },
+  "total": 3335,
+  "excluded_exact_duplicate_files": [
+    {
+      "file": "train/10301 (copy).png",
+      "duplicate_of": "train/10301.png",
+      "sha256": "29ceeb9311153c1526ca7e623912d6f25da072738ffa62a8ccb37e2a7535403e"
+    },
+    {
+      "file": "train/10301_GT (copy).png",
+      "duplicate_of": "train/10301_GT.png",
+      "sha256": "d7bbd6bf21d1bbbc53acae6102699c43d960bbbc2b34ea3a53c614544e0366bb"
+    }
+  ],
+  "recorded_utc": "2026-12-27T06:27:29.866933+00:00",
+  "licence": "CC BY-NC-SA 4.0",
+  "model_test_evaluation_started": false,
+  "task_count_discrepancy": "The task's train=2085 is the number of good training images. The total training count includes 246 defective images."
+}
