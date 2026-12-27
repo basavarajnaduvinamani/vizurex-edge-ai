@@ -1,0 +1,118 @@
+{
+  "seed": 0,
+  "k": 16,
+  "references": [
+    {
+      "file": "refs/ref_00.webp",
+      "bytes": 6130,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/005.png"
+    },
+    {
+      "file": "refs/ref_01.webp",
+      "bytes": 5704,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/012.png"
+    },
+    {
+      "file": "refs/ref_02.webp",
+      "bytes": 5716,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/023.png"
+    },
+    {
+      "file": "refs/ref_03.webp",
+      "bytes": 5814,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/054.png"
+    },
+    {
+      "file": "refs/ref_04.webp",
+      "bytes": 5862,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/083.png"
+    },
+    {
+      "file": "refs/ref_05.webp",
+      "bytes": 5554,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/095.png"
+    },
+    {
+      "file": "refs/ref_06.webp",
+      "bytes": 4678,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/156.png"
+    },
+    {
+      "file": "refs/ref_07.webp",
+      "bytes": 6218,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/159.png"
+    },
+    {
+      "file": "refs/ref_08.webp",
+      "bytes": 5330,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/192.png"
+    },
+    {
+      "file": "refs/ref_09.webp",
+      "bytes": 5686,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/194.png"
+    },
+    {
+      "file": "refs/ref_10.webp",
+      "bytes": 5532,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/204.png"
+    },
+    {
+      "file": "refs/ref_11.webp",
+      "bytes": 4854,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/233.png"
+    },
+    {
+      "file": "refs/ref_12.webp",
+      "bytes": 6194,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/255.png"
+    },
+    {
+      "file": "refs/ref_13.webp",
+      "bytes": 4428,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/259.png"
+    },
+    {
+      "file": "refs/ref_14.webp",
+      "bytes": 6068,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/288.png"
+    },
+    {
+      "file": "refs/ref_15.webp",
+      "bytes": 5872,
+      "width": 480,
+      "height": 480,
+      "source": "screw/train/good/309.png"
+    }
+  ]
+}
