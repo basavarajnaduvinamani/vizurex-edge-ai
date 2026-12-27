@@ -8,5 +8,6 @@ Fixed protocol and split are in PROTOCOL.md and split.json. Train: 2,331 images 
 |---|---|---|---|---|---|
 |16|0|0.9589282082570674 [0.9310644193613992, 0.9794338519422413]|73/110|17/894|70.38135000038892|
 |16|1|0.959253609924751 [0.9278691275167785, 0.9815759101077894]|75/110|6/894|70.94755000434816|
+|16|2|0.9529794590197275 [0.9211607687614398, 0.9756169920683344]|77/110|18/894|70.56474998535123|
 
 Incomplete conditions have no reported result. GPU timing is the sum of separately measured encoder and warm-search components; decode/resize excluded. Bounds and exact commands/commits are in per-condition JSON. No partner deployment is implied.
