@@ -101,3 +101,13 @@ test.describe('data present (fixture site)', () => {
     expect(seen.external).toEqual([]);
   });
 });
+
+test('phone: no sideways scroll with every T-B11 block present', async ({ browser }) => {
+  const context = await browser.newContext({ baseURL: FIX, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  for (const route of ['/results', '/try?step=5', '/try?step=5&part=ksdd2']) {
+    await page.goto(route);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(390);
+  }
+  await context.close();
+});

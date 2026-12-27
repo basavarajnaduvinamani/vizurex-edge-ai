@@ -1092,3 +1092,6 @@
 .rv.pg-tryit .flow .live-up input{font:400 14px var(--sans);min-height:44px}
 .rv.pg-tryit .chip.replay.live{border-style:solid;background:var(--ink);color:#fff}
 .rv.pg-tryit .chip.replay.live::before{background:var(--acc);border-color:var(--acc)}
+.rv.pg-results .mgal>*{min-width:0}
+.rv.pg-results .mg .lab{overflow-wrap:anywhere}
+@media (max-width:760px){.rv.pg-tryit .parts.n3 .seg a .role{display:none}.rv.pg-tryit .parts.n3 .lab{display:none}}

@@ -43,7 +43,7 @@
 </tbody></table></div>
 <p class="aside">One miss or one false alarm keeps a check off Assisting. A replay never moves a part up the ladder.</p>
 {% else %}
-{% if parts|length > 1 %}<nav class="parts" aria-label="Part"><span class="lab">Part</span><span class="seg">{% for key, info in parts %}<a href="/try?step=5{% if key != 'screw' %}&amp;part={{ key }}{% endif %}" data-part="{{ key }}" hx-swap="outerHTML show:none"{% if key == pack.part %} aria-current="page"{% endif %}>{% if key == 'ksdd2' %}<span data-ui-ordinal>{{ info.tab }}</span>{% else %}{{ info.tab }}{% endif %} <span class="role">({{ info.role }})</span></a>{% endfor %}</span></nav>{% endif %}
+{% if parts|length > 1 %}<nav class="parts{% if parts|length > 2 %} n3{% endif %}" aria-label="Part"><span class="lab">Part</span><span class="seg">{% for key, info in parts %}<a href="/try?step=5{% if key != 'screw' %}&amp;part={{ key }}{% endif %}" data-part="{{ key }}" hx-swap="outerHTML show:none"{% if key == pack.part %} aria-current="page"{% endif %}>{% if key == 'ksdd2' %}<span data-ui-ordinal>{{ info.tab }}</span>{% else %}{{ info.tab }}{% endif %} <span class="role">({{ info.role }})</span></a>{% endfor %}</span></nav>{% endif %}
 {% if pack.info.licence %}<p class="licence" data-licence><span class="tag">Real production images</span> <span data-ui-ordinal>{{ pack.info.licence }}</span></p>{% endif %}
 {% if pack.state != 'ok' or not sel %}
 <p class="pending" data-pack-state="{{ pack.state }}">Demo pack {{ 'failed its hash check' if pack.state == 'hash' else 'pending' }}. No result is shown.</p>
