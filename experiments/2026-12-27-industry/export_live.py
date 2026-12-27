@@ -93,15 +93,20 @@ def main():
             torch.onnx.export(wrapper,torch.zeros(1,3,448,448),str(encoder),
                 input_names=['images'],output_names=['patch_tokens'],opset_version=17,
                 dynamo=False,external_data=False,do_constant_folding=True)
+    print('ONNX_VALIDATE_START',flush=True)
     onnx.checker.check_model(str(encoder))
+    print('ONNX_VALIDATE_DONE',flush=True)
     options=ort.SessionOptions();options.intra_op_num_threads=4;options.inter_op_num_threads=1
+    print('ORT_SESSION_START',flush=True)
     session=ort.InferenceSession(str(encoder),sess_options=options,providers=['CPUExecutionProvider'])
+    print('ORT_SESSION_DONE',flush=True)
     rows=[]
     for path in sorted(PACK.glob('*.json')):
         if path.name=='calibration.json':continue
         record=json.loads(path.read_text())
         if 'image_score' not in record:continue
         original=ROOT/record['file']
+        print('PARITY_START',path.stem,flush=True)
         value=score(session.run(None,{'images':tensor(original).numpy()})[0],bank)
         served=PACK/(path.stem+'.webp')
         served_value=score(session.run(None,{'images':tensor(served).numpy()})[0],bank)
