@@ -107,12 +107,30 @@ def test_validation_fails_loudly(tmp_path, change, message):
 
 def test_missing_file_adds_nothing():
     assert collect(gen.accuracy_v2, "0" * 40, path="app/tests/fixtures/accuracy_v2/absent.json") == {}
-    assert not [k for k in load_results() if k.startswith("acc2.")]
+
+
+def test_real_file_reads_as_reported():
+    v = load_results()
+    d = lambda k: v["acc2." + k]["display"]
+    assert (d("visa_report.label"), d("visa_report.macro_auroc"), v["visa.macro_auroc_k16"]["display"]) == ("CONFIRM", "0.940", "0.896")
+    assert (d("visa_report.caught"), d("visa_report.n_defect"), d("visa_report.false_alarms"), d("visa_report.n_good")) == ("458", "600", "15", "482")
+    assert d("visa_report.claim_allowed") == "no"
+    assert (d("mvtec_ad.label"), d("mvtec_ad.macro_auroc"), d("mvtec_ad.n_categories"), d("mvtec_ad.n_missing")) == ("PARTIAL", "0.985", "9", "6")
+    assert "acc2.mvtec_ad.cat.screw.image_auroc" not in v and "acc2.ksdd2.label" not in v
+    text = get("/results")
+    block = section(text, "acc2")
+    check_numbers(text, v)
+    seen = visible(block)
+    assert "0.896 → 0.940" in seen and "Screw not yet run" in seen and 'data-acc2-label="DEVELOPMENT"' in block
+    assert "has not yet scored screw" in visible(section(text, "hard"))
+    now = visible(re.search(r'data-cmp="now".*?</ul>', text, re.S).group())
+    assert "0.896 → 0.940" in now and "458 of 600" in now and "screw among them" in now and "too few defects for a 90% recall claim" in now
 
 
 # ---- pages without the file: nothing visible changes -------------------------
 
-def test_pages_without_file_are_unchanged():
+def test_pages_without_file_are_unchanged(monkeypatch):
+    with_results(monkeypatch, {}, drop=("acc2.",))
     for path in ("/results", "/", "/model", "/sources"):
         text = get(path)
         assert "acc2" not in text and "Accuracy v2" not in visible(text), path
@@ -121,7 +139,7 @@ def test_pages_without_file_are_unchanged():
 # ---- pages with the synthetic fixture -----------------------------------------
 
 def test_results_section_with_fixture(monkeypatch):
-    values = with_results(monkeypatch, fixture_values())
+    values = with_results(monkeypatch, fixture_values(), drop=("acc2.",))
     text = get("/results")
     block = section(text, "acc2")
     assert block, "Accuracy v2 section missing"
@@ -133,9 +151,8 @@ def test_results_section_with_fixture(monkeypatch):
     assert re.findall(r'<tr data-ds="([a-z0-9_]+)"', head) == ["visa_report", "mvtec_ad", "ksdd2", "mvtec_ad2_partial"]
     assert re.findall(r'data-acc2-label="([A-Z]+)"', head) == ["CONFIRM", "DEVELOPMENT", "DEVELOPMENT", "PARTIAL"]
     assert "data-acc2-pred" in block and block.count('data-metric=') == 3
-    assert "Synthetic oracle note" in seen and "Synthetic headline rule" in seen
     assert block.count('data-cat=') == 7 and "ORACLE recall at" in seen and "not a deployment threshold" in seen
-    for phrase in ("tune split", "development data, not proof", "not the blind score", "not our partner's parts",
+    for phrase in ("tune split", "development data, not proof", "not the blind score", "not our partner’s parts",
                    "Any claim of 90% recall needs about 300 defects"):
         assert phrase in seen, phrase
     for pattern in CLAIMS:
@@ -149,7 +166,7 @@ def test_results_section_with_fixture(monkeypatch):
 
 
 def test_overview_model_card_and_sources_with_fixture(monkeypatch):
-    values = with_results(monkeypatch, fixture_values())
+    values = with_results(monkeypatch, fixture_values(), drop=("acc2.",))
     overview = get("/")
     check_numbers(overview, values)
     best = visible(re.search(r'<p class="best".*?</p>', overview, re.S).group())

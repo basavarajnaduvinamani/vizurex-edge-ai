@@ -126,7 +126,7 @@ def test_results_path_and_footer_with_visa():
 
 
 def test_results_absent_hides_visa(monkeypatch):
-    with_results(monkeypatch, {}, drop=("visa.",))
+    with_results(monkeypatch, {}, drop=("visa.", "acc2."))
     text = get("/results")
     assert section(text, "visa") is None and "VisA" not in visible(text)
     path = re.search(r'<ol class="path">.*?</ol>', text, re.S).group()
@@ -154,6 +154,6 @@ def test_model_card_sources_and_overview():
 
 
 def test_model_card_and_overview_absent(monkeypatch):
-    with_results(monkeypatch, {}, drop=("visa.",))
+    with_results(monkeypatch, {}, drop=("visa.", "acc2."))
     assert "data-visa" not in get("/model")
     assert "VisA" not in visible(get("/"))

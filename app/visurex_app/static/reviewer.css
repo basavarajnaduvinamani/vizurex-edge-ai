@@ -1631,3 +1631,7 @@
 .rv.pg-results .cmp-ms b{margin-right:8px}
 .rv.pg-results .cmp-ms span:not(.cchip){display:block;margin-top:4px;line-height:1.5}
 @media (max-width:760px){.rv.pg-results .cmp-ms li{grid-template-columns:1fr;gap:4px}}
+.rv.pg-results .cmp .cmp-why{margin:14px 0 18px;padding:14px 16px;border-left:3px solid var(--acc)}
+.rv.pg-results .cmp .cmp-why h3{margin:0 0 8px;font-size:16px}
+.rv.pg-results .cmp .cmp-why ul{margin:0;padding-left:18px}
+.rv.pg-results .cmp .cmp-why li{margin:4px 0;line-height:1.45}

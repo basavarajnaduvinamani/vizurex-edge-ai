@@ -12,7 +12,8 @@ def test_results_claims_and_order():
     text=TestClient(app).get("/results").text
     for value in ("0.956","0.830","0.627","bf4c170","We do not claim"):
         assert value in text
-    assert text.index(">0.830<")<text.index(">0.956<")
+    bench = text.index('id="benchmark"')
+    assert text.index(">0.830<", bench) < text.index(">0.956<", bench)
     assert "Miss" in text
     assert 'data-claims="not"' in text
     for line in ("Any result on real plant parts", "Latency on the target laptop or phone", "That the conveyor exists"):
