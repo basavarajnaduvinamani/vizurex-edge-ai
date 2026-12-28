@@ -1,0 +1,8 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "seconds": 0.31,
+  "command": "Preload torch and run_cached before pytest.main(['experiments/2026-12-28-accuracy/tests','-q','-s']); PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+  "scope": "Research tests only; no assertions changed",
+  "diagnosis": "torch CUDA lazy initialization stack-source reads stalled when imported during pytest collection; normal preimport resolved this"
+}

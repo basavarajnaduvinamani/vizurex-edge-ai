@@ -1,0 +1,9 @@
+{
+  "source_commit": "aef04ba",
+  "files": {
+    "run_phaseA.py": "f86cb90511801483dae20fe795c2c6a92594ee5f392595cb0da2eab16f940d47",
+    "run_cached.py": "ca9c3e7d8c24543277294ac7359f916d0bf36cbea6478e4d5ca9bbae675b33ca",
+    "verify_gpu.py": "eb7a2199921bb1f9f2846aeafebd4490bc7cb5f5fd3e0e32548a3dd933b156ac"
+  },
+  "execution_note": "A1 started with CLI/cache-provenance edits present before commit. Code content now committed as aef04ba; per-category git_commit field reflects HEAD at each category start. Scientific scoring code unchanged after job start."
+}
