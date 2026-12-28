@@ -1592,6 +1592,9 @@
 /* Overview: the best result so far, one plain line under the intro. */
 /* Footer: a page's own note, then the shared benchmark and licence line. */
 .rv footer .ft-n{display:block;margin-bottom:4px}
+/* Author credit: one quiet line under the licences, on every reviewer page. */
+.rv footer .ft-cr{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.rv footer .ft-cr b{font-weight:600;color:var(--ink)}
 /* Print: no contents rail, one column, and long source links wrap instead of squeezing the heading. */
 @media print{
   .rv nav.toc{display:none}
