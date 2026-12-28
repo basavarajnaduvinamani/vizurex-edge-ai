@@ -123,7 +123,7 @@ def test_overview_names_the_best_result_from_keys():
     text = get("/")
     line = re.search(r'<p class="best" data-best data-src-scope>(.*?)</p>', text, re.S).group(1)
     plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", line))
-    assert plain == ("Best result so far: KolektorSDD2 (real production images), {} of {} defects caught, {} of {} good "
+    assert plain == ("Best exploratory result so far: KolektorSDD2 (real production images), {} of {} defects caught, {} of {} good "
                      "flagged (source). The pre-registered screw test missed its bar. Pre-registered KolektorSDD2 "
                      "check: passed its bar, {} of {} never-scored defects caught; public data, below the product "
                      "bar. Accuracy v2 (pre-registered rebuild) on VisA (report split): {} of {} defects caught "

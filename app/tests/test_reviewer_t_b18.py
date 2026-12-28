@@ -73,7 +73,7 @@ def test_home_footer_names_the_three_benchmarks_with_sources():
     text = get("/")
     foot = re.search(r'<span data-bench-footer>(.*?)</span> ', text, re.S).group(1)
     plain = re.sub(r"<[^>]+>", "", foot)
-    assert plain == "Benchmark numbers from MVTec AD, KolektorSDD2 and VisA (smoke run)."
+    assert plain == "Benchmark numbers from MVTec AD, KolektorSDD2 and VisA (smoke run and Accuracy v2)."
     for key in ("mvtec.macro_auroc_k8", "ksdd2.status", "visa.macro_auroc_k16"):
         assert f'title="Source of {key}"' in foot
     assert "MVTec AD (CC BY-NC-SA 4.0)" in text
