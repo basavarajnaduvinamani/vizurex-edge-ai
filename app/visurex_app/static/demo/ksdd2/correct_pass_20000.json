@@ -1,0 +1,37 @@
+{
+  "file": "test/20000.png",
+  "dataset": "KolektorSDD2",
+  "defect_type": "good",
+  "outcome": "correct_pass",
+  "image_score": 0.14271005988121033,
+  "recomputed_score": 0.14271005988121033,
+  "threshold": 0.145673006772995,
+  "flagged": false,
+  "encoder_sha8": "e20a2f17",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": "full",
+  "reference_images": 1668,
+  "coreset_fraction": 0.1,
+  "seed": 1,
+  "date": "2026-12-27T13:46:34.273236+00:00",
+  "label": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
+  "original": "correct_pass_20000.webp",
+  "overlay": "correct_pass_20000_overlay.webp",
+  "original_spec": {
+    "width": 231,
+    "height": 636,
+    "bytes": 17116,
+    "quality": 80
+  },
+  "overlay_spec": {
+    "width": 231,
+    "height": 636,
+    "bytes": 16988,
+    "quality": 80
+  },
+  "preprocessing": "long-side448 aspect preserving, centre-pad black to448 square",
+  "score_source": "experiments/2026-12-27-ksdd2/rows/kfull_seed1.json",
+  "source_commit": "be236a3",
+  "source_sha256": "92534e5c45ceb4a8a43d9affb744350c2fe976d0ffde055f384381f1aec3bec4"
+}

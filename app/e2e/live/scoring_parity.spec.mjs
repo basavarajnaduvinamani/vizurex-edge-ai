@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 test('browser ONNX scores match the generated release pack', async ({ page }) => {
-  await page.goto('/sample-check');
+  await page.goto('/sample-check/classic');
   const output = await page.evaluate(async () => {
     const manifest = await fetch('/static/demo-pack/manifest.json').then((response) => response.json());
     const { scoreSample } = await import('/static/scorer.mjs');

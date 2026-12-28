@@ -1,0 +1,52 @@
+.............................................................ss......... [ 13%]
+................................................................s....... [ 27%]
+.....................................F.................................. [ 40%]
+.................................s...................................... [ 54%]
+........................................................................ [ 67%]
+.................F..s................................................... [ 81%]
+........................................................................ [ 95%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+_________ test_image_route_serves_the_mapped_sample_under_opaque_name _________
+
+    def test_image_route_serves_the_mapped_sample_under_opaque_name():
+        c = client()
+        pack = demo_pack.load_pack()
+        for piece, sample in pack.pieces:
+            for kind, field in routes.IMAGE_KINDS.items():
+                response = c.get(f"/try/img/{piece}/{kind}")
+>               assert response.status_code == 200, (piece, kind)
+E               AssertionError: ('p1', 'full')
+E               assert 404 == 200
+E                +  where 404 = <Response [404 Not Found]>.status_code
+
+app\tests\test_reviewer_t_b13.py:85: AssertionError
+____________ test_live_card_marks_the_model_stamp_and_parity_line _____________
+
+    def test_live_card_marks_the_model_stamp_and_parity_line():
+        js = (PKG / "static/reviewer/live.mjs").read_text()
+        assert "setState(true" in js and "setState(false)" in js
+>       assert 'data-model-stamp' in (PKG / "templates/reviewer/_try_flow.html").read_text()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+app\tests\test_reviewer_t_b19.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Viraj\AppData\Local\Programs\Python\Python311\Lib\pathlib.py:1059: in read_text
+    return f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <encodings.cp1252.IncrementalDecoder object at 0x0000012AFD588D10>
+input = b'{% from \'reviewer/_num.html\' import num, pnum, lsrc, xm, caveat with context %}\r\n<div id="flow" class="flow" dat...ef="/evidence" hx-boost="false">Next: Evidence <span class="ar">\xe2\x86\x92</span></a>{% endif %}</div>\r\n</div>\r\n'
+final = True
+
+    def decode(self, input, final=False):
+>       return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'charmap' codec can't decode byte 0x90 in position 17549: character maps to <undefined>
+
+C:\Users\Viraj\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py:23: UnicodeDecodeError
+=========================== short test summary info ===========================
+FAILED app\tests\test_reviewer_t_b13.py::test_image_route_serves_the_mapped_sample_under_opaque_name
+FAILED app\tests\test_reviewer_t_b19.py::test_live_card_marks_the_model_stamp_and_parity_line
+2 failed, 523 passed, 5 skipped in 115.25s (0:01:55)

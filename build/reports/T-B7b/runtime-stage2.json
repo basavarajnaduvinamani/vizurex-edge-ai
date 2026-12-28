@@ -1,0 +1,24 @@
+{
+  "source_sha": "8bb8d6bd767a5f4addcd8873f1bf541e84d2c4fd",
+  "passed": true,
+  "checks": [
+    {
+      "component": "encoder",
+      "parts": 42,
+      "sha256": "e20a2f1785230381ff5ffa1d419009716e9d63e83c9b73d16f5d2ffce59252d0",
+      "passed": true
+    },
+    {
+      "component": "bank",
+      "parts": 12,
+      "sha256": "3ba1d488d7570c16160fd131b7a379709afac018cd5b052151340bd06c3c64d6",
+      "passed": true
+    },
+    {
+      "component": "runtime",
+      "parts": 12,
+      "sha256": "0663b902fb3937883a34375926bdfe3e1c86cd4c99cbc04c06a7cdf46c78bdde",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "encoder": {
+    "file": "encoder.onnx",
+    "sha256": "e20a2f1785230381ff5ffa1d419009716e9d63e83c9b73d16f5d2ffce59252d0",
+    "bytes": 87799143,
+    "parts": [
+      {
+        "file": "encoder.onnx.part0",
+        "bytes": 2097152,
+        "sha256": "c88b7d48adb4b78f7eab0ed70fd46c33e1e3a574eed55a46a2ffcb38ad210fb3"
+      },
+      {
+        "file": "encoder.onnx.part1",
+        "bytes": 2097152,
+        "sha256": "7350c2eecb703573db05c5daf1804c5e165776de677fa3847e4e1c6624db54d5"
+      },
+      {
+        "file": "encoder.onnx.part2",
+        "bytes": 2097152,
+        "sha256": "7a634289ee5ac604e63f3bd7873402727f4ae9eca537228a669a5504bdd1a571"
+      },
+      {
+        "file": "encoder.onnx.part3",
+        "bytes": 2097152,
+        "sha256": "8f294509807ce1ed89132106bc3add7b8d6a7b13d74b9882f17d15ef98bd5b27"
+      },
+      {
+        "file": "encoder.onnx.part4",
+        "bytes": 2097152,
+        "sha256": "34467bc28f0276acb4389760c2f2e027c0d90467b1316cb04932f1fe56a09ce9"
+      },
+      {
+        "file": "encoder.onnx.part5",
+        "bytes": 2097152,
+        "sha256": "b4810489501c9411b6119e2527a4baa6777f5304398a42a8e3bf4838799d2653"
+      },
+      {
+        "file": "encoder.onnx.part6",
+        "bytes": 2097152,
+        "sha256": "469a2bb6ad16ee9989aa3658e951018fb85de5b13928c5109649e1920666d54a"
+      },
+      {
+        "file": "encoder.onnx.part7",
+        "bytes": 2097152,
+        "sha256": "7f3f55f39f0081c620f07b6380553a2f877e65f0f40c5d5004076f4c22f33bd3"
+      },
+      {
+        "file": "encoder.onnx.part8",
+        "bytes": 2097152,
+        "sha256": "74daeab4ee0d2811eef8203575f1f7d908c8d667f2bdef6ae85a42c8ac5c48f6"
+      },
+      {
+        "file": "encoder.onnx.part9",
+        "bytes": 2097152,
+        "sha256": "91e782f0415228431d503530f860386a034e3bab6aa2ebf4fd3ffe705ed23e0c"
+      },
+      {
+        "file": "encoder.onnx.part10",
+        "bytes": 2097152,
+        "sha256": "45f2672c75cf76643175bc663e443c948850810ea29401a0847932bb914c5dad"
+      },
+      {
+        "file": "encoder.onnx.part11",
+        "bytes": 2097152,
+        "sha256": "910d11b11f42dbceb97a288a53c9c76bc278a8aafd064e656cedd7fe51a16e3f"
+      },
+      {
+        "file": "encoder.onnx.part12",
+        "bytes": 2097152,
+        "sha256": "12c9b9533cd35a9e4708fbcb6969907c2950c94c508f13b39af107535fc45f5a"
+      },
+      {
+        "file": "encoder.onnx.part13",
+        "bytes": 2097152,
+        "sha256": "7a97b350d625da9d3a72f44f6f51aa531961bc385212c483c33fcc9ebd626d9d"
+      },
+      {
+        "file": "encoder.onnx.part14",
+        "bytes": 2097152,
+        "sha256": "37ec3cf418764d4840b45efdf2f87c7a368bcf351f040f270342619dd9af904f"
+      },
+      {
+        "file": "encoder.onnx.part15",
+        "bytes": 2097152,
+        "sha256": "029432ba686119d41a634fad77ef8c61eef62eb2c0520be2d8bb120830498f16"
+      },
+      {
+        "file": "encoder.onnx.part16",
+        "bytes": 2097152,
+        "sha256": "eaedea2863f49cb04ea927cd781a92cc02db0186cb69f71db433b4c7dbf056e2"
+      },
+      {
+        "file": "encoder.onnx.part17",
+        "bytes": 2097152,
+        "sha256": "4b0eed73600e6bffab3d9dc69b3dd342724bdbc2ca51ebcde16c3cceb6de93d6"
+      },
+      {
+        "file": "encoder.onnx.part18",
+        "bytes": 2097152,
+        "sha256": "546e26972dfb1e73b0d5040d9b705ae47e6990671c996ea17211b5dbb1b27921"
+      },
+      {
+        "file": "encoder.onnx.part19",
+        "bytes": 2097152,
+        "sha256": "e669d5ed99e92b9a7eec9e3a4516f84528b2fd7327087e22ae2e46a0d2e7b7dd"
+      },
+      {
+        "file": "encoder.onnx.part20",
+        "bytes": 2097152,
+        "sha256": "a54811051e4bd7303bd3a9f4420ff7c8565e4634439f25d536ee60aa42423d38"
+      },
+      {
+        "file": "encoder.onnx.part21",
+        "bytes": 2097152,
+        "sha256": "fcbd647600e12579348283aef319cc586b9d954bb6b5eeea661cf03b74cf1637"
+      },
+      {
+        "file": "encoder.onnx.part22",
+        "bytes": 2097152,
+        "sha256": "4c7c88fab7589027a7107280f4d4cd6d4977ec43ecdb051fdf98e09e72b2a4a6"
+      },
+      {
+        "file": "encoder.onnx.part23",
+        "bytes": 2097152,
+        "sha256": "b2f06bdec0094af77f8cc4e52f5f59382bbe3c73401904778cd30dfa797ca266"
+      },
+      {
+        "file": "encoder.onnx.part24",
+        "bytes": 2097152,
+        "sha256": "cbfe6c42ea661fff592083a289260fcd7d31325661757ff86fedd7c18bea1542"
+      },
+      {
+        "file": "encoder.onnx.part25",
+        "bytes": 2097152,
+        "sha256": "5eb29d6c25c50139c21b6acf9e61baf3e8859690592bac7924ee7a6319f5ba24"
+      },
+      {
+        "file": "encoder.onnx.part26",
+        "bytes": 2097152,
+        "sha256": "3b57c653f9dd1182221257c9e36b84651388e0ba82520de5f0a6028cb0004714"
+      },
+      {
+        "file": "encoder.onnx.part27",
+        "bytes": 2097152,
+        "sha256": "8722b4d8b5d26a7eac3c005c227aab410c39a9bb4123986b7797cf4a52aa0b0a"
+      },
+      {
+        "file": "encoder.onnx.part28",
+        "bytes": 2097152,
+        "sha256": "777a978dc339af598c4c60623c95c0ddb69ae97031b103801b17be25c73e8770"
+      },
+      {
+        "file": "encoder.onnx.part29",
+        "bytes": 2097152,
+        "sha256": "2af9480d2730ee2f75eacb61da0815086901ca2f10890d2bb59af79e896619e1"
+      },
+      {
+        "file": "encoder.onnx.part30",
+        "bytes": 2097152,
+        "sha256": "0f058771d96644d14a8bff64755e92e8cbfcd4e529654e5763cdad333f283db8"
+      },
+      {
+        "file": "encoder.onnx.part31",
+        "bytes": 2097152,
+        "sha256": "3f275669fb76d3b03036b3b99e34495904062b9abc61db5244c5788ff1f9dfa3"
+      },
+      {
+        "file": "encoder.onnx.part32",
+        "bytes": 2097152,
+        "sha256": "99ff1f3fc95edf73a3853a030566ea95be78360daf22613b49c1e208439832d7"
+      },
+      {
+        "file": "encoder.onnx.part33",
+        "bytes": 2097152,
+        "sha256": "c4c970cb78336f85dd06738bf91dae496c504deffb251aa789e0870e3b5b16ad"
+      },
+      {
+        "file": "encoder.onnx.part34",
+        "bytes": 2097152,
+        "sha256": "e055947ead4fdadc748a439ae802c0bb80090c31683b75b9f53129f1b8bc9cc6"
+      },
+      {
+        "file": "encoder.onnx.part35",
+        "bytes": 2097152,
+        "sha256": "937047e2f521e185b4bec068f859e97a4a017389bb92951dcf954647005b667f"
+      },
+      {
+        "file": "encoder.onnx.part36",
+        "bytes": 2097152,
+        "sha256": "96341f774f49186d7c53d520592636bf09d33f12e29b69bd4dc679c1ed95cb07"
+      },
+      {
+        "file": "encoder.onnx.part37",
+        "bytes": 2097152,
+        "sha256": "869572ad3eb2c1439cbcd97d4b14caab65595591aa57217e618f7b65c051992e"
+      },
+      {
+        "file": "encoder.onnx.part38",
+        "bytes": 2097152,
+        "sha256": "3a7a757ce57cfa02bcce995736b7d83d324a9c1311eb9ad0432aa333daf87a66"
+      },
+      {
+        "file": "encoder.onnx.part39",
+        "bytes": 2097152,
+        "sha256": "3fdeabc68dfc4a8121ed26f598340f1b69bc138de5445c4af6ed116e03c3c467"
+      },
+      {
+        "file": "encoder.onnx.part40",
+        "bytes": 2097152,
+        "sha256": "08871ec55413f75c592fe4b232c038f004d437ca6d872413c961022f478c724f"
+      },
+      {
+        "file": "encoder.onnx.part41",
+        "bytes": 1815911,
+        "sha256": "196c60a61b285d46e4937797a984e1e664ff55c16eb3340f5d194c8660ef006a"
+      }
+    ]
+  },
+  "bank": {
+    "file": "bank.bin",
+    "sha256": "3ba1d488d7570c16160fd131b7a379709afac018cd5b052151340bd06c3c64d6",
+    "bytes": 25165824,
+    "parts": [
+      {
+        "file": "bank.bin.part0",
+        "bytes": 2097152,
+        "sha256": "434361d4af10b9b4abb7c0ed1727ac7d3e946ef78a52347dbc3755ae154cea52"
+      },
+      {
+        "file": "bank.bin.part1",
+        "bytes": 2097152,
+        "sha256": "fe554ea7699ba0d3ad944db99d87e8be01bb2cadc1d31b495a0e71f8ec8030df"
+      },
+      {
+        "file": "bank.bin.part2",
+        "bytes": 2097152,
+        "sha256": "3d6ba1d5b0ec402aa7846218f74bd0151e78fac08b90cb650123340f50712f82"
+      },
+      {
+        "file": "bank.bin.part3",
+        "bytes": 2097152,
+        "sha256": "cada0a82a20eca379e8ba7d5a22bcc239dc261032bd13030c1ce30907906af3e"
+      },
+      {
+        "file": "bank.bin.part4",
+        "bytes": 2097152,
+        "sha256": "231abe82dca527cd00fb65399f0c33bee79302c664cf41c782a80e613a307f39"
+      },
+      {
+        "file": "bank.bin.part5",
+        "bytes": 2097152,
+        "sha256": "d26efd2418515a33ae8fe58c0a22ef671087c8b893d93f96500ce61f379a81ef"
+      },
+      {
+        "file": "bank.bin.part6",
+        "bytes": 2097152,
+        "sha256": "89158f08956b850dba378f3834483b11e30fb5202f50be4f1d66cf7a1468f049"
+      },
+      {
+        "file": "bank.bin.part7",
+        "bytes": 2097152,
+        "sha256": "a9c17882776696fe74695dd1a0639710e0af0cec16c52cd0a83d5c395f27e90d"
+      },
+      {
+        "file": "bank.bin.part8",
+        "bytes": 2097152,
+        "sha256": "559401d9d43bd0be8e8c5ea0581d6e9357a1f69d6310c01c5045dbad072c2d92"
+      },
+      {
+        "file": "bank.bin.part9",
+        "bytes": 2097152,
+        "sha256": "1c52f7a004b745c95256a56c7d7f5d57e400691a09387f458f1c8846075e8f3b"
+      },
+      {
+        "file": "bank.bin.part10",
+        "bytes": 2097152,
+        "sha256": "1f73028ea394add5a79d093b1bddb96f30b57c8764fe67c5c1447a07e3fbc72b"
+      },
+      {
+        "file": "bank.bin.part11",
+        "bytes": 2097152,
+        "sha256": "f61e9b93b6cfa143a9bdaf5037fdabc9018882d48fb9d84335471cc0d8777fa8"
+      }
+    ]
+  },
+  "shape": [
+    16384,
+    384
+  ],
+  "patch_grid": [
+    32,
+    32
+  ],
+  "input": "images",
+  "output": "patch_tokens",
+  "input_shape": [
+    1,
+    3,
+    448,
+    448
+  ],
+  "metric": "cosine",
+  "aggregation": {
+    "rule": "mean_top_frac",
+    "frac": 0.01,
+    "rounding": "ceil"
+  },
+  "top_patches": 11,
+  "threshold": 0.2156924307346344,
+  "threshold_display": 0.2157,
+  "preprocess": {
+    "resize": 512,
+    "crop": 448,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "interpolation": "bilinear",
+    "antialias": true
+  },
+  "references": [
+    "005.png",
+    "012.png",
+    "023.png",
+    "054.png",
+    "083.png",
+    "095.png",
+    "156.png",
+    "159.png",
+    "192.png",
+    "194.png",
+    "204.png",
+    "233.png",
+    "255.png",
+    "259.png",
+    "288.png",
+    "309.png"
+  ],
+  "seed": 0,
+  "k": 16,
+  "calibration_n": 304,
+  "calibration_rank": 296,
+  "opset": 17,
+  "precision": "float32",
+  "normalized_bank": true,
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "execution_commit": "a57b5414b74dd7877566dde7bd0153626f455e77",
+  "legacy_recorded_pack_stamp": "11058928 (historical browser-release identifier; not this encoder checksum)",
+  "source_command": "experiments/2026-12-27-industry/export_live.py",
+  "created_at": "2026-12-27T13:42:19.413144+00:00"
+}

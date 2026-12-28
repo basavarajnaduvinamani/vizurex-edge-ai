@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "reason": "Official author-linked source requires Microsoft sign-in",
+  "experiments_run": 0,
+  "source": "https://github.com/stepanje/MPDD",
+  "evidence": "download_receipt.json"
+}

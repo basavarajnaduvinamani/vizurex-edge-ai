@@ -1,0 +1,16 @@
+{
+  "file": "data/raw/ksdd2/test/10000.png",
+  "defect_type": "defect",
+  "image_score": 0.61,
+  "threshold": 0.42,
+  "flagged": true,
+  "encoder_sha8": "11058928",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": 0,
+  "seed": 1,
+  "date": "2026-12-27T15:00:00+05:30",
+  "label": "full good pool, seed 1",
+  "original": "caught_000.jpg",
+  "overlay": "caught_000_overlay.png"
+}

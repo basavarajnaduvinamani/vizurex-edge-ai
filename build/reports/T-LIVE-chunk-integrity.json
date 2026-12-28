@@ -1,0 +1,20 @@
+{
+  "reason": "Hosted full encoder and bank streams returned ECONNRESET; transport mitigation only",
+  "originals_retained": true,
+  "proof": [
+    {
+      "key": "encoder",
+      "parts": 42,
+      "bytes": 87799143,
+      "sha256": "e20a2f1785230381ff5ffa1d419009716e9d63e83c9b73d16f5d2ffce59252d0",
+      "max_part_bytes": 2097152
+    },
+    {
+      "key": "bank",
+      "parts": 12,
+      "bytes": 25165824,
+      "sha256": "3ba1d488d7570c16160fd131b7a379709afac018cd5b052151340bd06c3c64d6",
+      "max_part_bytes": 2097152
+    }
+  ]
+}

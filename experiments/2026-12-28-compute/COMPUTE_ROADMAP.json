@@ -1,0 +1,303 @@
+{
+  "_comment": "What more compute unlocks (reviewer site). Facts about our run, development values and published results of the same method family. Projections are published results, not yet run by us. Every entry names its evidence.",
+  "checked_utc": "2026-12-28",
+  "exp_commit": "df8bbdd0afd7771fb7cec1100254da5858e0ab89",
+  "entries": {
+    "fact.gpu_gb": {
+      "value": 4,
+      "display": "4",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "experiments/2026-12-27-latency/torch_cuda.json",
+      "note": "Laptop GPU memory in GB: NVIDIA GeForce GTX 1650, 4 GB card (hardware name in the latency file)"
+    },
+    "fact.fullshot_done": {
+      "value": 2,
+      "display": "2",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "exp:experiments/2026-12-28-accuracy/A2b.md",
+      "note": "Full-shot memory-bank rows finished inside the time cap"
+    },
+    "fact.fullshot_required": {
+      "value": 36,
+      "display": "36",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "exp:experiments/2026-12-28-accuracy/A2b.md",
+      "note": "Full-shot rows required"
+    },
+    "fact.fullshot_cap_min": {
+      "value": 35,
+      "display": "35",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "exp:experiments/2026-12-28-accuracy/A2b.md",
+      "note": "Time cap for the full-shot step, minutes"
+    },
+    "fact.plant_s": {
+      "value": "2–3",
+      "display": "2–3 s",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
+      "note": "Plant target: a verdict per part"
+    },
+    "dev.visa_tune_k8": {
+      "value": 0.9259592592592593,
+      "display": "0.926",
+      "label": "development",
+      "kind": "dev",
+      "evidence": "exp:experiments/2026-12-28-accuracy/results/A1_SUMMARY.json",
+      "note": "VisA tune half, k=8, macro image AUROC, mean of 3 reference seeds"
+    },
+    "dev.visa_tune_k16": {
+      "value": 0.9406370370370372,
+      "display": "0.941",
+      "label": "development",
+      "kind": "dev",
+      "evidence": "exp:experiments/2026-12-28-accuracy/results/A1_SUMMARY.json",
+      "note": "VisA tune half, k=16, macro image AUROC, mean of 3 reference seeds"
+    },
+    "pub.adino_visa_k8": {
+      "value": 92.6,
+      "display": "92.6",
+      "label": "published",
+      "kind": "pub",
+      "evidence": "https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf",
+      "note": "AnomalyDINO-S 448 px, VisA, 8 shots (WACV 2025, as recorded in our PROTOCOL.md)"
+    },
+    "pub.adino_visa_k16": {
+      "value": 93.8,
+      "display": "93.8",
+      "label": "published",
+      "kind": "pub",
+      "evidence": "https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf",
+      "note": "AnomalyDINO-S 448 px, VisA, 16 shots (WACV 2025)"
+    },
+    "proj.hires_visa": {
+      "value": 0.948,
+      "display": "0.948",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://github.com/dammsi/AnomalyDINO",
+      "note": "AnomalyDINO README: DINOv2-S/14 at 672 px, VisA, 16 shots, image AUROC 94.8 (mean of 3 seeds)"
+    },
+    "proj.hires_mvtec": {
+      "value": 0.984,
+      "display": "0.984",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://github.com/dammsi/AnomalyDINO",
+      "note": "AnomalyDINO README: DINOv2-S/14 at 672 px, MVTec AD, 16 shots, image AUROC 98.4 (mean of 3 seeds)"
+    },
+    "proj.dino2_fs_visa": {
+      "value": 0.974,
+      "display": "0.974",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2510.17611",
+      "note": "Dinomaly2 abstract: 8 normal shots per class, VisA image AUROC 97.4"
+    },
+    "proj.dino2_fs_mvtec": {
+      "value": 0.987,
+      "display": "0.987",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2510.17611",
+      "note": "Dinomaly2 abstract: 8 normal shots per class, MVTec AD image AUROC 98.7"
+    },
+    "proj.dino2_iters": {
+      "value": 40000,
+      "display": "40000",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2510.17611",
+      "note": "Dinomaly2 Table 1: training iterations for MVTec AD and VisA"
+    },
+    "proj.full_visa": {
+      "value": 0.993,
+      "display": "0.993",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2510.17611",
+      "note": "Dinomaly2 abstract: full-shot multi-class, VisA image AUROC 99.3"
+    },
+    "proj.full_mvtec": {
+      "value": 0.999,
+      "display": "0.999",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2510.17611",
+      "note": "Dinomaly2 abstract: full-shot multi-class, MVTec AD image AUROC 99.9"
+    },
+    "proj.dinomaly_visa": {
+      "value": 0.987,
+      "display": "0.987",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2405.14325",
+      "note": "Dinomaly abstract: multi-class unsupervised, VisA image AUROC 98.7"
+    },
+    "proj.dinomaly_mvtec": {
+      "value": 0.996,
+      "display": "0.996",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2405.14325",
+      "note": "Dinomaly abstract: multi-class unsupervised, MVTec AD image AUROC 99.6"
+    },
+    "proj.patchcore_mvtec": {
+      "value": 0.996,
+      "display": "0.996",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://arxiv.org/abs/2106.08265",
+      "note": "PatchCore abstract: MVTec AD image AUROC up to 99.6, full training set, no network training"
+    },
+    "ask.gpu_gb": {
+      "value": 24,
+      "display": "24",
+      "label": "estimate",
+      "kind": "ask",
+      "evidence": "rule",
+      "note": "Our request, not a paper figure: one GPU with 24 GB of memory"
+    },
+    "fact.ad2_blocked": {
+      "value": "blocked",
+      "display": "blocked by disk space",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "exp:experiments/2026-12-28-accuracy/acquisition/fabric-blocked.json",
+      "note": "MVTec AD 2 download stopped: remaining categories did not fit on the laptop disk"
+    },
+    "proj.hires_px": {
+      "value": 672,
+      "display": "672",
+      "label": "projection",
+      "kind": "proj",
+      "evidence": "https://github.com/dammsi/AnomalyDINO",
+      "note": "AnomalyDINO README: input resolution of the higher-resolution rows"
+    },
+    "fact.vitb_s": {
+      "value": 1.0333047302246092,
+      "display": "1",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "exp:experiments/2026-12-28-accuracy/A2.md",
+      "note": "ViT-B/14 FP16 encoder p95 on the GTX 1650, in seconds (1033 ms, encoder only)"
+    },
+    "fact.bar_old_s": {
+      "value": 0.15,
+      "display": "0.15",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
+      "note": "Latency bar before the owner decision, seconds per image (150 ms)"
+    },
+    "fact.bar_new_s": {
+      "value": 1,
+      "display": "1",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
+      "note": "Latency bar raised by the owner before the freeze, seconds per image (1000 ms p95)"
+    },
+    "fact.sprint_weeks": {
+      "value": 2,
+      "display": "2",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "rule",
+      "note": "Sprint length in weeks, one developer (owner-stated)"
+    },
+    "plan.bar_recall": {
+      "value": 0.9,
+      "display": "90%",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): catch rate bar per part"
+    },
+    "plan.bar_lb": {
+      "value": 0.8,
+      "display": "80%",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): one-sided 95% lower bound on the catch rate"
+    },
+    "plan.bar_fa": {
+      "value": 0.05,
+      "display": "5%",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): good pieces flagged, at most"
+    },
+    "plan.bar_lots": {
+      "value": 2,
+      "display": "2",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): held-out lots, at least (March)"
+    },
+    "plan.may_lots": {
+      "value": 3,
+      "display": "3",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): held-out good lots, at least (May)"
+    },
+    "plan.bar_defects": {
+      "value": 30,
+      "display": "30",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): defective test pieces per part, at least"
+    },
+    "plan.bar_good": {
+      "value": 150,
+      "display": "150",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): good test pieces per part, at least"
+    },
+    "plan.claim_defects": {
+      "value": 300,
+      "display": "300",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): defects per claim needed to prove 90% recall"
+    },
+    "plan.claim_caught": {
+      "value": 281,
+      "display": "281",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): caught out of 300 for the claim"
+    },
+    "fact.own_good": {
+      "value": 20,
+      "display": "20",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "rule",
+      "note": "Real screws photographed, good (about; owner-stated, phone photos, not a controlled setup)"
+    },
+    "fact.own_bad": {
+      "value": 20,
+      "display": "20",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "rule",
+      "note": "Real screws photographed, defective (about; owner-stated, phone photos, not a controlled setup)"
+    }
+  }
+}

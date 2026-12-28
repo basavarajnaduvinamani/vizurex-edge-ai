@@ -1,0 +1,36 @@
+{
+  "n": 6,
+  "passed": true,
+  "files": [
+    {
+      "file": "ort-wasm-simd-threaded.jsep.mjs",
+      "bytes": 53602,
+      "sha256": "b69c8812bf2d8356dd248fef0abb35e22d1f05f9c593ca34d4b942f35ea93592"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.jsep.wasm",
+      "bytes": 23914392,
+      "sha256": "0663b902fb3937883a34375926bdfe3e1c86cd4c99cbc04c06a7cdf46c78bdde"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.mjs",
+      "bytes": 26583,
+      "sha256": "e9ba2350c370278fc90108f1514fb9ce6a4051341ab977b5b0dca7eca9e78dfa"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.wasm",
+      "bytes": 12666427,
+      "sha256": "06b3f98e5aa2fffec1e3ac57a48bf1073828c6624e14d210750bc596c2e35d65"
+    },
+    {
+      "file": "ort.min.js",
+      "bytes": 46627,
+      "sha256": "7158db72c0437b79292a930b88f9a0595309a711e99037ffc40fd2c5dd289f5f"
+    },
+    {
+      "file": "ort.webgpu.min.mjs",
+      "bytes": 347693,
+      "sha256": "48446f72efff6d7ca3841aa34fea4812b577ca4769cdb488d614465ab33e2d49"
+    }
+  ]
+}

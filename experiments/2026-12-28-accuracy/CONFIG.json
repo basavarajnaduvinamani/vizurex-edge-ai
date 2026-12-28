@@ -1,0 +1,57 @@
+{
+  "version": "v1",
+  "backbone": "dinov2_vits14",
+  "res": 448,
+  "k": 16,
+  "layers": "last",
+  "rot": 45,
+  "fp16": false,
+  "coreset": 0,
+  "pct": 96.0,
+  "mask": "auto",
+  "weights": "hub",
+  "overrides": {
+    "visa": {
+      "macaroni2": {
+        "res": 672
+      },
+      "pcb1": {
+        "res": 672
+      },
+      "pcb2": {
+        "res": 672
+      },
+      "pcb3": {
+        "res": 672
+      }
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "product_reference_seed": 0,
+  "pixel_side": 256,
+  "visa_calibration_reuse": true,
+  "dinov2_source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "weight_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "torch_version": "2.7.0+cu126",
+  "code_sha256": {
+    "run_phaseA.py": "d1ab41f26376043fef3f505ebdabbb634fe0ddfc9ab184a12152c0d4d8c697fa",
+    "run_cached.py": "3fdea1d7bc667cf2ca553c221e912b14fada4ecfe39ad20897c46214c9214689",
+    "frozen_eval.py": "ad9e747b53b9cf61f4dd98fee85efa20569e92379395f452e780caaddddf4efa",
+    "pixel_metrics.py": "6dce38bfb09ec43ec8937409c8f6db1b6f2ca19ba532180990a883b626f38f16",
+    "freeze_candidate.py": "2bb0c30c23dd170f66e707c5061f01597711358b11e30342c7381aaa0f2cab05"
+  },
+  "selection_report": "experiments\\2026-12-28-accuracy\\results\\SELECTION_owner1000.json",
+  "selection_report_sha256": "af102a08d6b77ac4199486c2ac36956ec1f338abc71bd04166f4cd1bb8f85cb7",
+  "latency_source": "experiments\\2026-12-28-accuracy\\results\\gates\\latency100_dinov2_vits14_448_k16_last_r45_fp16False_policya9d28f81_owner1000.json",
+  "latency_n": 100,
+  "p95_ms": 692.1276250082883,
+  "latency_bar_ms": 1000.0,
+  "owner_decision": "latency bar changed by owner before freeze, from 150 to 1000 ms",
+  "owner_decision_sha256": "62533ab71afe9182ef8dd27b622445c55ee67cb73199201db8ff256ba87ac796",
+  "calibration": "Held-out train normals excluding first48 refs,20% of remaining RNG0; AD2official validation;96thpercentile linear,strictgreater.",
+  "interpretation": "Research candidate freeze,not product approval. Operational90%recall/5%FA bar remains to be evaluated. H seen in older baselines; current H not used for selection."
+}

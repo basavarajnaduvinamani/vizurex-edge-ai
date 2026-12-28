@@ -1,0 +1,31 @@
+{% macro num(key) -%}
+{% set r = results[key] -%}
+<data value="{{ r.value }}" data-src="{{ key }}">{{ r.display }}</data>
+{%- endmacro %}
+{% macro snum(key) -%}
+{% set r = results[key] -%}
+<tspan data-value="{{ r.value }}" data-src="{{ key }}">{{ r.display }}</tspan>
+{%- endmacro %}
+{% macro src(key, label='') -%}
+{% set r = results[key] -%}
+<a class="src" href="{{ source_url(key) }}" title="Source of {{ key }}">{% if label %}{{ label }}{% elif r.source.startswith('rule:') %}method rule{% elif r.source.startswith('computed:') %}formula{% else %}<span data-ui-ordinal>{{ r.source.rsplit('/', 1)[-1] }}</span>{% endif %}</a>
+{%- endmacro %}
+{% macro lsrc(key, label='') -%}
+{% set r = results[key] -%}
+<a class="src" href="/sources#k-{{ key }}" title="Source of {{ key }}">{% if label %}{{ label }}{% elif r.source.startswith('rule:') %}method rule{% elif r.source.startswith('computed:') %}formula{% else %}<span data-ui-ordinal>{{ r.source.rsplit('/', 1)[-1] }}</span>{% endif %}</a>
+{%- endmacro %}
+{% macro pnum(key, ref) -%}
+{% set r = results[key] -%}
+<data value="{{ r.value }}" data-psrc="{{ ref }}">{{ r.display }}</data>
+{%- endmacro %}
+{# T-B14: one caveat strip per page section, one small marker on each exploratory number (or its column / group). #}
+{% macro xm() -%}
+<abbr class="xm" title="Exploratory: settings chosen after the published run, not a claim">EXP</abbr>
+{%- endmacro %}
+{% macro caveat() -%}
+<p class="cav" data-caveat><abbr class="xm" title="Exploratory: settings chosen after the published run, not a claim">EXP</abbr><span><b>Exploratory, not a claim.</b> {{ caller() }}</span></p>
+{%- endmacro %}
+{# T-B14: a secondary table; on a phone it folds behind "Show table" (CSS only). #}
+{% macro mtable(id) -%}
+<div class="mcol"><input class="mc-t" type="checkbox" id="mc-{{ id }}"><label class="mc-l" for="mc-{{ id }}"><span class="s">Show table</span><span class="h">Hide table</span></label><div class="mc-b">{{ caller() }}</div></div>
+{%- endmacro %}

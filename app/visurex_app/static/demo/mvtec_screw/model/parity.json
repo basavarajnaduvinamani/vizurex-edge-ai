@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "sample": "good_000",
+      "source": "data/raw/mvtec_ad/screw/test/good/000.png",
+      "recorded_score": 0.14997798204421997,
+      "onnx_score": 0.1499776691198349,
+      "abs_diff": 3.129243850708008e-07,
+      "passed": true
+    },
+    {
+      "sample": "good_001",
+      "source": "data/raw/mvtec_ad/screw/test/good/001.png",
+      "recorded_score": 0.15642274916172028,
+      "onnx_score": 0.15642257034778595,
+      "abs_diff": 1.7881393432617188e-07,
+      "passed": true
+    },
+    {
+      "sample": "manipulated_front_000",
+      "source": "data/raw/mvtec_ad/screw/test/manipulated_front/000.png",
+      "recorded_score": 0.17129845917224884,
+      "onnx_score": 0.17129863798618317,
+      "abs_diff": 1.7881393432617188e-07,
+      "passed": true
+    },
+    {
+      "sample": "scratch_head_000",
+      "source": "data/raw/mvtec_ad/screw/test/scratch_head/000.png",
+      "recorded_score": 0.21249175071716309,
+      "onnx_score": 0.2124914973974228,
+      "abs_diff": 2.5331974029541016e-07,
+      "passed": true
+    },
+    {
+      "sample": "thread_side_000",
+      "source": "data/raw/mvtec_ad/screw/test/thread_side/000.png",
+      "recorded_score": 0.17242811620235443,
+      "onnx_score": 0.17242790758609772,
+      "abs_diff": 2.086162567138672e-07,
+      "passed": true
+    },
+    {
+      "sample": "thread_top_000",
+      "source": "data/raw/mvtec_ad/screw/test/thread_top/000.png",
+      "recorded_score": 0.2575720548629761,
+      "onnx_score": 0.2575720548629761,
+      "abs_diff": 0.0,
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "tolerance": 0.001,
+  "scope": "ONNX Runtime CPU on original PNG tensors versus recorded GPU Python scores; not browser parity",
+  "served_diagnostic": "Not measured; browser Canvas and lossy display inputs can differ.",
+  "versions": {
+    "torch": "2.7.0+cu126",
+    "timm": "1.0.30",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.21.0"
+  },
+  "execution_commit": "a57b5414b74dd7877566dde7bd0153626f455e77",
+  "command": "experiments/2026-12-27-industry/export_live.py",
+  "runtime_process": "isolated NumPy/ONNX Runtime process, no PyTorch/CUDA import"
+}

@@ -7,10 +7,14 @@ from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from openpyxl import Workbook
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from .db import session
@@ -29,16 +33,128 @@ from .visurex_app.settings import Settings
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-HOSTED = bool(os.environ.get("VERCEL"))
+# Hosted (Vercel, or VISUREX_HOSTED=1 for the browser tests): only the reviewer pages are open.
+HOSTED = bool(os.environ.get("VERCEL")) or os.environ.get("VISUREX_HOSTED") == "1"
 BEHIND_PROXY = HOSTED or os.environ.get("VISUREX_BEHIND_PROXY") == "1"
 app = FastAPI()
 app.add_middleware(DemoGuard, writes=30 if HOSTED else int(os.environ.get("VISUREX_DEMO_MAX_WRITES", "30")))
 app.add_middleware(SessionMiddleware, secret_key=os.environ.get("VISUREX_SESSION_KEY", secrets.token_hex(32)),
                    same_site="lax", https_only=BEHIND_PROXY)
 app.add_middleware(SecurityHeaders, demo=True)
+# Text responses (pages, CSS, JS, JSON) go out gzip-compressed when the browser accepts it; Vercel's edge
+# adds Brotli in front. Images and fonts are already compressed and stay below the size test or skip it.
+BINARY = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".onnx", ".wasm", ".bin")
+
+
+class TextGZip:
+    """gzip for text only: images, fonts, model and runtime binaries are passed through untouched."""
+    def __init__(self, app):
+        self.app, self.gzip = app, GZipMiddleware(app, minimum_size=1024)
+
+    async def __call__(self, scope, receive, send):
+        path = scope.get("path", "").lower() if scope["type"] == "http" else ""
+        if path and not path.endswith(BINARY) and not path.startswith(("/try/img/", "/try/test/")):
+            return await self.gzip(scope, receive, send)
+        return await self.app(scope, receive, send)
+
+
+app.add_middleware(TextGZip)
+STATIC_IMMUTABLE = "public, max-age=31536000, immutable"
+
+
+def static_cache(path, query):
+    """Cache-Control for /static, the same rule as vercel.json: versioned (?v=) files and fonts are
+    immutable for a year; everything else is cached for a day."""
+    if "v=" in query or path.startswith("/static/fonts/"):
+        return STATIC_IMMUTABLE
+    return "public, max-age=86400"
+
+
+@app.middleware("http")
+async def static_cache_headers(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/static/") and response.status_code == 200:
+        response.headers["Cache-Control"] = static_cache(request.url.path, request.url.query)
+    return response
 DEMO_ASSETS = HERE / "visurex_app"
 env = Environment(loader=FileSystemLoader(DEMO_ASSETS / "templates"), autoescape=select_autoescape())
+if os.environ.get("VISUREX_DEMO_DIR"):
+    # Browser tests: serve a fixture demo folder (packs, model) in place of static/demo.
+    app.mount("/static/demo", StaticFiles(directory=os.environ["VISUREX_DEMO_DIR"]), name="demo-fixture")
 app.mount("/static", StaticFiles(directory=DEMO_ASSETS / "static"), name="demo-static")
+# Hosted reviewer build: every route of the old demo (bench, register, lot book, classic single-photo page,
+# sign-in) is closed. Part and bench pages land on Try it step 1, everything else on the overview.
+OLD_TO_TRY = {"register", "register.xlsx", "part", "parts", "bench"}
+OLD_FIRST = {"register", "register.xlsx", "parts", "part", "station", "settle", "handover", "audit", "import", "lot",
+             "today", "about", "welcome", "quick-inspection", "reports", "record", "decision", "sort", "action",
+             "signout", "sample-score", "demo-images"}
+OLD_PREFIX = ("bench", "ncr", "signin", "classic", "plant")
+OLD_EXACT = {"/sample-check/classic", "/reviewer/enter", "/reviewer/lot-book"}
+
+
+def old_route(path):
+    """Where a closed old-demo path goes in the hosted build, or None for a reviewer path."""
+    clean = "/" + path.strip("/")
+    first = clean.split("/")[1]
+    if clean in OLD_EXACT or first in OLD_FIRST or first.startswith(OLD_PREFIX):
+        return "/try?step=1" if first in OLD_TO_TRY or first.startswith("bench") else "/"
+    return None
+
+
+@app.middleware("http")
+async def close_old_demo(request, call_next):
+    if HOSTED:
+        target = old_route(request.url.path)
+        if target:
+            return RedirectResponse(target, 302)
+    return await call_next(request)
+
+
+from .visurex_app.reviewer import load_results  # noqa: E402
+
+ERRORS = {
+    404: ("Page not found", "This page is not part of the VisureX reviewer preview. The review has four pages; pick one below."),
+    403: ("This page is closed", "The reviewer preview does not open this page. Everything a reviewer needs is on the four pages below."),
+}
+
+
+def wants_page(request):
+    return HOSTED or "text/html" in request.headers.get("accept", "")
+
+
+def error_page(code):
+    heading, text = ERRORS.get(code, ("Something went wrong", "This page could not be shown. The four review pages below still work."))
+    return HTMLResponse(env.get_template("reviewer/error.html").render(
+        code=code, heading=heading, text=text, title=heading, page="evidence pg-error", step=0,
+        results=load_results(),  # T-B19: the shared reviewer footer (benchmarks, licences, sources)
+        description="This page is not part of the VisureX reviewer preview. The review has four pages: "
+                    "Overview, Results & method, Try it and Evidence.",
+        routes=[("/", "Overview"), ("/results", "Results & method"), ("/try", "Try it"), ("/evidence", "Evidence")]),
+        status_code=code, headers={"Cache-Control": "no-store"})
+
+
+@app.exception_handler(StarletteHTTPException)
+async def branded_http_error(request, error):
+    # Browsers (and every request in the hosted build) get a page in the reviewer look, never raw JSON.
+    if wants_page(request) and error.status_code >= 400:
+        return error_page(error.status_code)
+    return await http_exception_handler(request, error)
+
+
+@app.exception_handler(RequestValidationError)
+async def branded_validation_error(request, error):
+    if wants_page(request):
+        return error_page(400)
+    return await request_validation_exception_handler(request, error)
+
+
+@app.exception_handler(500)
+async def branded_server_error(request, error):
+    if wants_page(request):
+        return error_page(500)
+    return Response("Internal Server Error", status_code=500)
+
+
 CLASSIC = Path(os.environ.get("VISUREX_CLASSIC", ROOT / "artifacts/onboarding/dist"))
 
 
@@ -76,7 +192,7 @@ def page(request, screen, state=None, **context):
     ident(request)
     template = env.get_template("page.html")
     return HTMLResponse(template.render(screen=screen, state=state, parts=PARTS, users=USERS, role_help=ROLE_HELP,
-        user=request.session.get("user"), today=demo_day().isoformat(), hosted=HOSTED, mode="demo",
+        reviewer_session=request.session.get("reviewer", False), user=request.session.get("user"), today=demo_day().isoformat(), hosted=HOSTED, mode="demo",
         sample_csv=PAPER_SAMPLE,
         tab=request.query_params.get("tab", "Checks"), error=request.query_params.get("error"),
         message=request.query_params.get("message"), filters=request.query_params, **context),
@@ -90,11 +206,31 @@ def redirect(path):
 app.include_router(quick_inspection_router(ident, page, redirect))
 
 
+from .visurex_app.routes.reviewer import build_router as reviewer_router
+app.include_router(reviewer_router(ident, env))
+
+
 @app.get("/")
 @app.get("/welcome")
 def home(request: Request):
     ident(request)
     return page(request, "home")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    # Browsers ask for /favicon.ico on every page; answer with the SVG mark instead of a 404.
+    return FileResponse(DEMO_ASSETS / "static/favicon.svg", media_type="image/svg+xml",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/apple-touch-icon.png", include_in_schema=False)
+@app.get("/apple-touch-icon-precomposed.png", include_in_schema=False)
+def apple_touch_icon():
+    # iOS asks for the root path even when the page links /static/icons/apple-touch-icon.png.
+    return FileResponse(DEMO_ASSETS / "static/icons/apple-touch-icon.png", media_type="image/png",
+                        headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/healthz")
@@ -113,7 +249,7 @@ def about(request: Request):
     return page(request, "about")
 
 
-@app.get("/sample-check")
+@app.get("/sample-check/classic")
 def sample_check(request: Request, engine: str = ""):
     stub = not HOSTED and engine == "stub"
     manifest = load_manifest(stub=stub)

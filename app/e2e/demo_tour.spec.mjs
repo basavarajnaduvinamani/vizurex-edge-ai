@@ -22,5 +22,8 @@ test('welcome guides a sample sign-in, capture, decision and sign-out', async ({
   await expect(page.getByRole('heading', { name: /Lot decision/ })).toBeVisible();
   await page.getByLabel('Switch person').click();
   await page.getByRole('button', { name: 'Sign out' }).click();
+  // Since T-B3 "/" is the reviewer overview; the demo welcome lives at /welcome.
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto('/welcome');
   await expect(page.getByRole('heading', { name: 'Try the demo' })).toBeVisible();
 });

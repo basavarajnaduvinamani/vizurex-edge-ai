@@ -1,0 +1,17 @@
+{
+  "file": "data/raw/mvtec_ad/bottle/test/broken_large/000.png",
+  "defect_type": "broken_large",
+  "image_score": 0.35430094599723816,
+  "threshold": 0.1628868132829666,
+  "flagged": true,
+  "encoder_sha8": "11058928",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": 16,
+  "seed": 0,
+  "date": "2026-12-27T12:10:17.444181+05:30",
+  "label": "exploratory model",
+  "encoder_sha8_note": "Release-manifest browser export identifier; scoring uses timm PyTorch weights.",
+  "original": "broken_large_000.jpg",
+  "overlay": "broken_large_000_overlay.png"
+}

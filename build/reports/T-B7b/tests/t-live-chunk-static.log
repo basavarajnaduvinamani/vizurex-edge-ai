@@ -1,0 +1,259 @@
+
+> test
+> node --test static-tests/*.test.mjs
+
+TAP version 13
+# Subtest: base style and tokens exist
+ok 1 - base style and tokens exist
+  ---
+  duration_ms: 5.9683
+  ...
+# Subtest: a score above the threshold is flagged, equal is not
+ok 2 - a score above the threshold is flagged, equal is not
+  ---
+  duration_ms: 3.26
+  ...
+# Subtest: positions cover every count change and include the calibrated threshold
+ok 3 - positions cover every count change and include the calibrated threshold
+  ---
+  duration_ms: 0.5552
+  ...
+# Subtest: formatting matches results.json displays
+ok 4 - formatting matches results.json displays
+  ---
+  duration_ms: 1.0243
+  ...
+# Subtest: recorded image within the parity bar: live verdict and the match line
+ok 5 - recorded image within the parity bar: live verdict and the match line
+  ---
+  duration_ms: 1.9767
+  ...
+# Subtest: recorded image off by more than the bar: visible warning, fall back to the replay
+ok 6 - recorded image off by more than the bar: visible warning, fall back to the replay
+  ---
+  duration_ms: 0.3202
+  ...
+# Subtest: upload or image without a recorded score: no recorded comparison at all
+ok 7 - upload or image without a recorded score: no recorded comparison at all
+  ---
+  duration_ms: 0.4535
+  ...
+# Subtest: inferno palette: same end stops as the recorded overlays and the heat key
+ok 8 - inferno palette: same end stops as the recorded overlays and the heat key
+  ---
+  duration_ms: 1.24
+  ...
+# Subtest: bilinear upsample is smooth between patches, not blocks
+ok 9 - bilinear upsample is smooth between patches, not blocks
+  ---
+  duration_ms: 0.8718
+  ...
+# Subtest: overlay: transparent under the threshold, inferno at up to 45% alpha above it, soft edge
+ok 10 - overlay: transparent under the threshold, inferno at up to 45% alpha above it, soft edge
+  ---
+  duration_ms: 1.2413
+  ...
+# Subtest: upload rules: image types and a size limit
+ok 11 - upload rules: image types and a size limit
+  ---
+  duration_ms: 0.4916
+  ...
+# Subtest: aggregation rules from bank.json
+ok 12 - aggregation rules from bank.json
+  ---
+  duration_ms: 5.1319
+  ...
+# Subtest: mean of the top 1% of 1024 patches uses 10 patches (int rounding)
+ok 13 - mean of the top 1% of 1024 patches uses 10 patches (int rounding)
+  ---
+  duration_ms: 1.9649
+  ...
+# Subtest: distances from the knn graph output
+ok 14 - distances from the knn graph output
+  ---
+  duration_ms: 0.515
+  ...
+# Subtest: preprocess: resize then centre crop, ImageNet normalisation
+ok 15 - preprocess: resize then centre crop, ImageNet normalisation
+  ---
+  duration_ms: 1.0107
+  ...
+# Subtest: pilResize matches Pillow Image.resize(BILINEAR) bit for bit, down and up
+ok 16 - pilResize matches Pillow Image.resize(BILINEAR) bit for bit, down and up
+  ---
+  duration_ms: 8.099
+  ...
+# Subtest: torchvision Resize(int) and CenterCrop rounding
+ok 17 - torchvision Resize(int) and CenterCrop rounding
+  ---
+  duration_ms: 1.8547
+  ...
+# Subtest: prepare: crop box in source pixels and ImageNet normalisation in float32
+ok 18 - prepare: crop box in source pixels and ImageNet normalisation in float32
+  ---
+  duration_ms: 1.651
+  ...
+# Subtest: below
+ok 19 - below
+  ---
+  duration_ms: 2.4772
+  ...
+# Subtest: zero
+ok 20 - zero
+  ---
+  duration_ms: 0.2058
+  ...
+# Subtest: nearly_threshold
+ok 21 - nearly_threshold
+  ---
+  duration_ms: 0.1517
+  ...
+# Subtest: at_threshold
+ok 22 - at_threshold
+  ---
+  duration_ms: 0.2601
+  ...
+# Subtest: over_threshold
+ok 23 - over_threshold
+  ---
+  duration_ms: 0.1939
+  ...
+# Subtest: below_likely
+ok 24 - below_likely
+  ---
+  duration_ms: 0.1531
+  ...
+# Subtest: at_likely
+ok 25 - at_likely
+  ---
+  duration_ms: 0.2335
+  ...
+# Subtest: over_likely
+ok 26 - over_likely
+  ---
+  duration_ms: 0.2402
+  ...
+# Subtest: dark
+ok 27 - dark
+  ---
+  duration_ms: 0.4427
+  ...
+# Subtest: blur
+ok 28 - blur
+  ---
+  duration_ms: 0.5181
+  ...
+# Subtest: quality_default
+ok 29 - quality_default
+  ---
+  duration_ms: 0.9555
+  ...
+# Subtest: missing
+ok 30 - missing
+  ---
+  duration_ms: 0.105
+  ...
+# Subtest: critical_normal
+ok 31 - critical_normal
+  ---
+  duration_ms: 0.0687
+  ...
+# Subtest: critical_look
+ok 32 - critical_look
+  ---
+  duration_ms: 0.0564
+  ...
+# Subtest: critical_likely
+ok 33 - critical_likely
+  ---
+  duration_ms: 0.0539
+  ...
+# Subtest: critical_retake
+ok 34 - critical_retake
+  ---
+  duration_ms: 0.0522
+  ...
+# Subtest: critical_manual
+ok 35 - critical_manual
+  ---
+  duration_ms: 0.0547
+  ...
+# Subtest: blind_normal
+ok 36 - blind_normal
+  ---
+  duration_ms: 0.0522
+  ...
+# Subtest: blind_look
+ok 37 - blind_look
+  ---
+  duration_ms: 0.0795
+  ...
+# Subtest: blind_retake
+ok 38 - blind_retake
+  ---
+  duration_ms: 0.0574
+  ...
+# Subtest: shadow_normal
+ok 39 - shadow_normal
+  ---
+  duration_ms: 0.0529
+  ...
+# Subtest: shadow_likely
+ok 40 - shadow_likely
+  ---
+  duration_ms: 0.1917
+  ...
+# Subtest: blind_critical
+ok 41 - blind_critical
+  ---
+  duration_ms: 0.0678
+  ...
+# Subtest: shadow_and_blind
+ok 42 - shadow_and_blind
+  ---
+  duration_ms: 0.0691
+  ...
+# Subtest: binomial CDF matches the Python exact sum
+ok 43 - binomial CDF matches the Python exact sum
+  ---
+  duration_ms: 2.4562
+  ...
+# Subtest: trust ladder matches Python and the closed forms
+ok 44 - trust ladder matches Python and the closed forms
+  ---
+  duration_ms: 0.5059
+  ...
+# Subtest: OC curve with imperfect inspection matches Python
+ok 45 - OC curve with imperfect inspection matches Python
+  ---
+  duration_ms: 1.7986
+  ...
+# Subtest: lot plan lookup follows arrows on the embedded table
+ok 46 - lot plan lookup follows arrows on the embedded table
+  ---
+  duration_ms: 1.2632
+  ...
+# Subtest: number formats match the server
+ok 47 - number formats match the server
+  ---
+  duration_ms: 65.6035
+  ...
+# Subtest: reviewed rate: false alarms cleared, misses escape
+ok 48 - reviewed rate: false alarms cleared, misses escape
+  ---
+  duration_ms: 4.4675
+  ...
+# Subtest: takeaway only below 1%, "today’s measured bounds" only at a sourced bound
+ok 49 - takeaway only below 1%, "today’s measured bounds" only at a sourced bound
+  ---
+  duration_ms: 0.6197
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 258.3108

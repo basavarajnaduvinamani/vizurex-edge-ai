@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "n_conditions": 24,
+  "categories_completed": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "pipe_fryum"
+  ],
+  "categories_expected": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "pipe_fryum"
+  ],
+  "incomplete_categories": [],
+  "checks": [
+    {
+      "category": "candle",
+      "k": 16,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "candle",
+      "k": 8,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "capsules",
+      "k": 16,
+      "passed": true,
+      "test_good": 60,
+      "test_defect": 100,
+      "calibration_n": 108
+    },
+    {
+      "category": "capsules",
+      "k": 8,
+      "passed": true,
+      "test_good": 60,
+      "test_defect": 100,
+      "calibration_n": 108
+    },
+    {
+      "category": "cashew",
+      "k": 16,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "cashew",
+      "k": 8,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "chewinggum",
+      "k": 16,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "chewinggum",
+      "k": 8,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "fryum",
+      "k": 16,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "fryum",
+      "k": 8,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "macaroni1",
+      "k": 16,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "macaroni1",
+      "k": 8,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "macaroni2",
+      "k": 16,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "macaroni2",
+      "k": 8,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pcb1",
+      "k": 16,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pcb1",
+      "k": 8,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pcb2",
+      "k": 16,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pcb2",
+      "k": 8,
+      "passed": true,
+      "test_good": 100,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pcb3",
+      "k": 16,
+      "passed": true,
+      "test_good": 101,
+      "test_defect": 100,
+      "calibration_n": 181
+    },
+    {
+      "category": "pcb3",
+      "k": 8,
+      "passed": true,
+      "test_good": 101,
+      "test_defect": 100,
+      "calibration_n": 181
+    },
+    {
+      "category": "pcb4",
+      "k": 16,
+      "passed": true,
+      "test_good": 101,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pcb4",
+      "k": 8,
+      "passed": true,
+      "test_good": 101,
+      "test_defect": 100,
+      "calibration_n": 180
+    },
+    {
+      "category": "pipe_fryum",
+      "k": 16,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    },
+    {
+      "category": "pipe_fryum",
+      "k": 8,
+      "passed": true,
+      "test_good": 50,
+      "test_defect": 100,
+      "calibration_n": 90
+    }
+  ],
+  "checks_scope": "saved-score arithmetic, official-split membership, reference/calibration/test separation, portable CSV; not a new model run",
+  "at": "2026-12-27T14:42:35.274795+00:00"
+}

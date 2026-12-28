@@ -1,0 +1,7 @@
+{
+  "comparisons": 48,
+  "max_abs_diff_vs_saved_scipy_bounds": 1.6653345369377348e-16,
+  "within_1e_12": true,
+  "elapsed_seconds": 0.16518929999438114,
+  "method": "60-digit Decimal binomial-CDF inversion, 100 bisection steps; same one-sided95% Clopper-Pearson"
+}

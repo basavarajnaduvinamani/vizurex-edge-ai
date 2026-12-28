@@ -1,0 +1,1173 @@
+{
+  "seed": 0,
+  "items": [
+    {
+      "id": "t001",
+      "file": "test/20130.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.23399506509304047,
+      "image_score": 0.23399506509304047,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t001.webp",
+      "overlay": "t001_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.23399506509304047,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 11350,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 11944,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t002",
+      "file": "test/20007.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.08744645863771439,
+      "image_score": 0.08744645863771439,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t002.webp",
+      "overlay": "t002_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.08744645863771439,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 176,
+        "height": 480,
+        "bytes": 12312,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 176,
+        "height": 480,
+        "bytes": 12312,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t003",
+      "file": "test/20095.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.2694321870803833,
+      "image_score": 0.2694321870803833,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t003.webp",
+      "overlay": "t003_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.2694321870803833,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 10030,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 10318,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t004",
+      "file": "test/20004.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.08205544948577881,
+      "image_score": 0.08205544948577881,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t004.webp",
+      "overlay": "t004_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.08205544948577881,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 13296,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 13296,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t005",
+      "file": "test/20003.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.07613230496644974,
+      "image_score": 0.07613230496644974,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t005.webp",
+      "overlay": "t005_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.07613230496644974,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 10994,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 10994,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t006",
+      "file": "test/20068.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.32450956106185913,
+      "image_score": 0.32450956106185913,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t006.webp",
+      "overlay": "t006_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.32450956106185913,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 8476,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 8576,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t007",
+      "file": "test/20084.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.22045321762561798,
+      "image_score": 0.22045321762561798,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t007.webp",
+      "overlay": "t007_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.22045321762561798,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 9168,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 9840,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t008",
+      "file": "test/20014.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.09019600600004196,
+      "image_score": 0.09019600600004196,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t008.webp",
+      "overlay": "t008_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.09019600600004196,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11688,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11688,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t009",
+      "file": "test/20172.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.3038712739944458,
+      "image_score": 0.3038712739944458,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t009.webp",
+      "overlay": "t009_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.3038712739944458,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11486,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11172,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t010",
+      "file": "test/20056.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.2815399467945099,
+      "image_score": 0.2815399467945099,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t010.webp",
+      "overlay": "t010_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.2815399467945099,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 170,
+        "height": 480,
+        "bytes": 11716,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 170,
+        "height": 480,
+        "bytes": 11934,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t011",
+      "file": "test/20129.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.24569393694400787,
+      "image_score": 0.24569393694400787,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t011.webp",
+      "overlay": "t011_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.24569393694400787,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 13002,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 13340,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t012",
+      "file": "test/20002.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.08917879313230515,
+      "image_score": 0.08917879313230515,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t012.webp",
+      "overlay": "t012_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.08917879313230515,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 176,
+        "height": 480,
+        "bytes": 11058,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 176,
+        "height": 480,
+        "bytes": 11058,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t013",
+      "file": "test/20000.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.14271005988121033,
+      "image_score": 0.14271005988121033,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t013.webp",
+      "overlay": "t013_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.14271005988121033,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 10400,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 10164,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t014",
+      "file": "test/20006.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.0881223976612091,
+      "image_score": 0.0881223976612091,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t014.webp",
+      "overlay": "t014_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.0881223976612091,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 11538,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 11538,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t015",
+      "file": "test/20008.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.13533109426498413,
+      "image_score": 0.13533109426498413,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t015.webp",
+      "overlay": "t015_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.13533109426498413,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 11992,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 11992,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t016",
+      "file": "test/20010.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.09583098441362381,
+      "image_score": 0.09583098441362381,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t016.webp",
+      "overlay": "t016_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.09583098441362381,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11804,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11804,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t017",
+      "file": "test/20017.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.09224606305360794,
+      "image_score": 0.09224606305360794,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t017.webp",
+      "overlay": "t017_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.09224606305360794,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 162,
+        "height": 480,
+        "bytes": 10964,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 162,
+        "height": 480,
+        "bytes": 10964,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t018",
+      "file": "test/20018.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.08430715650320053,
+      "image_score": 0.08430715650320053,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t018.webp",
+      "overlay": "t018_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.08430715650320053,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11982,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11982,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t019",
+      "file": "test/20159.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.14110031723976135,
+      "image_score": 0.14110031723976135,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t019.webp",
+      "overlay": "t019_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.14110031723976135,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 177,
+        "height": 480,
+        "bytes": 12244,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 177,
+        "height": 480,
+        "bytes": 12358,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t020",
+      "file": "test/20042.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.31242552399635315,
+      "image_score": 0.31242552399635315,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t020.webp",
+      "overlay": "t020_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.31242552399635315,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 12268,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 11738,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t021",
+      "file": "test/20001.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.0792897418141365,
+      "image_score": 0.0792897418141365,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t021.webp",
+      "overlay": "t021_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.0792897418141365,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11838,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11838,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t022",
+      "file": "test/20015.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.08281851559877396,
+      "image_score": 0.08281851559877396,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t022.webp",
+      "overlay": "t022_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.08281851559877396,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 176,
+        "height": 480,
+        "bytes": 10944,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 176,
+        "height": 480,
+        "bytes": 10944,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t023",
+      "file": "test/20125.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.3250184953212738,
+      "image_score": 0.3250184953212738,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t023.webp",
+      "overlay": "t023_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.3250184953212738,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 178,
+        "height": 480,
+        "bytes": 10934,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 178,
+        "height": 480,
+        "bytes": 10698,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t024",
+      "file": "test/20117.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.4357161223888397,
+      "image_score": 0.4357161223888397,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t024.webp",
+      "overlay": "t024_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.4357161223888397,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11692,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 11484,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t025",
+      "file": "test/20012.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.102271668612957,
+      "image_score": 0.102271668612957,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t025.webp",
+      "overlay": "t025_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.102271668612957,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11896,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11896,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t026",
+      "file": "test/20005.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.06930306553840637,
+      "image_score": 0.06930306553840637,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t026.webp",
+      "overlay": "t026_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.06930306553840637,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 10318,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 10318,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t027",
+      "file": "test/20175.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.22598128020763397,
+      "image_score": 0.22598128020763397,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t027.webp",
+      "overlay": "t027_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.22598128020763397,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 10650,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 10690,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t028",
+      "file": "test/20016.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.10304342955350876,
+      "image_score": 0.10304342955350876,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t028.webp",
+      "overlay": "t028_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.10304342955350876,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 10972,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 10972,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t029",
+      "file": "test/20121.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.29902133345603943,
+      "image_score": 0.29902133345603943,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t029.webp",
+      "overlay": "t029_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.29902133345603943,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 170,
+        "height": 480,
+        "bytes": 11228,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 170,
+        "height": 480,
+        "bytes": 11286,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t030",
+      "file": "test/20158.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.6069731712341309,
+      "image_score": 0.6069731712341309,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t030.webp",
+      "overlay": "t030_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.6069731712341309,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 12928,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 11812,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t031",
+      "file": "test/20141.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.30106213688850403,
+      "image_score": 0.30106213688850403,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t031.webp",
+      "overlay": "t031_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.30106213688850403,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 10640,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 175,
+        "height": 480,
+        "bytes": 10538,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t032",
+      "file": "test/20139.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.1472630351781845,
+      "image_score": 0.1472630351781845,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t032.webp",
+      "overlay": "t032_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.1472630351781845,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 160,
+        "height": 480,
+        "bytes": 9180,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 160,
+        "height": 480,
+        "bytes": 9428,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t033",
+      "file": "test/20118.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.1788879781961441,
+      "image_score": 0.1788879781961441,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t033.webp",
+      "overlay": "t033_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.1788879781961441,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11408,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 11970,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t034",
+      "file": "test/20019.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.07651214301586151,
+      "image_score": 0.07651214301586151,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t034.webp",
+      "overlay": "t034_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.07651214301586151,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 9682,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 9682,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t035",
+      "file": "test/20099.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.25974199175834656,
+      "image_score": 0.25974199175834656,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t035.webp",
+      "overlay": "t035_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.25974199175834656,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 10236,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 9944,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t036",
+      "file": "test/20142.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.26257288455963135,
+      "image_score": 0.26257288455963135,
+      "threshold": 0.145673006772995,
+      "flagged": true,
+      "image": "t036.webp",
+      "overlay": "t036_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.26257288455963135,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 13306,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 13084,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t037",
+      "file": "test/20009.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.07973751425743103,
+      "image_score": 0.07973751425743103,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t037.webp",
+      "overlay": "t037_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.07973751425743103,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 9984,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 172,
+        "height": 480,
+        "bytes": 9984,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t038",
+      "file": "test/20013.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.09733185172080994,
+      "image_score": 0.09733185172080994,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t038.webp",
+      "overlay": "t038_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.09733185172080994,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 12900,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 173,
+        "height": 480,
+        "bytes": 12900,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t039",
+      "file": "test/20155.png",
+      "label": 1,
+      "true_label": "defective",
+      "defect_type": "defect",
+      "score": 0.14145751297473907,
+      "image_score": 0.14145751297473907,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t039.webp",
+      "overlay": "t039_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.14145751297473907,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 13476,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 174,
+        "height": 480,
+        "bytes": 13248,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    },
+    {
+      "id": "t040",
+      "file": "test/20011.png",
+      "label": 0,
+      "true_label": "good",
+      "defect_type": "good",
+      "score": 0.09239454567432404,
+      "image_score": 0.09239454567432404,
+      "threshold": 0.145673006772995,
+      "flagged": false,
+      "image": "t040.webp",
+      "overlay": "t040_overlay.webp",
+      "seed": 1,
+      "recomputed_heatmap_score": 0.09239454567432404,
+      "score_abs_diff": 0.0,
+      "original_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 11528,
+        "quality": 80
+      },
+      "overlay_spec": {
+        "width": 171,
+        "height": 480,
+        "bytes": 11528,
+        "quality": 80
+      },
+      "provenance": "copied_saved_KSDD2_full_seed1"
+    }
+  ],
+  "dataset": "KolektorSDD2",
+  "selection": "First20 defective and first20 good filenames",
+  "ordering": "NumPy default_rng(0) permutation",
+  "display": "long-side480,q80 WebP; source scores are from original-resolution inputs",
+  "caveat": "Replay gallery, not new independent validation; live browser resampling can differ.",
+  "created_at": "2026-12-27T13:57:58.641132+00:00",
+  "execution_commit": "1ae7b4b4bdee9e1b3fd04a8ec1f9b7a0b2d54ea8",
+  "command": "experiments/2026-12-27-industry/testset_pack.py --workspace <workspace> --ksdd-data <workspace>/artifacts/ksdd2-download/extracted --ksdd-bank <workspace>/artifacts/2026-12-27-ksdd2/bank_kfull_seed1.npy"
+}

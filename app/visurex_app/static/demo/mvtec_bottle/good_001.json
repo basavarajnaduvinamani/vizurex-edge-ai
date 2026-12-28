@@ -1,0 +1,17 @@
+{
+  "file": "data/raw/mvtec_ad/bottle/test/good/001.png",
+  "defect_type": "good",
+  "image_score": 0.1620934158563614,
+  "threshold": 0.1628868132829666,
+  "flagged": false,
+  "encoder_sha8": "11058928",
+  "backbone": "dinov2_vits14",
+  "img_size": 448,
+  "k": 16,
+  "seed": 0,
+  "date": "2026-12-27T12:10:17.098962+05:30",
+  "label": "exploratory model",
+  "encoder_sha8_note": "Release-manifest browser export identifier; scoring uses timm PyTorch weights.",
+  "original": "good_001.jpg",
+  "overlay": "good_001_overlay.png"
+}

@@ -1,0 +1,46 @@
+{
+  "rule": "First two filenames within each saved outcome group, never by score",
+  "source": "exp/2026-12-27-ksdd2:experiments/2026-12-27-ksdd2/scores/kfull_seed1.npz",
+  "selected": [
+    {
+      "group": "caught",
+      "file": "test/20042.png",
+      "score": 0.31242552399635315
+    },
+    {
+      "group": "caught",
+      "file": "test/20056.png",
+      "score": 0.2815399467945099
+    },
+    {
+      "group": "missed",
+      "file": "test/20155.png",
+      "score": 0.14145751297473907
+    },
+    {
+      "group": "missed",
+      "file": "test/20159.png",
+      "score": 0.14110031723976135
+    },
+    {
+      "group": "false_alarm",
+      "file": "test/20136.png",
+      "score": 0.15590137243270874
+    },
+    {
+      "group": "false_alarm",
+      "file": "test/20186.png",
+      "score": 0.15902827680110931
+    },
+    {
+      "group": "correct_pass",
+      "file": "test/20000.png",
+      "score": 0.14271005988121033
+    },
+    {
+      "group": "correct_pass",
+      "file": "test/20001.png",
+      "score": 0.0792897418141365
+    }
+  ]
+}

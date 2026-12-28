@@ -1,0 +1,16 @@
+{
+  "name": "VisureX reviewer preview",
+  "short_name": "VisureX",
+  "description": "Visual inspection for small metal parts: four views of every part, one clear place to look.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/static/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

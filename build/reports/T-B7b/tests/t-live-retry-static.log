@@ -1,0 +1,274 @@
+
+> test
+> node --test static-tests/*.test.mjs
+
+TAP version 13
+# Subtest: base style and tokens exist
+ok 1 - base style and tokens exist
+  ---
+  duration_ms: 13.8757
+  ...
+# Subtest: a score above the threshold is flagged, equal is not
+ok 2 - a score above the threshold is flagged, equal is not
+  ---
+  duration_ms: 2.2427
+  ...
+# Subtest: positions cover every count change and include the calibrated threshold
+ok 3 - positions cover every count change and include the calibrated threshold
+  ---
+  duration_ms: 1.0067
+  ...
+# Subtest: formatting matches results.json displays
+ok 4 - formatting matches results.json displays
+  ---
+  duration_ms: 1.2401
+  ...
+# Subtest: recorded image within the parity bar: live verdict and the match line
+ok 5 - recorded image within the parity bar: live verdict and the match line
+  ---
+  duration_ms: 2.2855
+  ...
+# Subtest: recorded image off by more than the bar: visible warning, fall back to the replay
+ok 6 - recorded image off by more than the bar: visible warning, fall back to the replay
+  ---
+  duration_ms: 0.394
+  ...
+# Subtest: upload or image without a recorded score: no recorded comparison at all
+ok 7 - upload or image without a recorded score: no recorded comparison at all
+  ---
+  duration_ms: 0.5856
+  ...
+# Subtest: inferno palette: same end stops as the recorded overlays and the heat key
+ok 8 - inferno palette: same end stops as the recorded overlays and the heat key
+  ---
+  duration_ms: 1.1198
+  ...
+# Subtest: bilinear upsample is smooth between patches, not blocks
+ok 9 - bilinear upsample is smooth between patches, not blocks
+  ---
+  duration_ms: 0.8541
+  ...
+# Subtest: overlay: transparent under the threshold, inferno at up to 45% alpha above it, soft edge
+ok 10 - overlay: transparent under the threshold, inferno at up to 45% alpha above it, soft edge
+  ---
+  duration_ms: 2.2412
+  ...
+# Subtest: upload rules: image types and a size limit
+ok 11 - upload rules: image types and a size limit
+  ---
+  duration_ms: 0.621
+  ...
+# Subtest: aggregation rules from bank.json
+ok 12 - aggregation rules from bank.json
+  ---
+  duration_ms: 2.5616
+  ...
+# Subtest: mean of the top 1% of 1024 patches uses 10 patches (int rounding)
+ok 13 - mean of the top 1% of 1024 patches uses 10 patches (int rounding)
+  ---
+  duration_ms: 1.796
+  ...
+# Subtest: distances from the knn graph output
+ok 14 - distances from the knn graph output
+  ---
+  duration_ms: 0.4804
+  ...
+# Subtest: preprocess: resize then centre crop, ImageNet normalisation
+ok 15 - preprocess: resize then centre crop, ImageNet normalisation
+  ---
+  duration_ms: 0.7781
+  ...
+# Subtest: pilResize matches Pillow Image.resize(BILINEAR) bit for bit, down and up
+ok 16 - pilResize matches Pillow Image.resize(BILINEAR) bit for bit, down and up
+  ---
+  duration_ms: 8.1908
+  ...
+# Subtest: torchvision Resize(int) and CenterCrop rounding
+ok 17 - torchvision Resize(int) and CenterCrop rounding
+  ---
+  duration_ms: 1.9378
+  ...
+# Subtest: prepare: crop box in source pixels and ImageNet normalisation in float32
+ok 18 - prepare: crop box in source pixels and ImageNet normalisation in float32
+  ---
+  duration_ms: 1.6414
+  ...
+# Subtest: interrupted body is retried once without double-counting retained bytes
+ok 19 - interrupted body is retried once without double-counting retained bytes
+  ---
+  duration_ms: 278.1904
+  ...
+# Subtest: repeated network failure stops after two attempts
+ok 20 - repeated network failure stops after two attempts
+  ---
+  duration_ms: 278.1727
+  ...
+# Subtest: checksum mismatch remains fatal and is never accepted or silently retried
+ok 21 - checksum mismatch remains fatal and is never accepted or silently retried
+  ---
+  duration_ms: 0.9681
+  ...
+# Subtest: below
+ok 22 - below
+  ---
+  duration_ms: 2.1151
+  ...
+# Subtest: zero
+ok 23 - zero
+  ---
+  duration_ms: 0.2253
+  ...
+# Subtest: nearly_threshold
+ok 24 - nearly_threshold
+  ---
+  duration_ms: 0.1427
+  ...
+# Subtest: at_threshold
+ok 25 - at_threshold
+  ---
+  duration_ms: 0.2514
+  ...
+# Subtest: over_threshold
+ok 26 - over_threshold
+  ---
+  duration_ms: 0.265
+  ...
+# Subtest: below_likely
+ok 27 - below_likely
+  ---
+  duration_ms: 0.1788
+  ...
+# Subtest: at_likely
+ok 28 - at_likely
+  ---
+  duration_ms: 0.2687
+  ...
+# Subtest: over_likely
+ok 29 - over_likely
+  ---
+  duration_ms: 0.2396
+  ...
+# Subtest: dark
+ok 30 - dark
+  ---
+  duration_ms: 0.4486
+  ...
+# Subtest: blur
+ok 31 - blur
+  ---
+  duration_ms: 0.5541
+  ...
+# Subtest: quality_default
+ok 32 - quality_default
+  ---
+  duration_ms: 0.2293
+  ...
+# Subtest: missing
+ok 33 - missing
+  ---
+  duration_ms: 0.9264
+  ...
+# Subtest: critical_normal
+ok 34 - critical_normal
+  ---
+  duration_ms: 0.1038
+  ...
+# Subtest: critical_look
+ok 35 - critical_look
+  ---
+  duration_ms: 0.0672
+  ...
+# Subtest: critical_likely
+ok 36 - critical_likely
+  ---
+  duration_ms: 0.0578
+  ...
+# Subtest: critical_retake
+ok 37 - critical_retake
+  ---
+  duration_ms: 0.0496
+  ...
+# Subtest: critical_manual
+ok 38 - critical_manual
+  ---
+  duration_ms: 0.145
+  ...
+# Subtest: blind_normal
+ok 39 - blind_normal
+  ---
+  duration_ms: 0.0551
+  ...
+# Subtest: blind_look
+ok 40 - blind_look
+  ---
+  duration_ms: 0.0497
+  ...
+# Subtest: blind_retake
+ok 41 - blind_retake
+  ---
+  duration_ms: 0.0527
+  ...
+# Subtest: shadow_normal
+ok 42 - shadow_normal
+  ---
+  duration_ms: 0.0491
+  ...
+# Subtest: shadow_likely
+ok 43 - shadow_likely
+  ---
+  duration_ms: 0.1836
+  ...
+# Subtest: blind_critical
+ok 44 - blind_critical
+  ---
+  duration_ms: 0.0612
+  ...
+# Subtest: shadow_and_blind
+ok 45 - shadow_and_blind
+  ---
+  duration_ms: 0.0521
+  ...
+# Subtest: binomial CDF matches the Python exact sum
+ok 46 - binomial CDF matches the Python exact sum
+  ---
+  duration_ms: 1.2202
+  ...
+# Subtest: trust ladder matches Python and the closed forms
+ok 47 - trust ladder matches Python and the closed forms
+  ---
+  duration_ms: 0.3234
+  ...
+# Subtest: OC curve with imperfect inspection matches Python
+ok 48 - OC curve with imperfect inspection matches Python
+  ---
+  duration_ms: 1.3072
+  ...
+# Subtest: lot plan lookup follows arrows on the embedded table
+ok 49 - lot plan lookup follows arrows on the embedded table
+  ---
+  duration_ms: 0.9007
+  ...
+# Subtest: number formats match the server
+ok 50 - number formats match the server
+  ---
+  duration_ms: 17.8877
+  ...
+# Subtest: reviewed rate: false alarms cleared, misses escape
+ok 51 - reviewed rate: false alarms cleared, misses escape
+  ---
+  duration_ms: 3.5457
+  ...
+# Subtest: takeaway only below 1%, "today’s measured bounds" only at a sourced bound
+ok 52 - takeaway only below 1%, "today’s measured bounds" only at a sourced bound
+  ---
+  duration_ms: 0.5736
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 732.0687
