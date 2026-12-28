@@ -2,9 +2,9 @@
   "version": "v1",
   "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
   "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
-  "code_commit": "f59331ad02aa08db9276ceb6412f3d28b1c7248b",
-  "run_all_sha256": "78de6db4ea6c85c90cd16856a4a46b3f7566016c0b3af1902ae444c35f654746",
-  "generated_utc": "2026-12-28T07:49:07Z",
+  "code_commit": "4c521a81491af18bfbe648a65b531478c9fd4f45",
+  "run_all_sha256": "cc456f66c89e140a0547087beb328fe3a07defaeba3d31d048abdb7378b94604",
+  "generated_utc": "2026-12-28T08:35:43Z",
   "headline_rule": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300",
   "oracle_note": "oracle_recall_at_5fa is ORACLE (threshold chosen on the test set) and is never the headline",
   "datasets": {
