@@ -31,3 +31,11 @@ Timeline from 04:44 IST. Start the MVTec AD 2 download (and the Vial/Wallplugs l
 **Phase A ~1h35 core** (+30 min if the A1 debug runs, +30 min if A3 runs). Before the fix this was ~5-6 h by the README's own per-run figures.
 - [ ] Phase B, ~50 min: MVTec -> KSDD2 -> AD2 test_public. AD2 goes last so the download has time to finish; if it has not finished, do the other two first. Each runs once with the frozen config, one extraction pass, 3 seeds from the cache. Compute AUPRO on CPU while the next dataset extracts on the GPU. Prepare the AD2 private submission; do not submit it.
 No site deploy/preview during A/B: one push and one "[codex] DONE" comment per phase. Claude integrates once after B.
+
+## LEAN MODE (owner 10:34 IST Dec 28: save Codex tokens, same bar)
+- Chain all remaining work into ONE resumable script (finish A3 rows -> select by the existing rule -> freeze CONFIG.json+sha -> PREDICTIONS.md from tune-half means -> commit freeze -> Phase B on VisA report half, MVTec, KSDD2, MVTec AD 2 partial -> results.json + CP bounds). Launch it once in the background, then check only on completion. No polling loops, no re-reading big logs (tail -20 only).
+- Heartbeat/status once per 60 min, one line. PR comments only at: freeze committed, Phase B done, blocked. Max 3 lines each.
+- Don't re-run tests or guards already green on an unchanged commit. No CI-wait loops.
+- Don't paste numbers into chat beyond a 3-line summary; results.json is the source.
+- If the limit is near: commit checkpoints first, then a one-line status naming the exact resume command.
+- Bars unchanged: tune/report split, freeze before Phase B, 3 seeds, thresholds from normals, CP bounds, every config logged.
