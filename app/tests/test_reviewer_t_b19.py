@@ -127,13 +127,15 @@ def test_overview_names_the_best_result_from_keys():
                      "flagged (source). The pre-registered screw test missed its bar. Pre-registered KolektorSDD2 "
                      "check: passed its bar, {} of {} never-scored defects caught; public data, below the product "
                      "bar. Accuracy v2 (pre-registered rebuild) on VisA (report split): {} of {} defects caught "
-                     "(lower bound {}), {} of {} good flagged.").format(
+                     "(lower bound {}), {} of {} good flagged. Screw on the rebuilt model: {} of {} defects caught, still below "
+                     "the bar.").format(
         *(values[k]["display"] for k in ("explore.ksdd2.caught", "ksdd2.full.n_defect",
                                           "explore.ksdd2.false_alarms", "ksdd2.full.n_good",
                                           "kconfirm.caught", "kconfirm.n_defect",
                                           "acc2.visa_report.caught", "acc2.visa_report.n_defect",
                                           "acc2.visa_report.recall_lb95", "acc2.visa_report.false_alarms",
-                                          "acc2.visa_report.n_good")))
+                                          "acc2.visa_report.n_good", "acc2.mvtec_ad.cat.screw.caught",
+                                          "acc2.mvtec_ad.cat.screw.n_defect")))
     assert 'href="/results#ksdd2"' in line and 'href="/results#prereg"' in line
     assert 'href="/results#kconfirm"' in line
     results = get("/results")

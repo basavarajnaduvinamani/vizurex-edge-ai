@@ -28,7 +28,7 @@
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e"
   },
   "acc2.freeze_commit": {
@@ -36,7 +36,7 @@
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1"
   },
   "acc2.ksdd2.cat.ksdd2.caught": {
@@ -45,7 +45,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 75
   },
   "acc2.ksdd2.cat.ksdd2.fa_rate": {
@@ -54,7 +54,7 @@
     "label": "development",
     "n": "32 of 894 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.035794183445190156
   },
   "acc2.ksdd2.cat.ksdd2.fa_ub95": {
@@ -68,7 +68,7 @@
     "label": "development",
     "n": "32 of 894 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.04778219018707269
   },
   "acc2.ksdd2.cat.ksdd2.false_alarms": {
@@ -77,7 +77,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 32
   },
   "acc2.ksdd2.cat.ksdd2.image_auroc": {
@@ -87,7 +87,7 @@
     "n": "894 good, 110 defective, mean of 3 seeds",
     "name": "Ksdd2",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9528235373872959
   },
   "acc2.ksdd2.cat.ksdd2.missed": {
@@ -96,7 +96,7 @@
     "label": "development",
     "n": "of 110 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 35
   },
   "acc2.ksdd2.cat.ksdd2.n_defect": {
@@ -105,7 +105,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 110
   },
   "acc2.ksdd2.cat.ksdd2.n_good": {
@@ -114,7 +114,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 894
   },
   "acc2.ksdd2.cat.ksdd2.oracle_recall_at_5fa": {
@@ -123,7 +123,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8030303030303031
   },
   "acc2.ksdd2.cat.ksdd2.recall": {
@@ -132,7 +132,7 @@
     "label": "development",
     "n": "75 of 110 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6818181818181818
   },
   "acc2.ksdd2.cat.ksdd2.recall_lb95": {
@@ -146,7 +146,7 @@
     "label": "development",
     "n": "75 of 110 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6011091219804198
   },
   "acc2.ksdd2.caught": {
@@ -155,7 +155,7 @@
     "label": "development",
     "n": "pooled over 1 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 75
   },
   "acc2.ksdd2.claim_allowed": {
@@ -164,7 +164,7 @@
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "no"
   },
   "acc2.ksdd2.fa_rate": {
@@ -173,7 +173,7 @@
     "label": "development",
     "n": "32 of 894 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.035794183445190156
   },
   "acc2.ksdd2.fa_ub95": {
@@ -187,7 +187,7 @@
     "label": "development",
     "n": "32 of 894 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.04778219018707269
   },
   "acc2.ksdd2.false_alarms": {
@@ -196,7 +196,7 @@
     "label": "development",
     "n": "pooled over 1 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 32
   },
   "acc2.ksdd2.label": {
@@ -206,7 +206,7 @@
     "n": "",
     "name": "KolektorSDD2",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "DEVELOPMENT"
   },
   "acc2.ksdd2.macro_auroc": {
@@ -215,7 +215,7 @@
     "label": "development",
     "n": "mean of 1 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9528235373872959
   },
   "acc2.ksdd2.n_categories": {
@@ -224,7 +224,7 @@
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.ksdd2.n_defect": {
@@ -233,7 +233,7 @@
     "label": "development",
     "n": "pooled over 1 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 110
   },
   "acc2.ksdd2.n_good": {
@@ -242,7 +242,7 @@
     "label": "development",
     "n": "pooled over 1 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 894
   },
   "acc2.ksdd2.recall": {
@@ -251,7 +251,7 @@
     "label": "development",
     "n": "75 of 110 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6818181818181818
   },
   "acc2.ksdd2.recall_lb95": {
@@ -265,7 +265,7 @@
     "label": "development",
     "n": "75 of 110 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6011091219804198
   },
   "acc2.ksdd2.seeds": {
@@ -274,7 +274,7 @@
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.mvtec_ad.cat.bottle.aupro": {
@@ -283,7 +283,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9641926249356393
   },
   "acc2.mvtec_ad.cat.bottle.caught": {
@@ -292,7 +292,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 63
   },
   "acc2.mvtec_ad.cat.bottle.fa_rate": {
@@ -301,7 +301,7 @@
     "label": "development",
     "n": "3 of 20 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.15
   },
   "acc2.mvtec_ad.cat.bottle.fa_ub95": {
@@ -315,7 +315,7 @@
     "label": "development",
     "n": "3 of 20 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.34366380431428184
   },
   "acc2.mvtec_ad.cat.bottle.false_alarms": {
@@ -324,7 +324,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.mvtec_ad.cat.bottle.image_auroc": {
@@ -334,7 +334,7 @@
     "n": "20 good, 63 defective, mean of 3 seeds",
     "name": "Bottle",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.bottle.missed": {
@@ -343,7 +343,7 @@
     "label": "development",
     "n": "of 63 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.bottle.n_defect": {
@@ -352,7 +352,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 63
   },
   "acc2.mvtec_ad.cat.bottle.n_good": {
@@ -361,7 +361,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 20
   },
   "acc2.mvtec_ad.cat.bottle.oracle_recall_at_5fa": {
@@ -370,7 +370,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.bottle.pixel_auroc": {
@@ -379,7 +379,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9904929661284009
   },
   "acc2.mvtec_ad.cat.bottle.recall": {
@@ -388,7 +388,7 @@
     "label": "development",
     "n": "63 of 63 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.bottle.recall_lb95": {
@@ -402,7 +402,7 @@
     "label": "development",
     "n": "63 of 63 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9535615485160618
   },
   "acc2.mvtec_ad.cat.cable.aupro": {
@@ -411,7 +411,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8924318300431008
   },
   "acc2.mvtec_ad.cat.cable.caught": {
@@ -420,7 +420,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 76
   },
   "acc2.mvtec_ad.cat.cable.fa_rate": {
@@ -429,7 +429,7 @@
     "label": "development",
     "n": "0 of 58 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0
   },
   "acc2.mvtec_ad.cat.cable.fa_ub95": {
@@ -443,7 +443,7 @@
     "label": "development",
     "n": "0 of 58 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.05033933833042012
   },
   "acc2.mvtec_ad.cat.cable.false_alarms": {
@@ -452,7 +452,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.cable.image_auroc": {
@@ -462,7 +462,7 @@
     "n": "58 good, 92 defective, mean of 3 seeds",
     "name": "Cable",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9441529235382308
   },
   "acc2.mvtec_ad.cat.cable.missed": {
@@ -471,7 +471,7 @@
     "label": "development",
     "n": "of 92 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 16
   },
   "acc2.mvtec_ad.cat.cable.n_defect": {
@@ -480,7 +480,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 92
   },
   "acc2.mvtec_ad.cat.cable.n_good": {
@@ -489,7 +489,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 58
   },
   "acc2.mvtec_ad.cat.cable.oracle_recall_at_5fa": {
@@ -498,7 +498,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8731884057971014
   },
   "acc2.mvtec_ad.cat.cable.pixel_auroc": {
@@ -507,7 +507,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9452619196654295
   },
   "acc2.mvtec_ad.cat.cable.recall": {
@@ -516,7 +516,7 @@
     "label": "development",
     "n": "76 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8260869565217391
   },
   "acc2.mvtec_ad.cat.cable.recall_lb95": {
@@ -530,7 +530,7 @@
     "label": "development",
     "n": "76 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7479164860764813
   },
   "acc2.mvtec_ad.cat.capsule.aupro": {
@@ -539,7 +539,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9717617019036758
   },
   "acc2.mvtec_ad.cat.capsule.caught": {
@@ -548,7 +548,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 89
   },
   "acc2.mvtec_ad.cat.capsule.fa_rate": {
@@ -557,7 +557,7 @@
     "label": "development",
     "n": "2 of 23 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.08695652173913043
   },
   "acc2.mvtec_ad.cat.capsule.fa_ub95": {
@@ -571,7 +571,7 @@
     "label": "development",
     "n": "2 of 23 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.24924874982025966
   },
   "acc2.mvtec_ad.cat.capsule.false_alarms": {
@@ -580,7 +580,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 2
   },
   "acc2.mvtec_ad.cat.capsule.image_auroc": {
@@ -590,7 +590,7 @@
     "n": "23 good, 109 defective, mean of 3 seeds",
     "name": "Capsule",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9539954793245581
   },
   "acc2.mvtec_ad.cat.capsule.missed": {
@@ -599,7 +599,7 @@
     "label": "development",
     "n": "of 109 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 20
   },
   "acc2.mvtec_ad.cat.capsule.n_defect": {
@@ -608,7 +608,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 109
   },
   "acc2.mvtec_ad.cat.capsule.n_good": {
@@ -617,7 +617,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 23
   },
   "acc2.mvtec_ad.cat.capsule.oracle_recall_at_5fa": {
@@ -626,7 +626,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6666666666666666
   },
   "acc2.mvtec_ad.cat.capsule.pixel_auroc": {
@@ -635,7 +635,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9893209188941667
   },
   "acc2.mvtec_ad.cat.capsule.recall": {
@@ -644,7 +644,7 @@
     "label": "development",
     "n": "89 of 109 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8165137614678899
   },
   "acc2.mvtec_ad.cat.capsule.recall_lb95": {
@@ -658,7 +658,7 @@
     "label": "development",
     "n": "89 of 109 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7446508856699517
   },
   "acc2.mvtec_ad.cat.carpet.aupro": {
@@ -667,7 +667,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9757170819731128
   },
   "acc2.mvtec_ad.cat.carpet.caught": {
@@ -676,7 +676,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 89
   },
   "acc2.mvtec_ad.cat.carpet.fa_rate": {
@@ -685,7 +685,7 @@
     "label": "development",
     "n": "3 of 28 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.10714285714285714
   },
   "acc2.mvtec_ad.cat.carpet.fa_ub95": {
@@ -699,7 +699,7 @@
     "label": "development",
     "n": "3 of 28 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.2541697364509144
   },
   "acc2.mvtec_ad.cat.carpet.false_alarms": {
@@ -708,7 +708,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.mvtec_ad.cat.carpet.image_auroc": {
@@ -718,7 +718,7 @@
     "n": "28 good, 89 defective, mean of 3 seeds",
     "name": "Carpet",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.carpet.missed": {
@@ -727,7 +727,7 @@
     "label": "development",
     "n": "of 89 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.carpet.n_defect": {
@@ -736,7 +736,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 89
   },
   "acc2.mvtec_ad.cat.carpet.n_good": {
@@ -745,7 +745,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 28
   },
   "acc2.mvtec_ad.cat.carpet.oracle_recall_at_5fa": {
@@ -754,7 +754,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.carpet.pixel_auroc": {
@@ -763,7 +763,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.991305234237423
   },
   "acc2.mvtec_ad.cat.carpet.recall": {
@@ -772,7 +772,7 @@
     "label": "development",
     "n": "89 of 89 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.carpet.recall_lb95": {
@@ -786,7 +786,7 @@
     "label": "development",
     "n": "89 of 89 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9669002787637259
   },
   "acc2.mvtec_ad.cat.grid.aupro": {
@@ -795,7 +795,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9590503411734587
   },
   "acc2.mvtec_ad.cat.grid.caught": {
@@ -804,7 +804,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 57
   },
   "acc2.mvtec_ad.cat.grid.fa_rate": {
@@ -813,7 +813,7 @@
     "label": "development",
     "n": "10 of 21 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.47619047619047616
   },
   "acc2.mvtec_ad.cat.grid.fa_ub95": {
@@ -827,7 +827,7 @@
     "label": "development",
     "n": "10 of 21 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6718912848986434
   },
   "acc2.mvtec_ad.cat.grid.false_alarms": {
@@ -836,7 +836,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 10
   },
   "acc2.mvtec_ad.cat.grid.image_auroc": {
@@ -846,7 +846,7 @@
     "n": "21 good, 57 defective, mean of 3 seeds",
     "name": "Grid",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9977722082985241
   },
   "acc2.mvtec_ad.cat.grid.missed": {
@@ -855,7 +855,7 @@
     "label": "development",
     "n": "of 57 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.grid.n_defect": {
@@ -864,7 +864,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 57
   },
   "acc2.mvtec_ad.cat.grid.n_good": {
@@ -873,7 +873,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 21
   },
   "acc2.mvtec_ad.cat.grid.oracle_recall_at_5fa": {
@@ -882,7 +882,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9941520467836257
   },
   "acc2.mvtec_ad.cat.grid.pixel_auroc": {
@@ -891,7 +891,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.990628379498296
   },
   "acc2.mvtec_ad.cat.grid.recall": {
@@ -900,7 +900,7 @@
     "label": "development",
     "n": "57 of 57 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.grid.recall_lb95": {
@@ -914,7 +914,7 @@
     "label": "development",
     "n": "57 of 57 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9488005163229608
   },
   "acc2.mvtec_ad.cat.hazelnut.aupro": {
@@ -923,7 +923,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9758192715759605
   },
   "acc2.mvtec_ad.cat.hazelnut.caught": {
@@ -932,7 +932,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 70
   },
   "acc2.mvtec_ad.cat.hazelnut.fa_rate": {
@@ -941,7 +941,7 @@
     "label": "development",
     "n": "1 of 40 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.025
   },
   "acc2.mvtec_ad.cat.hazelnut.fa_ub95": {
@@ -955,7 +955,7 @@
     "label": "development",
     "n": "1 of 40 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.11318836094473755
   },
   "acc2.mvtec_ad.cat.hazelnut.false_alarms": {
@@ -964,7 +964,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.mvtec_ad.cat.hazelnut.image_auroc": {
@@ -974,7 +974,7 @@
     "n": "40 good, 70 defective, mean of 3 seeds",
     "name": "Hazelnut",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9996428571428572
   },
   "acc2.mvtec_ad.cat.hazelnut.missed": {
@@ -983,7 +983,7 @@
     "label": "development",
     "n": "of 70 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.hazelnut.n_defect": {
@@ -992,7 +992,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 70
   },
   "acc2.mvtec_ad.cat.hazelnut.n_good": {
@@ -1001,7 +1001,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 40
   },
   "acc2.mvtec_ad.cat.hazelnut.oracle_recall_at_5fa": {
@@ -1010,7 +1010,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.hazelnut.pixel_auroc": {
@@ -1019,7 +1019,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9959950530615508
   },
   "acc2.mvtec_ad.cat.hazelnut.recall": {
@@ -1028,7 +1028,7 @@
     "label": "development",
     "n": "70 of 70 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.hazelnut.recall_lb95": {
@@ -1042,7 +1042,7 @@
     "label": "development",
     "n": "70 of 70 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9581066559331114
   },
   "acc2.mvtec_ad.cat.leather.aupro": {
@@ -1051,7 +1051,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.967024485448796
   },
   "acc2.mvtec_ad.cat.leather.caught": {
@@ -1060,7 +1060,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 92
   },
   "acc2.mvtec_ad.cat.leather.fa_rate": {
@@ -1069,7 +1069,7 @@
     "label": "development",
     "n": "5 of 32 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.15625
   },
   "acc2.mvtec_ad.cat.leather.fa_ub95": {
@@ -1083,7 +1083,7 @@
     "label": "development",
     "n": "5 of 32 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.30084169426544805
   },
   "acc2.mvtec_ad.cat.leather.false_alarms": {
@@ -1092,7 +1092,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 5
   },
   "acc2.mvtec_ad.cat.leather.image_auroc": {
@@ -1102,7 +1102,7 @@
     "n": "32 good, 92 defective, mean of 3 seeds",
     "name": "Leather",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.leather.missed": {
@@ -1111,7 +1111,7 @@
     "label": "development",
     "n": "of 92 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.leather.n_defect": {
@@ -1120,7 +1120,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 92
   },
   "acc2.mvtec_ad.cat.leather.n_good": {
@@ -1129,7 +1129,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 32
   },
   "acc2.mvtec_ad.cat.leather.oracle_recall_at_5fa": {
@@ -1138,7 +1138,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.leather.pixel_auroc": {
@@ -1147,7 +1147,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9881372655979218
   },
   "acc2.mvtec_ad.cat.leather.recall": {
@@ -1156,7 +1156,7 @@
     "label": "development",
     "n": "92 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.leather.recall_lb95": {
@@ -1170,7 +1170,7 @@
     "label": "development",
     "n": "92 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9679621368245482
   },
   "acc2.mvtec_ad.cat.metal_nut.aupro": {
@@ -1179,7 +1179,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.953903111528
   },
   "acc2.mvtec_ad.cat.metal_nut.caught": {
@@ -1188,7 +1188,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 93
   },
   "acc2.mvtec_ad.cat.metal_nut.fa_rate": {
@@ -1197,7 +1197,7 @@
     "label": "development",
     "n": "3 of 22 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.13636363636363635
   },
   "acc2.mvtec_ad.cat.metal_nut.fa_ub95": {
@@ -1211,7 +1211,7 @@
     "label": "development",
     "n": "3 of 22 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.31591280802224536
   },
   "acc2.mvtec_ad.cat.metal_nut.false_alarms": {
@@ -1220,7 +1220,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.mvtec_ad.cat.metal_nut.image_auroc": {
@@ -1230,7 +1230,7 @@
     "n": "22 good, 93 defective, mean of 3 seeds",
     "name": "Metal nut",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.metal_nut.missed": {
@@ -1239,7 +1239,7 @@
     "label": "development",
     "n": "of 93 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.metal_nut.n_defect": {
@@ -1248,7 +1248,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 93
   },
   "acc2.mvtec_ad.cat.metal_nut.n_good": {
@@ -1257,7 +1257,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 22
   },
   "acc2.mvtec_ad.cat.metal_nut.oracle_recall_at_5fa": {
@@ -1266,7 +1266,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.metal_nut.pixel_auroc": {
@@ -1275,7 +1275,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9756488738733444
   },
   "acc2.mvtec_ad.cat.metal_nut.recall": {
@@ -1284,7 +1284,7 @@
     "label": "development",
     "n": "93 of 93 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.metal_nut.recall_lb95": {
@@ -1298,7 +1298,7 @@
     "label": "development",
     "n": "93 of 93 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9683011110088852
   },
   "acc2.mvtec_ad.cat.pill.aupro": {
@@ -1307,7 +1307,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9732558797184172
   },
   "acc2.mvtec_ad.cat.pill.caught": {
@@ -1316,7 +1316,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 120
   },
   "acc2.mvtec_ad.cat.pill.fa_rate": {
@@ -1325,7 +1325,7 @@
     "label": "development",
     "n": "1 of 26 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.038461538461538464
   },
   "acc2.mvtec_ad.cat.pill.fa_ub95": {
@@ -1339,7 +1339,7 @@
     "label": "development",
     "n": "1 of 26 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.16983122300038345
   },
   "acc2.mvtec_ad.cat.pill.false_alarms": {
@@ -1348,7 +1348,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.mvtec_ad.cat.pill.image_auroc": {
@@ -1358,7 +1358,7 @@
     "n": "26 good, 141 defective, mean of 3 seeds",
     "name": "Pill",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9738134206219312
   },
   "acc2.mvtec_ad.cat.pill.missed": {
@@ -1367,7 +1367,7 @@
     "label": "development",
     "n": "of 141 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 21
   },
   "acc2.mvtec_ad.cat.pill.n_defect": {
@@ -1376,7 +1376,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 141
   },
   "acc2.mvtec_ad.cat.pill.n_good": {
@@ -1385,7 +1385,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 26
   },
   "acc2.mvtec_ad.cat.pill.oracle_recall_at_5fa": {
@@ -1394,7 +1394,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9030732860520093
   },
   "acc2.mvtec_ad.cat.pill.pixel_auroc": {
@@ -1403,7 +1403,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9758005568935474
   },
   "acc2.mvtec_ad.cat.pill.recall": {
@@ -1412,7 +1412,7 @@
     "label": "development",
     "n": "120 of 141 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.851063829787234
   },
   "acc2.mvtec_ad.cat.pill.recall_lb95": {
@@ -1426,7 +1426,7 @@
     "label": "development",
     "n": "120 of 141 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7926572271015776
   },
   "acc2.mvtec_ad.cat.screw.aupro": {
@@ -1435,7 +1435,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.933901666090439
   },
   "acc2.mvtec_ad.cat.screw.caught": {
@@ -1444,7 +1444,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 77
   },
   "acc2.mvtec_ad.cat.screw.fa_rate": {
@@ -1453,7 +1453,7 @@
     "label": "development",
     "n": "1 of 41 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.024390243902439025
   },
   "acc2.mvtec_ad.cat.screw.fa_ub95": {
@@ -1467,7 +1467,7 @@
     "label": "development",
     "n": "1 of 41 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.11055312897984335
   },
   "acc2.mvtec_ad.cat.screw.false_alarms": {
@@ -1476,7 +1476,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.mvtec_ad.cat.screw.image_auroc": {
@@ -1486,7 +1486,7 @@
     "n": "41 good, 119 defective, mean of 3 seeds",
     "name": "Screw",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.92040718726515
   },
   "acc2.mvtec_ad.cat.screw.missed": {
@@ -1495,7 +1495,7 @@
     "label": "development",
     "n": "of 119 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 42
   },
   "acc2.mvtec_ad.cat.screw.n_defect": {
@@ -1504,7 +1504,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 119
   },
   "acc2.mvtec_ad.cat.screw.n_good": {
@@ -1513,7 +1513,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 41
   },
   "acc2.mvtec_ad.cat.screw.oracle_recall_at_5fa": {
@@ -1522,7 +1522,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7254901960784313
   },
   "acc2.mvtec_ad.cat.screw.pixel_auroc": {
@@ -1531,7 +1531,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9886385879789561
   },
   "acc2.mvtec_ad.cat.screw.recall": {
@@ -1540,7 +1540,7 @@
     "label": "development",
     "n": "77 of 119 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6470588235294118
   },
   "acc2.mvtec_ad.cat.screw.recall_lb95": {
@@ -1554,7 +1554,7 @@
     "label": "development",
     "n": "77 of 119 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.5685995576237414
   },
   "acc2.mvtec_ad.cat.tile.aupro": {
@@ -1563,7 +1563,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8753686232469828
   },
   "acc2.mvtec_ad.cat.tile.caught": {
@@ -1572,7 +1572,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 84
   },
   "acc2.mvtec_ad.cat.tile.fa_rate": {
@@ -1581,7 +1581,7 @@
     "label": "development",
     "n": "0 of 33 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0
   },
   "acc2.mvtec_ad.cat.tile.fa_ub95": {
@@ -1595,7 +1595,7 @@
     "label": "development",
     "n": "0 of 33 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.08678118929147496
   },
   "acc2.mvtec_ad.cat.tile.false_alarms": {
@@ -1604,7 +1604,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.tile.image_auroc": {
@@ -1614,7 +1614,7 @@
     "n": "33 good, 84 defective, mean of 3 seeds",
     "name": "Tile",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.tile.missed": {
@@ -1623,7 +1623,7 @@
     "label": "development",
     "n": "of 84 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.tile.n_defect": {
@@ -1632,7 +1632,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 84
   },
   "acc2.mvtec_ad.cat.tile.n_good": {
@@ -1641,7 +1641,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 33
   },
   "acc2.mvtec_ad.cat.tile.oracle_recall_at_5fa": {
@@ -1650,7 +1650,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.tile.pixel_auroc": {
@@ -1659,7 +1659,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9532890704631295
   },
   "acc2.mvtec_ad.cat.tile.recall": {
@@ -1668,7 +1668,7 @@
     "label": "development",
     "n": "84 of 84 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.tile.recall_lb95": {
@@ -1682,7 +1682,7 @@
     "label": "development",
     "n": "84 of 84 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9649649693950579
   },
   "acc2.mvtec_ad.cat.toothbrush.aupro": {
@@ -1691,7 +1691,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9534307582065723
   },
   "acc2.mvtec_ad.cat.toothbrush.caught": {
@@ -1700,7 +1700,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 30
   },
   "acc2.mvtec_ad.cat.toothbrush.fa_rate": {
@@ -1709,7 +1709,7 @@
     "label": "development",
     "n": "3 of 12 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.25
   },
   "acc2.mvtec_ad.cat.toothbrush.fa_ub95": {
@@ -1723,7 +1723,7 @@
     "label": "development",
     "n": "3 of 12 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.5273266035603439
   },
   "acc2.mvtec_ad.cat.toothbrush.false_alarms": {
@@ -1732,7 +1732,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.mvtec_ad.cat.toothbrush.image_auroc": {
@@ -1742,7 +1742,7 @@
     "n": "12 good, 30 defective, mean of 3 seeds",
     "name": "Toothbrush",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9962962962962963
   },
   "acc2.mvtec_ad.cat.toothbrush.missed": {
@@ -1751,7 +1751,7 @@
     "label": "development",
     "n": "of 30 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.toothbrush.n_defect": {
@@ -1760,7 +1760,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 30
   },
   "acc2.mvtec_ad.cat.toothbrush.n_good": {
@@ -1769,7 +1769,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 12
   },
   "acc2.mvtec_ad.cat.toothbrush.oracle_recall_at_5fa": {
@@ -1778,7 +1778,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9666666666666668
   },
   "acc2.mvtec_ad.cat.toothbrush.pixel_auroc": {
@@ -1787,7 +1787,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9921115542564015
   },
   "acc2.mvtec_ad.cat.toothbrush.recall": {
@@ -1796,7 +1796,7 @@
     "label": "development",
     "n": "30 of 30 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.toothbrush.recall_lb95": {
@@ -1810,7 +1810,7 @@
     "label": "development",
     "n": "30 of 30 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9049661471446958
   },
   "acc2.mvtec_ad.cat.transistor.aupro": {
@@ -1819,7 +1819,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7258830010456547
   },
   "acc2.mvtec_ad.cat.transistor.caught": {
@@ -1828,7 +1828,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 37
   },
   "acc2.mvtec_ad.cat.transistor.fa_rate": {
@@ -1837,7 +1837,7 @@
     "label": "development",
     "n": "2 of 60 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.03333333333333333
   },
   "acc2.mvtec_ad.cat.transistor.fa_ub95": {
@@ -1851,7 +1851,7 @@
     "label": "development",
     "n": "2 of 60 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.10123589492416164
   },
   "acc2.mvtec_ad.cat.transistor.false_alarms": {
@@ -1860,7 +1860,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 2
   },
   "acc2.mvtec_ad.cat.transistor.image_auroc": {
@@ -1870,7 +1870,7 @@
     "n": "60 good, 40 defective, mean of 3 seeds",
     "name": "Transistor",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9827777777777778
   },
   "acc2.mvtec_ad.cat.transistor.missed": {
@@ -1879,7 +1879,7 @@
     "label": "development",
     "n": "of 40 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.mvtec_ad.cat.transistor.n_defect": {
@@ -1888,7 +1888,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 40
   },
   "acc2.mvtec_ad.cat.transistor.n_good": {
@@ -1897,7 +1897,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 60
   },
   "acc2.mvtec_ad.cat.transistor.oracle_recall_at_5fa": {
@@ -1906,7 +1906,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9166666666666666
   },
   "acc2.mvtec_ad.cat.transistor.pixel_auroc": {
@@ -1915,7 +1915,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9057588624603697
   },
   "acc2.mvtec_ad.cat.transistor.recall": {
@@ -1924,7 +1924,7 @@
     "label": "development",
     "n": "37 of 40 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.925
   },
   "acc2.mvtec_ad.cat.transistor.recall_lb95": {
@@ -1938,7 +1938,7 @@
     "label": "development",
     "n": "37 of 40 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8174131499840988
   },
   "acc2.mvtec_ad.cat.wood.aupro": {
@@ -1947,7 +1947,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9348406405720615
   },
   "acc2.mvtec_ad.cat.wood.caught": {
@@ -1956,7 +1956,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 60
   },
   "acc2.mvtec_ad.cat.wood.fa_rate": {
@@ -1965,7 +1965,7 @@
     "label": "development",
     "n": "8 of 19 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.42105263157894735
   },
   "acc2.mvtec_ad.cat.wood.fa_ub95": {
@@ -1979,7 +1979,7 @@
     "label": "development",
     "n": "8 of 19 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6318847929794847
   },
   "acc2.mvtec_ad.cat.wood.false_alarms": {
@@ -1988,7 +1988,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 8
   },
   "acc2.mvtec_ad.cat.wood.image_auroc": {
@@ -1998,7 +1998,7 @@
     "n": "19 good, 60 defective, mean of 3 seeds",
     "name": "Wood",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9818713450292398
   },
   "acc2.mvtec_ad.cat.wood.missed": {
@@ -2007,7 +2007,7 @@
     "label": "development",
     "n": "of 60 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.mvtec_ad.cat.wood.n_defect": {
@@ -2016,7 +2016,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 60
   },
   "acc2.mvtec_ad.cat.wood.n_good": {
@@ -2025,7 +2025,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 19
   },
   "acc2.mvtec_ad.cat.wood.oracle_recall_at_5fa": {
@@ -2034,7 +2034,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9222222222222222
   },
   "acc2.mvtec_ad.cat.wood.pixel_auroc": {
@@ -2043,7 +2043,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.942469519136313
   },
   "acc2.mvtec_ad.cat.wood.recall": {
@@ -2052,7 +2052,7 @@
     "label": "development",
     "n": "60 of 60 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1.0
   },
   "acc2.mvtec_ad.cat.wood.recall_lb95": {
@@ -2066,7 +2066,7 @@
     "label": "development",
     "n": "60 of 60 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9512970866899025
   },
   "acc2.mvtec_ad.cat.zipper.aupro": {
@@ -2075,7 +2075,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8575344577864904
   },
   "acc2.mvtec_ad.cat.zipper.caught": {
@@ -2084,7 +2084,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 117
   },
   "acc2.mvtec_ad.cat.zipper.fa_rate": {
@@ -2093,7 +2093,7 @@
     "label": "development",
     "n": "1 of 32 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.03125
   },
   "acc2.mvtec_ad.cat.zipper.fa_ub95": {
@@ -2107,7 +2107,7 @@
     "label": "development",
     "n": "1 of 32 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.13984946027422604
   },
   "acc2.mvtec_ad.cat.zipper.false_alarms": {
@@ -2116,7 +2116,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.mvtec_ad.cat.zipper.image_auroc": {
@@ -2126,7 +2126,7 @@
     "n": "32 good, 119 defective, mean of 3 seeds",
     "name": "Zipper",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9933473389355743
   },
   "acc2.mvtec_ad.cat.zipper.missed": {
@@ -2135,7 +2135,7 @@
     "label": "development",
     "n": "of 119 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 2
   },
   "acc2.mvtec_ad.cat.zipper.n_defect": {
@@ -2144,7 +2144,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 119
   },
   "acc2.mvtec_ad.cat.zipper.n_good": {
@@ -2153,7 +2153,7 @@
     "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 32
   },
   "acc2.mvtec_ad.cat.zipper.oracle_recall_at_5fa": {
@@ -2162,7 +2162,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9747899159663866
   },
   "acc2.mvtec_ad.cat.zipper.pixel_auroc": {
@@ -2171,7 +2171,7 @@
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9388009536497984
   },
   "acc2.mvtec_ad.cat.zipper.recall": {
@@ -2180,7 +2180,7 @@
     "label": "development",
     "n": "117 of 119 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9831932773109243
   },
   "acc2.mvtec_ad.cat.zipper.recall_lb95": {
@@ -2194,7 +2194,7 @@
     "label": "development",
     "n": "117 of 119 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9480410545941113
   },
   "acc2.mvtec_ad.caught": {
@@ -2203,7 +2203,7 @@
     "label": "development",
     "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1154
   },
   "acc2.mvtec_ad.claim_allowed": {
@@ -2212,7 +2212,7 @@
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "no"
   },
   "acc2.mvtec_ad.fa_rate": {
@@ -2221,7 +2221,7 @@
     "label": "development",
     "n": "43 of 467 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.09207708779443255
   },
   "acc2.mvtec_ad.fa_ub95": {
@@ -2235,7 +2235,7 @@
     "label": "development",
     "n": "43 of 467 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.1171303329078612
   },
   "acc2.mvtec_ad.false_alarms": {
@@ -2244,7 +2244,7 @@
     "label": "development",
     "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 43
   },
   "acc2.mvtec_ad.label": {
@@ -2254,7 +2254,7 @@
     "n": "",
     "name": "MVTec AD",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "DEVELOPMENT"
   },
   "acc2.mvtec_ad.macro_auroc": {
@@ -2263,7 +2263,7 @@
     "label": "development",
     "n": "mean of 15 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9829384556153425
   },
   "acc2.mvtec_ad.n_categories": {
@@ -2272,7 +2272,7 @@
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 15
   },
   "acc2.mvtec_ad.n_defect": {
@@ -2281,7 +2281,7 @@
     "label": "development",
     "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1258
   },
   "acc2.mvtec_ad.n_good": {
@@ -2290,7 +2290,7 @@
     "label": "development",
     "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 467
   },
   "acc2.mvtec_ad.recall": {
@@ -2299,7 +2299,7 @@
     "label": "development",
     "n": "1154 of 1258 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9173290937996821
   },
   "acc2.mvtec_ad.recall_lb95": {
@@ -2313,7 +2313,7 @@
     "label": "development",
     "n": "1154 of 1258 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9034225857976774
   },
   "acc2.mvtec_ad.seeds": {
@@ -2322,7 +2322,7 @@
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.oracle_note": {
@@ -2330,7 +2330,7 @@
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "oracle_recall_at_5fa is ORACLE (threshold chosen on the test set) and is never the headline"
   },
   "acc2.pass_rule": {
@@ -2338,7 +2338,7 @@
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300"
   },
   "acc2.run_commit": {
@@ -2346,7 +2346,7 @@
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "403b5e76a39a36336c068b5c0bc988f938d59028"
   },
   "acc2.status": {
@@ -2354,7 +2354,7 @@
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "done"
   },
   "acc2.visa_report.cat.candle.caught": {
@@ -2363,7 +2363,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 38
   },
   "acc2.visa_report.cat.candle.fa_rate": {
@@ -2372,7 +2372,7 @@
     "label": "published",
     "n": "3 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.06
   },
   "acc2.visa_report.cat.candle.fa_ub95": {
@@ -2386,7 +2386,7 @@
     "label": "published",
     "n": "3 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.14783717636418123
   },
   "acc2.visa_report.cat.candle.false_alarms": {
@@ -2395,7 +2395,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.visa_report.cat.candle.image_auroc": {
@@ -2405,7 +2405,7 @@
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "Candle",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9362666666666666
   },
   "acc2.visa_report.cat.candle.missed": {
@@ -2414,7 +2414,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 12
   },
   "acc2.visa_report.cat.candle.n_defect": {
@@ -2423,7 +2423,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.candle.n_good": {
@@ -2432,7 +2432,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.candle.oracle_recall_at_5fa": {
@@ -2441,7 +2441,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7133333333333333
   },
   "acc2.visa_report.cat.candle.recall": {
@@ -2450,7 +2450,7 @@
     "label": "published",
     "n": "38 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.76
   },
   "acc2.visa_report.cat.candle.recall_lb95": {
@@ -2464,7 +2464,7 @@
     "label": "published",
     "n": "38 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.6403443031678688
   },
   "acc2.visa_report.cat.capsules.caught": {
@@ -2473,7 +2473,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 42
   },
   "acc2.visa_report.cat.capsules.fa_rate": {
@@ -2482,7 +2482,7 @@
     "label": "published",
     "n": "0 of 30 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0
   },
   "acc2.visa_report.cat.capsules.fa_ub95": {
@@ -2496,7 +2496,7 @@
     "label": "published",
     "n": "0 of 30 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.09503385285530414
   },
   "acc2.visa_report.cat.capsules.false_alarms": {
@@ -2505,7 +2505,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.visa_report.cat.capsules.image_auroc": {
@@ -2515,7 +2515,7 @@
     "n": "30 good, 50 defective, mean of 3 seeds",
     "name": "Capsules",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9775555555555556
   },
   "acc2.visa_report.cat.capsules.missed": {
@@ -2524,7 +2524,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 8
   },
   "acc2.visa_report.cat.capsules.n_defect": {
@@ -2533,7 +2533,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.capsules.n_good": {
@@ -2542,7 +2542,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 30
   },
   "acc2.visa_report.cat.capsules.oracle_recall_at_5fa": {
@@ -2551,7 +2551,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8333333333333334
   },
   "acc2.visa_report.cat.capsules.recall": {
@@ -2560,7 +2560,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.84
   },
   "acc2.visa_report.cat.capsules.recall_lb95": {
@@ -2574,7 +2574,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7297799224735874
   },
   "acc2.visa_report.cat.cashew.caught": {
@@ -2583,7 +2583,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 43
   },
   "acc2.visa_report.cat.cashew.fa_rate": {
@@ -2592,7 +2592,7 @@
     "label": "published",
     "n": "0 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0
   },
   "acc2.visa_report.cat.cashew.fa_ub95": {
@@ -2606,7 +2606,7 @@
     "label": "published",
     "n": "0 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.11292814500684323
   },
   "acc2.visa_report.cat.cashew.false_alarms": {
@@ -2615,7 +2615,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.visa_report.cat.cashew.image_auroc": {
@@ -2625,7 +2625,7 @@
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Cashew",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9682666666666666
   },
   "acc2.visa_report.cat.cashew.missed": {
@@ -2634,7 +2634,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 7
   },
   "acc2.visa_report.cat.cashew.n_defect": {
@@ -2643,7 +2643,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.cashew.n_good": {
@@ -2652,7 +2652,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 25
   },
   "acc2.visa_report.cat.cashew.oracle_recall_at_5fa": {
@@ -2661,7 +2661,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8933333333333334
   },
   "acc2.visa_report.cat.cashew.recall": {
@@ -2670,7 +2670,7 @@
     "label": "published",
     "n": "43 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.86
   },
   "acc2.visa_report.cat.cashew.recall_lb95": {
@@ -2684,7 +2684,7 @@
     "label": "published",
     "n": "43 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7530647982687908
   },
   "acc2.visa_report.cat.chewinggum.caught": {
@@ -2693,7 +2693,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 48
   },
   "acc2.visa_report.cat.chewinggum.fa_rate": {
@@ -2702,7 +2702,7 @@
     "label": "published",
     "n": "3 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.12
   },
   "acc2.visa_report.cat.chewinggum.fa_ub95": {
@@ -2716,7 +2716,7 @@
     "label": "published",
     "n": "3 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.2817225079777141
   },
   "acc2.visa_report.cat.chewinggum.false_alarms": {
@@ -2725,7 +2725,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.visa_report.cat.chewinggum.image_auroc": {
@@ -2735,7 +2735,7 @@
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Chewing gum",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9808
   },
   "acc2.visa_report.cat.chewinggum.missed": {
@@ -2744,7 +2744,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 2
   },
   "acc2.visa_report.cat.chewinggum.n_defect": {
@@ -2753,7 +2753,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.chewinggum.n_good": {
@@ -2762,7 +2762,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 25
   },
   "acc2.visa_report.cat.chewinggum.oracle_recall_at_5fa": {
@@ -2771,7 +2771,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9133333333333334
   },
   "acc2.visa_report.cat.chewinggum.recall": {
@@ -2780,7 +2780,7 @@
     "label": "published",
     "n": "48 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.96
   },
   "acc2.visa_report.cat.chewinggum.recall_lb95": {
@@ -2794,7 +2794,7 @@
     "label": "published",
     "n": "48 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8793858445779559
   },
   "acc2.visa_report.cat.fryum.caught": {
@@ -2803,7 +2803,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 47
   },
   "acc2.visa_report.cat.fryum.fa_rate": {
@@ -2812,7 +2812,7 @@
     "label": "published",
     "n": "1 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.04
   },
   "acc2.visa_report.cat.fryum.fa_ub95": {
@@ -2826,7 +2826,7 @@
     "label": "published",
     "n": "1 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.17612071060451803
   },
   "acc2.visa_report.cat.fryum.false_alarms": {
@@ -2835,7 +2835,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.visa_report.cat.fryum.image_auroc": {
@@ -2845,7 +2845,7 @@
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Fryum",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9847999999999999
   },
   "acc2.visa_report.cat.fryum.missed": {
@@ -2854,7 +2854,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.visa_report.cat.fryum.n_defect": {
@@ -2863,7 +2863,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.fryum.n_good": {
@@ -2872,7 +2872,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 25
   },
   "acc2.visa_report.cat.fryum.oracle_recall_at_5fa": {
@@ -2881,7 +2881,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9199999999999999
   },
   "acc2.visa_report.cat.fryum.recall": {
@@ -2890,7 +2890,7 @@
     "label": "published",
     "n": "47 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.94
   },
   "acc2.visa_report.cat.fryum.recall_lb95": {
@@ -2904,7 +2904,7 @@
     "label": "published",
     "n": "47 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8521628236358187
   },
   "acc2.visa_report.cat.macaroni1.caught": {
@@ -2913,7 +2913,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 33
   },
   "acc2.visa_report.cat.macaroni1.fa_rate": {
@@ -2922,7 +2922,7 @@
     "label": "published",
     "n": "3 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.06
   },
   "acc2.visa_report.cat.macaroni1.fa_ub95": {
@@ -2936,7 +2936,7 @@
     "label": "published",
     "n": "3 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.14783717636418123
   },
   "acc2.visa_report.cat.macaroni1.false_alarms": {
@@ -2945,7 +2945,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "acc2.visa_report.cat.macaroni1.image_auroc": {
@@ -2955,7 +2955,7 @@
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "Macaroni 1",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8642666666666666
   },
   "acc2.visa_report.cat.macaroni1.missed": {
@@ -2964,7 +2964,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 17
   },
   "acc2.visa_report.cat.macaroni1.n_defect": {
@@ -2973,7 +2973,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.macaroni1.n_good": {
@@ -2982,7 +2982,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.macaroni1.oracle_recall_at_5fa": {
@@ -2991,7 +2991,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.5866666666666667
   },
   "acc2.visa_report.cat.macaroni1.recall": {
@@ -3000,7 +3000,7 @@
     "label": "published",
     "n": "33 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.66
   },
   "acc2.visa_report.cat.macaroni1.recall_lb95": {
@@ -3014,7 +3014,7 @@
     "label": "published",
     "n": "33 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.534700918935402
   },
   "acc2.visa_report.cat.macaroni2.caught": {
@@ -3023,7 +3023,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 6
   },
   "acc2.visa_report.cat.macaroni2.fa_rate": {
@@ -3032,7 +3032,7 @@
     "label": "published",
     "n": "1 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.02
   },
   "acc2.visa_report.cat.macaroni2.fa_ub95": {
@@ -3046,7 +3046,7 @@
     "label": "published",
     "n": "1 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.09139813071969739
   },
   "acc2.visa_report.cat.macaroni2.false_alarms": {
@@ -3055,7 +3055,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.visa_report.cat.macaroni2.image_auroc": {
@@ -3065,7 +3065,7 @@
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "Macaroni 2",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7482666666666667
   },
   "acc2.visa_report.cat.macaroni2.missed": {
@@ -3074,7 +3074,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 44
   },
   "acc2.visa_report.cat.macaroni2.n_defect": {
@@ -3083,7 +3083,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.macaroni2.n_good": {
@@ -3092,7 +3092,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.macaroni2.oracle_recall_at_5fa": {
@@ -3101,7 +3101,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.29333333333333333
   },
   "acc2.visa_report.cat.macaroni2.recall": {
@@ -3110,7 +3110,7 @@
     "label": "published",
     "n": "6 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.12
   },
   "acc2.visa_report.cat.macaroni2.recall_lb95": {
@@ -3124,7 +3124,7 @@
     "label": "published",
     "n": "6 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.05357140284013068
   },
   "acc2.visa_report.cat.pcb1.caught": {
@@ -3133,7 +3133,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 41
   },
   "acc2.visa_report.cat.pcb1.fa_rate": {
@@ -3142,7 +3142,7 @@
     "label": "published",
     "n": "2 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.04
   },
   "acc2.visa_report.cat.pcb1.fa_ub95": {
@@ -3156,7 +3156,7 @@
     "label": "published",
     "n": "2 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.12061415542204414
   },
   "acc2.visa_report.cat.pcb1.false_alarms": {
@@ -3165,7 +3165,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 2
   },
   "acc2.visa_report.cat.pcb1.image_auroc": {
@@ -3175,7 +3175,7 @@
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "PCB 1",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9768
   },
   "acc2.visa_report.cat.pcb1.missed": {
@@ -3184,7 +3184,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 9
   },
   "acc2.visa_report.cat.pcb1.n_defect": {
@@ -3193,7 +3193,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pcb1.n_good": {
@@ -3202,7 +3202,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pcb1.oracle_recall_at_5fa": {
@@ -3211,7 +3211,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8666666666666667
   },
   "acc2.visa_report.cat.pcb1.recall": {
@@ -3220,7 +3220,7 @@
     "label": "published",
     "n": "41 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.82
   },
   "acc2.visa_report.cat.pcb1.recall_lb95": {
@@ -3234,7 +3234,7 @@
     "label": "published",
     "n": "41 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7069094193434216
   },
   "acc2.visa_report.cat.pcb2.caught": {
@@ -3243,7 +3243,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 34
   },
   "acc2.visa_report.cat.pcb2.fa_rate": {
@@ -3252,7 +3252,7 @@
     "label": "published",
     "n": "0 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0
   },
   "acc2.visa_report.cat.pcb2.fa_ub95": {
@@ -3266,7 +3266,7 @@
     "label": "published",
     "n": "0 of 50 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.05815507911697227
   },
   "acc2.visa_report.cat.pcb2.false_alarms": {
@@ -3275,7 +3275,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.visa_report.cat.pcb2.image_auroc": {
@@ -3285,7 +3285,7 @@
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "PCB 2",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9112
   },
   "acc2.visa_report.cat.pcb2.missed": {
@@ -3294,7 +3294,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 16
   },
   "acc2.visa_report.cat.pcb2.n_defect": {
@@ -3303,7 +3303,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pcb2.n_good": {
@@ -3312,7 +3312,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pcb2.oracle_recall_at_5fa": {
@@ -3321,7 +3321,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7133333333333333
   },
   "acc2.visa_report.cat.pcb2.recall": {
@@ -3330,7 +3330,7 @@
     "label": "published",
     "n": "34 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.68
   },
   "acc2.visa_report.cat.pcb2.recall_lb95": {
@@ -3344,7 +3344,7 @@
     "label": "published",
     "n": "34 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.5553767041811581
   },
   "acc2.visa_report.cat.pcb3.caught": {
@@ -3353,7 +3353,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 42
   },
   "acc2.visa_report.cat.pcb3.fa_rate": {
@@ -3362,7 +3362,7 @@
     "label": "published",
     "n": "1 of 51 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0196078431372549
   },
   "acc2.visa_report.cat.pcb3.fa_ub95": {
@@ -3376,7 +3376,7 @@
     "label": "published",
     "n": "1 of 51 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.08967153829142849
   },
   "acc2.visa_report.cat.pcb3.false_alarms": {
@@ -3385,7 +3385,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.visa_report.cat.pcb3.image_auroc": {
@@ -3395,7 +3395,7 @@
     "n": "51 good, 50 defective, mean of 3 seeds",
     "name": "PCB 3",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9647058823529412
   },
   "acc2.visa_report.cat.pcb3.missed": {
@@ -3404,7 +3404,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 8
   },
   "acc2.visa_report.cat.pcb3.n_defect": {
@@ -3413,7 +3413,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pcb3.n_good": {
@@ -3422,7 +3422,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 51
   },
   "acc2.visa_report.cat.pcb3.oracle_recall_at_5fa": {
@@ -3431,7 +3431,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9066666666666666
   },
   "acc2.visa_report.cat.pcb3.recall": {
@@ -3440,7 +3440,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.84
   },
   "acc2.visa_report.cat.pcb3.recall_lb95": {
@@ -3454,7 +3454,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7297799224735874
   },
   "acc2.visa_report.cat.pcb4.caught": {
@@ -3463,7 +3463,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 42
   },
   "acc2.visa_report.cat.pcb4.fa_rate": {
@@ -3472,7 +3472,7 @@
     "label": "published",
     "n": "0 of 51 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.0
   },
   "acc2.visa_report.cat.pcb4.fa_ub95": {
@@ -3486,7 +3486,7 @@
     "label": "published",
     "n": "0 of 51 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.05704795236044278
   },
   "acc2.visa_report.cat.pcb4.false_alarms": {
@@ -3495,7 +3495,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0
   },
   "acc2.visa_report.cat.pcb4.image_auroc": {
@@ -3505,7 +3505,7 @@
     "n": "51 good, 50 defective, mean of 3 seeds",
     "name": "PCB 4",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9912418300653595
   },
   "acc2.visa_report.cat.pcb4.missed": {
@@ -3514,7 +3514,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 8
   },
   "acc2.visa_report.cat.pcb4.n_defect": {
@@ -3523,7 +3523,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pcb4.n_good": {
@@ -3532,7 +3532,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 51
   },
   "acc2.visa_report.cat.pcb4.oracle_recall_at_5fa": {
@@ -3541,7 +3541,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9733333333333333
   },
   "acc2.visa_report.cat.pcb4.recall": {
@@ -3550,7 +3550,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.84
   },
   "acc2.visa_report.cat.pcb4.recall_lb95": {
@@ -3564,7 +3564,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7297799224735874
   },
   "acc2.visa_report.cat.pipe_fryum.caught": {
@@ -3573,7 +3573,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 42
   },
   "acc2.visa_report.cat.pipe_fryum.fa_rate": {
@@ -3582,7 +3582,7 @@
     "label": "published",
     "n": "1 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.04
   },
   "acc2.visa_report.cat.pipe_fryum.fa_ub95": {
@@ -3596,7 +3596,7 @@
     "label": "published",
     "n": "1 of 25 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.17612071060451803
   },
   "acc2.visa_report.cat.pipe_fryum.false_alarms": {
@@ -3605,7 +3605,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1
   },
   "acc2.visa_report.cat.pipe_fryum.image_auroc": {
@@ -3615,7 +3615,7 @@
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Pipe fryum",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9706666666666667
   },
   "acc2.visa_report.cat.pipe_fryum.missed": {
@@ -3624,7 +3624,7 @@
     "label": "published",
     "n": "of 50 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 8
   },
   "acc2.visa_report.cat.pipe_fryum.n_defect": {
@@ -3633,7 +3633,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 50
   },
   "acc2.visa_report.cat.pipe_fryum.n_good": {
@@ -3642,7 +3642,7 @@
     "label": "published",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 25
   },
   "acc2.visa_report.cat.pipe_fryum.oracle_recall_at_5fa": {
@@ -3651,7 +3651,7 @@
     "label": "oracle",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.8333333333333334
   },
   "acc2.visa_report.cat.pipe_fryum.recall": {
@@ -3660,7 +3660,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.84
   },
   "acc2.visa_report.cat.pipe_fryum.recall_lb95": {
@@ -3674,7 +3674,7 @@
     "label": "published",
     "n": "42 of 50 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7297799224735874
   },
   "acc2.visa_report.caught": {
@@ -3683,7 +3683,7 @@
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 458
   },
   "acc2.visa_report.claim_allowed": {
@@ -3692,7 +3692,7 @@
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "no"
   },
   "acc2.visa_report.fa_rate": {
@@ -3701,7 +3701,7 @@
     "label": "published",
     "n": "15 of 482 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.03112033195020747
   },
   "acc2.visa_report.fa_ub95": {
@@ -3715,7 +3715,7 @@
     "label": "published",
     "n": "15 of 482 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.04751621344390196
   },
   "acc2.visa_report.false_alarms": {
@@ -3724,7 +3724,7 @@
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 15
   },
   "acc2.visa_report.label": {
@@ -3734,7 +3734,7 @@
     "n": "",
     "name": "VisA (report split)",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "CONFIRM"
   },
   "acc2.visa_report.macro_auroc": {
@@ -3743,7 +3743,7 @@
     "label": "published",
     "n": "mean of 12 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9395697167755991
   },
   "acc2.visa_report.n_categories": {
@@ -3752,7 +3752,7 @@
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 12
   },
   "acc2.visa_report.n_defect": {
@@ -3761,7 +3761,7 @@
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 600
   },
   "acc2.visa_report.n_good": {
@@ -3770,7 +3770,7 @@
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 482
   },
   "acc2.visa_report.recall": {
@@ -3779,7 +3779,7 @@
     "label": "published",
     "n": "458 of 600 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7633333333333333
   },
   "acc2.visa_report.recall_lb95": {
@@ -3793,7 +3793,7 @@
     "label": "published",
     "n": "458 of 600 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.7330255166309911
   },
   "acc2.visa_report.seeds": {
@@ -3802,7 +3802,7 @@
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
   "bottle.axis.hi": {

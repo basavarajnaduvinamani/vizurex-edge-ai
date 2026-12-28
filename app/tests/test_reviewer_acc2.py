@@ -115,16 +115,15 @@ def test_real_file_reads_as_reported():
     assert (d("visa_report.label"), d("visa_report.macro_auroc"), v["visa.macro_auroc_k16"]["display"]) == ("CONFIRM", "0.940", "0.896")
     assert (d("visa_report.caught"), d("visa_report.n_defect"), d("visa_report.false_alarms"), d("visa_report.n_good")) == ("458", "600", "15", "482")
     assert d("visa_report.claim_allowed") == "no"
-    assert (d("mvtec_ad.label"), d("mvtec_ad.macro_auroc"), d("mvtec_ad.n_categories"), d("mvtec_ad.n_missing")) == ("PARTIAL", "0.985", "9", "6")
-    assert "acc2.mvtec_ad.cat.screw.image_auroc" not in v and "acc2.ksdd2.label" not in v
+    assert (d("mvtec_ad.label"), d("mvtec_ad.macro_auroc"), d("mvtec_ad.n_categories")) == ("DEVELOPMENT", "0.983", "15")
+    assert (d("mvtec_ad.cat.screw.image_auroc"), d("mvtec_ad.cat.screw.caught"), d("ksdd2.label"), d("ksdd2.macro_auroc")) == ("0.920", "77", "DEVELOPMENT", "0.953")
     text = get("/results")
     block = section(text, "acc2")
     check_numbers(text, v)
     seen = visible(block)
-    assert "0.896 → 0.940" in seen and "Screw not yet run" in seen and 'data-acc2-label="DEVELOPMENT"' in block
-    assert "has not yet scored screw" in visible(section(text, "hard"))
+    assert "0.896 → 0.940" in seen and 'data-acc2-label="DEVELOPMENT"' in block
     now = visible(re.search(r'data-cmp="now".*?</ul>', text, re.S).group())
-    assert "0.896 → 0.940" in now and "458 of 600" in now and "screw among them" in now and "too few defects for a 90% recall claim" in now
+    assert "0.896 → 0.940" in now and "458 of 600" in now and "too few defects for a 90% recall claim" in now
 
 
 # ---- pages without the file: nothing visible changes -------------------------
@@ -171,7 +170,7 @@ def test_overview_model_card_and_sources_with_fixture(monkeypatch):
     check_numbers(overview, values)
     best = visible(re.search(r'<p class="best".*?</p>', overview, re.S).group())
     assert re.search(r"Accuracy v2 \(pre-registered rebuild\) on VisA \(report split\) ?: 116 of 150 defects caught", best)
-    assert "Screw still misses 39 of 119 defects." in best
+    assert "Screw on the rebuilt model: 80 of 119 defects caught, still below the bar." in best
     model = get("/model")
     check_numbers(model, values)
     assert model.count("<tr data-acc2=") == 4
