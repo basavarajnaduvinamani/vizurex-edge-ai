@@ -1,0 +1,724 @@
+{
+  "n": 100,
+  "cases": [
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Normal/0797.JPG",
+      "ms": 121.12070000148378,
+      "score": 0.13059044967998157,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Normal/0923.JPG",
+      "ms": 132.93379999231547,
+      "score": 0.11575703729282726,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Normal/0688.JPG",
+      "ms": 126.11789998481981,
+      "score": 0.10786508430134166,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Normal/0617.JPG",
+      "ms": 131.70880000689067,
+      "score": 0.16602048006924716,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Normal/0469.JPG",
+      "ms": 130.36149999243207,
+      "score": 0.142600341276689,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Anomaly/015.JPG",
+      "ms": 141.3938999758102,
+      "score": 0.18012834137136285,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Anomaly/027.JPG",
+      "ms": 133.1394999870099,
+      "score": 0.15061984820799393,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Anomaly/045.JPG",
+      "ms": 123.10130000696518,
+      "score": 0.20882545276121658,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Anomaly/055.JPG",
+      "ms": 129.10990000818856,
+      "score": 0.16849226301366632,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "candle",
+      "key": "candle/Data/Images/Anomaly/068.JPG",
+      "ms": 124.60579999606125,
+      "score": 0.5203103260560469,
+      "threshold": 0.1861277174949644
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Normal/569.JPG",
+      "ms": 221.51379997376353,
+      "score": 0.10553918679555258,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Normal/172.JPG",
+      "ms": 183.93210001522675,
+      "score": 0.09815110365549723,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Normal/214.JPG",
+      "ms": 234.3455000082031,
+      "score": 0.09055485725402831,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Normal/215.JPG",
+      "ms": 202.29629997629672,
+      "score": 0.09512844880421957,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Normal/520.JPG",
+      "ms": 234.91910001030192,
+      "score": 0.09645696481068929,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/003.JPG",
+      "ms": 230.73979999753647,
+      "score": 0.13692384958267212,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/056.JPG",
+      "ms": 242.08870000438765,
+      "score": 0.1658830960591634,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/044.JPG",
+      "ms": 227.7921999921091,
+      "score": 0.13707082668940226,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/062.JPG",
+      "ms": 231.12710000714287,
+      "score": 0.24635026057561238,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/027.JPG",
+      "ms": 241.69540000730194,
+      "score": 0.14769494136174519,
+      "threshold": 0.12292681789398192
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Normal/213.JPG",
+      "ms": 130.97990001551807,
+      "score": 0.16152512431144714,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Normal/435.JPG",
+      "ms": 149.980999995023,
+      "score": 0.11447091698646546,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Normal/143.JPG",
+      "ms": 162.61140001006424,
+      "score": 0.09594427347183228,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Normal/389.JPG",
+      "ms": 138.0858999909833,
+      "score": 0.10613212585449219,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Anomaly/082.JPG",
+      "ms": 123.69690000195988,
+      "score": 0.1788526654243469,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Anomaly/001.JPG",
+      "ms": 136.79759998922236,
+      "score": 0.1422110915184021,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Anomaly/031.JPG",
+      "ms": 153.9098999928683,
+      "score": 0.28403212428092955,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Anomaly/045.JPG",
+      "ms": 123.38550001732074,
+      "score": 0.1140976071357727,
+      "threshold": 0.13112238311767577
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Normal/461.JPG",
+      "ms": 134.82720000320114,
+      "score": 0.1150880108277003,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Normal/435.JPG",
+      "ms": 132.16660000034608,
+      "score": 0.08678058783213298,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Normal/497.JPG",
+      "ms": 135.8946999826003,
+      "score": 0.11021606624126434,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Normal/487.JPG",
+      "ms": 145.66999999806285,
+      "score": 0.13966389993826547,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Anomaly/025.JPG",
+      "ms": 136.09179999912158,
+      "score": 0.18816963831583658,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Anomaly/075.JPG",
+      "ms": 138.97819997509941,
+      "score": 0.25582930942376453,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Anomaly/002.JPG",
+      "ms": 132.79469998087734,
+      "score": 0.5213805089394251,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "chewinggum",
+      "key": "chewinggum/Data/Images/Anomaly/093.JPG",
+      "ms": 135.43819999904372,
+      "score": 0.38279786705970764,
+      "threshold": 0.12997643947601317
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Normal/087.JPG",
+      "ms": 167.3313999781385,
+      "score": 0.07469422817230224,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Normal/272.JPG",
+      "ms": 170.07449999800883,
+      "score": 0.08636659383773804,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Normal/435.JPG",
+      "ms": 157.75280000525527,
+      "score": 0.08837623198827108,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Normal/446.JPG",
+      "ms": 173.3886000001803,
+      "score": 0.08796458641688029,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Anomaly/048.JPG",
+      "ms": 168.17879999871366,
+      "score": 0.20944825808207193,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Anomaly/021.JPG",
+      "ms": 156.1799000191968,
+      "score": 0.17621846596399943,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Anomaly/092.JPG",
+      "ms": 166.5260000154376,
+      "score": 0.10198430220286052,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Anomaly/054.JPG",
+      "ms": 178.26799998874776,
+      "score": 0.2441375136375427,
+      "threshold": 0.10780278746287028
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Normal/0996.JPG",
+      "ms": 199.4966999918688,
+      "score": 0.09493770996729532,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Normal/0297.JPG",
+      "ms": 193.88379997690208,
+      "score": 0.09164575338363648,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Normal/0168.JPG",
+      "ms": 184.78250000043772,
+      "score": 0.06795469522476197,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Normal/0377.JPG",
+      "ms": 187.57629999890924,
+      "score": 0.08539270957310995,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Anomaly/036.JPG",
+      "ms": 194.71740000881255,
+      "score": 0.1349836270014445,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Anomaly/099.JPG",
+      "ms": 192.24149998626672,
+      "score": 0.13959842125574748,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Anomaly/068.JPG",
+      "ms": 190.3747000033036,
+      "score": 0.14705621004104613,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Anomaly/006.JPG",
+      "ms": 191.7187999933958,
+      "score": 0.11830622752507527,
+      "threshold": 0.1133504705429077
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Normal/0377.JPG",
+      "ms": 707.3818999924697,
+      "score": 0.10156838332905489,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Normal/0684.JPG",
+      "ms": 692.110700008925,
+      "score": 0.10740863400347092,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Normal/0730.JPG",
+      "ms": 544.5475000014994,
+      "score": 0.12668870126499848,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Normal/0013.JPG",
+      "ms": 547.8319999820087,
+      "score": 0.1139636004672331,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Anomaly/084.JPG",
+      "ms": 694.6803999890108,
+      "score": 0.15165885231074164,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Anomaly/025.JPG",
+      "ms": 586.3270999980159,
+      "score": 0.15417279566035552,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "ms": 704.1335999965668,
+      "score": 0.12976288795471191,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Anomaly/063.JPG",
+      "ms": 595.2217000012752,
+      "score": 0.13911517052089467,
+      "threshold": 0.14441456388024723
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Normal/0174.JPG",
+      "ms": 491.3271999976132,
+      "score": 0.07506082592339351,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Normal/0469.JPG",
+      "ms": 484.4176000042353,
+      "score": 0.08852798363258099,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Normal/0479.JPG",
+      "ms": 486.5621000062674,
+      "score": 0.14039165603703466,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Normal/0900.JPG",
+      "ms": 487.5486000091769,
+      "score": 0.08870982096113007,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/057.JPG",
+      "ms": 482.79499998898245,
+      "score": 0.09220449472295827,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/034.JPG",
+      "ms": 482.98880000947975,
+      "score": 0.16273729965604586,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/072.JPG",
+      "ms": 488.6501999862958,
+      "score": 0.13861275130304798,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/031.JPG",
+      "ms": 481.0146000236273,
+      "score": 0.15074036861288137,
+      "threshold": 0.1160782189204775
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Normal/0168.JPG",
+      "ms": 492.9243999940809,
+      "score": 0.08344844908549867,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Normal/0208.JPG",
+      "ms": 486.9231999909971,
+      "score": 0.08456303950013785,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Normal/0170.JPG",
+      "ms": 487.95149999205023,
+      "score": 0.09161824399027331,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Normal/0514.JPG",
+      "ms": 488.83320001186803,
+      "score": 0.0906033680356782,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Anomaly/007.JPG",
+      "ms": 490.41030000080355,
+      "score": 0.1897817377386422,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Anomaly/069.JPG",
+      "ms": 489.79019999387674,
+      "score": 0.09529176662708151,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Anomaly/097.JPG",
+      "ms": 490.9771000093315,
+      "score": 0.21073477432645601,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Anomaly/060.JPG",
+      "ms": 486.51889999746345,
+      "score": 0.13670427223731732,
+      "threshold": 0.11808427506479723
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Normal/0974.JPG",
+      "ms": 600.8623999950942,
+      "score": 0.10173866394403819,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Normal/0674.JPG",
+      "ms": 619.6896999899764,
+      "score": 0.10424675973686012,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Normal/0730.JPG",
+      "ms": 692.4491999961901,
+      "score": 0.10183818114770425,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Normal/0479.JPG",
+      "ms": 592.922699986957,
+      "score": 0.09690437445769438,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Anomaly/061.JPG",
+      "ms": 596.8703999824356,
+      "score": 0.10565169920792451,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Anomaly/096.JPG",
+      "ms": 598.1692999775987,
+      "score": 0.1308380075403162,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Anomaly/037.JPG",
+      "ms": 561.4175000227988,
+      "score": 0.10357249105298841,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb3",
+      "key": "pcb3/Data/Images/Anomaly/025.JPG",
+      "ms": 700.8438000048045,
+      "score": 0.16385930937689705,
+      "threshold": 0.12063670061730049
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Normal/0621.JPG",
+      "ms": 142.16920000035316,
+      "score": 0.10783049960931142,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Normal/0208.JPG",
+      "ms": 140.31119999708608,
+      "score": 0.09695833921432495,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Normal/0869.JPG",
+      "ms": 143.03930001915433,
+      "score": 0.09116764863332112,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Normal/0518.JPG",
+      "ms": 142.78140000533313,
+      "score": 0.11272813379764557,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Anomaly/031.JPG",
+      "ms": 132.63659999938682,
+      "score": 0.18863849838574728,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Anomaly/068.JPG",
+      "ms": 127.10220000008121,
+      "score": 0.15619803965091705,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Anomaly/041.JPG",
+      "ms": 153.33739999914542,
+      "score": 0.2401286909977595,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Anomaly/070.JPG",
+      "ms": 141.89619998796843,
+      "score": 0.15418512125809988,
+      "threshold": 0.13669480085372923
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Normal/244.JPG",
+      "ms": 142.12209999095649,
+      "score": 0.13614322380586105,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Normal/260.JPG",
+      "ms": 137.9270000034012,
+      "score": 0.15424000133167615,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Normal/324.JPG",
+      "ms": 120.94200000865385,
+      "score": 0.15801534869454123,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Normal/309.JPG",
+      "ms": 122.39209999097511,
+      "score": 0.15723676031286066,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Anomaly/084.JPG",
+      "ms": 130.48180000623688,
+      "score": 0.36789845336567273,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Anomaly/027.JPG",
+      "ms": 121.28270001267083,
+      "score": 0.1558027917688543,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Anomaly/050.JPG",
+      "ms": 125.57659999583848,
+      "score": 0.17723196744918823,
+      "threshold": 0.1968893944133412
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Anomaly/091.JPG",
+      "ms": 135.24209999013692,
+      "score": 0.46724471720782196,
+      "threshold": 0.1968893944133412
+    }
+  ],
+  "p50_ms": 181.10005000198726,
+  "p95_ms": 692.1276250082883,
+  "p50_ci95": [
+    141.09742124237528,
+    481.0368550231942
+  ],
+  "p95_ci95": [
+    491.3208816228871,
+    700.8438000048045
+  ],
+  "pass_latency": false,
+  "bar_ms": 150,
+  "reference_seed": 0,
+  "peak_cuda_bytes": 1027874816,
+  "vram_scope": "Entire gate including enrollment and resident resolution models",
+  "bootstrap": "1000 length5-block resamples,seed20261228; conditional single-laptop timing",
+  "scope": "Original uncached Python decode/resize/encoder/PCA/search for one warm reference bank. Enrollment excluded; no camera,Bluetooth,network,browser or real-device claim.",
+  "source_selection_report": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\results\\SELECTION.json",
+  "finished_utc": "2026-12-28T06:30:38Z"
+}

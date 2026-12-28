@@ -1,0 +1,67 @@
+{
+  "status": "BLOCKED_LATENCY_GATE",
+  "generated_utc": "2026-12-28T06:43:39.846030+00:00",
+  "code_commit": "8fc3172929f1b96b7b4754850c5717ad14cd68d2",
+  "gate_results": [
+    {
+      "source": "experiments/2026-12-28-accuracy/results/gates/latency100_dinov2_vits14_448_k16_last_r45_fp16False.json",
+      "n": 100,
+      "p50_ms": 137.0234499918297,
+      "p95_ms": 207.98260499432217,
+      "p50_ci95": [
+        130.80770001397468,
+        169.84805000538472
+      ],
+      "p95_ci95": [
+        189.78004000382498,
+        209.480599995004
+      ],
+      "bar_ms": 150,
+      "pass_latency": false,
+      "scope": "Original uncached Python decode/resize/encoder/PCA/search for one warm reference bank. Enrollment excluded; no camera,Bluetooth,network,browser or real-device claim."
+    },
+    {
+      "source": "experiments/2026-12-28-accuracy/results/gates/latency100_dinov2_vits14_448_k16_last_r45_fp16False_policya9d28f81.json",
+      "n": 100,
+      "p50_ms": 181.10005000198726,
+      "p95_ms": 692.1276250082883,
+      "p50_ci95": [
+        141.09742124237528,
+        481.0368550231942
+      ],
+      "p95_ci95": [
+        491.3208816228871,
+        700.8438000048045
+      ],
+      "bar_ms": 150,
+      "pass_latency": false,
+      "scope": "Original uncached Python decode/resize/encoder/PCA/search for one warm reference bank. Enrollment excluded; no camera,Bluetooth,network,browser or real-device claim."
+    },
+    {
+      "source": "experiments/2026-12-28-accuracy/results/gates/latency100_dinov2_vits14_448_k8_last_r45_fp16False.json",
+      "n": 100,
+      "p50_ms": 114.36580000736285,
+      "p95_ms": 162.60446999949636,
+      "p50_ci95": [
+        111.92580001079477,
+        141.42410624262993
+      ],
+      "p95_ci95": [
+        148.89458499092143,
+        163.47790000145324
+      ],
+      "bar_ms": 150,
+      "pass_latency": false,
+      "scope": "Original uncached Python decode/resize/encoder/PCA/search for one warm reference bank. Enrollment excluded; no camera,Bluetooth,network,browser or real-device claim."
+    }
+  ],
+  "config_sha256": null,
+  "freeze_commit": null,
+  "phaseB": "NOT RUN: no eligible frozen candidate;H/MVTec/KSDD2 unscored by this version",
+  "ad2": "SKIPPED by explicit owner instruction",
+  "a3": "No new inference under lean resume;12saved rows already complete",
+  "bar_unchanged": true,
+  "production": "HOLD,unchanged",
+  "limits": "A latency miss is not an AUROC failure. No retuning or same-candidate latency rerun. PublicT results do not establish partner-product accuracy.",
+  "next": "Claude may integrate saved A1/A3 and negative latency findings,then Codex deploys preview only"
+}

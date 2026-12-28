@@ -19,3 +19,15 @@ Interview1: IsHgloballyunseen?No,it was in older baseline work. Interview2: Does
 |ViT-B FP16 GPU encoder last,n20,p95ms|1031.8863037109375;blockbootstrap95%CI[1031.128369140625, 1032.1126708984375]|experiments/2026-12-28-accuracy/results/gates/vitb_fp16_encoder_last.json|
 
 No B accuracy claim or E2E speed claim. This is a negative constraint result; research/SDE value is measurement and explicit exclusion.
+
+## Lean accuracy resume,28December2026
+|Fact|Number|Source|
+|---|---|---|
+|Completed uncached candidate gates|3,eachn100;allfailed150msp95;timingCIs in source|experiments/2026-12-28-accuracy/results/results.json|
+|New-versionH/Bscoring|NOT RUN;noeligiblefreeze|experiments/2026-12-28-accuracy/results/results.json|
+|Research guards and orchestration tests|20guards,4orchestrationtests,separate invocations;not CI|experiments/2026-12-28-accuracy/results/gates/final_guards_v2.json;experiments/2026-12-28-accuracy/tests/test_run_all.py|
+
+APM: retained the product latency requirement and exposed the failed gate. Pre-doc: documented complete tuning results and excluded incomplete or latency-ineligible arms. SDE: implemented freeze-before-evaluation and resumable single-run orchestration.
+
+Do not say:150msE2Eachieved,frozenv1validated,Hunseenbyallpreviouswork,PhaseBcomplete,physicalglassesvalidated,pilotimpact.
+Interview1:Why didPhaseBnotrun?Everyeligiblecandidatefailedtheunchangedlatencygate. Interview2:Doesitmeanaccuracyfailed?No;Tperformanceandlatencyareseparate. Interview3:Couldyourerunforabetterlatency?No;thefirstgateiskeptandanyrevisedmodelneedsanexplicitnewversion.

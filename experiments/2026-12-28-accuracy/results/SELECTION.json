@@ -1,0 +1,101 @@
+{
+  "rule": "PROTOCOL.md: VisA T macro image AUROC over complete 12-category x 3-seed grids; tie smaller latency; A3 only as res672 per-category override when base T mean<.95 and 3-seed mean higher; each candidate must pass freeze_candidate.py 100-image p50/p95<=150 ms gate",
+  "excluded": {
+    "latency": [
+      "dinov2_vitb14"
+    ],
+    "incomplete": "arms without 36 T rows"
+  },
+  "candidates": [
+    {
+      "backbone": "dinov2_vits14",
+      "res": 448,
+      "k": "16",
+      "layers": "last",
+      "rot": 45,
+      "fp16": false,
+      "coreset": 0.0,
+      "base_config_id": "visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub",
+      "cat_means": {
+        "candle": 0.9398666666666666,
+        "capsules": 0.9964444444444446,
+        "cashew": 0.9434666666666667,
+        "chewinggum": 0.9992,
+        "fryum": 0.9754666666666667,
+        "macaroni1": 0.9009333333333333,
+        "macaroni2": 0.8019999999999999,
+        "pcb1": 0.9589333333333334,
+        "pcb2": 0.9537333333333334,
+        "pcb3": 0.9650666666666666,
+        "pcb4": 0.9885333333333334,
+        "pipe_fryum": 0.9869333333333333
+      },
+      "n_refs": 16,
+      "overrides": [
+        "macaroni2",
+        "pcb1",
+        "pcb2",
+        "pcb3"
+      ],
+      "a3_config_id": "visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub",
+      "macro": 0.9508814814814815
+    },
+    {
+      "backbone": "dinov2_vits14",
+      "res": 448,
+      "k": "16",
+      "layers": "last",
+      "rot": 45,
+      "fp16": false,
+      "coreset": 0.0,
+      "base_config_id": "visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub",
+      "cat_means": {
+        "candle": 0.9398666666666666,
+        "capsules": 0.9964444444444446,
+        "cashew": 0.9434666666666667,
+        "chewinggum": 0.9992,
+        "fryum": 0.9754666666666667,
+        "macaroni1": 0.9009333333333333,
+        "macaroni2": 0.7634666666666666,
+        "pcb1": 0.9353333333333333,
+        "pcb2": 0.9168,
+        "pcb3": 0.9411999999999999,
+        "pcb4": 0.9885333333333334,
+        "pipe_fryum": 0.9869333333333333
+      },
+      "n_refs": 16,
+      "overrides": [],
+      "a3_config_id": null,
+      "macro": 0.940637037037037
+    },
+    {
+      "backbone": "dinov2_vits14",
+      "res": 448,
+      "k": "8",
+      "layers": "last",
+      "rot": 45,
+      "fp16": false,
+      "coreset": 0.0,
+      "base_config_id": "visa_dinov2_vits14_448_k8_Llast_mauto_r45_hub",
+      "cat_means": {
+        "candle": 0.9207999999999998,
+        "capsules": 0.9984444444444445,
+        "cashew": 0.9285333333333332,
+        "chewinggum": 0.9981333333333334,
+        "fryum": 0.9762666666666666,
+        "macaroni1": 0.8896000000000001,
+        "macaroni2": 0.7114666666666666,
+        "pcb1": 0.9005333333333333,
+        "pcb2": 0.9119999999999999,
+        "pcb3": 0.9372000000000001,
+        "pcb4": 0.9692,
+        "pipe_fryum": 0.9693333333333333
+      },
+      "n_refs": 8,
+      "overrides": [],
+      "a3_config_id": null,
+      "macro": 0.9259592592592593
+    }
+  ],
+  "written_utc": "2026-12-28T11:46:49Z"
+}
