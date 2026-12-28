@@ -1,6 +1,6 @@
 # VisureX design system
 
-Extends `vizurex-edge-ai/DESIGN_PLAN.md` and `deploy/onboarding/style.css`. Light only. Screens and copy follow FINAL_PLAN §3–4.
+Extends `docs/archive/DESIGN_PLAN.md` and `deploy/onboarding/style.css`. Light only. Screens and copy follow FINAL_PLAN §3–4.
 
 Standing rules: no gradient washes, no shadowed card grids, no ALL-CAPS eyebrow labels, no scroll fade-ins, no hover lift, no emoji, no middle-dot meta strings, sentence case, plain verbs ("Send to sort", not "Proceed"). The hang tag is the one bold element. The only motion is the tag stamp-in (180 ms) and the defect photo sliding into the strip (200 ms). Both are off under `prefers-reduced-motion`.
 
