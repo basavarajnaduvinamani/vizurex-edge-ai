@@ -19,8 +19,9 @@ Image AUROC: how reliably a defective image scores above a good one (100% = alwa
 | MVTec AD, all 15 categories | **98.3%** (97.7–98.8) | Development |
 | KolektorSDD2, real production line | **95.3%** (92.9–97.3) | Development |
 
-- On VisA this is on par with the published AnomalyDINO result for the same 16 references (93.8%).
-- Pre-registered KolektorSDD2 check on 246 never-scored defects: passed (188 caught).
+- On par with the published AnomalyDINO result at 16 references (93.8%); theirs is on the full VisA test, ours on the held-out half: indicative, not paired.
+- Two pre-registered tests, both published: KolektorSDD2 passed (188 of 246; earlier locked model, good images reused); MVTec screw missed its bar (56 of 119).
+- AUROC is not a catch rate: about 6 in 10 screw defects are caught at the frozen threshold, so the inspector decides.
 - One good photo per part already reaches 96.5% AUROC on five MVTec AD parts (exploratory).
 - 49 of 73 MVTec AD defect types are caught every time.
 
