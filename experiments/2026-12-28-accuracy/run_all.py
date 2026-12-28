@@ -467,7 +467,10 @@ def write_results(out, digest, freeze_commit=None, now=None):
             ng = sum(c['n_good'] for c in cats.values())
             macro['pooled_recall_seed0'] = dict(value=caught / nd, count=caught, n=nd, cp95=cp(caught, nd))
             macro['pooled_fa_seed0'] = dict(value=fa / ng, count=fa, n=ng, cp95=cp(fa, ng))
-            macro['pooled_claim_allowed'] = nd >= 300
+            macro['minimum_defect_count_met'] = nd >= 300
+            macro['pooled_claim_allowed'] = False
+            macro['claim_limit'] = 'Public benchmark results, not a partner-product validation; count alone does not establish the operational bar or independent sampling.'
+        macro['scope'] = 'Only the explicitly counted completed categories; no full-dataset claim while status is PARTIAL.'
         datasets[name] = dict(label=LABELS[name], status=status, categories_missing=missing, categories=cats,
                               macro=macro)
     head = lambda: subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
