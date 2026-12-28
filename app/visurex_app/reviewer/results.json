@@ -145,7 +145,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 281
   },
   "acc2.claim_defects": {
@@ -153,7 +153,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 300
   },
   "acc2.claim_recall": {
@@ -161,7 +161,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9
   },
   "acc2.config_seeds": {
@@ -314,6 +314,23 @@
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 75
+  },
+  "acc2.ksdd2.ci95_hi": {
+    "display": "97.3%",
+    "label": "development",
+    "n": "95% bootstrap percentile interval, 2,000 stratified resamples",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.972612365263372
+  },
+  "acc2.ksdd2.ci95_lo": {
+    "display": "92.9",
+    "label": "development",
+    "n": "95% bootstrap percentile interval, 2,000 stratified resamples",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "unit": "percent points",
+    "value": 92.86107721510407
   },
   "acc2.ksdd2.claim_allowed": {
     "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
@@ -2387,6 +2404,23 @@
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 1154
   },
+  "acc2.mvtec_ad.ci95_hi": {
+    "display": "98.8%",
+    "label": "development",
+    "n": "95% bootstrap percentile interval, 2,000 stratified resamples",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9881417816355103
+  },
+  "acc2.mvtec_ad.ci95_lo": {
+    "display": "97.7",
+    "label": "development",
+    "n": "95% bootstrap percentile interval, 2,000 stratified resamples",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "unit": "percent points",
+    "value": 97.69273719896756
+  },
   "acc2.mvtec_ad.claim_allowed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "not yet",
@@ -3875,6 +3909,23 @@
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 458
   },
+  "acc2.visa_report.ci95_hi": {
+    "display": "95.2%",
+    "label": "published",
+    "n": "95% bootstrap percentile interval, 2,000 stratified resamples",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9517964760348585
+  },
+  "acc2.visa_report.ci95_lo": {
+    "display": "92.7",
+    "label": "published",
+    "n": "95% bootstrap percentile interval, 2,000 stratified resamples",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "unit": "percent points",
+    "value": 92.65427995642702
+  },
   "acc2.visa_report.claim_allowed": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "not yet",
@@ -5312,7 +5363,7 @@
     "n": "",
     "note": "Lower bound if the claim rule is met",
     "source": "computed:Clopper-Pearson one-sided 95% lower bound, 281 of 300 caught",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9084514029799071
   },
   "compute.plan.lb_all_of_small": {
@@ -5328,7 +5379,7 @@
     "n": "",
     "note": "Best possible lower bound with this few defects",
     "source": "computed:Clopper-Pearson one-sided 95% lower bound, 20 of 20 caught",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.8608916593317348
   },
   "compute.plan.may_lots": {
@@ -5485,12 +5536,1695 @@
     "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
     "value": 92.6
   },
+  "defects.hardest_1": {
+    "display": "cable swap",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:defect types ordered by recall_mean_seeds, lowest first",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": "cable.cable_swap"
+  },
+  "defects.hardest_2": {
+    "display": "manipulated front",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:defect types ordered by recall_mean_seeds, lowest first",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": "screw.manipulated_front"
+  },
+  "defects.hardest_3": {
+    "display": "thread side",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:defect types ordered by recall_mean_seeds, lowest first",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": "screw.thread_side"
+  },
+  "defects.n_90": {
+    "display": "58",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:defect types with recall_mean_seeds >= 0.90",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 58
+  },
+  "defects.n_defects": {
+    "display": "1,258",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:sum of n over MVTec AD defect types",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1258
+  },
+  "defects.n_full": {
+    "display": "49",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:defect types with recall_mean_seeds = 1 (every defect caught on every seed)",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 49
+  },
+  "defects.n_types": {
+    "display": "73",
+    "inputs": {
+      "file": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json"
+    },
+    "label": "computed",
+    "n": "",
+    "source": "computed:count of MVTec AD defect types in defect_types",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 73
+  },
+  "defects.type.bottle.broken_large.n": {
+    "cat_name": "Bottle",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "20",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "broken large",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 20
+  },
+  "defects.type.bottle.broken_large.recall": {
+    "cat_name": "Bottle",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 20 caught, mean over 3 seeds",
+    "name": "broken large",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.bottle.broken_small.n": {
+    "cat_name": "Bottle",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "22",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "broken small",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 22
+  },
+  "defects.type.bottle.broken_small.recall": {
+    "cat_name": "Bottle",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 22 caught, mean over 3 seeds",
+    "name": "broken small",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.bottle.contamination.n": {
+    "cat_name": "Bottle",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "21",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 21
+  },
+  "defects.type.bottle.contamination.recall": {
+    "cat_name": "Bottle",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 21 caught, mean over 3 seeds",
+    "name": "contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.cable.bent_wire.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "13",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "bent wire",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 13
+  },
+  "defects.type.cable.bent_wire.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 13 caught, mean over 3 seeds",
+    "name": "bent wire",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.cable.cable_swap.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "12",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cable swap",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 12
+  },
+  "defects.type.cable.cable_swap.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11%",
+    "label": "development",
+    "n": "of 12 caught, mean over 3 seeds",
+    "name": "cable swap",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.1111111111111111
+  },
+  "defects.type.cable.combined.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 11
+  },
+  "defects.type.cable.combined.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "97%",
+    "label": "development",
+    "n": "of 11 caught, mean over 3 seeds",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9696969696969697
+  },
+  "defects.type.cable.cut_inner_insulation.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "14",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cut inner insulation",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 14
+  },
+  "defects.type.cable.cut_inner_insulation.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 14 caught, mean over 3 seeds",
+    "name": "cut inner insulation",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.cable.cut_outer_insulation.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cut outer insulation",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.cable.cut_outer_insulation.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "cut outer insulation",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.cable.missing_cable.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "12",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "missing cable",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 12
+  },
+  "defects.type.cable.missing_cable.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 12 caught, mean over 3 seeds",
+    "name": "missing cable",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.cable.missing_wire.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "missing wire",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.cable.missing_wire.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "70%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "missing wire",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.7
+  },
+  "defects.type.cable.poke_insulation.n": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "poke insulation",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.cable.poke_insulation.recall": {
+    "cat_name": "Cable",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "poke insulation",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.capsule.crack.n": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 23
+  },
+  "defects.type.capsule.crack.recall": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "80%",
+    "label": "development",
+    "n": "of 23 caught, mean over 3 seeds",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.7971014492753623
+  },
+  "defects.type.capsule.faulty_imprint.n": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "22",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "faulty imprint",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 22
+  },
+  "defects.type.capsule.faulty_imprint.recall": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "71%",
+    "label": "development",
+    "n": "of 22 caught, mean over 3 seeds",
+    "name": "faulty imprint",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.7121212121212122
+  },
+  "defects.type.capsule.poke.n": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "21",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "poke",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 21
+  },
+  "defects.type.capsule.poke.recall": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "78%",
+    "label": "development",
+    "n": "of 21 caught, mean over 3 seeds",
+    "name": "poke",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.7777777777777778
+  },
+  "defects.type.capsule.scratch.n": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 23
+  },
+  "defects.type.capsule.scratch.recall": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "90%",
+    "label": "development",
+    "n": "of 23 caught, mean over 3 seeds",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.8985507246376812
+  },
+  "defects.type.capsule.squeeze.n": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "20",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "squeeze",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 20
+  },
+  "defects.type.capsule.squeeze.recall": {
+    "cat_name": "Capsule",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 20 caught, mean over 3 seeds",
+    "name": "squeeze",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.carpet.color.n": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.carpet.color.recall": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.carpet.cut.n": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cut",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.carpet.cut.recall": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "cut",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.carpet.hole.n": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "hole",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.carpet.hole.recall": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "hole",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.carpet.metal_contamination.n": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "metal contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.carpet.metal_contamination.recall": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "metal contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.carpet.thread.n": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "thread",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.carpet.thread.recall": {
+    "cat_name": "Carpet",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "thread",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.grid.bent.n": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "12",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "bent",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 12
+  },
+  "defects.type.grid.bent.recall": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 12 caught, mean over 3 seeds",
+    "name": "bent",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.grid.broken.n": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "12",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "broken",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 12
+  },
+  "defects.type.grid.broken.recall": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 12 caught, mean over 3 seeds",
+    "name": "broken",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.grid.glue.n": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "glue",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 11
+  },
+  "defects.type.grid.glue.recall": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 11 caught, mean over 3 seeds",
+    "name": "glue",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.grid.metal_contamination.n": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "metal contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 11
+  },
+  "defects.type.grid.metal_contamination.recall": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 11 caught, mean over 3 seeds",
+    "name": "metal contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.grid.thread.n": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "thread",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 11
+  },
+  "defects.type.grid.thread.recall": {
+    "cat_name": "Grid",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 11 caught, mean over 3 seeds",
+    "name": "thread",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.hazelnut.crack.n": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "18",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 18
+  },
+  "defects.type.hazelnut.crack.recall": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 18 caught, mean over 3 seeds",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.hazelnut.cut.n": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cut",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.hazelnut.cut.recall": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "98%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "cut",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9803921568627451
+  },
+  "defects.type.hazelnut.hole.n": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "18",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "hole",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 18
+  },
+  "defects.type.hazelnut.hole.recall": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 18 caught, mean over 3 seeds",
+    "name": "hole",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.hazelnut.print.n": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "print",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.hazelnut.print.recall": {
+    "cat_name": "Hazelnut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "98%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "print",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9803921568627451
+  },
+  "defects.type.leather.color.n": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.leather.color.recall": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.leather.cut.n": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cut",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.leather.cut.recall": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "cut",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.leather.fold.n": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "fold",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.leather.fold.recall": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "fold",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.leather.glue.n": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "glue",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.leather.glue.recall": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "glue",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.leather.poke.n": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "18",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "poke",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 18
+  },
+  "defects.type.leather.poke.recall": {
+    "cat_name": "Leather",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 18 caught, mean over 3 seeds",
+    "name": "poke",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.metal_nut.bent.n": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "25",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "bent",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 25
+  },
+  "defects.type.metal_nut.bent.recall": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 25 caught, mean over 3 seeds",
+    "name": "bent",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.metal_nut.color.n": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "22",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 22
+  },
+  "defects.type.metal_nut.color.recall": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 22 caught, mean over 3 seeds",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.metal_nut.flip.n": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "flip",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 23
+  },
+  "defects.type.metal_nut.flip.recall": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 23 caught, mean over 3 seeds",
+    "name": "flip",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.metal_nut.scratch.n": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 23
+  },
+  "defects.type.metal_nut.scratch.recall": {
+    "cat_name": "Metal nut",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 23 caught, mean over 3 seeds",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.pill.color.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "25",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 25
+  },
+  "defects.type.pill.color.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "69%",
+    "label": "development",
+    "n": "of 25 caught, mean over 3 seeds",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.6933333333333334
+  },
+  "defects.type.pill.combined.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.pill.combined.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.pill.contamination.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "21",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 21
+  },
+  "defects.type.pill.contamination.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "94%",
+    "label": "development",
+    "n": "of 21 caught, mean over 3 seeds",
+    "name": "contamination",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9365079365079365
+  },
+  "defects.type.pill.crack.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "26",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 26
+  },
+  "defects.type.pill.crack.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "73%",
+    "label": "development",
+    "n": "of 26 caught, mean over 3 seeds",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.7307692307692307
+  },
+  "defects.type.pill.faulty_imprint.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "faulty imprint",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.pill.faulty_imprint.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "86%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "faulty imprint",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.8596491228070176
+  },
+  "defects.type.pill.pill_type.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "9",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "pill type",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 9
+  },
+  "defects.type.pill.pill_type.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 9 caught, mean over 3 seeds",
+    "name": "pill type",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.pill.scratch.n": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "24",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 24
+  },
+  "defects.type.pill.scratch.recall": {
+    "cat_name": "Pill",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "94%",
+    "label": "development",
+    "n": "of 24 caught, mean over 3 seeds",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9444444444444444
+  },
+  "defects.type.screw.manipulated_front.n": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "24",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "manipulated front",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 24
+  },
+  "defects.type.screw.manipulated_front.recall": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "26%",
+    "label": "development",
+    "n": "of 24 caught, mean over 3 seeds",
+    "name": "manipulated front",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.2638888888888889
+  },
+  "defects.type.screw.scratch_head.n": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "24",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "scratch head",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 24
+  },
+  "defects.type.screw.scratch_head.recall": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "64%",
+    "label": "development",
+    "n": "of 24 caught, mean over 3 seeds",
+    "name": "scratch head",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.6388888888888888
+  },
+  "defects.type.screw.scratch_neck.n": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "25",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "scratch neck",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 25
+  },
+  "defects.type.screw.scratch_neck.recall": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92%",
+    "label": "development",
+    "n": "of 25 caught, mean over 3 seeds",
+    "name": "scratch neck",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.92
+  },
+  "defects.type.screw.thread_side.n": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "thread side",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 23
+  },
+  "defects.type.screw.thread_side.recall": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "52%",
+    "label": "development",
+    "n": "of 23 caught, mean over 3 seeds",
+    "name": "thread side",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.5217391304347826
+  },
+  "defects.type.screw.thread_top.n": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "thread top",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 23
+  },
+  "defects.type.screw.thread_top.recall": {
+    "cat_name": "Screw",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "67%",
+    "label": "development",
+    "n": "of 23 caught, mean over 3 seeds",
+    "name": "thread top",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.6666666666666666
+  },
+  "defects.type.tile.crack.n": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.tile.crack.recall": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "crack",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.tile.glue_strip.n": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "18",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "glue strip",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 18
+  },
+  "defects.type.tile.glue_strip.recall": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 18 caught, mean over 3 seeds",
+    "name": "glue strip",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.tile.gray_stroke.n": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "16",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "gray stroke",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 16
+  },
+  "defects.type.tile.gray_stroke.recall": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 16 caught, mean over 3 seeds",
+    "name": "gray stroke",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.tile.oil.n": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "18",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "oil",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 18
+  },
+  "defects.type.tile.oil.recall": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 18 caught, mean over 3 seeds",
+    "name": "oil",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.tile.rough.n": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "15",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "rough",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 15
+  },
+  "defects.type.tile.rough.recall": {
+    "cat_name": "Tile",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 15 caught, mean over 3 seeds",
+    "name": "rough",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.toothbrush.defective.n": {
+    "cat_name": "Toothbrush",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "30",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "defective",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 30
+  },
+  "defects.type.toothbrush.defective.recall": {
+    "cat_name": "Toothbrush",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 30 caught, mean over 3 seeds",
+    "name": "defective",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.transistor.bent_lead.n": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "bent lead",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.transistor.bent_lead.recall": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "bent lead",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.transistor.cut_lead.n": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "cut lead",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.transistor.cut_lead.recall": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "67%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "cut lead",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.6666666666666666
+  },
+  "defects.type.transistor.damaged_case.n": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "damaged case",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.transistor.damaged_case.recall": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "damaged case",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.transistor.misplaced.n": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "misplaced",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.transistor.misplaced.recall": {
+    "cat_name": "Transistor",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "80%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "misplaced",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.8
+  },
+  "defects.type.wood.color.n": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "8",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 8
+  },
+  "defects.type.wood.color.recall": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 8 caught, mean over 3 seeds",
+    "name": "color",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.wood.combined.n": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 11
+  },
+  "defects.type.wood.combined.recall": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 11 caught, mean over 3 seeds",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.wood.hole.n": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "hole",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.wood.hole.recall": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "hole",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.wood.liquid.n": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "liquid",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 10
+  },
+  "defects.type.wood.liquid.recall": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 10 caught, mean over 3 seeds",
+    "name": "liquid",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.wood.scratch.n": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "21",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 21
+  },
+  "defects.type.wood.scratch.recall": {
+    "cat_name": "Wood",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "97%",
+    "label": "development",
+    "n": "of 21 caught, mean over 3 seeds",
+    "name": "scratch",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9682539682539683
+  },
+  "defects.type.zipper.broken_teeth.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "broken teeth",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 19
+  },
+  "defects.type.zipper.broken_teeth.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "95%",
+    "label": "development",
+    "n": "of 19 caught, mean over 3 seeds",
+    "name": "broken teeth",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9473684210526315
+  },
+  "defects.type.zipper.combined.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "16",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 16
+  },
+  "defects.type.zipper.combined.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 16 caught, mean over 3 seeds",
+    "name": "combined",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.zipper.fabric_border.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "fabric border",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.zipper.fabric_border.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "fabric border",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.zipper.fabric_interior.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "16",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "fabric interior",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 16
+  },
+  "defects.type.zipper.fabric_interior.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 16 caught, mean over 3 seeds",
+    "name": "fabric interior",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.zipper.rough.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "rough",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 17
+  },
+  "defects.type.zipper.rough.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 17 caught, mean over 3 seeds",
+    "name": "rough",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.zipper.split_teeth.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "18",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "split teeth",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 18
+  },
+  "defects.type.zipper.split_teeth.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100%",
+    "label": "development",
+    "n": "of 18 caught, mean over 3 seeds",
+    "name": "split teeth",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 1.0
+  },
+  "defects.type.zipper.squeezed_teeth.n": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "16",
+    "label": "development",
+    "n": "defective test images of this type",
+    "name": "squeezed teeth",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 16
+  },
+  "defects.type.zipper.squeezed_teeth.recall": {
+    "cat_name": "Zipper",
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92%",
+    "label": "development",
+    "n": "of 16 caught, mean over 3 seeds",
+    "name": "squeezed teeth",
+    "source": "experiments/2026-12-28-accuracy/results/extra/bootstrap_defect_types.json",
+    "source_commit": "a23179c6773c5caea989797e738c4e54d57b109d",
+    "value": 0.9166666666666666
+  },
   "evidence.assist_defective": {
     "display": "29",
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 29
   },
   "evidence.assist_fa_ub95": {
@@ -5504,7 +7238,7 @@
     "label": "computed",
     "n": "59 good",
     "source": "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.049507609888226944
   },
   "evidence.assist_good": {
@@ -5512,7 +7246,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 59
   },
   "evidence.assist_recall_lb95": {
@@ -5526,7 +7260,7 @@
     "label": "computed",
     "n": "29 defective",
     "source": "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9018553723227043
   },
   "explore.ksdd2.caught": {
@@ -5724,7 +7458,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.0
   },
   "fa.0_of_41_upper95": {
@@ -5737,7 +7471,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.07046111727016408
   },
   "fa.1_of_41_observed": {
@@ -5749,7 +7483,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.024390243902439025
   },
   "fa.1_of_41_upper95": {
@@ -5762,7 +7496,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.11055312897984335
   },
   "fa.2_of_41_observed": {
@@ -5774,7 +7508,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.04878048780487805
   },
   "fa.2_of_41_upper95": {
@@ -5787,7 +7521,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.14570550339142996
   },
   "kconfirm.auroc": {
@@ -5924,7 +7658,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:product bar = 90% recall, as in the screw pre-registered bar",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9
   },
   "kconfirm.recall": {
@@ -7856,7 +9590,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:tested.images + kconfirm.n_defect (never-scored KolektorSDD2 defects; its good images are the KolektorSDD2 test normals already counted)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 4057
   },
   "tested.image_scores": {
@@ -7864,7 +9598,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:tested.images x tested.seeds (every test image scored once per seed)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 11433
   },
   "tested.images": {
@@ -7872,7 +9606,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:tested.n_good + tested.n_defect (visa_report + mvtec_ad + ksdd2)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 3811
   },
   "tested.n_categories": {
@@ -7880,7 +9614,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:sum of n_categories over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 28
   },
   "tested.n_datasets": {
@@ -7888,7 +9622,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:count of frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 3
   },
   "tested.n_defect": {
@@ -7896,7 +9630,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:sum of n_defect over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1968
   },
   "tested.n_good": {
@@ -7904,7 +9638,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:sum of n_good over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1843
   },
   "tested.references": {
@@ -7912,7 +9646,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:k (frozen config) x tested.n_categories (per seed)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 448
   },
   "tested.seeds": {
@@ -7920,7 +9654,7 @@
     "label": "computed",
     "n": "",
     "source": "computed:fewest seeds over visa_report + mvtec_ad + ksdd2",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 3
   },
   "testset.ksdd2.caught": {
@@ -8024,7 +9758,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0
   },
   "text.000": {
@@ -8032,7 +9766,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": "000"
   },
   "text.001": {
@@ -8040,7 +9774,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": "001"
   },
   "text.0_13": {
@@ -8048,7 +9782,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.13
   },
   "text.0_27": {
@@ -8056,7 +9790,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.27
   },
   "text.0_5": {
@@ -8064,7 +9798,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.5
   },
   "text.0_50": {
@@ -8072,7 +9806,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.5
   },
   "text.0_6": {
@@ -8080,7 +9814,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.6
   },
   "text.0_60": {
@@ -8088,7 +9822,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.6
   },
   "text.0_7": {
@@ -8096,7 +9830,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.7
   },
   "text.0_70": {
@@ -8104,7 +9838,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.7
   },
   "text.0_75": {
@@ -8112,7 +9846,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.75
   },
   "text.0_8": {
@@ -8120,7 +9854,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.8
   },
   "text.0_80": {
@@ -8128,7 +9862,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.8
   },
   "text.0_9": {
@@ -8136,7 +9870,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9
   },
   "text.0_90": {
@@ -8144,7 +9878,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9
   },
   "text.1": {
@@ -8152,7 +9886,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1
   },
   "text.100_0pct": {
@@ -8160,7 +9894,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1.0
   },
   "text.100pct": {
@@ -8168,7 +9902,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1.0
   },
   "text.1024": {
@@ -8176,7 +9910,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1024
   },
   "text.14": {
@@ -8184,7 +9918,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 14
   },
   "text.16": {
@@ -8192,7 +9926,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 16
   },
   "text.1_0": {
@@ -8200,7 +9934,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1.0
   },
   "text.1_00": {
@@ -8208,7 +9942,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1.0
   },
   "text.2": {
@@ -8216,7 +9950,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 2
   },
   "text.2026": {
@@ -8224,7 +9958,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 2026
   },
   "text.224": {
@@ -8232,7 +9966,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 224
   },
   "text.26": {
@@ -8240,7 +9974,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 26
   },
   "text.3": {
@@ -8248,7 +9982,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 3
   },
   "text.4": {
@@ -8256,7 +9990,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 4
   },
   "text.448": {
@@ -8264,7 +9998,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 448
   },
   "text.5": {
@@ -8272,7 +10006,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 5
   },
   "text.50pct": {
@@ -8280,7 +10014,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.5
   },
   "text.5pct": {
@@ -8288,7 +10022,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.05
   },
   "text.60pct": {
@@ -8296,7 +10030,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.6
   },
   "text.64": {
@@ -8304,7 +10038,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 64
   },
   "text.70pct": {
@@ -8312,7 +10046,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.7
   },
   "text.75pct": {
@@ -8320,7 +10054,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.75
   },
   "text.8": {
@@ -8328,7 +10062,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 8
   },
   "text.80pct": {
@@ -8336,7 +10070,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.8
   },
   "text.90pct": {
@@ -8344,7 +10078,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.9
   },
   "text.95pct": {
@@ -8352,7 +10086,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.95
   },
   "tools.example_aql": {
@@ -8360,7 +10094,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 1.0
   },
   "tools.example_lot": {
@@ -8368,7 +10102,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 5000
   },
   "tools.example_p": {
@@ -8376,7 +10110,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.01
   },
   "tools.table_source": {
@@ -8392,7 +10126,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 5
   },
   "try.setup.views": {
@@ -8400,7 +10134,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B10 simulated part setup (owner-approved)",
-    "source_commit": "719fcc2c786cf6ccc1d96ed722fc5eebd1df8ca2",
+    "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 4
   },
   "tryit.good_000.flagged": {
