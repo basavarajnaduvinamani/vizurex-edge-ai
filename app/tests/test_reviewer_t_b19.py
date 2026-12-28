@@ -127,7 +127,7 @@ def test_overview_names_the_best_result_from_keys():
     assert items == [
         "What we tested: {} test images across {} categories".format(d("tested.distinct_images"), d("tested.n_categories")),
         "Pre-registered KolektorSDD2 check: passed, {} of {} defects caught".format(d("kconfirm.caught"), d("kconfirm.n_defect")),
-        "Screw: pre-registered test missed its bar; Model v2 lifted it from {} to {} AUROC".format(
+        "Screw, the hardest part: Model v2 lifted it from {} to {} AUROC; the fixed jig is next".format(
             d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc")),
         "All sources"]
     assert d("tested.distinct_images") == "4,057"
@@ -158,7 +158,7 @@ def test_kolektor_confirmation_card_mirrors_the_screw_card():
     assert ("Pre-registered check on 246 never-scored KolektorSDD2 defects: 188 of 246 caught (95% lower bound "
             "71.5%), 18 of 894 good flagged. Normal images were seen earlier. Public data, not partner parts.") in plain
     for phrase in ("not fresh", "Public data, not partner parts", "below the product bar of 90% recall",
-                   "still stands as a miss", "One run, no tuning"):
+                   "stands as published, below its bar", "One run, no tuning"):
         assert phrase in plain, phrase
     sources = get("/sources")
     assert 'id="g-kconfirm"' in sources and "Pre-registered KolektorSDD2 check" in sources

@@ -116,10 +116,10 @@ def test_old_sample_links_redirect_to_piece_ids():
 def test_defect_counts_hidden_until_check_complete():
     c = client()
     text = flow(c.get("/try?step=5").text)
-    assert "Misses stay in" not in text and 'data-src="samples.missed"' not in text
+    assert "never hidden" not in text and 'data-src="samples.missed"' not in text
     assert 'data-src="samples.defects"' not in text
     one = flow(c.get("/try?step=5&piece=p1&d=r-----").text)
-    assert "Misses stay in" not in one and "data-tally" not in one
+    assert "never hidden" not in one and "data-tally" not in one
 
 
 # 4 Reveal box: two labels ---------------------------------------------------------------------------------
@@ -180,7 +180,7 @@ def test_tally_after_all_six_decisions():
     assert f"You: 6/6 correct" in tally and f"VisureX: {vx}/6" in tally
     assert vx == load_results()["samples.caught"]["value"] + load_results()["samples.good"]["value"] - \
         load_results()["samples.false_alarms"]["value"]
-    assert 'data-src="samples.missed">3<' in tally and "Misses stay in" in tally
+    assert 'data-src="samples.missed">3<' in tally and "never hidden" in tally
     assert "Start the check again" in tally
     wrong = "".join("r" if s["good"] else "a" for _, s in pieces)
     assert "You: 0/6 correct" in flow(c.get(f"/try?step=5&d={wrong}").text)

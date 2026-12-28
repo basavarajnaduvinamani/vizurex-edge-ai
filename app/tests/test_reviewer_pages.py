@@ -46,7 +46,9 @@ def test_landing_is_light():
     assert "not built" in text
     assert ".onnx" not in text
     assert "ort.min" not in text
-    assert 'loading="lazy"' in text
+    # Only the hero image loads eagerly; any other image on the Overview is lazy.
+    for img in re.findall(r'<img[^>]*>', text):
+        assert 'fetchpriority="high"' in img or 'loading="lazy"' in img, img
     for src in re.findall(r'<script[^>]*src="([^"]+)"',text):
         # T-B15: versioned with ?v=<content hash> so /static can be cached as immutable.
         assert src.startswith("/static/reviewer/") and src.split("?v=")[0].endswith(".mjs")

@@ -62,7 +62,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     await expect(page.locator('.pick.done')).toHaveCount(6);
     await expect(page.locator('.tally .tl')).toHaveText(/You: 4\/6 correct\s*·\s*VisureX: 3\/6/);
-    await expect(page.locator('.tally .honest')).toContainText('this model misses');
+    await expect(page.locator('.tally .honest')).toContainText('the model catches');
     await expect(page).toHaveURL(/d=rrrrrr/);
     // Still the same document: every step was an htmx swap.
     expect(await page.evaluate(() => window.__noReload)).toBe(true);

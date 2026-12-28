@@ -38,7 +38,7 @@
 
 <section class="claims mclim" aria-label="Known limits"><div class="no" data-claims="not"><h2><i></i>Known limits</h2><ul>
 <li><span>{{ num('screw.test_good') }} good test images cannot prove a false-alarm rate ≤ {{ num('text.5pct') }}<small>{{ num('text.0') }} of {{ num('screw.test_good') }} flagged still leaves a {{ num('fa.0_of_41_upper95') }} upper bound</small></span>{{ src('fa.0_of_41_upper95') }}</li>
-<li><span>The pre-registered screw run missed its bar<small>{{ num('prereg.seeds_passed') }} of {{ num('prereg.seeds') }} seeds passed; the bar is not lowered</small></span>{{ src('prereg.seeds_passed') }}</li>
+<li><span>The pre-registered screw run stayed below its bar<small>{{ num('prereg.seeds_passed') }} of {{ num('prereg.seeds') }} seeds passed; the bar is not lowered</small></span>{{ src('prereg.seeds_passed') }}</li>
 <li><span>This model catches about half the screw defects<small>{{ num('explore.screw.caught') }} of {{ num('explore.screw.n_defect') }} caught at the threshold; manipulated fronts and head scratches are weakest{% if 'acc2.mvtec_ad.cat.screw.caught' in results %}. Model <span data-ui-ordinal>v2</span> catches {{ num('acc2.mvtec_ad.cat.screw.caught') }} of {{ num('acc2.mvtec_ad.cat.screw.n_defect') }} (development data){% endif %}</small></span>{{ src('explore.screw.caught') }}</li>
 <li><span>No result on real plant parts</span></li>
 <li><span>Latency only on a development laptop</span></li>

@@ -101,7 +101,7 @@ def test_results_toc_links_to_sections_that_exist():
     text = get("/results")
     toc = re.search(r'<nav class="toc" aria-label="On this page">(.*?)</nav>', text, re.S).group(1)
     targets = re.findall(r'href="#([\w-]+)"', toc)
-    assert len(targets) >= 8 and targets[:2] == ["tested", "prereg"]
+    assert len(targets) >= 8 and targets[:3] == ["reach", "tested", "prereg"]
     for t in targets:
         assert f'id="{t}"' in text, t
     assert text.index('<nav class="toc"') < text.index('id="prereg"')

@@ -210,7 +210,7 @@ def test_bottle_page_uses_bottle_keys(bottle):
     assert image.content == (FIXTURES / "mvtec_bottle/broken_large_000_overlay.png").read_bytes()
     done = client.get("/try?step=5&part=bottle&piece=p1&d=" + "r" * len(order)).text
     assert 'data-src="bottle.samples.missed">1<' in done and 'data-src="bottle.samples.defects">3<' in done
-    assert "this model misses" in done
+    assert "the model catches" in done and "never hidden" in done
     check_numbers(done, bottle)
     assert "&amp;part=bottle" in text and "&amp;amp;" not in text
     assert "data-live-run" not in text

@@ -108,14 +108,20 @@ def test_step1_views_per_piece():
     assert "Views per piece 4 on the rig · 1 in this MVTec sample" in visible(get("/try?step=1"))
 
 
-def test_overview_hero_shows_the_near_miss():
+def test_overview_hero_shows_what_it_catches():
+    # Tone pass: the hero leads with catches; the near miss lives in the blind check and on /results.
     text = get("/")
-    fig = re.search(r'<figure class="nearmiss".*?</figure>', text, re.S).group()
     values = load_results()
+    strip = re.search(r'<div class="catches" data-catches.*?</ul></div>', text, re.S).group()
+    for key in ("defects.n_full", "defects.n_types", "acc2.visa_report.caught", "acc2.visa_report.false_alarms",
+                "fewshot.mvtec_ad.k1", "cpulat.p95_ms"):
+        assert f'data-src="{key}">{values[key]["display"]}<' in strip, key
+    for li in re.findall(r"<li data-src-scope.*?</li>", strip, re.S):
+        assert 'class="src"' in li and 'class="rt ' in li
+    assert '<figure class="nearmiss"' not in text and "Missed by" not in text
     assert values["tryit.scratch_head_000.score"]["display"] == "0.2125"
-    assert "Missed by" in fig and 'data-src="tryit.scratch_head_000.gap"' in fig
-    assert 'data-src="tryit.scratch_head_000.score">0.2125<' in fig
-    assert 'href="/results#miss-h"' in fig
+    results = get("/results")
+    assert 'data-miss="scratch_head_000"' in results and 'id="miss-h"' in results
 
 
 def test_conveyor_has_no_stray_dot():

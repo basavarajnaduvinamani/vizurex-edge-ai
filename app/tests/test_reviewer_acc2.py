@@ -169,7 +169,7 @@ def test_overview_model_card_and_sources_with_fixture(monkeypatch):
     overview = get("/")
     check_numbers(overview, values)
     best = visible(re.search(r'<ul class="best".*?</ul>', overview, re.S).group())
-    assert "Screw: pre-registered test missed its bar; Model v2 lifted it from" in best
+    assert "Screw, the hardest part: Model v2 lifted it from" in best
     assert values["acc2.mvtec_ad.cat.screw.image_auroc"]["display"] + " AUROC" in best
     model = get("/model")
     check_numbers(model, values)
