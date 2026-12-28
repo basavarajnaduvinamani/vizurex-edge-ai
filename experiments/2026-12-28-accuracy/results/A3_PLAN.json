@@ -1,0 +1,22 @@
+{
+  "phase": "A3",
+  "baseline_k": 16,
+  "backbone": "dinov2_vits14",
+  "resolution": 672,
+  "rot": 45,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "categories": [
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3"
+  ],
+  "gate": "Only predeclared small classes with completed eligible448Tmean<0.95; no H/B scored",
+  "baseline_source": "results/A1_SUMMARY.json",
+  "timebox_seconds": 1800,
+  "started_utc": "2026-12-28T02:49:51.339822+00:00"
+}
