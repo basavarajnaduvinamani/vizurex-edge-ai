@@ -82,7 +82,7 @@
   },
   "acc2.ksdd2.cat.ksdd2.image_auroc": {
     "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
-    "display": "0.953",
+    "display": "95.3%",
     "label": "development",
     "n": "894 good, 110 defective, mean of 3 seeds",
     "name": "Ksdd2",
@@ -211,7 +211,7 @@
   },
   "acc2.ksdd2.macro_auroc": {
     "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
-    "display": "0.953",
+    "display": "95.3%",
     "label": "development",
     "n": "mean of 1 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -329,7 +329,7 @@
   },
   "acc2.mvtec_ad.cat.bottle.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1.000",
+    "display": "100.0%",
     "label": "development",
     "n": "20 good, 63 defective, mean of 3 seeds",
     "name": "Bottle",
@@ -375,7 +375,7 @@
   },
   "acc2.mvtec_ad.cat.bottle.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.990",
+    "display": "99.0%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -457,7 +457,7 @@
   },
   "acc2.mvtec_ad.cat.cable.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.944",
+    "display": "94.4%",
     "label": "development",
     "n": "58 good, 92 defective, mean of 3 seeds",
     "name": "Cable",
@@ -503,7 +503,7 @@
   },
   "acc2.mvtec_ad.cat.cable.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.945",
+    "display": "94.5%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -585,7 +585,7 @@
   },
   "acc2.mvtec_ad.cat.capsule.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.954",
+    "display": "95.4%",
     "label": "development",
     "n": "23 good, 109 defective, mean of 3 seeds",
     "name": "Capsule",
@@ -631,7 +631,7 @@
   },
   "acc2.mvtec_ad.cat.capsule.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.989",
+    "display": "98.9%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -713,7 +713,7 @@
   },
   "acc2.mvtec_ad.cat.carpet.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1.000",
+    "display": "100.0%",
     "label": "development",
     "n": "28 good, 89 defective, mean of 3 seeds",
     "name": "Carpet",
@@ -759,7 +759,7 @@
   },
   "acc2.mvtec_ad.cat.carpet.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.991",
+    "display": "99.1%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -841,7 +841,7 @@
   },
   "acc2.mvtec_ad.cat.grid.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.998",
+    "display": "99.8%",
     "label": "development",
     "n": "21 good, 57 defective, mean of 3 seeds",
     "name": "Grid",
@@ -887,7 +887,7 @@
   },
   "acc2.mvtec_ad.cat.grid.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.991",
+    "display": "99.1%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -969,7 +969,7 @@
   },
   "acc2.mvtec_ad.cat.hazelnut.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1.000",
+    "display": "100.0%",
     "label": "development",
     "n": "40 good, 70 defective, mean of 3 seeds",
     "name": "Hazelnut",
@@ -1015,7 +1015,7 @@
   },
   "acc2.mvtec_ad.cat.hazelnut.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.996",
+    "display": "99.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1097,7 +1097,7 @@
   },
   "acc2.mvtec_ad.cat.leather.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1.000",
+    "display": "100.0%",
     "label": "development",
     "n": "32 good, 92 defective, mean of 3 seeds",
     "name": "Leather",
@@ -1143,7 +1143,7 @@
   },
   "acc2.mvtec_ad.cat.leather.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.988",
+    "display": "98.8%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1225,7 +1225,7 @@
   },
   "acc2.mvtec_ad.cat.metal_nut.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1.000",
+    "display": "100.0%",
     "label": "development",
     "n": "22 good, 93 defective, mean of 3 seeds",
     "name": "Metal nut",
@@ -1271,7 +1271,7 @@
   },
   "acc2.mvtec_ad.cat.metal_nut.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.976",
+    "display": "97.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1353,7 +1353,7 @@
   },
   "acc2.mvtec_ad.cat.pill.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.974",
+    "display": "97.4%",
     "label": "development",
     "n": "26 good, 141 defective, mean of 3 seeds",
     "name": "Pill",
@@ -1399,7 +1399,7 @@
   },
   "acc2.mvtec_ad.cat.pill.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.976",
+    "display": "97.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1481,7 +1481,7 @@
   },
   "acc2.mvtec_ad.cat.screw.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.920",
+    "display": "92.0%",
     "label": "development",
     "n": "41 good, 119 defective, mean of 3 seeds",
     "name": "Screw",
@@ -1527,7 +1527,7 @@
   },
   "acc2.mvtec_ad.cat.screw.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.989",
+    "display": "98.9%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1609,7 +1609,7 @@
   },
   "acc2.mvtec_ad.cat.tile.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1.000",
+    "display": "100.0%",
     "label": "development",
     "n": "33 good, 84 defective, mean of 3 seeds",
     "name": "Tile",
@@ -1655,7 +1655,7 @@
   },
   "acc2.mvtec_ad.cat.tile.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.953",
+    "display": "95.3%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1737,7 +1737,7 @@
   },
   "acc2.mvtec_ad.cat.toothbrush.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.996",
+    "display": "99.6%",
     "label": "development",
     "n": "12 good, 30 defective, mean of 3 seeds",
     "name": "Toothbrush",
@@ -1783,7 +1783,7 @@
   },
   "acc2.mvtec_ad.cat.toothbrush.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.992",
+    "display": "99.2%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1865,7 +1865,7 @@
   },
   "acc2.mvtec_ad.cat.transistor.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.983",
+    "display": "98.3%",
     "label": "development",
     "n": "60 good, 40 defective, mean of 3 seeds",
     "name": "Transistor",
@@ -1911,7 +1911,7 @@
   },
   "acc2.mvtec_ad.cat.transistor.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.906",
+    "display": "90.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1993,7 +1993,7 @@
   },
   "acc2.mvtec_ad.cat.wood.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.982",
+    "display": "98.2%",
     "label": "development",
     "n": "19 good, 60 defective, mean of 3 seeds",
     "name": "Wood",
@@ -2039,7 +2039,7 @@
   },
   "acc2.mvtec_ad.cat.wood.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.942",
+    "display": "94.2%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2121,7 +2121,7 @@
   },
   "acc2.mvtec_ad.cat.zipper.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.993",
+    "display": "99.3%",
     "label": "development",
     "n": "32 good, 119 defective, mean of 3 seeds",
     "name": "Zipper",
@@ -2167,7 +2167,7 @@
   },
   "acc2.mvtec_ad.cat.zipper.pixel_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.939",
+    "display": "93.9%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2259,7 +2259,7 @@
   },
   "acc2.mvtec_ad.macro_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.983",
+    "display": "98.3%",
     "label": "development",
     "n": "mean of 15 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2400,7 +2400,7 @@
   },
   "acc2.visa_report.cat.candle.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.936",
+    "display": "93.6%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "Candle",
@@ -2510,7 +2510,7 @@
   },
   "acc2.visa_report.cat.capsules.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.978",
+    "display": "97.8%",
     "label": "published",
     "n": "30 good, 50 defective, mean of 3 seeds",
     "name": "Capsules",
@@ -2620,7 +2620,7 @@
   },
   "acc2.visa_report.cat.cashew.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.968",
+    "display": "96.8%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Cashew",
@@ -2730,7 +2730,7 @@
   },
   "acc2.visa_report.cat.chewinggum.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.981",
+    "display": "98.1%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Chewing gum",
@@ -2840,7 +2840,7 @@
   },
   "acc2.visa_report.cat.fryum.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.985",
+    "display": "98.5%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Fryum",
@@ -2950,7 +2950,7 @@
   },
   "acc2.visa_report.cat.macaroni1.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.864",
+    "display": "86.4%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "Macaroni 1",
@@ -3060,7 +3060,7 @@
   },
   "acc2.visa_report.cat.macaroni2.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.748",
+    "display": "74.8%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "Macaroni 2",
@@ -3170,7 +3170,7 @@
   },
   "acc2.visa_report.cat.pcb1.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.977",
+    "display": "97.7%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "PCB 1",
@@ -3280,7 +3280,7 @@
   },
   "acc2.visa_report.cat.pcb2.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.911",
+    "display": "91.1%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
     "name": "PCB 2",
@@ -3390,7 +3390,7 @@
   },
   "acc2.visa_report.cat.pcb3.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.965",
+    "display": "96.5%",
     "label": "published",
     "n": "51 good, 50 defective, mean of 3 seeds",
     "name": "PCB 3",
@@ -3500,7 +3500,7 @@
   },
   "acc2.visa_report.cat.pcb4.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.991",
+    "display": "99.1%",
     "label": "published",
     "n": "51 good, 50 defective, mean of 3 seeds",
     "name": "PCB 4",
@@ -3610,7 +3610,7 @@
   },
   "acc2.visa_report.cat.pipe_fryum.image_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.971",
+    "display": "97.1%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
     "name": "Pipe fryum",
@@ -3739,7 +3739,7 @@
   },
   "acc2.visa_report.macro_auroc": {
     "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "0.940",
+    "display": "94.0%",
     "label": "published",
     "n": "mean of 12 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -4869,7 +4869,7 @@
     "value": 24
   },
   "compute.dev.visa_tune_k16": {
-    "display": "0.941",
+    "display": "94.1%",
     "evidence": "blob/df8bbdd0afd7771fb7cec1100254da5858e0ab89/experiments/2026-12-28-accuracy/results/A1_SUMMARY.json",
     "kind": "dev",
     "label": "development",
@@ -4880,7 +4880,7 @@
     "value": 0.9406370370370372
   },
   "compute.dev.visa_tune_k8": {
-    "display": "0.926",
+    "display": "92.6%",
     "evidence": "blob/df8bbdd0afd7771fb7cec1100254da5858e0ab89/experiments/2026-12-28-accuracy/results/A1_SUMMARY.json",
     "kind": "dev",
     "label": "development",
@@ -5154,7 +5154,7 @@
     "value": 3
   },
   "compute.proj.dino2_fs_mvtec": {
-    "display": "0.987",
+    "display": "98.7%",
     "evidence": "https://arxiv.org/abs/2510.17611",
     "kind": "proj",
     "label": "projection",
@@ -5165,7 +5165,7 @@
     "value": 0.987
   },
   "compute.proj.dino2_fs_visa": {
-    "display": "0.974",
+    "display": "97.4%",
     "evidence": "https://arxiv.org/abs/2510.17611",
     "kind": "proj",
     "label": "projection",
@@ -5187,7 +5187,7 @@
     "value": 40000
   },
   "compute.proj.dinomaly_mvtec": {
-    "display": "0.996",
+    "display": "99.6%",
     "evidence": "https://arxiv.org/abs/2405.14325",
     "kind": "proj",
     "label": "projection",
@@ -5198,7 +5198,7 @@
     "value": 0.996
   },
   "compute.proj.dinomaly_visa": {
-    "display": "0.987",
+    "display": "98.7%",
     "evidence": "https://arxiv.org/abs/2405.14325",
     "kind": "proj",
     "label": "projection",
@@ -5209,7 +5209,7 @@
     "value": 0.987
   },
   "compute.proj.full_mvtec": {
-    "display": "0.999",
+    "display": "99.9%",
     "evidence": "https://arxiv.org/abs/2510.17611",
     "kind": "proj",
     "label": "projection",
@@ -5220,7 +5220,7 @@
     "value": 0.999
   },
   "compute.proj.full_visa": {
-    "display": "0.993",
+    "display": "99.3%",
     "evidence": "https://arxiv.org/abs/2510.17611",
     "kind": "proj",
     "label": "projection",
@@ -5231,7 +5231,7 @@
     "value": 0.993
   },
   "compute.proj.hires_mvtec": {
-    "display": "0.984",
+    "display": "98.4%",
     "evidence": "https://github.com/dammsi/AnomalyDINO",
     "kind": "proj",
     "label": "projection",
@@ -5253,7 +5253,7 @@
     "value": 672
   },
   "compute.proj.hires_visa": {
-    "display": "0.948",
+    "display": "94.8%",
     "evidence": "https://github.com/dammsi/AnomalyDINO",
     "kind": "proj",
     "label": "projection",
@@ -5264,7 +5264,7 @@
     "value": 0.948
   },
   "compute.proj.patchcore_mvtec": {
-    "display": "0.996",
+    "display": "99.6%",
     "evidence": "https://arxiv.org/abs/2106.08265",
     "kind": "proj",
     "label": "projection",
@@ -5602,7 +5602,7 @@
     "value": 0.14570550339142996
   },
   "kconfirm.auroc": {
-    "display": "0.967",
+    "display": "96.7%",
     "label": "published",
     "n": "246 defective, 894 good; secondary, not part of the bar",
     "source": "experiments/2026-12-28-ksdd2-confirm/result.json",
@@ -5610,7 +5610,7 @@
     "value": 0.9668794674523926
   },
   "kconfirm.auroc_ci_hi": {
-    "display": "0.979",
+    "display": "97.9%",
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-ksdd2-confirm/result.json",
@@ -5618,7 +5618,7 @@
     "value": 0.9794484685618667
   },
   "kconfirm.auroc_ci_lo": {
-    "display": "0.952",
+    "display": "95.2%",
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-ksdd2-confirm/result.json",
@@ -6415,7 +6415,7 @@
   },
   "ksdd2.full.auroc": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.968",
+    "display": "96.8%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6425,7 +6425,7 @@
   },
   "ksdd2.full.auroc_ci_hi": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.986",
+    "display": "98.6%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6435,7 +6435,7 @@
   },
   "ksdd2.full.auroc_ci_lo": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.941",
+    "display": "94.1%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6512,7 +6512,7 @@
   },
   "ksdd2.k16.auroc": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.959",
+    "display": "95.9%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6522,7 +6522,7 @@
   },
   "ksdd2.k16.auroc_ci_hi": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.979",
+    "display": "97.9%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6532,7 +6532,7 @@
   },
   "ksdd2.k16.auroc_ci_lo": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.931",
+    "display": "93.1%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6609,7 +6609,7 @@
   },
   "ksdd2.k64.auroc": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.962",
+    "display": "96.2%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6619,7 +6619,7 @@
   },
   "ksdd2.k64.auroc_ci_hi": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.981",
+    "display": "98.1%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6629,7 +6629,7 @@
   },
   "ksdd2.k64.auroc_ci_lo": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.936",
+    "display": "93.6%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6706,7 +6706,7 @@
   },
   "ksdd2.k8.auroc": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.961",
+    "display": "96.1%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6716,7 +6716,7 @@
   },
   "ksdd2.k8.auroc_ci_hi": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.978",
+    "display": "97.8%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -6726,7 +6726,7 @@
   },
   "ksdd2.k8.auroc_ci_lo": {
     "caveat": "real production images (KolektorSDD2), non-commercial licence; not our partner's parts",
-    "display": "0.938",
+    "display": "93.8%",
     "label": "published",
     "n": "894 good, 110 defective",
     "seeds": 3,
@@ -7165,7 +7165,7 @@
     "value": 448
   },
   "mvtec.cat.bottle.auroc_k8": {
-    "display": "0.998",
+    "display": "99.8%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7176,7 +7176,7 @@
     "value": 0.9984126984126984
   },
   "mvtec.cat.cable.auroc_k8": {
-    "display": "0.923",
+    "display": "92.3%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7187,7 +7187,7 @@
     "value": 0.9226636681659169
   },
   "mvtec.cat.capsule.auroc_k8": {
-    "display": "0.909",
+    "display": "90.9%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7198,7 +7198,7 @@
     "value": 0.9085228028187741
   },
   "mvtec.cat.carpet.auroc_k8": {
-    "display": "1.000",
+    "display": "100.0%",
     "group": "texture",
     "label": "published",
     "n": "3 seeds",
@@ -7209,7 +7209,7 @@
     "value": 0.9998662386302836
   },
   "mvtec.cat.grid.auroc_k8": {
-    "display": "0.988",
+    "display": "98.8%",
     "group": "texture",
     "label": "published",
     "n": "3 seeds",
@@ -7220,7 +7220,7 @@
     "value": 0.9880256196045668
   },
   "mvtec.cat.hazelnut.auroc_k8": {
-    "display": "0.994",
+    "display": "99.4%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7231,7 +7231,7 @@
     "value": 0.9941666666666666
   },
   "mvtec.cat.leather.auroc_k8": {
-    "display": "1.000",
+    "display": "100.0%",
     "group": "texture",
     "label": "published",
     "n": "3 seeds",
@@ -7242,7 +7242,7 @@
     "value": 1.0
   },
   "mvtec.cat.metal_nut.auroc_k8": {
-    "display": "0.996",
+    "display": "99.6%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7253,7 +7253,7 @@
     "value": 0.996415770609319
   },
   "mvtec.cat.pill.auroc_k8": {
-    "display": "0.904",
+    "display": "90.4%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7264,7 +7264,7 @@
     "value": 0.904073467903255
   },
   "mvtec.cat.screw.auroc_k8": {
-    "display": "0.830",
+    "display": "83.0%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7275,7 +7275,7 @@
     "value": 0.8296782127485139
   },
   "mvtec.cat.tile.auroc_k8": {
-    "display": "0.991",
+    "display": "99.1%",
     "group": "texture",
     "label": "published",
     "n": "3 seeds",
@@ -7286,7 +7286,7 @@
     "value": 0.9908609908609908
   },
   "mvtec.cat.toothbrush.auroc_k8": {
-    "display": "0.996",
+    "display": "99.6%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7297,7 +7297,7 @@
     "value": 0.9962962962962963
   },
   "mvtec.cat.transistor.auroc_k8": {
-    "display": "0.865",
+    "display": "86.5%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7308,7 +7308,7 @@
     "value": 0.8654166666666666
   },
   "mvtec.cat.wood.auroc_k8": {
-    "display": "0.978",
+    "display": "97.8%",
     "group": "texture",
     "label": "published",
     "n": "3 seeds",
@@ -7319,7 +7319,7 @@
     "value": 0.9783625730994152
   },
   "mvtec.cat.zipper.auroc_k8": {
-    "display": "0.967",
+    "display": "96.7%",
     "group": "object",
     "label": "published",
     "n": "3 seeds",
@@ -7334,7 +7334,7 @@
       0.9267271214489124,
       0.9814284315802512
     ],
-    "display": "0.956",
+    "display": "95.6%",
     "label": "published",
     "n": "15 categories, 3 seeds",
     "source": "docs/sprint/S2_RESULTS/summary.json",
@@ -7575,7 +7575,7 @@
   },
   "probe.screw_auroc_vits448_k16": {
     "caveat": "Settings (448 px, k=16) chosen after the published run; threshold still set on train-good images.",
-    "display": "0.937",
+    "display": "93.7%",
     "label": "exploratory",
     "n": "3 seeds",
     "source": "experiments/2026-12-27-probe/per_seed.csv",
@@ -7631,7 +7631,7 @@
     "value": 6
   },
   "screw.auroc_k8": {
-    "display": "0.830",
+    "display": "83.0%",
     "label": "published",
     "n": "3 seeds",
     "source": "docs/sprint/S2_RESULTS/summary.json",
@@ -7639,7 +7639,7 @@
     "value": 0.8296782127485139
   },
   "screw.patchcore_auroc_k8": {
-    "display": "0.627",
+    "display": "62.7%",
     "label": "published",
     "n": "3 seeds",
     "source": "docs/sprint/S2_RESULTS/summary.json",
@@ -8014,6 +8014,14 @@
     "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 5
   },
+  "text.50pct": {
+    "display": "50%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
+    "value": 0.5
+  },
   "text.5pct": {
     "display": "5%",
     "label": "rule",
@@ -8021,6 +8029,14 @@
     "source": "rule:T-B3 approved mockup presentation and fixed method",
     "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.05
+  },
+  "text.60pct": {
+    "display": "60%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
+    "value": 0.6
   },
   "text.64": {
     "display": "64",
@@ -8030,6 +8046,22 @@
     "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 64
   },
+  "text.70pct": {
+    "display": "70%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
+    "value": 0.7
+  },
+  "text.75pct": {
+    "display": "75%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
+    "value": 0.75
+  },
   "text.8": {
     "display": "8",
     "label": "rule",
@@ -8037,6 +8069,22 @@
     "source": "rule:T-B3 approved mockup presentation and fixed method",
     "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 8
+  },
+  "text.80pct": {
+    "display": "80%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
+    "value": 0.8
+  },
+  "text.90pct": {
+    "display": "90%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:T-B3 approved mockup presentation and fixed method",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
+    "value": 0.9
   },
   "text.95pct": {
     "display": "95%",
@@ -8428,7 +8476,7 @@
   },
   "visa.cat.candle.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.945",
+    "display": "94.5%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Candle",
@@ -8438,7 +8486,7 @@
   },
   "visa.cat.candle.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.969",
+    "display": "96.9%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Candle",
@@ -8448,7 +8496,7 @@
   },
   "visa.cat.candle.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.915",
+    "display": "91.5%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Candle",
@@ -8458,7 +8506,7 @@
   },
   "visa.cat.candle.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.936",
+    "display": "93.6%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Candle",
@@ -8540,7 +8588,7 @@
   },
   "visa.cat.capsules.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.944",
+    "display": "94.4%",
     "label": "exploratory",
     "n": "60 good, 100 defective",
     "name": "Capsules",
@@ -8550,7 +8598,7 @@
   },
   "visa.cat.capsules.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.977",
+    "display": "97.7%",
     "label": "exploratory",
     "n": "60 good, 100 defective",
     "name": "Capsules",
@@ -8560,7 +8608,7 @@
   },
   "visa.cat.capsules.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.903",
+    "display": "90.3%",
     "label": "exploratory",
     "n": "60 good, 100 defective",
     "name": "Capsules",
@@ -8570,7 +8618,7 @@
   },
   "visa.cat.capsules.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.948",
+    "display": "94.8%",
     "label": "exploratory",
     "n": "60 good, 100 defective",
     "name": "Capsules",
@@ -8652,7 +8700,7 @@
   },
   "visa.cat.cashew.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.934",
+    "display": "93.4%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Cashew",
@@ -8662,7 +8710,7 @@
   },
   "visa.cat.cashew.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.964",
+    "display": "96.4%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Cashew",
@@ -8672,7 +8720,7 @@
   },
   "visa.cat.cashew.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.893",
+    "display": "89.3%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Cashew",
@@ -8682,7 +8730,7 @@
   },
   "visa.cat.cashew.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.957",
+    "display": "95.7%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Cashew",
@@ -8764,7 +8812,7 @@
   },
   "visa.cat.chewinggum.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.976",
+    "display": "97.6%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Chewing gum",
@@ -8774,7 +8822,7 @@
   },
   "visa.cat.chewinggum.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.994",
+    "display": "99.4%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Chewing gum",
@@ -8784,7 +8832,7 @@
   },
   "visa.cat.chewinggum.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.954",
+    "display": "95.4%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Chewing gum",
@@ -8794,7 +8842,7 @@
   },
   "visa.cat.chewinggum.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.972",
+    "display": "97.2%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Chewing gum",
@@ -8876,7 +8924,7 @@
   },
   "visa.cat.fryum.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.918",
+    "display": "91.8%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Fryum",
@@ -8886,7 +8934,7 @@
   },
   "visa.cat.fryum.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.957",
+    "display": "95.7%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Fryum",
@@ -8896,7 +8944,7 @@
   },
   "visa.cat.fryum.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.872",
+    "display": "87.2%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Fryum",
@@ -8906,7 +8954,7 @@
   },
   "visa.cat.fryum.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.896",
+    "display": "89.6%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Fryum",
@@ -8988,7 +9036,7 @@
   },
   "visa.cat.macaroni1.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.797",
+    "display": "79.7%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 1",
@@ -8998,7 +9046,7 @@
   },
   "visa.cat.macaroni1.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.858",
+    "display": "85.8%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 1",
@@ -9008,7 +9056,7 @@
   },
   "visa.cat.macaroni1.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.735",
+    "display": "73.5%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 1",
@@ -9018,7 +9066,7 @@
   },
   "visa.cat.macaroni1.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.824",
+    "display": "82.4%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 1",
@@ -9100,7 +9148,7 @@
   },
   "visa.cat.macaroni2.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.740",
+    "display": "74.0%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 2",
@@ -9110,7 +9158,7 @@
   },
   "visa.cat.macaroni2.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.807",
+    "display": "80.7%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 2",
@@ -9120,7 +9168,7 @@
   },
   "visa.cat.macaroni2.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.674",
+    "display": "67.4%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 2",
@@ -9130,7 +9178,7 @@
   },
   "visa.cat.macaroni2.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.713",
+    "display": "71.3%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "Macaroni 2",
@@ -9212,7 +9260,7 @@
   },
   "visa.cat.pcb1.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.857",
+    "display": "85.7%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 1",
@@ -9222,7 +9270,7 @@
   },
   "visa.cat.pcb1.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.903",
+    "display": "90.3%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 1",
@@ -9232,7 +9280,7 @@
   },
   "visa.cat.pcb1.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.800",
+    "display": "80.0%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 1",
@@ -9242,7 +9290,7 @@
   },
   "visa.cat.pcb1.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.859",
+    "display": "85.9%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 1",
@@ -9324,7 +9372,7 @@
   },
   "visa.cat.pcb2.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.847",
+    "display": "84.7%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 2",
@@ -9334,7 +9382,7 @@
   },
   "visa.cat.pcb2.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.896",
+    "display": "89.6%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 2",
@@ -9344,7 +9392,7 @@
   },
   "visa.cat.pcb2.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.793",
+    "display": "79.3%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 2",
@@ -9354,7 +9402,7 @@
   },
   "visa.cat.pcb2.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.829",
+    "display": "82.9%",
     "label": "exploratory",
     "n": "100 good, 100 defective",
     "name": "PCB 2",
@@ -9436,7 +9484,7 @@
   },
   "visa.cat.pcb3.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.893",
+    "display": "89.3%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 3",
@@ -9446,7 +9494,7 @@
   },
   "visa.cat.pcb3.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.935",
+    "display": "93.5%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 3",
@@ -9456,7 +9504,7 @@
   },
   "visa.cat.pcb3.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.848",
+    "display": "84.8%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 3",
@@ -9466,7 +9514,7 @@
   },
   "visa.cat.pcb3.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.883",
+    "display": "88.3%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 3",
@@ -9548,7 +9596,7 @@
   },
   "visa.cat.pcb4.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.931",
+    "display": "93.1%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 4",
@@ -9558,7 +9606,7 @@
   },
   "visa.cat.pcb4.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.965",
+    "display": "96.5%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 4",
@@ -9568,7 +9616,7 @@
   },
   "visa.cat.pcb4.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.893",
+    "display": "89.3%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 4",
@@ -9578,7 +9626,7 @@
   },
   "visa.cat.pcb4.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.937",
+    "display": "93.7%",
     "label": "exploratory",
     "n": "101 good, 100 defective",
     "name": "PCB 4",
@@ -9660,7 +9708,7 @@
   },
   "visa.cat.pipe_fryum.auroc": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.972",
+    "display": "97.2%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Pipe fryum",
@@ -9670,7 +9718,7 @@
   },
   "visa.cat.pipe_fryum.auroc_ci_hi": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.991",
+    "display": "99.1%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Pipe fryum",
@@ -9680,7 +9728,7 @@
   },
   "visa.cat.pipe_fryum.auroc_ci_lo": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.946",
+    "display": "94.6%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Pipe fryum",
@@ -9690,7 +9738,7 @@
   },
   "visa.cat.pipe_fryum.auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.963",
+    "display": "96.3%",
     "label": "exploratory",
     "n": "50 good, 100 defective",
     "name": "Pipe fryum",
@@ -9862,7 +9910,7 @@
   },
   "visa.macro_auroc_k16": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.896",
+    "display": "89.6%",
     "label": "exploratory",
     "n": "12 categories, 1 seed",
     "source": "experiments/2026-12-27-visa/results.csv",
@@ -9871,7 +9919,7 @@
   },
   "visa.macro_auroc_k8": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "0.893",
+    "display": "89.3%",
     "label": "exploratory",
     "n": "12 categories, 1 seed",
     "source": "experiments/2026-12-27-visa/results.csv",

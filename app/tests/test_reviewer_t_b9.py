@@ -52,10 +52,10 @@ def test_category_keys_are_sourced():
     assert len(cats) == values["mvtec.n_categories"]["value"] == 15
     for key, row in cats.items():
         assert row["source"] == "docs/sprint/S2_RESULTS/summary.json" and row["source_commit"], key
-        assert row["display"] == f'{row["value"]:.3f}'
+        assert row["display"] == f'{row["value"] * 100:.1f}%'
     assert min(cats, key=lambda k: cats[k]["value"]) == "mvtec.cat.screw.auroc_k8"
     assert cats["mvtec.cat.screw.auroc_k8"]["value"] == values["screw.auroc_k8"]["value"]
-    assert values["mvtec.cat.bottle.auroc_k8"]["display"] == "0.998"
+    assert values["mvtec.cat.bottle.auroc_k8"]["display"] == "99.8%"
 
 
 def test_ksdd2_absent_is_running_without_numbers():
@@ -75,7 +75,7 @@ def test_ksdd2_json_reader(monkeypatch):
         for field in ("auroc", "auroc_ci_lo", "auroc_ci_hi", "recall", "recall_lb95", "false_alarm_rate", "fa_ub95"):
             assert f"ksdd2.{c}.{field}" in values
     assert values["ksdd2.k8.recall"]["display"] == "60.0%"
-    assert values["ksdd2.full.auroc_ci_hi"]["display"] == "0.940"
+    assert values["ksdd2.full.auroc_ci_hi"]["display"] == "94.0%"
     assert "not our partner's parts" in values["ksdd2.k8.auroc"]["caveat"]
 
 

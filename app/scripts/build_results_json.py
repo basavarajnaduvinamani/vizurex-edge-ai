@@ -12,6 +12,11 @@ ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "app/visurex_app/reviewer/results.json"
 
 
+def auc(v):
+    """AUROC display: percent with one decimal (0.940 -> 94.0%)."""
+    return f"{v * 100:.1f}%"
+
+
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
@@ -118,7 +123,7 @@ def mvtec_categories(add, summary, s2):
     add("mvtec.n_categories", len(rows), str(len(rows)), s2, n="categories")
     for row in rows:
         value = row["image_auroc"]["mean"]
-        add(f'mvtec.cat.{row["category"]}.auroc_k8', value, f"{value:.3f}", s2, n="3 seeds",
+        add(f'mvtec.cat.{row["category"]}.auroc_k8', value, auc(value), s2, n="3 seeds",
             name=CATEGORY_NAMES.get(row["category"], row["category"]), group=row["group"],
             std=row["image_auroc"]["std"])
 
@@ -206,7 +211,7 @@ def ksdd2(add, code_sha):
         for field in ("auroc", "auroc_ci_lo", "auroc_ci_hi"):
             value = float(row[field])
             assert 0 <= value <= 1, (c, field)
-            add(f"ksdd2.{c}.{field}", value, f"{value:.3f}", source, n=f'{row["n_good"]} good, {row["n_defect"]} defective',
+            add(f"ksdd2.{c}.{field}", value, auc(value), source, n=f'{row["n_good"]} good, {row["n_defect"]} defective',
                 caveat=label, seeds=row["seeds"])
         for field in ("recall", "recall_lb95", "false_alarm_rate", "fa_ub95"):
             value = float(row[field])
@@ -269,10 +274,10 @@ def kconfirm(add, code_sha):
     add("kconfirm.condition", result["k"], result["k"], result_rel)
     auroc = float(result["image_auroc_secondary"])
     lo, hi = (float(v) for v in result["auroc_ci"])
-    add("kconfirm.auroc", auroc, f"{auroc:.3f}", result_rel, label="published",
+    add("kconfirm.auroc", auroc, auc(auroc), result_rel, label="published",
         n=f"{n} defective, {n_good} good; secondary, not part of the bar")
-    add("kconfirm.auroc_ci_lo", lo, f"{lo:.3f}", result_rel)
-    add("kconfirm.auroc_ci_hi", hi, f"{hi:.3f}", result_rel)
+    add("kconfirm.auroc_ci_lo", lo, auc(lo), result_rel)
+    add("kconfirm.auroc_ci_hi", hi, auc(hi), result_rel)
     prereg_sha = git("rev-parse", "da58145")
     assert result["prereg_commit"] == prereg_sha
     for key, short, what in KCONFIRM_COMMITS:
@@ -400,7 +405,7 @@ def visa(add, path=None):
         for field in ("auroc", "auroc_ci_lo", "auroc_ci_hi"):
             if field in num:
                 assert 0 <= num[field] <= 1, (cat, field)
-                add(P + field, num[field], f"{num[field]:.3f}", rel, n=n, name=VISA_NAMES[cat], **meta)
+                add(P + field, num[field], auc(num[field]), rel, n=n, name=VISA_NAMES[cat], **meta)
         for field, value in counts.items():
             totals[field] += value
             add(P + field, value, str(value), rel, **meta)
@@ -412,13 +417,13 @@ def visa(add, path=None):
         add(P + "fa_ub95", ub, f"{ub * 100:.1f}%", rel, n=f'{counts["good"]} good', **meta)
         if 8 in by_k[cat]:
             v = float(by_k[cat][8][cols["auroc"]])
-            add(P + "auroc_k8", v, f"{v:.3f}", rel, n=n, name=VISA_NAMES[cat], **meta)
+            add(P + "auroc_k8", v, auc(v), rel, n=n, name=VISA_NAMES[cat], **meta)
     meta = dict(label="exploratory", caveat=VISA_LABEL)
     macro = sum(float(by_k[c][16][cols["auroc"]]) for c in cats) / len(cats)
-    add("visa.macro_auroc_k16", macro, f"{macro:.3f}", rel, n=f"{len(cats)} categories, 1 seed", **meta)
+    add("visa.macro_auroc_k16", macro, auc(macro), rel, n=f"{len(cats)} categories, 1 seed", **meta)
     if all(8 in by_k[c] for c in cats):
         m8 = sum(float(by_k[c][8][cols["auroc"]]) for c in cats) / len(cats)
-        add("visa.macro_auroc_k8", m8, f"{m8:.3f}", rel, n=f"{len(cats)} categories, 1 seed", **meta)
+        add("visa.macro_auroc_k8", m8, auc(m8), rel, n=f"{len(cats)} categories, 1 seed", **meta)
     ranked = sorted(cats, key=lambda c: (float(by_k[c][16][cols["auroc"]]), c))
     add("visa.hardest", ranked[0], VISA_NAMES[ranked[0]], rel, **meta)
     add("visa.easiest", ranked[-1], VISA_NAMES[ranked[-1]], rel, **meta)
@@ -613,7 +618,7 @@ def accuracy_v2(add, code_sha=None, path=None):
             seeds.add(r["seeds"])
             name = VISA_NAMES.get(cat) or cat.replace("_", " ").capitalize()
             n = f"{n_good} good, {n_def} defective"
-            add(C + "image_auroc", r["image_auroc"], f'{r["image_auroc"]:.3f}', rel, n=n + f', mean of {r["seeds"]} seeds',
+            add(C + "image_auroc", r["image_auroc"], auc(r["image_auroc"]), rel, n=n + f', mean of {r["seeds"]} seeds',
                 name=name, **meta)
             for field in ("caught", "n_defect", "false_alarms", "n_good"):
                 totals[field] += r[field]
@@ -631,7 +636,7 @@ def accuracy_v2(add, code_sha=None, path=None):
                     caveat="ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.")
             for field in ("pixel_auroc", "aupro"):
                 if field in r:
-                    add(C + field, r[field], f"{r[field]:.3f}", rel, n="mean over seeds", **meta)
+                    add(C + field, r[field], auc(r[field]) if field == "pixel_auroc" else f"{r[field]:.3f}", rel, n="mean over seeds", **meta)
         macro_raw = ds.get("macro") or {}
         macro = sum(aurocs) / len(aurocs)
         given = _pick(macro_raw, ("image_auroc_mean",)) or _pick(ds, ("macro_image_auroc", "macro_auroc"))
@@ -639,7 +644,7 @@ def accuracy_v2(add, code_sha=None, path=None):
             raise ValueError(f"accuracy v2: {d} macro image AUROC {given} != recomputed mean {macro:.6f}")
         if macro_raw.get("n_categories") is not None and int(macro_raw["n_categories"]) != len(cats):
             raise ValueError(f"accuracy v2: {d} macro n_categories {macro_raw['n_categories']} != {len(cats)}")
-        add(P + "macro_auroc", macro, f"{macro:.3f}", rel, n=f"mean of {len(cats)} categories", **meta)
+        add(P + "macro_auroc", macro, auc(macro), rel, n=f"mean of {len(cats)} categories", **meta)
         add(P + "seeds", max(seeds), str(max(seeds)), rel, **meta)
         for field, value in totals.items():
             add(P + field, value, str(value), rel, n=f"pooled over {len(cats)} categories, seed 0", **meta)
@@ -662,7 +667,7 @@ def accuracy_v2(add, code_sha=None, path=None):
             value = _pred(_pick(pred, names))
             if value is None:
                 continue
-            fmt = (lambda v: f"{v:.3f}") if metric == "auroc" else pct
+            fmt = auc if metric == "auroc" else pct
             shown = f"{fmt(value[0])}–{fmt(value[1])}" if isinstance(value, list) else fmt(value)
             extra = {}
             if isinstance(value, list):
@@ -1088,7 +1093,11 @@ def compute_roadmap(add, code_sha=None, path=None):
             evidence = "commit/" + evidence[7:]
         elif not evidence.startswith("https://") and evidence != "rule":
             evidence = "blob/" + source_commit(evidence) + "/" + evidence
-        add("compute." + key, row["value"], row["display"], rel, label=row["label"], kind=row["kind"],
+        display = row["display"]
+        if (row["kind"] in ("dev", "proj") and "AUROC" in row["note"]
+                and isinstance(row["value"], float) and 0 <= row["value"] <= 1):
+            display = auc(row["value"])
+        add("compute." + key, row["value"], display, rel, label=row["label"], kind=row["kind"],
             evidence=evidence, note=row["note"])
     entries = data["entries"]
     if "plan.claim_caught" in entries and "plan.claim_defects" in entries:
@@ -1119,14 +1128,14 @@ def generate():
     summary = json.loads((ROOT / s2).read_text())
     macro = next(r for r in summary["macro"] if
                  (r["group"], r["method"], r["k"]) == ("all", "dinov2_vits14", "8"))
-    add("mvtec.macro_auroc_k8", macro["mean"], f'{macro["mean"]:.3f}', s2,
+    add("mvtec.macro_auroc_k8", macro["mean"], auc(macro["mean"]), s2,
         n=f'{len(macro["categories"])} categories, 3 seeds', ci95=macro["ci95"])
     for method, key in (("dinov2_vits14", "screw.auroc_k8"),
                         ("patchcore_wrn50", "screw.patchcore_auroc_k8")):
         row = next(r for r in summary["category_results"] if
                    (r["category"], r["method"], r["k"]) == ("screw", method, "8"))
         value = row["image_auroc"]["mean"]
-        add(key, value, f"{value:.3f}", s2, n="3 seeds")
+        add(key, value, auc(value), s2, n="3 seeds")
 
     probe = "experiments/2026-12-27-probe/per_seed.csv"
     with (ROOT / probe).open(encoding="utf-8") as handle:
@@ -1134,7 +1143,7 @@ def generate():
     selected = [r for r in rows if r["method"] == "ViT-S-14-448" and r["k"] == "16"]
     assert sorted(int(r["seed"]) for r in selected) == [0, 1, 2]
     value = sum(float(r["auroc"]) for r in selected) / len(selected)
-    add("probe.screw_auroc_vits448_k16", value, f"{value:.3f}", probe,
+    add("probe.screw_auroc_vits448_k16", value, auc(value), probe,
         label="exploratory", n="3 seeds",
         caveat="Settings (448 px, k=16) chosen after the published run; threshold still set on train-good images.")
     for field, count, key in (("n_good", 41, "screw.test_good"),
@@ -1272,6 +1281,7 @@ def generate():
 
     # Presentation constants from the approved task and fixed protocol.
     constants = {"1.0": 1., "0.5": .5, "0.75": .75, "0.50": .5, "0.60": .6, "0.70": .7, "0.80": .8, "0.90": .9, "1.00": 1., "0.6": .6, "0.7": .7, "0.8": .8, "0.9": .9, "5%": .05, "95%": .95, "100%": 1., "100.0%": 1.,
+                 "50%": .5, "60%": .6, "70%": .7, "75%": .75, "80%": .8, "90%": .9,
                  "0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5,
                  "8": 8, "14": 14, "16": 16, "64": 64, "224": 224, "448": 448,
                  "26": 26, "2026": 2026, "1024": 1024, "0.13": .13, "0.27": .27, "000": "000", "001": "001"}

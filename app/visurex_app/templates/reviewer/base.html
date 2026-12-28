@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}{{ title }} | VisureX{% endblock %}</title>
+{% set full_title = doc_title or (title ~ " | VisureX") %}<title>{% block title %}{{ full_title }}{% endblock %}</title>
 {% set desc = description or 'VisureX photographs small metal parts from four sides, compares every view with known-good parts and shows the inspector where to look. The inspector decides.' %}
 <meta name="description" content="{{ desc }}">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VisureX">
-<meta property="og:title" content="{{ title }} | VisureX">
+<meta property="og:title" content="{{ full_title }}">
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content='{{ canonical or (site_url ~ "/") }}'>
 <meta property="og:image" content='{{ site_url }}/static/og.png?v={{ asset_v }}'>
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="VisureX: a real MVTec screw photo with its heatmap and the line Visual inspection that earns trust, one check at a time.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ title }} | VisureX">
+<meta name="twitter:title" content="{{ full_title }}">
 <meta name="twitter:description" content="{{ desc }}">
 <meta name="twitter:image" content='{{ site_url }}/static/og.png?v={{ asset_v }}'>
 <link rel="icon" href="/static/favicon.svg?v={{ asset_v }}" type="image/svg+xml">

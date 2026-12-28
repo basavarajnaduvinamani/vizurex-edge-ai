@@ -74,11 +74,14 @@ def mark_external(html):
 def page_meta(page, values, n=None):
     """Meta description per page (also og:description); numbers come from results.json."""
     caught, good = values["evidence.assist_defective"]["display"], values["evidence.assist_good"]["display"]
+    v2 = "acc2.mvtec_ad.macro_auroc" in values
+    mvtec = values["acc2.mvtec_ad.macro_auroc" if v2 else "mvtec.macro_auroc_k8"]["display"]
+    ncat = values["acc2.mvtec_ad.n_categories" if v2 else "mvtec.n_categories"]["display"]
     text = {
         "landing": "VisureX photographs small metal parts from four sides, compares every view with known-good "
                    "parts and shows the inspector where to look. The inspector decides.",
-        "results": f"Public benchmark results for VisureX: image AUROC {values['mvtec.macro_auroc_k8']['display']} "
-                   f"on MVTec AD, a pre-registered screw run published as a miss, and every miss shown. "
+        "results": f"Public benchmark results for VisureX: image AUROC {mvtec} "
+                   f"on MVTec AD, all {ncat} categories, a pre-registered screw run published as a miss, and every miss shown. "
                    "Each number links to its source.",
         "evidence": f"What a VisureX check must pass before it assists an inspector: {caught} of {caught} defects "
                     f"caught and 0 of {good} good parts flagged on a held-out test. Every real part is Manual today.",
@@ -193,8 +196,11 @@ def trust_status(values):
     defects_met = defects >= need_defects and caught == defects
     good_met = good >= need_good and false_alarms == 0
     met = defects_met and good_met
-    return dict(rung="Shadowing", met=met, defects_met=defects_met, good_met=good_met, ladder=LADDER,
-                label="Shadowing — requirements not met" if not met else "Shadowing — replay only, not a live run")
+    # A real error (a missed defect, a flagged good piece) is a miss; too few pieces seen so far is only "on track".
+    defects_err, good_err = caught < defects, false_alarms > 0
+    return dict(rung="Shadowing", met=met, defects_met=defects_met, good_met=good_met,
+                defects_err=defects_err, good_err=good_err, ladder=LADDER,
+                label="Shadowing — not ready to assist yet" if not met else "Shadowing — replay only, not a live run")
 
 
 # ---- T-B16 tools ----------------------------------------------------------------------------
@@ -330,7 +336,8 @@ def build_router(ident, env):
 
     @router.get("/")
     def landing():
-        return render(1, "Overview", "reviewer/landing.html", "landing")
+        return render(1, "Overview", "reviewer/landing.html", "landing",
+                      doc_title="VisureX: visual inspection for small metal parts")
 
     @router.get("/results")
     def results():

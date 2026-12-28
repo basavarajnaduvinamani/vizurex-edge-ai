@@ -10,10 +10,10 @@ STATIC = Path(__file__).resolve().parents[1] / "visurex_app/static"
 
 def test_results_claims_and_order():
     text=TestClient(app).get("/results").text
-    for value in ("0.956","0.830","0.627","bf4c170","We do not claim"):
+    for value in ("95.6%","83.0%","62.7%","bf4c170","We do not claim"):
         assert value in text
     bench = text.index('id="benchmark"')
-    assert text.index(">0.830<", bench) < text.index(">0.956<", bench)
+    assert text.index(">83.0%<", bench) < text.index(">95.6%<", bench)
     assert "Miss" in text
     assert 'data-claims="not"' in text
     for line in ("Any result on real plant parts", "Latency on the target laptop or phone", "That the conveyor exists"):

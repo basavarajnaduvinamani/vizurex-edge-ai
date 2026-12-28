@@ -42,7 +42,7 @@ def test_reader_with_ci_fixture():
     assert v["visa.macro_auroc_k8"]["value"] == pytest.approx((.93 + .71 + .86) / 3)
     assert v["visa.hardest"]["value"] == "macaroni2" and v["visa.easiest"]["value"] == "candle"
     assert v["visa.hardest"]["display"] == "Macaroni 2"
-    assert v["visa.cat.candle.auroc_ci_lo"]["display"] == "0.910"
+    assert v["visa.cat.candle.auroc_ci_lo"]["display"] == "91.0%"
     assert v["visa.cat.candle.caught"]["value"] == 62 and v["visa.cat.candle.good"]["value"] == 100
     # Bounds are recomputed from the counts (Clopper-Pearson), not copied from text columns.
     assert v["visa.cat.candle.recall_lb95"]["value"] == pytest.approx(gen.lower_bound(62, 100), abs=1e-9)
@@ -150,7 +150,7 @@ def test_model_card_sources_and_overview():
     sources = get("/sources")
     assert 'id="g-visa"' in sources and "VisA benchmark (smoke run)" in sources
     overview = visible(get("/"))
-    assert "VisA (a single-seed smoke run, then one frozen Accuracy v2 run on its report split)" in overview and "Not on plant parts." in overview
+    assert "VisA (a single-seed smoke run, then one frozen Model v2 run on its report split)" in overview and "Not on plant parts." in overview
 
 
 def test_model_card_and_overview_absent(monkeypatch):

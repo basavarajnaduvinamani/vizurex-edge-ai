@@ -159,14 +159,15 @@ def test_step4_trust_ladder_never_assisting(pack):
     assert 'class="rung now" data-rung="Assisting"' not in text
     status = re.search(r'<div class="status" data-status="(\w+)">(.*?)</div>', text, re.S)
     assert status.group(1) == "Shadowing" and "Assisting" not in status.group(2)
-    assert "Shadowing — requirements not met" in status.group(2)
+    assert "Shadowing — not ready to assist yet" in status.group(2)
     values = load_results()
     target = re.search(r'<span class="target">(.*?)</span></li>', text, re.S).group(1)
     assert 'data-src="evidence.assist_defective">29<' in target and 'data-src="evidence.assist_good">59<' in target
     row = re.search(r'<tr data-req="defects">(.*?)</tr>', text, re.S).group(1)
     assert f'data-src="samples.caught">{values["samples.caught"]["display"]}<' in row
-    assert f'data-src="samples.defects">{values["samples.defects"]["display"]}<' in row and "Not met" in row
-    assert "Not met" in re.search(r'<tr data-req="good">(.*?)</tr>', text, re.S).group(1)
+    assert f'data-src="samples.defects">{values["samples.defects"]["display"]}<' in row and "Missed" in row
+    assert "On track" in re.search(r'<tr data-req="good">(.*?)</tr>', text, re.S).group(1)
+    assert "Not met" not in text
 
 
 def test_trust_status_capped_at_shadowing():
@@ -176,7 +177,10 @@ def test_trust_status_capped_at_shadowing():
         values[key] = dict(values[key], value=value)
     status = routes.trust_status(values)
     assert status["met"] and status["rung"] == "Shadowing" and "Assisting" not in status["label"]
-    assert routes.trust_status(load_results())["label"] == "Shadowing — requirements not met"
+    real = routes.trust_status(load_results())
+    assert real["label"] == "Shadowing — not ready to assist yet"
+    # Missed defects are an error; zero false alarms on too few good pieces is only "on track".
+    assert real["defects_err"] and not real["good_err"] and not real["good_met"]
 
 
 def test_step5_inspector_check(pack):

@@ -1,0 +1,8 @@
+{# Headline results strip, shared by the Overview hero and the top of /results. Confirmed first; every tile keeps its label. #}
+{% from 'reviewer/_num.html' import num, src with context %}
+{% macro hl_tag(d) -%}
+{% if results['acc2.' ~ d ~ '.label'].value == 'CONFIRM' %}<span class="tag" data-hl-tag="confirmed">Confirmed</span>{% else %}<span class="tag dash" data-hl-tag="development">Development</span>{% endif %}
+{%- endmacro %}
+{% macro headline() -%}
+{% if 'acc2.mvtec_ad.macro_auroc' in results and 'acc2.visa_report.macro_auroc' in results and 'acc2.ksdd2.macro_auroc' in results %}<div class="hl" data-hl data-src-scope aria-label="Headline benchmark results"><a class="hl-i" href="/results#acc2" data-hl-ds="visa_report"><b class="num">{{ num('acc2.visa_report.macro_auroc') }}</b><span class="hl-l"><bdi data-ui-ordinal>VisA</bdi> · held-out half · image AUROC</span>{{ hl_tag('visa_report') }}</a><a class="hl-i" href="/results#acc2" data-hl-ds="mvtec_ad"><b class="num">{{ num('acc2.mvtec_ad.macro_auroc') }}</b><span class="hl-l">MVTec AD · all {{ num('acc2.mvtec_ad.n_categories') }} categories · image AUROC</span>{{ hl_tag('mvtec_ad') }}</a><a class="hl-i" href="/results#acc2" data-hl-ds="ksdd2"><b class="num">{{ num('acc2.ksdd2.macro_auroc') }}</b><span class="hl-l"><bdi data-ui-ordinal>KolektorSDD2</bdi> · real production line · image AUROC</span>{{ hl_tag('ksdd2') }}</a><p class="hl-n">Image AUROC: how reliably defective images score above good ones ({{ num('text.100pct') }} = always). Mean of three runs. One laptop GPU, no training, {{ num('text.16') }} good reference images per part, no defect examples. {{ src('acc2.visa_report.macro_auroc', 'Source') }}</p></div>{% endif %}
+{%- endmacro %}

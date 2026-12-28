@@ -105,11 +105,11 @@ def test_fonts_preloaded_and_fallback_sized():
     assert "size-adjust:95.9%" in css and "ascent-override" in css
 
 
-def test_auroc_three_decimals_everywhere():
+def test_auroc_percent_one_decimal_everywhere():
     values = load_results()
     for key, row in values.items():
         if "auroc" in key:
-            assert re.fullmatch(r"\d\.\d{3}", row["display"]), (key, row["display"])
+            assert re.fullmatch(r"\d{1,3}\.\d%", row["display"]), (key, row["display"])
 
 
 @pytest.mark.parametrize("route", PAGES + ["/try?step=5&d=rrartr&piece=p3"])
@@ -128,7 +128,9 @@ def test_copy_rules(route):
 def test_step4_numeric_columns_and_status():
     text = client.get("/try?step=4").text
     assert '<th class="r">Target</th><th class="r">This replay</th>' in text
-    assert text.count('<span class="stv not">Not met</span>') == 2 and "<b>Not met</b>" not in text
+    # A real error reads Missed; too few pieces seen so far reads On track, never a failure.
+    assert text.count('<span class="stv miss">Missed</span>') == 1 and text.count('<span class="stv track">On track</span>') == 1
+    assert "Not met" not in text
 
 
 def test_step5_picker_is_a_radio_group_with_thumbnails():

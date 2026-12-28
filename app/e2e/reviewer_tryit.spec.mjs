@@ -31,7 +31,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       await expect(page.locator('#flow')).toHaveAttribute('data-step', String(n));
       await expect(page).toHaveURL(new RegExp('step=' + n));
       await expect(page.locator('[data-honesty]')).toHaveText(CHIP);
-      if (n === 4) await expect(page.locator('.status')).toHaveText(/Shadowing — requirements not met/);
+      if (n === 4) await expect(page.locator('.status')).toHaveText(/Shadowing — not ready to assist yet/);
       // The header "Next: Evidence" waits for step 5; until then the step action is the only call to action.
       await expect(page.locator('header .hr .nx')).toBeVisible({ visible: n === 5 });
     }

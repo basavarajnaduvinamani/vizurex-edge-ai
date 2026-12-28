@@ -85,8 +85,8 @@ test('sampling: one percentage format, also after the planner recalculates', asy
 test('Overview: best result line links to the Results anchors', async ({ page }) => {
   await page.goto('/');
   const best = page.locator('[data-best]');
-  await expect(best).toContainText('Best exploratory result so far: KolektorSDD2 (real production images)');
-  await best.getByRole('link', { name: 'The pre-registered screw test missed its bar.' }).click();
+  await expect(best).toContainText('Pre-registered KolektorSDD2 check: passed');
+  await best.getByRole('link', { name: 'Pre-registered screw test: missed its bar' }).click();
   await expect(page).toHaveURL(/\/results#prereg$/);
   await expect(page.locator('#prereg')).toBeInViewport();
 });

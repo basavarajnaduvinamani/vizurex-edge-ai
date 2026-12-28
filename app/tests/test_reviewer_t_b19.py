@@ -121,22 +121,20 @@ def test_live_card_marks_the_model_stamp_and_parity_line():
 def test_overview_names_the_best_result_from_keys():
     values = load_results()
     text = get("/")
-    line = re.search(r'<p class="best" data-best data-src-scope>(.*?)</p>', text, re.S).group(1)
-    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", line))
-    assert plain == ("Best exploratory result so far: KolektorSDD2 (real production images), {} of {} defects caught, {} of {} good "
-                     "flagged (source). The pre-registered screw test missed its bar. Pre-registered KolektorSDD2 "
-                     "check: passed its bar, {} of {} never-scored defects caught; public data, below the product "
-                     "bar. Accuracy v2 (pre-registered rebuild) on VisA (report split): {} of {} defects caught "
-                     "(lower bound {}), {} of {} good flagged. Screw on the rebuilt model: {} of {} defects caught, still below "
-                     "the bar.").format(
-        *(values[k]["display"] for k in ("explore.ksdd2.caught", "ksdd2.full.n_defect",
-                                          "explore.ksdd2.false_alarms", "ksdd2.full.n_good",
-                                          "kconfirm.caught", "kconfirm.n_defect",
-                                          "acc2.visa_report.caught", "acc2.visa_report.n_defect",
-                                          "acc2.visa_report.recall_lb95", "acc2.visa_report.false_alarms",
-                                          "acc2.visa_report.n_good", "acc2.mvtec_ad.cat.screw.caught",
-                                          "acc2.mvtec_ad.cat.screw.n_defect")))
-    assert 'href="/results#ksdd2"' in line and 'href="/results#prereg"' in line
+    line = re.search(r'<ul class="best" data-best data-src-scope[^>]*>(.*?)</ul>', text, re.S).group(1)
+    items = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", li)).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", line, re.S)]
+    d = lambda k: values[k]["display"]
+    assert items == [
+        "VisA (report split), Model v2: {} of {} defects caught, {} of {} good flagged".format(
+            d("acc2.visa_report.caught"), d("acc2.visa_report.n_defect"), d("acc2.visa_report.false_alarms"),
+            d("acc2.visa_report.n_good")),
+        "Pre-registered KolektorSDD2 check: passed, {} of {} defects caught".format(d("kconfirm.caught"), d("kconfirm.n_defect")),
+        "Screw, Model v2: AUROC {} → {}; {} of {} defects caught, still below the bar".format(
+            d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc"), d("acc2.mvtec_ad.cat.screw.caught"),
+            d("acc2.mvtec_ad.cat.screw.n_defect")),
+        "Pre-registered screw test: missed its bar",
+        "All sources"]
+    assert 'href="/results#acc2"' in line and 'href="/results#prereg"' in line and 'href="/results#hardest"' in line
     assert 'href="/results#kconfirm"' in line
     results = get("/results")
     assert 'id="ksdd2"' in results and 'id="prereg"' in results
