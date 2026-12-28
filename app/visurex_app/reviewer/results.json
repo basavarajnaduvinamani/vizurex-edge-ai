@@ -5536,6 +5536,51 @@
     "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
     "value": 92.6
   },
+  "cpulat.bar_ms": {
+    "caveat": "Development laptop CPU, scoring only, not end-to-end capture.",
+    "display": "1,000",
+    "label": "development",
+    "n": "100 timed runs",
+    "source": "experiments/2026-12-28-accuracy/results/extra/cpu_latency.json",
+    "source_commit": "186d2563424d2fc2413a67aadb999184e67ebd8e",
+    "value": 1000.0
+  },
+  "cpulat.hardware": {
+    "caveat": "Development laptop CPU, scoring only, not end-to-end capture.",
+    "display": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "label": "development",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/cpu_latency.json",
+    "source_commit": "186d2563424d2fc2413a67aadb999184e67ebd8e",
+    "value": "12th Gen Intel(R) Core(TM) i5-12450H"
+  },
+  "cpulat.n_timed": {
+    "caveat": "Development laptop CPU, scoring only, not end-to-end capture.",
+    "display": "100",
+    "label": "development",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/cpu_latency.json",
+    "source_commit": "186d2563424d2fc2413a67aadb999184e67ebd8e",
+    "value": 100
+  },
+  "cpulat.p50_ms": {
+    "caveat": "Development laptop CPU, scoring only, not end-to-end capture.",
+    "display": "704",
+    "label": "development",
+    "n": "100 timed runs",
+    "source": "experiments/2026-12-28-accuracy/results/extra/cpu_latency.json",
+    "source_commit": "186d2563424d2fc2413a67aadb999184e67ebd8e",
+    "value": 704.4738499826053
+  },
+  "cpulat.p95_ms": {
+    "caveat": "Development laptop CPU, scoring only, not end-to-end capture.",
+    "display": "779",
+    "label": "development",
+    "n": "100 timed runs",
+    "source": "experiments/2026-12-28-accuracy/results/extra/cpu_latency.json",
+    "source_commit": "186d2563424d2fc2413a67aadb999184e67ebd8e",
+    "value": 779.2951000184985
+  },
   "defects.hardest_1": {
     "display": "cable swap",
     "inputs": {
