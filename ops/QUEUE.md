@@ -1,4 +1,5 @@
 # Queue (only Claude edits this file)
+**NOW (15:25 IST): Claude integrated FINAL Accuracy v2 (MVTec 15/15, KSDD2) on build/reviewer-v1 b94119f; 547 pytest + 52 npm + 73 e2e green. Deploy ONE protected preview at b94119f or later (npm run build:ort first), comment URL. Then idle. T-PROD HOLD until owner go.**
 **NOW (13:58 IST): preview must be built from build/reviewer-v1 at 1bd92f2 or later (Claude added capture section after your merge e851ef8). If you already deployed an older head, redeploy once. Then remaining 6 MVTec + KSDD2 per RESUME_OWNER1000.md. T-PROD HOLD.**
 **NOW (01:25 IST Dec 28, owner GO): do T-ACC (ops/tasks/T-ACC.md, plan ops/ACCURACY_PLAN.md) next. T-PUSH paused. T-PROD on HOLD.**
 **PLAN AFTER LIMIT (resume 16:39 IST), hard order: (a) T-B7 preview of latest build head, ~15 min; (b) T-INDUSTRY part 1 ONNX live pack; (c) part 3 KSDD2 sample pack; (d) part 4 breakdown CSVs; (e) part 2 latency; (f) part 5 MPDD smoke (do it, it goes on tomorrow's link); (g) final preview deploy of latest build head and comment URL. OWNER 21:45 IST: freeze is now 03:00 IST Dec 28; skip nothing.  Then T-PUSH.**
