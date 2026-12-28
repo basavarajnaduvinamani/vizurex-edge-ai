@@ -1,0 +1,147 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "visa",
+      "category": "cashew",
+      "seed": 0,
+      "n_defect": 50,
+      "n_good": 25,
+      "auroc": 0.9776,
+      "threshold": 0.13112289714813233,
+      "caught": 43,
+      "recall": 0.86,
+      "recall_cp95": [
+        0.7326039975029917,
+        0.9418082996596279
+      ],
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "fa_cp95": [
+        0.0,
+        0.1371851715307125
+      ],
+      "oracle_recall_at_5fa": 0.88,
+      "oracle_fa": 0.04,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {},
+      "defect_type_status": "NOT FOUND: binary anomaly label is not a defect subtype",
+      "image_auroc_bootstrap_ci95": [
+        0.9432,
+        0.9952000000000001
+      ],
+      "recall_bootstrap_ci95": [
+        0.76,
+        0.94
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "visa",
+      "category": "cashew",
+      "seed": 1,
+      "n_defect": 50,
+      "n_good": 25,
+      "auroc": 0.9592,
+      "threshold": 0.12819996523857116,
+      "caught": 44,
+      "recall": 0.88,
+      "recall_cp95": [
+        0.7568986832944373,
+        0.9546646792263361
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.04,
+      "fa_cp95": [
+        0.0010121996993108446,
+        0.20351691392241403
+      ],
+      "oracle_recall_at_5fa": 0.92,
+      "oracle_fa": 0.04,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {},
+      "defect_type_status": "NOT FOUND: binary anomaly label is not a defect subtype",
+      "image_auroc_bootstrap_ci95": [
+        0.9096000000000001,
+        0.9935999999999999
+      ],
+      "recall_bootstrap_ci95": [
+        0.78,
+        0.96
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.12
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "visa",
+      "category": "cashew",
+      "seed": 2,
+      "n_defect": 50,
+      "n_good": 25,
+      "auroc": 0.968,
+      "threshold": 0.1372342212200165,
+      "caught": 40,
+      "recall": 0.8,
+      "recall_cp95": [
+        0.6628168916165122,
+        0.899697762527429
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.04,
+      "fa_cp95": [
+        0.0010121996993108446,
+        0.20351691392241403
+      ],
+      "oracle_recall_at_5fa": 0.88,
+      "oracle_fa": 0.04,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {},
+      "defect_type_status": "NOT FOUND: binary anomaly label is not a defect subtype",
+      "image_auroc_bootstrap_ci95": [
+        0.92558,
+        0.9952
+      ],
+      "recall_bootstrap_ci95": [
+        0.68,
+        0.9004999999999995
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.12
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.9682666666666666,
+  "reference_seed_std_ddof1": 0.009202898094259932,
+  "n_unique_images": 75,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

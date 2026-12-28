@@ -1,0 +1,4 @@
+*.npz
+*.npy
+*.inflight.json
+*.tmp
