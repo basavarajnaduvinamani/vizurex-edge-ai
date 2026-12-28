@@ -1,0 +1,681 @@
+{
+ "method": "stratified bootstrap within each category (defective and good resampled separately), 2000 resamples, seed 20261228; AUROC = mean over 3 seeds; macro = mean over categories; 95% percentile interval",
+ "datasets": {
+  "visa": {
+   "macro_auroc": 0.9395697167755991,
+   "macro_ci95": [
+    0.9265427995642702,
+    0.9517964760348585
+   ],
+   "categories": {
+    "candle": {
+     "auroc": 0.9362666666666666,
+     "ci95": [
+      0.8889266666666668,
+      0.9765433333333333
+     ],
+     "n_defect": 50,
+     "n_good": 50
+    },
+    "capsules": {
+     "auroc": 0.9775555555555556,
+     "ci95": [
+      0.9521999999999999,
+      0.9944444444444445
+     ],
+     "n_defect": 50,
+     "n_good": 30
+    },
+    "cashew": {
+     "auroc": 0.9682666666666666,
+     "ci95": [
+      0.9319999999999999,
+      0.9933333333333333
+     ],
+     "n_defect": 50,
+     "n_good": 25
+    },
+    "chewinggum": {
+     "auroc": 0.9808,
+     "ci95": [
+      0.94826,
+      0.9994666666666667
+     ],
+     "n_defect": 50,
+     "n_good": 25
+    },
+    "fryum": {
+     "auroc": 0.9847999999999999,
+     "ci95": [
+      0.9624,
+      0.9984000000000001
+     ],
+     "n_defect": 50,
+     "n_good": 25
+    },
+    "macaroni1": {
+     "auroc": 0.8642666666666666,
+     "ci95": [
+      0.7925066666666668,
+      0.9266733333333333
+     ],
+     "n_defect": 50,
+     "n_good": 50
+    },
+    "macaroni2": {
+     "auroc": 0.7482666666666667,
+     "ci95": [
+      0.6584,
+      0.83002
+     ],
+     "n_defect": 50,
+     "n_good": 50
+    },
+    "pcb1": {
+     "auroc": 0.9768,
+     "ci95": [
+      0.9518633333333333,
+      0.9938700000000001
+     ],
+     "n_defect": 50,
+     "n_good": 50
+    },
+    "pcb2": {
+     "auroc": 0.9112,
+     "ci95": [
+      0.84946,
+      0.9584
+     ],
+     "n_defect": 50,
+     "n_good": 50
+    },
+    "pcb3": {
+     "auroc": 0.9647058823529412,
+     "ci95": [
+      0.9275816993464052,
+      0.9921568627450981
+     ],
+     "n_defect": 50,
+     "n_good": 51
+    },
+    "pcb4": {
+     "auroc": 0.9912418300653595,
+     "ci95": [
+      0.9733333333333333,
+      1.0
+     ],
+     "n_defect": 50,
+     "n_good": 51
+    },
+    "pipe_fryum": {
+     "auroc": 0.9706666666666667,
+     "ci95": [
+      0.9311933333333333,
+      0.9962666666666666
+     ],
+     "n_defect": 50,
+     "n_good": 25
+    }
+   }
+  },
+  "mvtec": {
+   "macro_auroc": 0.9829384556153429,
+   "macro_ci95": [
+    0.9769273719896756,
+    0.9881417816355103
+   ],
+   "categories": {
+    "bottle": {
+     "auroc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_defect": 63,
+     "n_good": 20
+    },
+    "cable": {
+     "auroc": 0.9441529235382308,
+     "ci95": [
+      0.9055456646676661,
+      0.976333708145927
+     ],
+     "n_defect": 92,
+     "n_good": 58
+    },
+    "capsule": {
+     "auroc": 0.9539954793245581,
+     "ci95": [
+      0.8957585427469752,
+      0.994415636218588
+     ],
+     "n_defect": 109,
+     "n_good": 23
+    },
+    "carpet": {
+     "auroc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_defect": 89,
+     "n_good": 28
+    },
+    "grid": {
+     "auroc": 0.9977722082985241,
+     "ci95": [
+      0.9916457811194653,
+      1.0
+     ],
+     "n_defect": 57,
+     "n_good": 21
+    },
+    "hazelnut": {
+     "auroc": 0.9996428571428572,
+     "ci95": [
+      0.9985714285714286,
+      1.0
+     ],
+     "n_defect": 70,
+     "n_good": 40
+    },
+    "leather": {
+     "auroc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_defect": 92,
+     "n_good": 32
+    },
+    "metal_nut": {
+     "auroc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_defect": 93,
+     "n_good": 22
+    },
+    "pill": {
+     "auroc": 0.9738134206219312,
+     "ci95": [
+      0.9481701218403347,
+      0.9918166939443536
+     ],
+     "n_defect": 141,
+     "n_good": 26
+    },
+    "screw": {
+     "auroc": 0.92040718726515,
+     "ci95": [
+      0.8747660039625607,
+      0.9599012775842043
+     ],
+     "n_defect": 119,
+     "n_good": 41
+    },
+    "tile": {
+     "auroc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_defect": 84,
+     "n_good": 33
+    },
+    "toothbrush": {
+     "auroc": 0.9962962962962963,
+     "ci95": [
+      0.987962962962963,
+      1.0
+     ],
+     "n_defect": 30,
+     "n_good": 12
+    },
+    "transistor": {
+     "auroc": 0.9827777777777778,
+     "ci95": [
+      0.9613854166666668,
+      0.9963888888888889
+     ],
+     "n_defect": 40,
+     "n_good": 60
+    },
+    "wood": {
+     "auroc": 0.9818713450292398,
+     "ci95": [
+      0.9587719298245615,
+      0.9970760233918128
+     ],
+     "n_defect": 60,
+     "n_good": 19
+    },
+    "zipper": {
+     "auroc": 0.9933473389355743,
+     "ci95": [
+      0.9815279236694678,
+      1.0
+     ],
+     "n_defect": 119,
+     "n_good": 32
+    }
+   }
+  },
+  "ksdd2": {
+   "macro_auroc": 0.9528235373872959,
+   "macro_ci95": [
+    0.9286107721510407,
+    0.972612365263372
+   ],
+   "categories": {
+    "ksdd2": {
+     "auroc": 0.9528235373872959,
+     "ci95": [
+      0.9286107721510407,
+      0.972612365263372
+     ],
+     "n_defect": 110,
+     "n_good": 894
+    }
+   }
+  }
+ },
+ "defect_types": {
+  "bottle": {
+   "broken_large": {
+    "n": 20,
+    "caught_seed0": 20,
+    "recall_mean_seeds": 1.0
+   },
+   "broken_small": {
+    "n": 22,
+    "caught_seed0": 22,
+    "recall_mean_seeds": 1.0
+   },
+   "contamination": {
+    "n": 21,
+    "caught_seed0": 21,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "cable": {
+   "bent_wire": {
+    "n": 13,
+    "caught_seed0": 13,
+    "recall_mean_seeds": 1.0
+   },
+   "cable_swap": {
+    "n": 12,
+    "caught_seed0": 0,
+    "recall_mean_seeds": 0.1111111111111111
+   },
+   "combined": {
+    "n": 11,
+    "caught_seed0": 11,
+    "recall_mean_seeds": 0.9696969696969697
+   },
+   "cut_inner_insulation": {
+    "n": 14,
+    "caught_seed0": 14,
+    "recall_mean_seeds": 1.0
+   },
+   "cut_outer_insulation": {
+    "n": 10,
+    "caught_seed0": 10,
+    "recall_mean_seeds": 1.0
+   },
+   "missing_cable": {
+    "n": 12,
+    "caught_seed0": 12,
+    "recall_mean_seeds": 1.0
+   },
+   "missing_wire": {
+    "n": 10,
+    "caught_seed0": 6,
+    "recall_mean_seeds": 0.7
+   },
+   "poke_insulation": {
+    "n": 10,
+    "caught_seed0": 10,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "capsule": {
+   "crack": {
+    "n": 23,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 0.7971014492753623
+   },
+   "faulty_imprint": {
+    "n": 22,
+    "caught_seed0": 15,
+    "recall_mean_seeds": 0.7121212121212122
+   },
+   "poke": {
+    "n": 21,
+    "caught_seed0": 16,
+    "recall_mean_seeds": 0.7777777777777778
+   },
+   "scratch": {
+    "n": 23,
+    "caught_seed0": 20,
+    "recall_mean_seeds": 0.8985507246376812
+   },
+   "squeeze": {
+    "n": 20,
+    "caught_seed0": 20,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "carpet": {
+   "color": {
+    "n": 19,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 1.0
+   },
+   "cut": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "hole": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "metal_contamination": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "thread": {
+    "n": 19,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "grid": {
+   "bent": {
+    "n": 12,
+    "caught_seed0": 12,
+    "recall_mean_seeds": 1.0
+   },
+   "broken": {
+    "n": 12,
+    "caught_seed0": 12,
+    "recall_mean_seeds": 1.0
+   },
+   "glue": {
+    "n": 11,
+    "caught_seed0": 11,
+    "recall_mean_seeds": 1.0
+   },
+   "metal_contamination": {
+    "n": 11,
+    "caught_seed0": 11,
+    "recall_mean_seeds": 1.0
+   },
+   "thread": {
+    "n": 11,
+    "caught_seed0": 11,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "hazelnut": {
+   "crack": {
+    "n": 18,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 1.0
+   },
+   "cut": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 0.9803921568627451
+   },
+   "hole": {
+    "n": 18,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 1.0
+   },
+   "print": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 0.9803921568627451
+   }
+  },
+  "leather": {
+   "color": {
+    "n": 19,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 1.0
+   },
+   "cut": {
+    "n": 19,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 1.0
+   },
+   "fold": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "glue": {
+    "n": 19,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 1.0
+   },
+   "poke": {
+    "n": 18,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "metal_nut": {
+   "bent": {
+    "n": 25,
+    "caught_seed0": 25,
+    "recall_mean_seeds": 1.0
+   },
+   "color": {
+    "n": 22,
+    "caught_seed0": 22,
+    "recall_mean_seeds": 1.0
+   },
+   "flip": {
+    "n": 23,
+    "caught_seed0": 23,
+    "recall_mean_seeds": 1.0
+   },
+   "scratch": {
+    "n": 23,
+    "caught_seed0": 23,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "pill": {
+   "color": {
+    "n": 25,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 0.6933333333333334
+   },
+   "combined": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "contamination": {
+    "n": 21,
+    "caught_seed0": 19,
+    "recall_mean_seeds": 0.9365079365079365
+   },
+   "crack": {
+    "n": 26,
+    "caught_seed0": 16,
+    "recall_mean_seeds": 0.7307692307692307
+   },
+   "faulty_imprint": {
+    "n": 19,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 0.8596491228070176
+   },
+   "pill_type": {
+    "n": 9,
+    "caught_seed0": 9,
+    "recall_mean_seeds": 1.0
+   },
+   "scratch": {
+    "n": 24,
+    "caught_seed0": 23,
+    "recall_mean_seeds": 0.9444444444444444
+   }
+  },
+  "screw": {
+   "manipulated_front": {
+    "n": 24,
+    "caught_seed0": 8,
+    "recall_mean_seeds": 0.2638888888888889
+   },
+   "scratch_head": {
+    "n": 24,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 0.6388888888888888
+   },
+   "scratch_neck": {
+    "n": 25,
+    "caught_seed0": 24,
+    "recall_mean_seeds": 0.92
+   },
+   "thread_side": {
+    "n": 23,
+    "caught_seed0": 11,
+    "recall_mean_seeds": 0.5217391304347826
+   },
+   "thread_top": {
+    "n": 23,
+    "caught_seed0": 16,
+    "recall_mean_seeds": 0.6666666666666666
+   }
+  },
+  "tile": {
+   "crack": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "glue_strip": {
+    "n": 18,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 1.0
+   },
+   "gray_stroke": {
+    "n": 16,
+    "caught_seed0": 16,
+    "recall_mean_seeds": 1.0
+   },
+   "oil": {
+    "n": 18,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 1.0
+   },
+   "rough": {
+    "n": 15,
+    "caught_seed0": 15,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "toothbrush": {
+   "defective": {
+    "n": 30,
+    "caught_seed0": 30,
+    "recall_mean_seeds": 1.0
+   }
+  },
+  "transistor": {
+   "bent_lead": {
+    "n": 10,
+    "caught_seed0": 10,
+    "recall_mean_seeds": 1.0
+   },
+   "cut_lead": {
+    "n": 10,
+    "caught_seed0": 9,
+    "recall_mean_seeds": 0.6666666666666666
+   },
+   "damaged_case": {
+    "n": 10,
+    "caught_seed0": 10,
+    "recall_mean_seeds": 1.0
+   },
+   "misplaced": {
+    "n": 10,
+    "caught_seed0": 8,
+    "recall_mean_seeds": 0.8
+   }
+  },
+  "wood": {
+   "color": {
+    "n": 8,
+    "caught_seed0": 8,
+    "recall_mean_seeds": 1.0
+   },
+   "combined": {
+    "n": 11,
+    "caught_seed0": 11,
+    "recall_mean_seeds": 1.0
+   },
+   "hole": {
+    "n": 10,
+    "caught_seed0": 10,
+    "recall_mean_seeds": 1.0
+   },
+   "liquid": {
+    "n": 10,
+    "caught_seed0": 10,
+    "recall_mean_seeds": 1.0
+   },
+   "scratch": {
+    "n": 21,
+    "caught_seed0": 21,
+    "recall_mean_seeds": 0.9682539682539683
+   }
+  },
+  "zipper": {
+   "broken_teeth": {
+    "n": 19,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 0.9473684210526315
+   },
+   "combined": {
+    "n": 16,
+    "caught_seed0": 16,
+    "recall_mean_seeds": 1.0
+   },
+   "fabric_border": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "fabric_interior": {
+    "n": 16,
+    "caught_seed0": 16,
+    "recall_mean_seeds": 1.0
+   },
+   "rough": {
+    "n": 17,
+    "caught_seed0": 17,
+    "recall_mean_seeds": 1.0
+   },
+   "split_teeth": {
+    "n": 18,
+    "caught_seed0": 18,
+    "recall_mean_seeds": 1.0
+   },
+   "squeezed_teeth": {
+    "n": 16,
+    "caught_seed0": 15,
+    "recall_mean_seeds": 0.9166666666666666
+   }
+  }
+ }
+}
