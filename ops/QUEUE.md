@@ -1,3 +1,4 @@
+NOW (19:35 IST): deploy ONE protected preview of latest build/reviewer-v1 (npm run build:ort first), comment URL. T-PROD HOLD.
 NOW (18:30 IST): do ops/tasks/T-EXTRA.md (C then D, hard stop 23:00 IST). T-PROD HOLD.
 # Queue (only Claude edits this file)
 **NOW (15:25 IST): Claude integrated FINAL Accuracy v2 (MVTec 15/15, KSDD2) on build/reviewer-v1 b94119f; 547 pytest + 52 npm + 73 e2e green. Deploy ONE protected preview at b94119f or later (npm run build:ort first), comment URL. Then idle. T-PROD HOLD until owner go.**
