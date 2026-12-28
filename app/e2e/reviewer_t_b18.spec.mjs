@@ -87,7 +87,7 @@ test('Results: table of contents jumps to sections and folds open with their hea
 test('Evidence: takeaway under a pass chance below 1%, gone for a near-perfect check', async ({ page }) => {
   await page.goto('/evidence#sim');
   const tk = page.locator('[data-out=takeaway]');
-  await expect(tk).toHaveText('At today\u2019s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose.');
+  await expect(tk).toHaveText('At today\u2019s measured bounds, a check would not reach Assisting yet; it first needs a higher catch rate or fewer false alarms. The bar is strict on purpose.');
   await page.locator('input[type=number][data-for=r]').fill('60');
   await expect(tk).toHaveText(/^At these rates, /);
   await page.locator('input[type=number][data-for=r]').fill('99.9');

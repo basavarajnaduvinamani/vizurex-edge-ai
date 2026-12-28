@@ -100,8 +100,8 @@ def page_meta(page, values, n=None):
         2: f"The {values['calib.references']['display']} known-good screws the VisureX model compares every "
            "piece against, picked at random, not by score.",
         3: "The defective screws used to test VisureX, never to train it. First file of each MVTec defect folder.",
-        4: "Why this sample check is not trusted yet: the trust ladder from Manual to Assisting, and the counts "
-           "it still misses.",
+        4: "The evidence this sample check must earn before it assists: the trust ladder from Manual to Assisting, "
+           "and the counts it still misses.",
         5: "Check real MVTec screw pieces like an inspector: VisureX says Looks normal or Look here, the label "
            "stays hidden until you decide.",
     }
@@ -129,7 +129,7 @@ def source_rows(values):
             key=key, kind=kind, text=text, label=row.get("label", ""), commit=row["source_commit"],
             link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
             else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
-    order = ["acc2", "mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "visa", "compute", "explore", "breakdown", "latency",
+    order = ["acc2", "tested", "mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "visa", "compute", "explore", "breakdown", "latency",
              "model", "card", "tools", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
     return dict(sorted(groups.items(), key=lambda g: (order.index(g[0]) if g[0] in order else len(order), g[0])))
 
@@ -200,7 +200,7 @@ def trust_status(values):
     defects_err, good_err = caught < defects, false_alarms > 0
     return dict(rung="Shadowing", met=met, defects_met=defects_met, good_met=good_met,
                 defects_err=defects_err, good_err=good_err, ladder=LADDER,
-                label="Shadowing — not ready to assist yet" if not met else "Shadowing — replay only, not a live run")
+                label="Shadowing — collecting evidence before it assists" if not met else "Shadowing — replay only, not a live run")
 
 
 # ---- T-B16 tools ----------------------------------------------------------------------------
@@ -259,7 +259,7 @@ def ladder_takeaway(joint, r, f, measured):
         return ""
     near = any(abs(r - a) < 0.0006 and abs(f - b) < 0.0006 for a, b in measured)
     lead = "At today’s measured bounds" if near else "At these rates"
-    return f"{lead}, reaching Assisting is effectively out of reach. The bar is strict on purpose."
+    return f"{lead}, a check would not reach Assisting yet; it first needs a higher catch rate or fewer false alarms. The bar is strict on purpose."
 
 
 def sampling_state(values, lot, aql, bounds):
@@ -574,7 +574,7 @@ def build_router(ident, env):
     @router.get("/evidence")
     def evidence(p: str = "", r: str = "", f: str = ""):
         checks = json.loads(CHECKS.read_text(encoding="utf-8"))
-        checks["checks"] = [dict(key=key, name=name, status="Manual", test="Not started", caught="—", good_flagged="—")
+        checks["checks"] = [dict(key=key, name=name, status="Manual", test="Scheduled", caught="—", good_flagged="—")
                             for key, name in SCREW_CHECKS]
         return render(4, "Evidence", "reviewer/evidence.html", "evidence", path="/evidence", checks=checks,
                       sim=ladder_state(load_results(), p, r, f))

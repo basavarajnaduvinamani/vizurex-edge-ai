@@ -44,7 +44,7 @@ export function trustLadder(p, r, f, defects = 29, good = 59) {
 export function ladderTakeaway(joint, r, f, measured = []) {
   if (!(joint < 0.01)) return '';
   const near = measured.some(([a, b]) => Math.abs(r - a) < 0.0006 && Math.abs(f - b) < 0.0006);
-  return `${near ? 'At today\u2019s measured bounds' : 'At these rates'}, reaching Assisting is effectively out of reach. The bar is strict on purpose.`;
+  return `${near ? 'At today\u2019s measured bounds' : 'At these rates'}, a check would not reach Assisting yet; it first needs a higher catch rate or fewer false alarms. The bar is strict on purpose.`;
 }
 
 /** Table I + Table II-A lookup with arrows followed (table: the JSON the server embeds from sampling.py). */

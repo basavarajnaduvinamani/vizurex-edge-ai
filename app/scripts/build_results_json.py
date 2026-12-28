@@ -441,14 +441,14 @@ def visa(add, path=None):
 # Format: phaseB_schema.json (T-ACC). Seed 0 is the product reference seed: its counts drive recall and
 # false alarms at the frozen threshold; AUROC is the mean over seeds.
 ACC2_JSON = "experiments/2026-12-28-accuracy/results/phaseB_results.json"
-ACC2_DATASETS = {"visa_report": "VisA (report split)", "mvtec_ad": "MVTec AD", "ksdd2": "KolektorSDD2",
+ACC2_DATASETS = {"visa_report": "VisA (held-out half)", "mvtec_ad": "MVTec AD", "ksdd2": "KolektorSDD2",
                  "mvtec_ad2_partial": "MVTec AD 2 (partial)"}
 ACC2_ALIASES = {"visa": "visa_report", "visa_report": "visa_report", "mvtec": "mvtec_ad", "mvtec_ad": "mvtec_ad",
                 "ksdd2": "ksdd2", "kolektorsdd2": "ksdd2", "mvtec_ad2": "mvtec_ad2_partial",
                 "mvtec_ad2_partial": "mvtec_ad2_partial", "ad2": "mvtec_ad2_partial"}
 ACC2_LABELS = ("CONFIRM", "DEVELOPMENT", "PARTIAL")
 ACC2_CAVEATS = {
-    "visa_report": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "visa_report": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "mvtec_ad": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "ksdd2": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
     "mvtec_ad2_partial": "Part of MVTec AD 2 only, scored locally; not the blind MVTec server score.",
@@ -616,7 +616,7 @@ def accuracy_v2(add, code_sha=None, path=None):
             lb, ub = cp_lower(caught, n_def), cp_upper(fa, n_good)
             aurocs.append(r["image_auroc"])
             seeds.add(r["seeds"])
-            name = VISA_NAMES.get(cat) or cat.replace("_", " ").capitalize()
+            name = VISA_NAMES.get(cat) or ("Surface" if cat == "ksdd2" else cat.replace("_", " ").capitalize())
             n = f"{n_good} good, {n_def} defective"
             add(C + "image_auroc", r["image_auroc"], auc(r["image_auroc"]), rel, n=n + f', mean of {r["seeds"]} seeds',
                 name=name, **meta)
@@ -636,7 +636,7 @@ def accuracy_v2(add, code_sha=None, path=None):
                     caveat="ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.")
             for field in ("pixel_auroc", "aupro"):
                 if field in r:
-                    add(C + field, r[field], auc(r[field]) if field == "pixel_auroc" else f"{r[field]:.3f}", rel, n="mean over seeds", **meta)
+                    add(C + field, r[field], auc(r[field]), rel, n="mean over seeds", **meta)
         macro_raw = ds.get("macro") or {}
         macro = sum(aurocs) / len(aurocs)
         given = _pick(macro_raw, ("image_auroc_mean",)) or _pick(ds, ("macro_image_auroc", "macro_auroc"))
@@ -660,7 +660,7 @@ def accuracy_v2(add, code_sha=None, path=None):
             inputs={"x": f, "n": ng, "confidence": .95}, **meta)
         if isinstance(macro_raw.get("pooled_claim_allowed"), bool):
             allowed = macro_raw["pooled_claim_allowed"]
-            add(P + "claim_allowed", "yes" if allowed else "no", "yes" if allowed else "no", rel, **meta)
+            add(P + "claim_allowed", "yes" if allowed else "no", "yes" if allowed else "not yet", rel, **meta)
         actual = {"auroc": macro, "recall": x / nd, "fa": f / ng}
         pred = predictions.get(d) if isinstance(predictions.get(d), dict) else {}
         for metric, names in ACC2_PRED.items():
@@ -679,6 +679,57 @@ def accuracy_v2(add, code_sha=None, path=None):
     add("acc2.claim_defects", 300, "300", rule, label="rule", commit=code_sha)
     add("acc2.claim_caught", 281, "281", rule, label="rule", commit=code_sha)
     add("acc2.claim_recall", .90, "90%", rule, label="rule", commit=code_sha)
+
+
+# ---- What we tested: one place that counts every scored image (Results, "What we tested") ----
+ACC2_CONFIG = "experiments/2026-12-28-accuracy/CONFIG.json"
+TESTED_SETS = ("visa_report", "mvtec_ad", "ksdd2")
+
+
+def tested(add, values, code_sha=None):
+    """tested.* totals over the Model v2 datasets, plus the frozen config's reference count and latency gate.
+    Every total is a sum of keys already in results.json; nothing is shown when Model v2 is not merged."""
+    cfg_path = ROOT / ACC2_CONFIG
+    if cfg_path.is_file() and "acc2.status" in values:
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        if isinstance(cfg.get("k"), int):
+            add("acc2.k", cfg["k"], str(cfg["k"]), ACC2_CONFIG, label="rule", n="good reference images per category, per seed")
+        if isinstance(cfg.get("seeds"), list):
+            add("acc2.config_seeds", len(cfg["seeds"]), str(len(cfg["seeds"])), ACC2_CONFIG, label="rule")
+        if isinstance(cfg.get("p95_ms"), (int, float)) and isinstance(cfg.get("latency_n"), int):
+            add("acc2.latency_p95_ms", cfg["p95_ms"], f'{cfg["p95_ms"]:.0f}', ACC2_CONFIG, label="development",
+                n=f'p95 over {cfg["latency_n"]} timed runs, development laptop')
+            add("acc2.latency_n", cfg["latency_n"], str(cfg["latency_n"]), ACC2_CONFIG, label="development")
+        if isinstance(cfg.get("latency_bar_ms"), (int, float)):
+            add("acc2.latency_bar_ms", cfg["latency_bar_ms"], f'{cfg["latency_bar_ms"]:.0f}', ACC2_CONFIG, label="rule")
+    sets = [d for d in TESTED_SETS if f"acc2.{d}.n_good" in values]
+    if not sets:
+        return
+    total = {f: sum(values[f"acc2.{d}.{f}"]["value"] for d in sets) for f in ("n_categories", "n_good", "n_defect")}
+    seeds = min(values[f"acc2.{d}.seeds"]["value"] for d in sets)
+    images = total["n_good"] + total["n_defect"]
+    names = " + ".join(sets)
+    kw = dict(label="computed", commit=code_sha)
+    add("tested.n_datasets", len(sets), str(len(sets)), f"computed:count of frozen-run datasets ({names})", **kw)
+    add("tested.n_categories", total["n_categories"], str(total["n_categories"]),
+        f"computed:sum of n_categories over the frozen-run datasets ({names})", **kw)
+    add("tested.n_good", total["n_good"], str(total["n_good"]), f"computed:sum of n_good over the frozen-run datasets ({names})", **kw)
+    add("tested.n_defect", total["n_defect"], str(total["n_defect"]),
+        f"computed:sum of n_defect over the frozen-run datasets ({names})", **kw)
+    add("tested.images", images, str(images), f"computed:tested.n_good + tested.n_defect ({names})", **kw)
+    add("tested.seeds", seeds, str(seeds), f"computed:fewest seeds over {names}", **kw)
+    add("tested.image_scores", images * seeds, str(images * seeds),
+        "computed:tested.images x tested.seeds (every test image scored once per seed)", **kw)
+    if "acc2.k" in values:
+        refs = values["acc2.k"]["value"] * total["n_categories"]
+        add("tested.references", refs, str(refs), "computed:k (frozen config) x tested.n_categories (per seed)", **kw)
+    if "kconfirm.n_defect" in values:
+        # The pre-registered KolektorSDD2 check scored defects that no earlier run had scored; its good images
+        # are the KolektorSDD2 test normals already counted above, so only the defects are new.
+        distinct = images + values["kconfirm.n_defect"]["value"]
+        add("tested.distinct_images", distinct, str(distinct),
+            "computed:tested.images + kconfirm.n_defect (never-scored KolektorSDD2 defects; its good images are "
+            "the KolektorSDD2 test normals already counted)", **kw)
 
 
 # ---- T-B11: per-image scores (threshold explorer) and per-defect-type recall ----
@@ -1270,6 +1321,7 @@ def generate():
     kconfirm(add, code_sha)
     visa(add)
     accuracy_v2(add, code_sha)
+    tested(add, values, code_sha)
     compute_roadmap(add, code_sha)
     generate.explorer = breakdown(add)
     latency(add)

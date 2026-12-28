@@ -1659,3 +1659,19 @@
 .rv.pg-landing .hero .side ul.best li.best-s{border-left:0;padding-left:0}
 .rv.pg-landing .hero .side ul.best a:not(.src){color:var(--ink);text-decoration:underline;text-decoration-color:#c3c9cc;text-underline-offset:3px}
 .rv.pg-landing .hero .side ul.best a:not(.src):hover{text-decoration-color:currentColor}
+/* What we tested (/results #tested): four counts, then the per-dataset table. */
+.rv.pg-results .tested .tst-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.rv.pg-results .tested .tst-strip>div{display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px 0;min-width:0}
+.rv.pg-results .tested .tst-strip>div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.rv.pg-results .tested .tst-strip dt{order:2;font-size:13px;color:var(--ink2);font-weight:600}
+.rv.pg-results .tested .tst-strip dd{margin:0}
+.rv.pg-results .tested .tst-strip dd:not(.tst-p){order:1;font-size:36px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rv.pg-results .tested .tst-strip dd.tst-p{order:3;font-size:13px;line-height:1.4;color:var(--muted)}
+.rv.pg-results .tstt td small{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-weight:400}
+.rv.pg-results .tstt td.r{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rv.pg-results .tstt tr.tot td{border-top:1.5px solid var(--line)}
+.rv.pg-results .tstt tr.grp td{font-size:14px;color:var(--muted);padding-top:20px;border-bottom:1px solid var(--rule)}
+.rv.pg-results .tstt tr.grp td b{color:var(--ink);font-weight:600}
+.rv.pg-results .tscroll table.tstt :is(th,td)+:is(th,td){padding-left:10px}
+@media (max-width:760px){.rv.pg-results .tested .tst-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.rv.pg-results .tested .tst-strip>div:nth-child(3){padding-left:0;border-left:0}.rv.pg-results .tested .tst-strip>div:nth-child(n+3){border-top:1px solid var(--rule)}.rv.pg-results .tested .tst-strip dd:not(.tst-p){font-size:28px}}
+.rv.pg-results .tstt th{white-space:normal;vertical-align:bottom}.rv.pg-results .tstt th.r{max-width:8.5em}

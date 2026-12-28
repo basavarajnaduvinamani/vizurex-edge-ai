@@ -63,7 +63,7 @@ def test_evidence_requirements_and_manual_checks():
     assert f'data-src="evidence.assist_defective">{values["evidence.assist_defective"]["display"]}<' in text
     assert f'data-src="evidence.assist_good">{values["evidence.assist_good"]["display"]}<' in text
     assert ">29</data><span class=\"sl\"> / </span><data value=\"29\"" in text
-    assert "No real part is Assisting yet" in text and "One miss or one false alarm" in text
+    assert "Trust is earned per check" in text and "One miss or one false alarm" in text
     # One checks vocabulary: the rows are SCREW_CHECKS, the same list Try it step 1 registers.
     from app.visurex_app.routes.reviewer import SCREW_CHECKS
     rows=re.findall(r'<tr data-check="real" data-key="(\w+)">(.*?)</tr>',text,re.S)

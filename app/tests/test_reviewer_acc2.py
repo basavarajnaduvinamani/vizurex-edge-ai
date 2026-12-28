@@ -114,7 +114,7 @@ def test_real_file_reads_as_reported():
     d = lambda k: v["acc2." + k]["display"]
     assert (d("visa_report.label"), d("visa_report.macro_auroc"), v["visa.macro_auroc_k16"]["display"]) == ("CONFIRM", "94.0%", "89.6%")
     assert (d("visa_report.caught"), d("visa_report.n_defect"), d("visa_report.false_alarms"), d("visa_report.n_good")) == ("458", "600", "15", "482")
-    assert d("visa_report.claim_allowed") == "no"
+    assert d("visa_report.claim_allowed") == "not yet"
     assert (d("mvtec_ad.label"), d("mvtec_ad.macro_auroc"), d("mvtec_ad.n_categories")) == ("DEVELOPMENT", "98.3%", "15")
     assert (d("mvtec_ad.cat.screw.image_auroc"), d("mvtec_ad.cat.screw.caught"), d("ksdd2.label"), d("ksdd2.macro_auroc")) == ("92.0%", "77", "DEVELOPMENT", "95.3%")
     text = get("/results")
@@ -123,7 +123,7 @@ def test_real_file_reads_as_reported():
     seen = visible(block)
     assert "89.6% → 94.0%" in seen and 'data-acc2-label="DEVELOPMENT"' in block
     now = visible(re.search(r'data-cmp="now".*?</ul>', text, re.S).group())
-    assert "89.6% → 94.0%" in now and "458 of 600" in now and "too few defects for a 90% recall claim" in now
+    assert "89.6% → 94.0%" in now and "458 of 600" in now and "the pass rule for a 90% recall claim is not met yet" in now
 
 
 # ---- pages without the file: nothing visible changes -------------------------
@@ -151,8 +151,8 @@ def test_results_section_with_fixture(monkeypatch):
     assert re.findall(r'data-acc2-label="([A-Z]+)"', head) == ["CONFIRM", "DEVELOPMENT", "DEVELOPMENT", "PARTIAL"]
     assert "data-acc2-pred" in block and block.count('data-metric=') == 3
     assert block.count('data-cat=') == 7 and "ORACLE recall at" in seen and "not a deployment threshold" in seen
-    for phrase in ("tune split", "development data, not proof", "not the blind score", "not our partner’s parts",
-                   "Any claim of 90% recall needs about 300 defects"):
+    for phrase in ("tune half", "development data, not proof", "not the blind score", "not our partner’s parts",
+                   "A 90% recall claim needs about 300 defects"):
         assert phrase in seen, phrase
     for pattern in CLAIMS:
         assert not re.search(pattern, seen.lower()), pattern
@@ -161,7 +161,7 @@ def test_results_section_with_fixture(monkeypatch):
     # Hardest of 15 keeps its marks and shows the screw miss from the file.
     hard = section(text, "hard")
     assert '<g data-cat="screw" data-mark="hard">' in hard and "data-acc2-hard" in hard and "data-acc2-col" in hard
-    assert "39 of 119 screw defects still missed" in visible(hard)
+    assert "80 of 119 screw defects caught at the frozen threshold, 39 still missed" in visible(hard)
 
 
 def test_overview_model_card_and_sources_with_fixture(monkeypatch):
@@ -169,8 +169,8 @@ def test_overview_model_card_and_sources_with_fixture(monkeypatch):
     overview = get("/")
     check_numbers(overview, values)
     best = visible(re.search(r'<ul class="best".*?</ul>', overview, re.S).group())
-    assert re.search(r"VisA \(report split\) ?, Model v2 ?: 116 of 150 defects caught", best)
-    assert "80 of 119 defects caught, still below the bar" in best and "Pre-registered screw test: missed its bar" in best
+    assert re.search(r"VisA \(held-out half\) ?, Model v2 ?: 116 of 150 defects caught", best)
+    assert "80 of 119 defects caught; a fixed jig is the next step" in best and "Pre-registered screw test: missed its bar" in best
     model = get("/model")
     check_numbers(model, values)
     assert model.count("<tr data-acc2=") == 4

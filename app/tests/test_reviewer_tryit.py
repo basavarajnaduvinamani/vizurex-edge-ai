@@ -159,7 +159,7 @@ def test_step4_trust_ladder_never_assisting(pack):
     assert 'class="rung now" data-rung="Assisting"' not in text
     status = re.search(r'<div class="status" data-status="(\w+)">(.*?)</div>', text, re.S)
     assert status.group(1) == "Shadowing" and "Assisting" not in status.group(2)
-    assert "Shadowing — not ready to assist yet" in status.group(2)
+    assert "Shadowing — collecting evidence before it assists" in status.group(2)
     values = load_results()
     target = re.search(r'<span class="target">(.*?)</span></li>', text, re.S).group(1)
     assert 'data-src="evidence.assist_defective">29<' in target and 'data-src="evidence.assist_good">59<' in target
@@ -178,7 +178,7 @@ def test_trust_status_capped_at_shadowing():
     status = routes.trust_status(values)
     assert status["met"] and status["rung"] == "Shadowing" and "Assisting" not in status["label"]
     real = routes.trust_status(load_results())
-    assert real["label"] == "Shadowing — not ready to assist yet"
+    assert real["label"] == "Shadowing — collecting evidence before it assists"
     # Missed defects are an error; zero false alarms on too few good pieces is only "on track".
     assert real["defects_err"] and not real["good_err"] and not real["good_met"]
 

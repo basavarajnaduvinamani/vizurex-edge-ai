@@ -73,7 +73,7 @@ def test_home_footer_names_the_three_benchmarks_with_sources():
     text = get("/")
     foot = re.search(r'<span data-bench-footer>(.*?)</span> ', text, re.S).group(1)
     plain = re.sub(r"<[^>]+>", "", foot)
-    assert plain == "Benchmark numbers from MVTec AD, KolektorSDD2 and VisA (smoke run and Model v2)."
+    assert plain == "Benchmark numbers from MVTec AD, KolektorSDD2 and VisA (held-out half with Model v2, plus an earlier smoke run)."
     for key in ("mvtec.macro_auroc_k8", "ksdd2.status", "visa.macro_auroc_k16"):
         assert f'title="Source of {key}"' in foot
     assert "MVTec AD (CC BY-NC-SA 4.0)" in text
@@ -101,7 +101,7 @@ def test_results_toc_links_to_sections_that_exist():
     text = get("/results")
     toc = re.search(r'<nav class="toc" aria-label="On this page">(.*?)</nav>', text, re.S).group(1)
     targets = re.findall(r'href="#([\w-]+)"', toc)
-    assert len(targets) >= 8 and targets[0] == "prereg"
+    assert len(targets) >= 8 and targets[:2] == ["tested", "prereg"]
     for t in targets:
         assert f'id="{t}"' in text, t
     assert text.index('<nav class="toc"') < text.index('id="prereg"')
@@ -177,7 +177,7 @@ def test_prereg_card_shows_all_seeds_beside_the_median():
 def test_takeaway_only_below_one_percent():
     measured = [(0.727, 0.027)]
     assert rv.ladder_takeaway(0.0009, 0.727, 0.027, measured) == (
-        "At today’s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose.")
+        "At today’s measured bounds, a check would not reach Assisting yet; it first needs a higher catch rate or fewer false alarms. The bar is strict on purpose.")
     assert rv.ladder_takeaway(0.0009, 0.5, 0.1, measured).startswith("At these rates, ")
     assert rv.ladder_takeaway(0.01, 0.727, 0.027, measured) == ""
     assert rv.ladder_takeaway(0.5, 0.99, 0.001, measured) == ""
@@ -187,7 +187,7 @@ def test_evidence_default_shows_the_takeaway_and_a_good_check_does_not():
     text = get("/evidence")
     tk = re.search(r'<p class="simtk" data-out="takeaway"[^>]*>(.*?)</p>', text, re.S)
     assert tk and "hidden" not in tk.group() .split(">")[0]
-    assert tk.group(1) == "At today’s measured bounds, reaching Assisting is effectively out of reach. The bar is strict on purpose."
+    assert tk.group(1) == "At today’s measured bounds, a check would not reach Assisting yet; it first needs a higher catch rate or fewer false alarms. The bar is strict on purpose."
     good = get("/evidence?p=2&r=99.9&f=0.1")
     tk = re.search(r'<p class="simtk" data-out="takeaway"[^>]*>', good).group()
     assert "hidden" in tk

@@ -30,7 +30,7 @@ def footer(text):
 
 def test_takeaway_says_the_bar_is_strict_on_purpose():
     line = rv.ladder_takeaway(0.001, 0.5, 0.5, [])
-    assert line == "At these rates, reaching Assisting is effectively out of reach. The bar is strict on purpose."
+    assert line == "At these rates, a check would not reach Assisting yet; it first needs a higher catch rate or fewer false alarms. The bar is strict on purpose."
     assert "The bar is strict on purpose." in (PKG / "static/reviewer/tools.mjs").read_text(encoding="utf-8")
 
 
@@ -125,17 +125,18 @@ def test_overview_names_the_best_result_from_keys():
     items = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", li)).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", line, re.S)]
     d = lambda k: values[k]["display"]
     assert items == [
-        "VisA (report split), Model v2: {} of {} defects caught, {} of {} good flagged".format(
+        "What we tested: {} test images across {} categories".format(d("tested.distinct_images"), d("tested.n_categories")),
+        "VisA (held-out half), Model v2: {} of {} defects caught, {} of {} good flagged".format(
             d("acc2.visa_report.caught"), d("acc2.visa_report.n_defect"), d("acc2.visa_report.false_alarms"),
             d("acc2.visa_report.n_good")),
         "Pre-registered KolektorSDD2 check: passed, {} of {} defects caught".format(d("kconfirm.caught"), d("kconfirm.n_defect")),
-        "Screw, Model v2: AUROC {} → {}; {} of {} defects caught, still below the bar".format(
+        "Screw, Model v2: AUROC {} → {}; {} of {} defects caught; a fixed jig is the next step".format(
             d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc"), d("acc2.mvtec_ad.cat.screw.caught"),
             d("acc2.mvtec_ad.cat.screw.n_defect")),
-        "Pre-registered screw test: missed its bar",
+        "Pre-registered screw test: missed its bar, published as is",
         "All sources"]
     assert 'href="/results#acc2"' in line and 'href="/results#prereg"' in line and 'href="/results#hardest"' in line
-    assert 'href="/results#kconfirm"' in line
+    assert 'href="/results#kconfirm"' in line and 'href="/results#tested"' in line
     results = get("/results")
     assert 'id="ksdd2"' in results and 'id="prereg"' in results
 

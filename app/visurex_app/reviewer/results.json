@@ -23,6 +23,14 @@
     "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
     "value": 0.9
   },
+  "acc2.config_seeds": {
+    "display": "3",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
   "acc2.config_sha": {
     "display": "59106411e0db",
     "label": "rule",
@@ -38,6 +46,14 @@
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1"
+  },
+  "acc2.k": {
+    "display": "16",
+    "label": "rule",
+    "n": "good reference images per category, per seed",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 16
   },
   "acc2.ksdd2.cat.ksdd2.caught": {
     "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
@@ -85,7 +101,7 @@
     "display": "95.3%",
     "label": "development",
     "n": "894 good, 110 defective, mean of 3 seeds",
-    "name": "Ksdd2",
+    "name": "Surface",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 0.9528235373872959
@@ -160,7 +176,7 @@
   },
   "acc2.ksdd2.claim_allowed": {
     "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
-    "display": "no",
+    "display": "not yet",
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -277,9 +293,33 @@
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": 3
   },
+  "acc2.latency_bar_ms": {
+    "display": "1000",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1000.0
+  },
+  "acc2.latency_n": {
+    "display": "100",
+    "label": "development",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 100
+  },
+  "acc2.latency_p95_ms": {
+    "display": "692",
+    "label": "development",
+    "n": "p95 over 100 timed runs, development laptop",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 692.1276250082883
+  },
   "acc2.mvtec_ad.cat.bottle.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.964",
+    "display": "96.4%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -407,7 +447,7 @@
   },
   "acc2.mvtec_ad.cat.cable.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.892",
+    "display": "89.2%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -535,7 +575,7 @@
   },
   "acc2.mvtec_ad.cat.capsule.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.972",
+    "display": "97.2%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -663,7 +703,7 @@
   },
   "acc2.mvtec_ad.cat.carpet.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.976",
+    "display": "97.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -791,7 +831,7 @@
   },
   "acc2.mvtec_ad.cat.grid.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.959",
+    "display": "95.9%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -919,7 +959,7 @@
   },
   "acc2.mvtec_ad.cat.hazelnut.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.976",
+    "display": "97.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1047,7 +1087,7 @@
   },
   "acc2.mvtec_ad.cat.leather.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.967",
+    "display": "96.7%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1175,7 +1215,7 @@
   },
   "acc2.mvtec_ad.cat.metal_nut.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.954",
+    "display": "95.4%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1303,7 +1343,7 @@
   },
   "acc2.mvtec_ad.cat.pill.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.973",
+    "display": "97.3%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1431,7 +1471,7 @@
   },
   "acc2.mvtec_ad.cat.screw.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.934",
+    "display": "93.4%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1559,7 +1599,7 @@
   },
   "acc2.mvtec_ad.cat.tile.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.875",
+    "display": "87.5%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1687,7 +1727,7 @@
   },
   "acc2.mvtec_ad.cat.toothbrush.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.953",
+    "display": "95.3%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1815,7 +1855,7 @@
   },
   "acc2.mvtec_ad.cat.transistor.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.726",
+    "display": "72.6%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -1943,7 +1983,7 @@
   },
   "acc2.mvtec_ad.cat.wood.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.935",
+    "display": "93.5%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2071,7 +2111,7 @@
   },
   "acc2.mvtec_ad.cat.zipper.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.858",
+    "display": "85.8%",
     "label": "development",
     "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2208,7 +2248,7 @@
   },
   "acc2.mvtec_ad.claim_allowed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "no",
+    "display": "not yet",
     "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2358,7 +2398,7 @@
     "value": "done"
   },
   "acc2.visa_report.cat.candle.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "38",
     "label": "published",
     "n": "seed 0",
@@ -2367,7 +2407,7 @@
     "value": 38
   },
   "acc2.visa_report.cat.candle.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "6.0%",
     "label": "published",
     "n": "3 of 50 good flagged, seed 0",
@@ -2376,7 +2416,7 @@
     "value": 0.06
   },
   "acc2.visa_report.cat.candle.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "14.8%",
     "inputs": {
       "confidence": 0.95,
@@ -2390,7 +2430,7 @@
     "value": 0.14783717636418123
   },
   "acc2.visa_report.cat.candle.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "3",
     "label": "published",
     "n": "seed 0",
@@ -2399,7 +2439,7 @@
     "value": 3
   },
   "acc2.visa_report.cat.candle.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "93.6%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
@@ -2409,7 +2449,7 @@
     "value": 0.9362666666666666
   },
   "acc2.visa_report.cat.candle.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "12",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -2418,7 +2458,7 @@
     "value": 12
   },
   "acc2.visa_report.cat.candle.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2427,7 +2467,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.candle.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2445,7 +2485,7 @@
     "value": 0.7133333333333333
   },
   "acc2.visa_report.cat.candle.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "76.0%",
     "label": "published",
     "n": "38 of 50 caught, seed 0",
@@ -2454,7 +2494,7 @@
     "value": 0.76
   },
   "acc2.visa_report.cat.candle.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "64.0%",
     "inputs": {
       "confidence": 0.95,
@@ -2468,7 +2508,7 @@
     "value": 0.6403443031678688
   },
   "acc2.visa_report.cat.capsules.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "42",
     "label": "published",
     "n": "seed 0",
@@ -2477,7 +2517,7 @@
     "value": 42
   },
   "acc2.visa_report.cat.capsules.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0.0%",
     "label": "published",
     "n": "0 of 30 good flagged, seed 0",
@@ -2486,7 +2526,7 @@
     "value": 0.0
   },
   "acc2.visa_report.cat.capsules.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "9.5%",
     "inputs": {
       "confidence": 0.95,
@@ -2500,7 +2540,7 @@
     "value": 0.09503385285530414
   },
   "acc2.visa_report.cat.capsules.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0",
     "label": "published",
     "n": "seed 0",
@@ -2509,7 +2549,7 @@
     "value": 0
   },
   "acc2.visa_report.cat.capsules.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "97.8%",
     "label": "published",
     "n": "30 good, 50 defective, mean of 3 seeds",
@@ -2519,7 +2559,7 @@
     "value": 0.9775555555555556
   },
   "acc2.visa_report.cat.capsules.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "8",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -2528,7 +2568,7 @@
     "value": 8
   },
   "acc2.visa_report.cat.capsules.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2537,7 +2577,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.capsules.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "30",
     "label": "published",
     "n": "seed 0",
@@ -2555,7 +2595,7 @@
     "value": 0.8333333333333334
   },
   "acc2.visa_report.cat.capsules.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "84.0%",
     "label": "published",
     "n": "42 of 50 caught, seed 0",
@@ -2564,7 +2604,7 @@
     "value": 0.84
   },
   "acc2.visa_report.cat.capsules.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "73.0%",
     "inputs": {
       "confidence": 0.95,
@@ -2578,7 +2618,7 @@
     "value": 0.7297799224735874
   },
   "acc2.visa_report.cat.cashew.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "43",
     "label": "published",
     "n": "seed 0",
@@ -2587,7 +2627,7 @@
     "value": 43
   },
   "acc2.visa_report.cat.cashew.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0.0%",
     "label": "published",
     "n": "0 of 25 good flagged, seed 0",
@@ -2596,7 +2636,7 @@
     "value": 0.0
   },
   "acc2.visa_report.cat.cashew.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "11.3%",
     "inputs": {
       "confidence": 0.95,
@@ -2610,7 +2650,7 @@
     "value": 0.11292814500684323
   },
   "acc2.visa_report.cat.cashew.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0",
     "label": "published",
     "n": "seed 0",
@@ -2619,7 +2659,7 @@
     "value": 0
   },
   "acc2.visa_report.cat.cashew.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "96.8%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
@@ -2629,7 +2669,7 @@
     "value": 0.9682666666666666
   },
   "acc2.visa_report.cat.cashew.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "7",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -2638,7 +2678,7 @@
     "value": 7
   },
   "acc2.visa_report.cat.cashew.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2647,7 +2687,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.cashew.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "25",
     "label": "published",
     "n": "seed 0",
@@ -2665,7 +2705,7 @@
     "value": 0.8933333333333334
   },
   "acc2.visa_report.cat.cashew.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "86.0%",
     "label": "published",
     "n": "43 of 50 caught, seed 0",
@@ -2674,7 +2714,7 @@
     "value": 0.86
   },
   "acc2.visa_report.cat.cashew.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "75.3%",
     "inputs": {
       "confidence": 0.95,
@@ -2688,7 +2728,7 @@
     "value": 0.7530647982687908
   },
   "acc2.visa_report.cat.chewinggum.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "48",
     "label": "published",
     "n": "seed 0",
@@ -2697,7 +2737,7 @@
     "value": 48
   },
   "acc2.visa_report.cat.chewinggum.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "12.0%",
     "label": "published",
     "n": "3 of 25 good flagged, seed 0",
@@ -2706,7 +2746,7 @@
     "value": 0.12
   },
   "acc2.visa_report.cat.chewinggum.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "28.2%",
     "inputs": {
       "confidence": 0.95,
@@ -2720,7 +2760,7 @@
     "value": 0.2817225079777141
   },
   "acc2.visa_report.cat.chewinggum.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "3",
     "label": "published",
     "n": "seed 0",
@@ -2729,7 +2769,7 @@
     "value": 3
   },
   "acc2.visa_report.cat.chewinggum.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "98.1%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
@@ -2739,7 +2779,7 @@
     "value": 0.9808
   },
   "acc2.visa_report.cat.chewinggum.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "2",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -2748,7 +2788,7 @@
     "value": 2
   },
   "acc2.visa_report.cat.chewinggum.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2757,7 +2797,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.chewinggum.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "25",
     "label": "published",
     "n": "seed 0",
@@ -2775,7 +2815,7 @@
     "value": 0.9133333333333334
   },
   "acc2.visa_report.cat.chewinggum.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "96.0%",
     "label": "published",
     "n": "48 of 50 caught, seed 0",
@@ -2784,7 +2824,7 @@
     "value": 0.96
   },
   "acc2.visa_report.cat.chewinggum.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "87.9%",
     "inputs": {
       "confidence": 0.95,
@@ -2798,7 +2838,7 @@
     "value": 0.8793858445779559
   },
   "acc2.visa_report.cat.fryum.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "47",
     "label": "published",
     "n": "seed 0",
@@ -2807,7 +2847,7 @@
     "value": 47
   },
   "acc2.visa_report.cat.fryum.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "4.0%",
     "label": "published",
     "n": "1 of 25 good flagged, seed 0",
@@ -2816,7 +2856,7 @@
     "value": 0.04
   },
   "acc2.visa_report.cat.fryum.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "17.6%",
     "inputs": {
       "confidence": 0.95,
@@ -2830,7 +2870,7 @@
     "value": 0.17612071060451803
   },
   "acc2.visa_report.cat.fryum.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "1",
     "label": "published",
     "n": "seed 0",
@@ -2839,7 +2879,7 @@
     "value": 1
   },
   "acc2.visa_report.cat.fryum.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "98.5%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
@@ -2849,7 +2889,7 @@
     "value": 0.9847999999999999
   },
   "acc2.visa_report.cat.fryum.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "3",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -2858,7 +2898,7 @@
     "value": 3
   },
   "acc2.visa_report.cat.fryum.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2867,7 +2907,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.fryum.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "25",
     "label": "published",
     "n": "seed 0",
@@ -2885,7 +2925,7 @@
     "value": 0.9199999999999999
   },
   "acc2.visa_report.cat.fryum.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "94.0%",
     "label": "published",
     "n": "47 of 50 caught, seed 0",
@@ -2894,7 +2934,7 @@
     "value": 0.94
   },
   "acc2.visa_report.cat.fryum.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "85.2%",
     "inputs": {
       "confidence": 0.95,
@@ -2908,7 +2948,7 @@
     "value": 0.8521628236358187
   },
   "acc2.visa_report.cat.macaroni1.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "33",
     "label": "published",
     "n": "seed 0",
@@ -2917,7 +2957,7 @@
     "value": 33
   },
   "acc2.visa_report.cat.macaroni1.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "6.0%",
     "label": "published",
     "n": "3 of 50 good flagged, seed 0",
@@ -2926,7 +2966,7 @@
     "value": 0.06
   },
   "acc2.visa_report.cat.macaroni1.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "14.8%",
     "inputs": {
       "confidence": 0.95,
@@ -2940,7 +2980,7 @@
     "value": 0.14783717636418123
   },
   "acc2.visa_report.cat.macaroni1.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "3",
     "label": "published",
     "n": "seed 0",
@@ -2949,7 +2989,7 @@
     "value": 3
   },
   "acc2.visa_report.cat.macaroni1.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "86.4%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
@@ -2959,7 +2999,7 @@
     "value": 0.8642666666666666
   },
   "acc2.visa_report.cat.macaroni1.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "17",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -2968,7 +3008,7 @@
     "value": 17
   },
   "acc2.visa_report.cat.macaroni1.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2977,7 +3017,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.macaroni1.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -2995,7 +3035,7 @@
     "value": 0.5866666666666667
   },
   "acc2.visa_report.cat.macaroni1.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "66.0%",
     "label": "published",
     "n": "33 of 50 caught, seed 0",
@@ -3004,7 +3044,7 @@
     "value": 0.66
   },
   "acc2.visa_report.cat.macaroni1.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "53.5%",
     "inputs": {
       "confidence": 0.95,
@@ -3018,7 +3058,7 @@
     "value": 0.534700918935402
   },
   "acc2.visa_report.cat.macaroni2.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "6",
     "label": "published",
     "n": "seed 0",
@@ -3027,7 +3067,7 @@
     "value": 6
   },
   "acc2.visa_report.cat.macaroni2.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "2.0%",
     "label": "published",
     "n": "1 of 50 good flagged, seed 0",
@@ -3036,7 +3076,7 @@
     "value": 0.02
   },
   "acc2.visa_report.cat.macaroni2.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "9.1%",
     "inputs": {
       "confidence": 0.95,
@@ -3050,7 +3090,7 @@
     "value": 0.09139813071969739
   },
   "acc2.visa_report.cat.macaroni2.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "1",
     "label": "published",
     "n": "seed 0",
@@ -3059,7 +3099,7 @@
     "value": 1
   },
   "acc2.visa_report.cat.macaroni2.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "74.8%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
@@ -3069,7 +3109,7 @@
     "value": 0.7482666666666667
   },
   "acc2.visa_report.cat.macaroni2.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "44",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -3078,7 +3118,7 @@
     "value": 44
   },
   "acc2.visa_report.cat.macaroni2.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3087,7 +3127,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.macaroni2.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3105,7 +3145,7 @@
     "value": 0.29333333333333333
   },
   "acc2.visa_report.cat.macaroni2.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "12.0%",
     "label": "published",
     "n": "6 of 50 caught, seed 0",
@@ -3114,7 +3154,7 @@
     "value": 0.12
   },
   "acc2.visa_report.cat.macaroni2.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "5.4%",
     "inputs": {
       "confidence": 0.95,
@@ -3128,7 +3168,7 @@
     "value": 0.05357140284013068
   },
   "acc2.visa_report.cat.pcb1.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "41",
     "label": "published",
     "n": "seed 0",
@@ -3137,7 +3177,7 @@
     "value": 41
   },
   "acc2.visa_report.cat.pcb1.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "4.0%",
     "label": "published",
     "n": "2 of 50 good flagged, seed 0",
@@ -3146,7 +3186,7 @@
     "value": 0.04
   },
   "acc2.visa_report.cat.pcb1.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "12.1%",
     "inputs": {
       "confidence": 0.95,
@@ -3160,7 +3200,7 @@
     "value": 0.12061415542204414
   },
   "acc2.visa_report.cat.pcb1.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "2",
     "label": "published",
     "n": "seed 0",
@@ -3169,7 +3209,7 @@
     "value": 2
   },
   "acc2.visa_report.cat.pcb1.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "97.7%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
@@ -3179,7 +3219,7 @@
     "value": 0.9768
   },
   "acc2.visa_report.cat.pcb1.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "9",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -3188,7 +3228,7 @@
     "value": 9
   },
   "acc2.visa_report.cat.pcb1.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3197,7 +3237,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.pcb1.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3215,7 +3255,7 @@
     "value": 0.8666666666666667
   },
   "acc2.visa_report.cat.pcb1.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "82.0%",
     "label": "published",
     "n": "41 of 50 caught, seed 0",
@@ -3224,7 +3264,7 @@
     "value": 0.82
   },
   "acc2.visa_report.cat.pcb1.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "70.7%",
     "inputs": {
       "confidence": 0.95,
@@ -3238,7 +3278,7 @@
     "value": 0.7069094193434216
   },
   "acc2.visa_report.cat.pcb2.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "34",
     "label": "published",
     "n": "seed 0",
@@ -3247,7 +3287,7 @@
     "value": 34
   },
   "acc2.visa_report.cat.pcb2.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0.0%",
     "label": "published",
     "n": "0 of 50 good flagged, seed 0",
@@ -3256,7 +3296,7 @@
     "value": 0.0
   },
   "acc2.visa_report.cat.pcb2.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "5.8%",
     "inputs": {
       "confidence": 0.95,
@@ -3270,7 +3310,7 @@
     "value": 0.05815507911697227
   },
   "acc2.visa_report.cat.pcb2.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0",
     "label": "published",
     "n": "seed 0",
@@ -3279,7 +3319,7 @@
     "value": 0
   },
   "acc2.visa_report.cat.pcb2.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "91.1%",
     "label": "published",
     "n": "50 good, 50 defective, mean of 3 seeds",
@@ -3289,7 +3329,7 @@
     "value": 0.9112
   },
   "acc2.visa_report.cat.pcb2.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "16",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -3298,7 +3338,7 @@
     "value": 16
   },
   "acc2.visa_report.cat.pcb2.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3307,7 +3347,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.pcb2.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3325,7 +3365,7 @@
     "value": 0.7133333333333333
   },
   "acc2.visa_report.cat.pcb2.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "68.0%",
     "label": "published",
     "n": "34 of 50 caught, seed 0",
@@ -3334,7 +3374,7 @@
     "value": 0.68
   },
   "acc2.visa_report.cat.pcb2.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "55.5%",
     "inputs": {
       "confidence": 0.95,
@@ -3348,7 +3388,7 @@
     "value": 0.5553767041811581
   },
   "acc2.visa_report.cat.pcb3.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "42",
     "label": "published",
     "n": "seed 0",
@@ -3357,7 +3397,7 @@
     "value": 42
   },
   "acc2.visa_report.cat.pcb3.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "2.0%",
     "label": "published",
     "n": "1 of 51 good flagged, seed 0",
@@ -3366,7 +3406,7 @@
     "value": 0.0196078431372549
   },
   "acc2.visa_report.cat.pcb3.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "9.0%",
     "inputs": {
       "confidence": 0.95,
@@ -3380,7 +3420,7 @@
     "value": 0.08967153829142849
   },
   "acc2.visa_report.cat.pcb3.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "1",
     "label": "published",
     "n": "seed 0",
@@ -3389,7 +3429,7 @@
     "value": 1
   },
   "acc2.visa_report.cat.pcb3.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "96.5%",
     "label": "published",
     "n": "51 good, 50 defective, mean of 3 seeds",
@@ -3399,7 +3439,7 @@
     "value": 0.9647058823529412
   },
   "acc2.visa_report.cat.pcb3.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "8",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -3408,7 +3448,7 @@
     "value": 8
   },
   "acc2.visa_report.cat.pcb3.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3417,7 +3457,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.pcb3.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "51",
     "label": "published",
     "n": "seed 0",
@@ -3435,7 +3475,7 @@
     "value": 0.9066666666666666
   },
   "acc2.visa_report.cat.pcb3.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "84.0%",
     "label": "published",
     "n": "42 of 50 caught, seed 0",
@@ -3444,7 +3484,7 @@
     "value": 0.84
   },
   "acc2.visa_report.cat.pcb3.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "73.0%",
     "inputs": {
       "confidence": 0.95,
@@ -3458,7 +3498,7 @@
     "value": 0.7297799224735874
   },
   "acc2.visa_report.cat.pcb4.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "42",
     "label": "published",
     "n": "seed 0",
@@ -3467,7 +3507,7 @@
     "value": 42
   },
   "acc2.visa_report.cat.pcb4.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0.0%",
     "label": "published",
     "n": "0 of 51 good flagged, seed 0",
@@ -3476,7 +3516,7 @@
     "value": 0.0
   },
   "acc2.visa_report.cat.pcb4.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "5.7%",
     "inputs": {
       "confidence": 0.95,
@@ -3490,7 +3530,7 @@
     "value": 0.05704795236044278
   },
   "acc2.visa_report.cat.pcb4.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "0",
     "label": "published",
     "n": "seed 0",
@@ -3499,7 +3539,7 @@
     "value": 0
   },
   "acc2.visa_report.cat.pcb4.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "99.1%",
     "label": "published",
     "n": "51 good, 50 defective, mean of 3 seeds",
@@ -3509,7 +3549,7 @@
     "value": 0.9912418300653595
   },
   "acc2.visa_report.cat.pcb4.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "8",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -3518,7 +3558,7 @@
     "value": 8
   },
   "acc2.visa_report.cat.pcb4.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3527,7 +3567,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.pcb4.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "51",
     "label": "published",
     "n": "seed 0",
@@ -3545,7 +3585,7 @@
     "value": 0.9733333333333333
   },
   "acc2.visa_report.cat.pcb4.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "84.0%",
     "label": "published",
     "n": "42 of 50 caught, seed 0",
@@ -3554,7 +3594,7 @@
     "value": 0.84
   },
   "acc2.visa_report.cat.pcb4.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "73.0%",
     "inputs": {
       "confidence": 0.95,
@@ -3568,7 +3608,7 @@
     "value": 0.7297799224735874
   },
   "acc2.visa_report.cat.pipe_fryum.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "42",
     "label": "published",
     "n": "seed 0",
@@ -3577,7 +3617,7 @@
     "value": 42
   },
   "acc2.visa_report.cat.pipe_fryum.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "4.0%",
     "label": "published",
     "n": "1 of 25 good flagged, seed 0",
@@ -3586,7 +3626,7 @@
     "value": 0.04
   },
   "acc2.visa_report.cat.pipe_fryum.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "17.6%",
     "inputs": {
       "confidence": 0.95,
@@ -3600,7 +3640,7 @@
     "value": 0.17612071060451803
   },
   "acc2.visa_report.cat.pipe_fryum.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "1",
     "label": "published",
     "n": "seed 0",
@@ -3609,7 +3649,7 @@
     "value": 1
   },
   "acc2.visa_report.cat.pipe_fryum.image_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "97.1%",
     "label": "published",
     "n": "25 good, 50 defective, mean of 3 seeds",
@@ -3619,7 +3659,7 @@
     "value": 0.9706666666666667
   },
   "acc2.visa_report.cat.pipe_fryum.missed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "8",
     "label": "published",
     "n": "of 50 defective, seed 0",
@@ -3628,7 +3668,7 @@
     "value": 8
   },
   "acc2.visa_report.cat.pipe_fryum.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "50",
     "label": "published",
     "n": "seed 0",
@@ -3637,7 +3677,7 @@
     "value": 50
   },
   "acc2.visa_report.cat.pipe_fryum.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "25",
     "label": "published",
     "n": "seed 0",
@@ -3655,7 +3695,7 @@
     "value": 0.8333333333333334
   },
   "acc2.visa_report.cat.pipe_fryum.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "84.0%",
     "label": "published",
     "n": "42 of 50 caught, seed 0",
@@ -3664,7 +3704,7 @@
     "value": 0.84
   },
   "acc2.visa_report.cat.pipe_fryum.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "73.0%",
     "inputs": {
       "confidence": 0.95,
@@ -3678,7 +3718,7 @@
     "value": 0.7297799224735874
   },
   "acc2.visa_report.caught": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "458",
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
@@ -3687,8 +3727,8 @@
     "value": 458
   },
   "acc2.visa_report.claim_allowed": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
-    "display": "no",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
+    "display": "not yet",
     "label": "published",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -3696,7 +3736,7 @@
     "value": "no"
   },
   "acc2.visa_report.fa_rate": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "3.1%",
     "label": "published",
     "n": "15 of 482 good flagged, pooled, seed 0",
@@ -3705,7 +3745,7 @@
     "value": 0.03112033195020747
   },
   "acc2.visa_report.fa_ub95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "4.8%",
     "inputs": {
       "confidence": 0.95,
@@ -3719,7 +3759,7 @@
     "value": 0.04751621344390196
   },
   "acc2.visa_report.false_alarms": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "15",
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
@@ -3728,17 +3768,17 @@
     "value": 15
   },
   "acc2.visa_report.label": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "CONFIRM",
     "label": "published",
     "n": "",
-    "name": "VisA (report split)",
+    "name": "VisA (held-out half)",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "CONFIRM"
   },
   "acc2.visa_report.macro_auroc": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "94.0%",
     "label": "published",
     "n": "mean of 12 categories",
@@ -3747,7 +3787,7 @@
     "value": 0.9395697167755991
   },
   "acc2.visa_report.n_categories": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "12",
     "label": "published",
     "n": "",
@@ -3756,7 +3796,7 @@
     "value": 12
   },
   "acc2.visa_report.n_defect": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "600",
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
@@ -3765,7 +3805,7 @@
     "value": 600
   },
   "acc2.visa_report.n_good": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "482",
     "label": "published",
     "n": "pooled over 12 categories, seed 0",
@@ -3774,7 +3814,7 @@
     "value": 482
   },
   "acc2.visa_report.recall": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "76.3%",
     "label": "published",
     "n": "458 of 600 caught, pooled, seed 0",
@@ -3783,7 +3823,7 @@
     "value": 0.7633333333333333
   },
   "acc2.visa_report.recall_lb95": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "73.3%",
     "inputs": {
       "confidence": 0.95,
@@ -3797,7 +3837,7 @@
     "value": 0.7330255166309911
   },
   "acc2.visa_report.seeds": {
-    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA held-out half (the report split).",
     "display": "3",
     "label": "published",
     "n": "",
@@ -7661,6 +7701,78 @@
     "source": "experiments/2026-12-27-probe/per_seed.csv",
     "source_commit": "26d9740bbc33e5a66f264c261917f7e1d12c5f28",
     "value": 41
+  },
+  "tested.distinct_images": {
+    "display": "4057",
+    "label": "computed",
+    "n": "",
+    "source": "computed:tested.images + kconfirm.n_defect (never-scored KolektorSDD2 defects; its good images are the KolektorSDD2 test normals already counted)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 4057
+  },
+  "tested.image_scores": {
+    "display": "11433",
+    "label": "computed",
+    "n": "",
+    "source": "computed:tested.images x tested.seeds (every test image scored once per seed)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 11433
+  },
+  "tested.images": {
+    "display": "3811",
+    "label": "computed",
+    "n": "",
+    "source": "computed:tested.n_good + tested.n_defect (visa_report + mvtec_ad + ksdd2)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 3811
+  },
+  "tested.n_categories": {
+    "display": "28",
+    "label": "computed",
+    "n": "",
+    "source": "computed:sum of n_categories over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 28
+  },
+  "tested.n_datasets": {
+    "display": "3",
+    "label": "computed",
+    "n": "",
+    "source": "computed:count of frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 3
+  },
+  "tested.n_defect": {
+    "display": "1968",
+    "label": "computed",
+    "n": "",
+    "source": "computed:sum of n_defect over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 1968
+  },
+  "tested.n_good": {
+    "display": "1843",
+    "label": "computed",
+    "n": "",
+    "source": "computed:sum of n_good over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 1843
+  },
+  "tested.references": {
+    "display": "448",
+    "label": "computed",
+    "n": "",
+    "source": "computed:k (frozen config) x tested.n_categories (per seed)",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 448
+  },
+  "tested.seeds": {
+    "display": "3",
+    "label": "computed",
+    "n": "",
+    "source": "computed:fewest seeds over visa_report + mvtec_ad + ksdd2",
+    "source_commit": "32b570e6eca07a2875e03f01e0987aa0060c25ae",
+    "value": 3
   },
   "testset.ksdd2.caught": {
     "display": "18",
