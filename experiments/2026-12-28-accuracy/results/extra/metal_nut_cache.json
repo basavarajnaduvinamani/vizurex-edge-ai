@@ -1,0 +1,31 @@
+{
+  "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "smoke": {
+    "tasks": 10,
+    "unique_files": 10,
+    "seconds": 1.0303515999985393,
+    "requested_batch_size": 16,
+    "oom_batch_sizes": [],
+    "blocks": [
+      11
+    ],
+    "peak_cuda_bytes": 412375552,
+    "storage": "raw model output dtype; FP32 A1,FP16 A2; memory-mapped per-image cache",
+    "workers": 0
+  },
+  "remainder": {
+    "tasks": 203,
+    "unique_files": 213,
+    "seconds": 16.27931760001229,
+    "requested_batch_size": 16,
+    "oom_batch_sizes": [],
+    "blocks": [
+      11
+    ],
+    "peak_cuda_bytes": 412375552,
+    "storage": "raw model output dtype; FP32 A1,FP16 A2; memory-mapped per-image cache",
+    "workers": 0
+  },
+  "task_count": 213,
+  "scope": "One extraction shared across k8/4/1;not timing benchmark"
+}

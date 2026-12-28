@@ -255,7 +255,34 @@
       "category": "metal_nut",
       "k": 8,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 1.0,
+      "image_auroc_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "caught": 93,
+      "n_defect": 93,
+      "false_alarms": 4,
+      "n_good": 22,
+      "recall_cp95": [
+        0.9611110014657241,
+        1.0
+      ],
+      "fa_cp95": [
+        0.05186729931243689,
+        0.4028457830778714
+      ],
+      "threshold": 0.15794194173812867,
+      "n_cal": 34,
+      "wall_time_s": 29.842706800001906,
+      "shared_extraction_wall_s": 17.454032899986487,
+      "config_override": {
+        "k": 8
+      },
+      "finished_utc": "2026-12-28T13:18:43Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\metal_nut_k8\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     },
     {
       "category": "metal_nut",
@@ -338,7 +365,7 @@
     },
     "8": {
       "status": "NOT RUN",
-      "n_categories": 1,
+      "n_categories": 2,
       "required_categories": 5,
       "image_auroc": null,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
