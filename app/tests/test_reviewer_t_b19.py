@@ -125,13 +125,14 @@ def test_overview_names_the_best_result_from_keys():
     items = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", li)).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", line, re.S)]
     d = lambda k: values[k]["display"]
     assert items == [
-        "What we tested: {} test images across {} categories".format(d("tested.distinct_images"), d("tested.n_categories")),
+        "What we tested: {} test images across {} categories, plus {} in a pre-registered check".format(
+            d("tested.images"), d("tested.n_categories"), d("kconfirm.n_defect")),
         "Pre-registered KolektorSDD2 check: passed, {} of {} defects caught".format(d("kconfirm.caught"), d("kconfirm.n_defect")),
         "Screw, the hardest part: Model v2 lifted it from {} to {} AUROC; at the frozen threshold about {} screw defects"
         " are caught, which is why the inspector decides".format(
             d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc"), d("acc2.screw_in10")),
         "All sources"]
-    assert d("tested.distinct_images") == "4,057" and d("acc2.screw_in10") == "6 in 10"
+    assert d("tested.images") == "3,811" and d("kconfirm.n_defect") == "246" and d("acc2.screw_in10") == "6 in 10"
     assert "missed" not in line.lower()
     assert 'href="/results#prereg"' in line and 'href="/results#kconfirm"' in line and 'href="/results#tested"' in line
     ran = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.search(r'<p class="hl-ran".*?</p>', text, re.S).group())).strip()
