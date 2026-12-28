@@ -1,0 +1,14 @@
+{
+  "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "label": "EXPLORATORY",
+  "bar_ms": 1000,
+  "status": "NOT RUN",
+  "n_timed": 0,
+  "n_warmup": 0,
+  "p50_ms": null,
+  "p95_ms": null,
+  "mean_ms": null,
+  "p50_ci95": null,
+  "p95_ci95": null,
+  "mean_ci95": null
+}
