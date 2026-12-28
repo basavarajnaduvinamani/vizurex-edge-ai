@@ -118,9 +118,20 @@ def source_url(values, key):
     return REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]
 
 
+GENERATOR = "app/scripts/build_results_json.py"
+
+
+def generator_commit(values):
+    """The commit the generator recorded as its own code provenance (the last commit that touched it).
+    A rule or formula row's own commit can predate the generator file, so its link would 404."""
+    row = values.get("fa.0_of_41_upper95")
+    return row["source_commit"] if row else "main"
+
+
 def source_rows(values):
     """Every results.json key for the /sources page: grouped by its first part, in key order."""
     groups = {}
+    gen = generator_commit(values)
     for key in sorted(values):
         row = values[key]
         kind = "file" if not row["source"].startswith(("rule:", "computed:")) else row["source"].split(":", 1)[0]
@@ -128,7 +139,7 @@ def source_rows(values):
         groups.setdefault(key.split(".", 1)[0], []).append(dict(
             key=key, kind=kind, text=text, label=row.get("label", ""), commit=row["source_commit"],
             link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
-            else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
+            else (REPOSITORY_URL + "/blob/" + gen + "/" + GENERATOR)))
     order = ["acc2", "tested", "mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "visa", "compute", "explore", "breakdown", "latency",
              "model", "card", "tools", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
     return dict(sorted(groups.items(), key=lambda g: (order.index(g[0]) if g[0] in order else len(order), g[0])))
@@ -212,16 +223,25 @@ def trust_status(values):
 # ---- T-B16 tools ----------------------------------------------------------------------------
 # VisureX's sourced bounds the tools start from: one-sided 95% lower bound on the catch rate and upper
 # bound on the false-alarm rate (Clopper-Pearson), per dataset.
+# Model v2 (the frozen model behind the headline numbers) first; the earlier run only when v2 keys are absent.
 BOUNDS = {
-    "ksdd2": ("KolektorSDD2, full pool (published)", "ksdd2.full.recall_lb95", "ksdd2.full.fa_ub95"),
-    "screw": ("MVTec screw, Try-it model (exploratory)", "explore.screw.recall_lb95", "explore.screw.fa_ub95"),
+    "ksdd2": (("KolektorSDD2, Model v2 (development)", "acc2.ksdd2.recall_lb95", "acc2.ksdd2.fa_ub95"),
+              ("KolektorSDD2, earlier baseline", "ksdd2.full.recall_lb95", "ksdd2.full.fa_ub95")),
+    "screw": (("MVTec screw, Model v2 (development)", "acc2.mvtec_ad.cat.screw.recall_lb95",
+               "acc2.mvtec_ad.cat.screw.fa_ub95"),
+              ("MVTec screw, Try-it model (exploratory)", "explore.screw.recall_lb95", "explore.screw.fa_ub95")),
 }
 TOOL_PAGES = {"sampling", "model"}
 
 
 def bounds_options(values):
-    return [dict(key=k, name=name, r=values[rk]["value"], f=values[fk]["value"], rk=rk, fk=fk)
-            for k, (name, rk, fk) in BOUNDS.items() if rk in values and fk in values]
+    out = []
+    for k, choices in BOUNDS.items():
+        for name, rk, fk in choices:
+            if rk in values and fk in values:
+                out.append(dict(key=k, name=name, r=values[rk]["value"], f=values[fk]["value"], rk=rk, fk=fk))
+                break
+    return out
 
 
 def percent_arg(text, default, lo, hi):
@@ -335,6 +355,7 @@ def build_router(ident, env):
         extra.setdefault("pack", load_pack())
         values = load_results()
         extra.setdefault("description", page_meta(page, values, extra.get("n")))
+        extra.setdefault("acc2", acc2_rows(values))
         return HTMLResponse(mark_external(env.get_template(template).render(
             step=step, title=title, page=page, routes=ROUTES, results=values, paper_url=PAPER_URL, **extra,
             canonical=SITE_URL + path, repository_url=REPOSITORY_URL,
@@ -641,7 +662,7 @@ def build_router(ident, env):
     def sources():
         values = load_results()
         return render(0, "Sources", "reviewer/sources.html", "evidence pg-sources", path="/sources",
-                      groups=source_rows(values))
+                      groups=source_rows(values), generator_url=REPOSITORY_URL + "/blob/" + generator_commit(values) + "/" + GENERATOR)
 
     @router.post("/reviewer/enter")
     def enter(request: Request):
