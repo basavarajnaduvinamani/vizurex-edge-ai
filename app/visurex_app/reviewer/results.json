@@ -4,7 +4,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 281
   },
   "acc2.claim_defects": {
@@ -12,7 +12,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 300
   },
   "acc2.claim_recall": {
@@ -20,7 +20,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9
   },
   "acc2.config_sha": {
@@ -3706,7 +3706,7 @@
     "n": "",
     "note": "Our request, not a paper figure: one GPU with 24 GB of memory",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 24
   },
   "compute.dev.visa_tune_k16": {
@@ -3717,7 +3717,7 @@
     "n": "",
     "note": "VisA tune half, k=16, macro image AUROC, mean of 3 reference seeds",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9406370370370372
   },
   "compute.dev.visa_tune_k8": {
@@ -3728,7 +3728,7 @@
     "n": "",
     "note": "VisA tune half, k=8, macro image AUROC, mean of 3 reference seeds",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9259592592592593
   },
   "compute.fact.ad2_blocked": {
@@ -3739,7 +3739,7 @@
     "n": "",
     "note": "MVTec AD 2 download stopped: remaining categories did not fit on the laptop disk",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": "blocked"
   },
   "compute.fact.bar_new_s": {
@@ -3750,7 +3750,7 @@
     "n": "",
     "note": "Latency bar raised by the owner before the freeze, seconds per image (1000 ms p95)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1
   },
   "compute.fact.bar_old_s": {
@@ -3761,7 +3761,7 @@
     "n": "",
     "note": "Latency bar before the owner decision, seconds per image (150 ms)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.15
   },
   "compute.fact.fullshot_cap_min": {
@@ -3772,7 +3772,7 @@
     "n": "",
     "note": "Time cap for the full-shot step, minutes",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 35
   },
   "compute.fact.fullshot_done": {
@@ -3783,7 +3783,7 @@
     "n": "",
     "note": "Full-shot memory-bank rows finished inside the time cap",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 2
   },
   "compute.fact.fullshot_required": {
@@ -3794,7 +3794,7 @@
     "n": "",
     "note": "Full-shot rows required",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 36
   },
   "compute.fact.gpu_gb": {
@@ -3805,8 +3805,30 @@
     "n": "",
     "note": "Laptop GPU memory in GB: NVIDIA GeForce GTX 1650, 4 GB card (hardware name in the latency file)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 4
+  },
+  "compute.fact.own_bad": {
+    "display": "20",
+    "evidence": "rule",
+    "kind": "fact",
+    "label": "development",
+    "n": "",
+    "note": "Real screws photographed, defective (about; owner-stated, phone photos, not a controlled setup)",
+    "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
+    "value": 20
+  },
+  "compute.fact.own_good": {
+    "display": "20",
+    "evidence": "rule",
+    "kind": "fact",
+    "label": "development",
+    "n": "",
+    "note": "Real screws photographed, good (about; owner-stated, phone photos, not a controlled setup)",
+    "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
+    "value": 20
   },
   "compute.fact.plant_s": {
     "display": "2\u20133 s",
@@ -3816,7 +3838,7 @@
     "n": "",
     "note": "Plant target: a verdict per part",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": "2\u20133"
   },
   "compute.fact.sprint_weeks": {
@@ -3827,7 +3849,7 @@
     "n": "",
     "note": "Sprint length in weeks, one developer (owner-stated)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 2
   },
   "compute.fact.vitb_s": {
@@ -3838,7 +3860,7 @@
     "n": "",
     "note": "ViT-B/14 FP16 encoder p95 on the GTX 1650, in seconds (1033 ms, encoder only)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1.0333047302246092
   },
   "compute.plan.bar_defects": {
@@ -3849,7 +3871,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): defective test pieces per part, at least",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 30
   },
   "compute.plan.bar_fa": {
@@ -3860,7 +3882,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): good pieces flagged, at most",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.05
   },
   "compute.plan.bar_good": {
@@ -3871,7 +3893,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): good test pieces per part, at least",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 150
   },
   "compute.plan.bar_lb": {
@@ -3882,7 +3904,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): one-sided 95% lower bound on the catch rate",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.8
   },
   "compute.plan.bar_lots": {
@@ -3893,7 +3915,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): held-out lots, at least (March)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 2
   },
   "compute.plan.bar_recall": {
@@ -3904,7 +3926,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): catch rate bar per part",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9
   },
   "compute.plan.claim_caught": {
@@ -3915,7 +3937,7 @@
     "n": "",
     "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): caught out of 300 for the claim",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 281
   },
   "compute.plan.claim_defects": {
@@ -3926,7 +3948,7 @@
     "n": "",
     "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): defects per claim needed to prove 90% recall",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 300
   },
   "compute.plan.claim_lb95": {
@@ -3942,8 +3964,24 @@
     "n": "",
     "note": "Lower bound if the claim rule is met",
     "source": "computed:Clopper-Pearson one-sided 95% lower bound, 281 of 300 caught",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9084514029799071
+  },
+  "compute.plan.lb_all_of_small": {
+    "display": "86.1%",
+    "evidence": "rule",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 20,
+      "x": 20
+    },
+    "kind": "plan",
+    "label": "computed",
+    "n": "",
+    "note": "Best possible lower bound with this few defects",
+    "source": "computed:Clopper-Pearson one-sided 95% lower bound, 20 of 20 caught",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
+    "value": 0.8608916593317348
   },
   "compute.plan.may_lots": {
     "display": "3",
@@ -3953,7 +3991,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): held-out good lots, at least (May)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 3
   },
   "compute.proj.dino2_fs_mvtec": {
@@ -3964,7 +4002,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: 8 normal shots per class, MVTec AD image AUROC 98.7",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.987
   },
   "compute.proj.dino2_fs_visa": {
@@ -3975,7 +4013,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: 8 normal shots per class, VisA image AUROC 97.4",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.974
   },
   "compute.proj.dino2_iters": {
@@ -3986,7 +4024,7 @@
     "n": "",
     "note": "Dinomaly2 Table 1: training iterations for MVTec AD and VisA",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 40000
   },
   "compute.proj.dinomaly_mvtec": {
@@ -3997,7 +4035,7 @@
     "n": "",
     "note": "Dinomaly abstract: multi-class unsupervised, MVTec AD image AUROC 99.6",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.996
   },
   "compute.proj.dinomaly_visa": {
@@ -4008,7 +4046,7 @@
     "n": "",
     "note": "Dinomaly abstract: multi-class unsupervised, VisA image AUROC 98.7",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.987
   },
   "compute.proj.full_mvtec": {
@@ -4019,7 +4057,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: full-shot multi-class, MVTec AD image AUROC 99.9",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.999
   },
   "compute.proj.full_visa": {
@@ -4030,7 +4068,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: full-shot multi-class, VisA image AUROC 99.3",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.993
   },
   "compute.proj.hires_mvtec": {
@@ -4041,7 +4079,7 @@
     "n": "",
     "note": "AnomalyDINO README: DINOv2-S/14 at 672 px, MVTec AD, 16 shots, image AUROC 98.4 (mean of 3 seeds)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.984
   },
   "compute.proj.hires_px": {
@@ -4052,7 +4090,7 @@
     "n": "",
     "note": "AnomalyDINO README: input resolution of the higher-resolution rows",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 672
   },
   "compute.proj.hires_visa": {
@@ -4063,7 +4101,7 @@
     "n": "",
     "note": "AnomalyDINO README: DINOv2-S/14 at 672 px, VisA, 16 shots, image AUROC 94.8 (mean of 3 seeds)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.948
   },
   "compute.proj.patchcore_mvtec": {
@@ -4074,7 +4112,7 @@
     "n": "",
     "note": "PatchCore abstract: MVTec AD image AUROC up to 99.6, full training set, no network training",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.996
   },
   "compute.pub.adino_visa_k16": {
@@ -4085,7 +4123,7 @@
     "n": "",
     "note": "AnomalyDINO-S 448 px, VisA, 16 shots (WACV 2025)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 93.8
   },
   "compute.pub.adino_visa_k8": {
@@ -4096,7 +4134,7 @@
     "n": "",
     "note": "AnomalyDINO-S 448 px, VisA, 8 shots (WACV 2025, as recorded in our PROTOCOL.md)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 92.6
   },
   "evidence.assist_defective": {
@@ -4104,7 +4142,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 29
   },
   "evidence.assist_fa_ub95": {
@@ -4118,7 +4156,7 @@
     "label": "computed",
     "n": "59 good",
     "source": "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.049507609888226944
   },
   "evidence.assist_good": {
@@ -4126,7 +4164,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 59
   },
   "evidence.assist_recall_lb95": {
@@ -4140,7 +4178,7 @@
     "label": "computed",
     "n": "29 defective",
     "source": "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9018553723227043
   },
   "explore.ksdd2.caught": {
@@ -4338,7 +4376,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.0
   },
   "fa.0_of_41_upper95": {
@@ -4351,7 +4389,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.07046111727016408
   },
   "fa.1_of_41_observed": {
@@ -4363,7 +4401,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.024390243902439025
   },
   "fa.1_of_41_upper95": {
@@ -4376,7 +4414,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.11055312897984335
   },
   "fa.2_of_41_observed": {
@@ -4388,7 +4426,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.04878048780487805
   },
   "fa.2_of_41_upper95": {
@@ -4401,7 +4439,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.14570550339142996
   },
   "kconfirm.auroc": {
@@ -4538,7 +4576,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:product bar = 90% recall, as in the screw pre-registered bar",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9
   },
   "kconfirm.recall": {
@@ -6566,7 +6604,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0
   },
   "text.000": {
@@ -6574,7 +6612,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": "000"
   },
   "text.001": {
@@ -6582,7 +6620,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": "001"
   },
   "text.0_13": {
@@ -6590,7 +6628,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.13
   },
   "text.0_27": {
@@ -6598,7 +6636,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.27
   },
   "text.0_5": {
@@ -6606,7 +6644,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.5
   },
   "text.0_50": {
@@ -6614,7 +6652,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.5
   },
   "text.0_6": {
@@ -6622,7 +6660,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.6
   },
   "text.0_60": {
@@ -6630,7 +6668,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.6
   },
   "text.0_7": {
@@ -6638,7 +6676,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.7
   },
   "text.0_70": {
@@ -6646,7 +6684,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.7
   },
   "text.0_75": {
@@ -6654,7 +6692,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.75
   },
   "text.0_8": {
@@ -6662,7 +6700,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.8
   },
   "text.0_80": {
@@ -6670,7 +6708,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.8
   },
   "text.0_9": {
@@ -6678,7 +6716,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9
   },
   "text.0_90": {
@@ -6686,7 +6724,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.9
   },
   "text.1": {
@@ -6694,7 +6732,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1
   },
   "text.100_0pct": {
@@ -6702,7 +6740,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1.0
   },
   "text.100pct": {
@@ -6710,7 +6748,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1.0
   },
   "text.1024": {
@@ -6718,7 +6756,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1024
   },
   "text.14": {
@@ -6726,7 +6764,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 14
   },
   "text.16": {
@@ -6734,7 +6772,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 16
   },
   "text.1_0": {
@@ -6742,7 +6780,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1.0
   },
   "text.1_00": {
@@ -6750,7 +6788,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1.0
   },
   "text.2": {
@@ -6758,7 +6796,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 2
   },
   "text.2026": {
@@ -6766,7 +6804,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 2026
   },
   "text.224": {
@@ -6774,7 +6812,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 224
   },
   "text.26": {
@@ -6782,7 +6820,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 26
   },
   "text.3": {
@@ -6790,7 +6828,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 3
   },
   "text.4": {
@@ -6798,7 +6836,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 4
   },
   "text.448": {
@@ -6806,7 +6844,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 448
   },
   "text.5": {
@@ -6814,7 +6852,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 5
   },
   "text.5pct": {
@@ -6822,7 +6860,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.05
   },
   "text.64": {
@@ -6830,7 +6868,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 64
   },
   "text.8": {
@@ -6838,7 +6876,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 8
   },
   "text.95pct": {
@@ -6846,7 +6884,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.95
   },
   "tools.example_aql": {
@@ -6854,7 +6892,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 1.0
   },
   "tools.example_lot": {
@@ -6862,7 +6900,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 5000
   },
   "tools.example_p": {
@@ -6870,7 +6908,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 0.01
   },
   "tools.table_source": {
@@ -6886,7 +6924,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 5
   },
   "try.setup.views": {
@@ -6894,7 +6932,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B10 simulated part setup (owner-approved)",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "source_commit": "594212dd50ac35e1983242fef356808ec4057e37",
     "value": 4
   },
   "tryit.good_000.flagged": {
