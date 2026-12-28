@@ -92,8 +92,12 @@ def pages(tmp_path_factory):
     return out
 
 
+CREDIT_RE = re.compile(r'<span class="ft-cr" data-credit[^>]*>.*?</span>', re.S)
+CREDITS_FILE = "_credits.html"
+
+
 def scanned_files():
-    files = list((PKG / "templates/reviewer").rglob("*.html"))
+    files = [p for p in (PKG / "templates/reviewer").rglob("*.html") if p.name != CREDITS_FILE]
     files += [p for p in (PKG / "static").glob("reviewer*") if p.is_file()]
     files += list((PKG / "static/reviewer").glob("*"))
     files += list((PKG / "static/demo/mvtec_screw").glob("*.json"))
@@ -107,7 +111,11 @@ def test_denylist_is_seeded():
 
 @pytest.mark.parametrize("route", PAGES)
 def test_no_plant_company_or_person_names(pages, route):
-    html, parser = pages[route]
+    html, _ = pages[route]
+    # The owner-approved author/guide credit (reviewer/_credits.html, [data-credit]) is the only exemption.
+    html = CREDIT_RE.sub("", html)
+    parser = Visible()
+    parser.feed(html)
     text = " ".join(parser.text)
     assert not denied(text), f"denylisted name on {route}"
     assert not denied(html), f"denylisted name in the markup of {route}"
