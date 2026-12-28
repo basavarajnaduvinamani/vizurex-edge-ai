@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-28T08:53:53.466329+00:00",
+  "source_branch": "exp/2026-12-27-ksdd2",
+  "source_commit": "be236a30edab4d6d9b43042628887427e208f007",
+  "source_file": "experiments/2026-12-27-ksdd2/dataset_files.csv",
+  "canonical_sha256": "c149c6b5c1d60a2b54291171e87eedfc0cba8a5b4b1b8abf3752b9f2019d5c61",
+  "rows": 3335,
+  "counts": {
+    "train": {
+      "0": 2085,
+      "1": 246
+    },
+    "test": {
+      "0": 894,
+      "1": 110
+    }
+  },
+  "all_listed_images_and_masks_present": true,
+  "action": "Reuse the previously audited official benchmark index exactly;local unindexed copy artifacts do not enter references,calibration or tests.",
+  "trigger": "train/10301 (copy).png has no matching_GT mask;not in canonical index",
+  "new_inference": false,
+  "frozen_config_unchanged": true
+}
