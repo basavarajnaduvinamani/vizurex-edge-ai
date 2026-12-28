@@ -11,3 +11,11 @@ APM: evaluated normal-only calibration with visible misses and false alarms on p
 
 Do not say: novelAnomalyDINO,90%productrecall,150msE2Eachieved,physicalglassesvalidated,globallyunseenH,pilotimpact.
 Interview1: IsHgloballyunseen?No,it was in older baseline work. Interview2: DoesAUROCproveoperationalrecall?No,frozen thresholds still miss/falsealarm. Interview3: IscachedtimingE2E?No,100-image uncached freeze test remains required.
+
+## A2 negative timing result
+|Fact|Number|Source|
+|---|---|---|
+|ViT-B FP16 GPU encoder mid+last,n20,p95ms|1033.3047302246093;blockbootstrap95%CI[1032.9580383300781, 1033.465576171875]|experiments/2026-12-28-accuracy/results/gates/vitb_fp16_encoder.json|
+|ViT-B FP16 GPU encoder last,n20,p95ms|1031.8863037109375;blockbootstrap95%CI[1031.128369140625, 1032.1126708984375]|experiments/2026-12-28-accuracy/results/gates/vitb_fp16_encoder_last.json|
+
+No B accuracy claim or E2E speed claim. This is a negative constraint result; research/SDE value is measurement and explicit exclusion.

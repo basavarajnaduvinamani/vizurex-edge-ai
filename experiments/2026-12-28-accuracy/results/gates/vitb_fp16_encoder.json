@@ -1,0 +1,208 @@
+{
+  "n": 20,
+  "warmup": 25,
+  "rows": [
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Normal/0629.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1033.465576171875
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/082.JPG",
+      "grid": [
+        32,
+        41
+      ],
+      "gpu_encoder_ms": 849.977783203125
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/031.JPG",
+      "grid": [
+        32,
+        41
+      ],
+      "gpu_encoder_ms": 849.733642578125
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/039.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1033.0496826171875
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Anomaly/088.JPG",
+      "grid": [
+        32,
+        41
+      ],
+      "gpu_encoder_ms": 849.5881958007812
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Normal/0215.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1033.2763671875
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Anomaly/017.JPG",
+      "grid": [
+        32,
+        39
+      ],
+      "gpu_encoder_ms": 802.23974609375
+    },
+    {
+      "category": "cashew",
+      "key": "cashew/Data/Images/Normal/276.JPG",
+      "grid": [
+        32,
+        34
+      ],
+      "gpu_encoder_ms": 687.4767456054688
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Anomaly/023.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1032.247802734375
+    },
+    {
+      "category": "macaroni2",
+      "key": "macaroni2/Data/Images/Anomaly/084.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1033.2962646484375
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Anomaly/060.JPG",
+      "grid": [
+        32,
+        41
+      ],
+      "gpu_encoder_ms": 849.57177734375
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Anomaly/091.JPG",
+      "grid": [
+        32,
+        36
+      ],
+      "gpu_encoder_ms": 765.2904663085938
+    },
+    {
+      "category": "capsules",
+      "key": "capsules/Data/Images/Anomaly/062.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1032.53173828125
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Anomaly/026.JPG",
+      "grid": [
+        32,
+        36
+      ],
+      "gpu_encoder_ms": 765.7308349609375
+    },
+    {
+      "category": "pcb2",
+      "key": "pcb2/Data/Images/Normal/0935.JPG",
+      "grid": [
+        32,
+        41
+      ],
+      "gpu_encoder_ms": 849.097900390625
+    },
+    {
+      "category": "pcb4",
+      "key": "pcb4/Data/Images/Normal/0026.JPG",
+      "grid": [
+        32,
+        39
+      ],
+      "gpu_encoder_ms": 800.6468505859375
+    },
+    {
+      "category": "pipe_fryum",
+      "key": "pipe_fryum/Data/Images/Normal/260.JPG",
+      "grid": [
+        32,
+        36
+      ],
+      "gpu_encoder_ms": 765.1443481445312
+    },
+    {
+      "category": "macaroni1",
+      "key": "macaroni1/Data/Images/Anomaly/036.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1032.9412841796875
+    },
+    {
+      "category": "pcb1",
+      "key": "pcb1/Data/Images/Normal/0974.JPG",
+      "grid": [
+        32,
+        41
+      ],
+      "gpu_encoder_ms": 849.33837890625
+    },
+    {
+      "category": "fryum",
+      "key": "fryum/Data/Images/Normal/435.JPG",
+      "grid": [
+        32,
+        48
+      ],
+      "gpu_encoder_ms": 1032.1181640625
+    }
+  ],
+  "p50_ms": 849.6609191894531,
+  "p95_ms": 1033.3047302246093,
+  "p50_block_bootstrap_ci95": [
+    849.097900390625,
+    941.0479736328125
+  ],
+  "p95_block_bootstrap_ci95": [
+    1032.9580383300781,
+    1033.465576171875
+  ],
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 20261228,
+    "block_length": 4,
+    "blocks": 5
+  },
+  "peak_cuda_bytes": 229921792,
+  "device": "NVIDIA GeForce GTX 1650",
+  "scope": "GPU-input-ready, batch1 forward blocks5/11 plus normalized feature combination only. Decode/resize/transfer/PCA/search excluded; not E2E latency.",
+  "all_observed_encoder_runs_exceed_150ms": true,
+  "limits": "Exploratory timing smoke n20; tail estimates underpowered, no accuracy metric. T images only; H remains unscored.",
+  "completed_utc": "2026-12-28T02:06:42Z"
+}

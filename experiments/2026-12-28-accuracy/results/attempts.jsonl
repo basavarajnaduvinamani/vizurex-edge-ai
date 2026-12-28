@@ -1,0 +1,1 @@
+{"phase": "A2", "backbone": "dinov2_vitb14", "res": 448, "fp16": true, "layers": ["last", "mid+last"], "status": "INCOMPLETE_LATENCY_INELIGIBLE", "accuracy_rows": 0, "source": ["results/gates/vitb_fp16_encoder.json", "results/gates/vitb_fp16_encoder_last.json"], "time": 1798423780.3682969}
