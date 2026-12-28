@@ -1139,6 +1139,8 @@
 .rv.pg-evidence .lvls4 h3{font-size:19px;display:flex;align-items:center;gap:10px;margin:0 0 6px}
 .rv.pg-evidence .lvls4 p{margin:0;color:var(--muted);font-size:15px}
 .rv.pg-evidence .lvls4 .gate{font-size:14px;color:var(--ink2);margin-top:10px}
+.rv.pg-evidence .lvlnote{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.rv.pg-evidence .lvlnote b{color:var(--ink2)}
 .rv.pg-evidence .lvls4 li[data-rung=Manual]{background:var(--m0);padding-left:16px}
 .rv.pg-evidence .mnum .msrc{flex-basis:100%;font-size:13px}
 .rv.pg-tryit .regf .v .sep{color:var(--m3);margin:0 4px}
