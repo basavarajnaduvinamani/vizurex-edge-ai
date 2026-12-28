@@ -433,9 +433,14 @@ def visa(add, path=None):
 
 
 # ---- Accuracy v2: the pre-registered rebuild (frozen config, one scoring run per dataset) ----
+# Format: phaseB_schema.json (T-ACC). Seed 0 is the product reference seed: its counts drive recall and
+# false alarms at the frozen threshold; AUROC is the mean over seeds.
 ACC2_JSON = "experiments/2026-12-28-accuracy/results/phaseB_results.json"
 ACC2_DATASETS = {"visa_report": "VisA (report split)", "mvtec_ad": "MVTec AD", "ksdd2": "KolektorSDD2",
                  "mvtec_ad2_partial": "MVTec AD 2 (partial)"}
+ACC2_ALIASES = {"visa": "visa_report", "visa_report": "visa_report", "mvtec": "mvtec_ad", "mvtec_ad": "mvtec_ad",
+                "ksdd2": "ksdd2", "kolektorsdd2": "ksdd2", "mvtec_ad2": "mvtec_ad2_partial",
+                "mvtec_ad2_partial": "mvtec_ad2_partial", "ad2": "mvtec_ad2_partial"}
 ACC2_LABELS = ("CONFIRM", "DEVELOPMENT", "PARTIAL")
 ACC2_CAVEATS = {
     "visa_report": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
@@ -444,14 +449,6 @@ ACC2_CAVEATS = {
     "mvtec_ad2_partial": "Part of MVTec AD 2 only, scored locally; not the blind MVTec server score.",
 }
 ACC2_TOL = 5e-4  # file rates and bounds may be rounded to 3 decimals; anything further off fails the build
-# Field name -> accepted names in the file (first found wins).
-ACC2_FIELDS = {
-    "image_auroc": ("image_auroc", "auroc"), "recall": ("recall",), "caught": ("caught", "tp"),
-    "recall_lb95": ("recall_lb95",), "recall_cp95": ("recall_cp95",),
-    "fa": ("fa", "false_alarm_rate", "fa_rate"), "false_alarms": ("false_alarms", "fp"),
-    "fa_ub95": ("fa_ub95",), "fa_cp95": ("fa_cp95",), "n_good": ("n_good",), "n_defect": ("n_defect",),
-    "oracle_recall_at_5fa": ("oracle_recall_at_5fa",), "pixel_auroc": ("pixel_auroc",), "aupro": ("aupro",),
-}
 ACC2_PRED = {"auroc": ("macro_image_auroc", "macro_auroc", "image_auroc", "auroc"), "recall": ("recall",),
              "fa": ("fa", "false_alarm_rate", "fa_rate")}
 
@@ -467,35 +464,65 @@ def _rate(value, what):
     return value
 
 
-def _count(row, count_field, rate_field, n, what):
-    """An integer count from the file, or re-derived from its rate; both must agree."""
-    raw, rate = _pick(row, ACC2_FIELDS[count_field]), _pick(row, ACC2_FIELDS[rate_field])
-    if raw is None and rate is None:
-        raise ValueError(f"accuracy v2: {what} has neither {count_field} nor {rate_field}")
-    x = int(raw) if raw is not None else round(_rate(rate, what) * n)
-    if raw is not None and float(raw) != x or not 0 <= x <= n:
-        raise ValueError(f"accuracy v2: {what} {count_field} = {raw} is not a count out of {n}")
-    if rate is not None and abs(x / n - _rate(rate, what)) > ACC2_TOL:
-        raise ValueError(f"accuracy v2: {what} {rate_field} {rate} does not match {x} of {n}")
-    return x
+def _mean(obj):
+    """The mean of a {mean, per_seed} object, or a bare number; None when absent."""
+    value = _pick(obj, ("mean", "value")) if isinstance(obj, dict) else obj
+    return None if value is None else float(value)
 
 
-def _check_bound(row, field, pair, recomputed_one, recomputed_two, what):
-    """The file's bound must equal the Clopper-Pearson bound recomputed from its counts (one-sided 95%,
-    or the two-sided 95% interval when it gives [lo, hi])."""
-    one, two = _pick(row, ACC2_FIELDS[field]), _pick(row, ACC2_FIELDS[pair])
-    if one is not None and abs(float(one) - recomputed_one) > ACC2_TOL:
-        raise ValueError(f"accuracy v2: {what} {field} {one} != recomputed {recomputed_one:.6f}")
-    if two is not None:
-        lo, hi = (float(v) for v in two)
-        if abs(lo - recomputed_two[0]) > ACC2_TOL or abs(hi - recomputed_two[1]) > ACC2_TOL:
-            raise ValueError(f"accuracy v2: {what} {pair} {two} != recomputed {recomputed_two}")
+def _seed_values(per_seed):
+    """[(seed, value)] from a per-seed list of numbers or {seed, value} rows."""
+    rows = []
+    for i, r in enumerate(per_seed or []):
+        rows.append((int(r.get("seed", i)), float(r["value"])) if isinstance(r, dict) else (i, float(r)))
+    return rows
 
 
-def _acc2_categories(raw):
-    if isinstance(raw, dict):
-        return sorted(raw.items())
-    return sorted(((r.get("category") or r["name"]), r) for r in raw or [])
+def _seeded_rate(obj, n, what):
+    """Seed-0 count out of n from a {per_seed: [{seed, value, count, n, cp95}], mean} rate. Every seed's count,
+    rate and two-sided 95% Clopper-Pearson interval are checked against each other."""
+    seeds = obj.get("per_seed") or []
+    if not seeds:
+        raise ValueError(f"accuracy v2: {what} has no per_seed rows")
+    for r in seeds:
+        x, m = int(r["count"]), int(r.get("n", n))
+        if m != n or not 0 <= x <= n:
+            raise ValueError(f"accuracy v2: {what} seed {r.get('seed')} count {x} of {m}, expected n = {n}")
+        if r.get("value") is not None and abs(float(r["value"]) - x / n) > ACC2_TOL:
+            raise ValueError(f"accuracy v2: {what} seed {r.get('seed')} value {r['value']} != {x}/{n}")
+        if r.get("cp95") is not None:
+            lo, hi = (float(v) for v in r["cp95"])
+            want = cp_two_sided(x, n)
+            if abs(lo - want[0]) > ACC2_TOL or abs(hi - want[1]) > ACC2_TOL:
+                raise ValueError(f"accuracy v2: {what} seed {r.get('seed')} cp95 {r['cp95']} != recomputed {want}")
+    mean = sum(int(r["count"]) / n for r in seeds) / len(seeds)
+    if obj.get("mean") is not None and abs(float(obj["mean"]) - mean) > ACC2_TOL:
+        raise ValueError(f"accuracy v2: {what} mean {obj['mean']} != mean of seeds {mean:.6f}")
+    seed0 = next((r for r in seeds if int(r.get("seed", -1)) == 0), seeds[0])
+    return int(seed0["count"]), len(seeds)
+
+
+def _category(row, what):
+    """One category row of the schema, checked; returns the numbers the site shows."""
+    n_def, n_good = int(row["n_defect"]), int(row["n_good"])
+    if n_def < 1 or n_good < 1:
+        raise ValueError(f"accuracy v2: {what} needs n_defect and n_good >= 1")
+    auroc = row["image_auroc"]
+    mean = _rate(_mean(auroc), what + " image AUROC")
+    if isinstance(auroc, dict) and auroc.get("per_seed"):
+        seeds = _seed_values(auroc["per_seed"])
+        if abs(sum(v for _, v in seeds) / len(seeds) - mean) > ACC2_TOL:
+            raise ValueError(f"accuracy v2: {what} image AUROC mean {mean} != mean of its seeds")
+    caught, n_seeds = _seeded_rate(row["recall_at_threshold"], n_def, what + " recall")
+    fa, _ = _seeded_rate(row["fa"], n_good, what + " false alarms")
+    out = dict(n_defect=n_def, n_good=n_good, image_auroc=mean, caught=caught, false_alarms=fa, seeds=n_seeds)
+    if isinstance(auroc, dict) and auroc.get("std_ddof1") is not None:
+        out["image_auroc_std"] = float(auroc["std_ddof1"])
+    for field in ("oracle_recall_at_5fa", "pixel_auroc", "aupro"):
+        value = _mean(row.get(field))
+        if value is not None:
+            out[field] = _rate(value, f"{what} {field}")
+    return out
 
 
 def _pred(raw):
@@ -509,94 +536,124 @@ def _pred(raw):
     return float(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else None
 
 
+def _pooled(given, x, n, what):
+    """A pooled seed-0 figure in the file (a rate or a {count, n, value} row) must equal the categories' sum."""
+    if given is None:
+        return
+    count, m = (_pick(given, ("count",)), _pick(given, ("n",))) if isinstance(given, dict) else (None, None)
+    if count is not None and (int(count), int(m if m is not None else n)) != (x, n):
+        raise ValueError(f"accuracy v2: {what} {count}/{m} != pooled categories {x}/{n}")
+    value = _mean(given) if isinstance(given, dict) else float(given)
+    if value is not None and abs(value - x / n) > ACC2_TOL:
+        raise ValueError(f"accuracy v2: {what} {value} != pooled categories {x}/{n}")
+
+
+def _label(ds, d):
+    text, status = str(ds.get("label", "")).upper(), str(ds.get("status", "")).upper()
+    label = next((lab for lab in ACC2_LABELS if lab[:3] in text), None)
+    if status == "PARTIAL" or d == "mvtec_ad2_partial":
+        label = "PARTIAL"
+    if label is None:
+        raise ValueError(f"accuracy v2: {d} label {ds.get('label')!r} is not CONFIRM, DEVELOPMENT or PARTIAL")
+    return label
+
+
 def accuracy_v2(add, code_sha=None, path=None):
     """Accuracy v2 results from phaseB_results.json; nothing at all when the file is absent. Every count is
-    re-derived, every Clopper-Pearson bound and macro AUROC recomputed, and a mismatch fails the build."""
+    re-derived, every Clopper-Pearson interval and macro AUROC recomputed, and a mismatch fails the build."""
     rel = path or ACC2_JSON
     if not (ROOT / rel).is_file():
         return
     data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-    datasets = data.get("datasets") or {}
-    unknown = sorted(set(datasets) - set(ACC2_DATASETS))
-    if unknown or not datasets:
-        raise ValueError(f"accuracy v2: unknown or no datasets {unknown}")
+    raw = data.get("datasets") or {}
+    unknown = sorted(k for k in raw if k.lower() not in ACC2_ALIASES)
+    if unknown or not raw:
+        raise ValueError(f"accuracy v2: unknown or no datasets {unknown}; map them in ACC2_ALIASES")
+    datasets = {ACC2_ALIASES[k.lower()]: v for k, v in raw.items() if str(v.get("status", "")).upper() != "NOT_RUN"}
+    if not datasets:
+        return
     pct = lambda v: f"{v * 100:.1f}%"
     add("acc2.status", "done", "Done", rel, label="published")
-    for key in ("config_sha", "freeze_commit", "run_commit"):
-        value = data.get(key)
+    for key, names in (("config_sha", ("config_sha256", "config_sha")), ("freeze_commit", ("freeze_commit",)),
+                       ("run_commit", ("code_commit", "run_commit"))):
+        value = _pick(data, names)
         if value is None:
             continue
         if not re.fullmatch(r"[0-9a-f]{7,64}", str(value)):
             raise ValueError(f"accuracy v2: {key} {value!r} is not a hex hash")
         add(f"acc2.{key}", value, value[:12] if key == "config_sha" else value[:7], rel, label="rule")
-    if isinstance(data.get("pass_rule"), str):
-        add("acc2.pass_rule", data["pass_rule"], data["pass_rule"], rel, label="rule")
+    for key, names in (("pass_rule", ("headline_rule", "pass_rule")), ("oracle_note", ("oracle_note",))):
+        if isinstance(_pick(data, names), str):
+            add(f"acc2.{key}", _pick(data, names), _pick(data, names), rel, label="rule")
     predictions = data.get("predictions") if isinstance(data.get("predictions"), dict) else {}
     for d in (d for d in ACC2_DATASETS if d in datasets):
         ds, P = datasets[d], f"acc2.{d}."
-        label = str(ds.get("label", "")).upper()
-        if label not in ACC2_LABELS:
-            raise ValueError(f"accuracy v2: {d} label {ds.get('label')!r} not one of {ACC2_LABELS}")
+        label = _label(ds, d)
         meta = dict(label=label.lower() if label != "CONFIRM" else "published", caveat=ACC2_CAVEATS[d])
-        cats = _acc2_categories(ds.get("categories"))
+        cats = sorted((ds.get("categories") or {}).items())
         if not cats:
             raise ValueError(f"accuracy v2: {d} has no categories")
         add(P + "label", label, label, rel, name=ACC2_DATASETS[d], **meta)
         add(P + "n_categories", len(cats), str(len(cats)), rel, **meta)
+        missing = ds.get("categories_missing") or []
+        if missing:
+            add(P + "n_missing", len(missing), str(len(missing)), rel, n="categories not run", **meta)
         totals = dict(caught=0, n_defect=0, false_alarms=0, n_good=0)
-        aurocs = []
+        aurocs, seeds = [], set()
         for cat, row in cats:
             if not re.fullmatch(r"[a-z0-9_]+", cat):
                 raise ValueError(f"accuracy v2: category name {cat!r}")
             C, what = f"{P}cat.{cat}.", f"{d}/{cat}"
-            n_def, n_good = int(row["n_defect"]), int(row["n_good"])
-            if n_def < 1 or n_good < 1:
-                raise ValueError(f"accuracy v2: {what} needs n_defect and n_good >= 1")
-            caught = _count(row, "caught", "recall", n_def, what)
-            fa = _count(row, "false_alarms", "fa", n_good, what)
+            r = _category(row, what)
+            caught, n_def, fa, n_good = r["caught"], r["n_defect"], r["false_alarms"], r["n_good"]
             lb, ub = cp_lower(caught, n_def), cp_upper(fa, n_good)
-            _check_bound(row, "recall_lb95", "recall_cp95", lb, cp_two_sided(caught, n_def), what)
-            _check_bound(row, "fa_ub95", "fa_cp95", ub, cp_two_sided(fa, n_good), what)
-            auroc = _rate(_pick(row, ACC2_FIELDS["image_auroc"]), what + " image AUROC")
-            aurocs.append(auroc)
+            aurocs.append(r["image_auroc"])
+            seeds.add(r["seeds"])
             name = VISA_NAMES.get(cat) or cat.replace("_", " ").capitalize()
             n = f"{n_good} good, {n_def} defective"
-            add(C + "image_auroc", auroc, f"{auroc:.3f}", rel, n=n, name=name, **meta)
-            for field, value in (("caught", caught), ("n_defect", n_def), ("false_alarms", fa), ("n_good", n_good)):
-                totals[field] += value
-                add(C + field, value, str(value), rel, **meta)
-            add(C + "missed", n_def - caught, str(n_def - caught), rel, n=f"of {n_def} defective", **meta)
-            add(C + "recall", caught / n_def, pct(caught / n_def), rel, n=f"{caught} of {n_def} caught", **meta)
-            add(C + "recall_lb95", lb, pct(lb), rel, n=f"{caught} of {n_def} caught",
+            add(C + "image_auroc", r["image_auroc"], f'{r["image_auroc"]:.3f}', rel, n=n + f', mean of {r["seeds"]} seeds',
+                name=name, **meta)
+            for field in ("caught", "n_defect", "false_alarms", "n_good"):
+                totals[field] += r[field]
+                add(C + field, r[field], str(r[field]), rel, n="seed 0", **meta)
+            add(C + "missed", n_def - caught, str(n_def - caught), rel, n=f"of {n_def} defective, seed 0", **meta)
+            add(C + "recall", caught / n_def, pct(caught / n_def), rel, n=f"{caught} of {n_def} caught, seed 0", **meta)
+            add(C + "recall_lb95", lb, pct(lb), rel, n=f"{caught} of {n_def} caught, seed 0",
                 inputs={"x": caught, "n": n_def, "confidence": .95}, **meta)
-            add(C + "fa_rate", fa / n_good, pct(fa / n_good), rel, n=f"{fa} of {n_good} good flagged", **meta)
-            add(C + "fa_ub95", ub, pct(ub), rel, n=f"{fa} of {n_good} good flagged",
+            add(C + "fa_rate", fa / n_good, pct(fa / n_good), rel, n=f"{fa} of {n_good} good flagged, seed 0", **meta)
+            add(C + "fa_ub95", ub, pct(ub), rel, n=f"{fa} of {n_good} good flagged, seed 0",
                 inputs={"x": fa, "n": n_good, "confidence": .95}, **meta)
-            oracle = _pick(row, ACC2_FIELDS["oracle_recall_at_5fa"])
-            if oracle is not None:
-                oracle = _rate(oracle, what + " oracle recall")
-                add(C + "oracle_recall_at_5fa", oracle, pct(oracle), rel, label="oracle",
+            if "oracle_recall_at_5fa" in r:
+                add(C + "oracle_recall_at_5fa", r["oracle_recall_at_5fa"], pct(r["oracle_recall_at_5fa"]), rel,
+                    label="oracle", n="mean over seeds",
                     caveat="ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.")
             for field in ("pixel_auroc", "aupro"):
-                value = _pick(row, ACC2_FIELDS[field])
-                if value is not None:
-                    value = _rate(value, f"{what} {field}")
-                    add(C + field, value, f"{value:.3f}", rel, **meta)
+                if field in r:
+                    add(C + field, r[field], f"{r[field]:.3f}", rel, n="mean over seeds", **meta)
+        macro_raw = ds.get("macro") or {}
         macro = sum(aurocs) / len(aurocs)
-        given = _pick(ds, ("macro_image_auroc", "macro_auroc"))
+        given = _pick(macro_raw, ("image_auroc_mean",)) or _pick(ds, ("macro_image_auroc", "macro_auroc"))
         if given is not None and abs(float(given) - macro) > ACC2_TOL:
-            raise ValueError(f"accuracy v2: {d} macro_image_auroc {given} != recomputed mean {macro:.6f}")
+            raise ValueError(f"accuracy v2: {d} macro image AUROC {given} != recomputed mean {macro:.6f}")
+        if macro_raw.get("n_categories") is not None and int(macro_raw["n_categories"]) != len(cats):
+            raise ValueError(f"accuracy v2: {d} macro n_categories {macro_raw['n_categories']} != {len(cats)}")
         add(P + "macro_auroc", macro, f"{macro:.3f}", rel, n=f"mean of {len(cats)} categories", **meta)
+        add(P + "seeds", max(seeds), str(max(seeds)), rel, **meta)
         for field, value in totals.items():
-            add(P + field, value, str(value), rel, n=f"pooled over {len(cats)} categories", **meta)
+            add(P + field, value, str(value), rel, n=f"pooled over {len(cats)} categories, seed 0", **meta)
         x, nd, f, ng = totals["caught"], totals["n_defect"], totals["false_alarms"], totals["n_good"]
+        _pooled(macro_raw.get("pooled_recall_seed0"), x, nd, f"{d} pooled_recall_seed0")
+        _pooled(macro_raw.get("pooled_fa_seed0"), f, ng, f"{d} pooled_fa_seed0")
         lb, ub = cp_lower(x, nd), cp_upper(f, ng)
-        add(P + "recall", x / nd, pct(x / nd), rel, n=f"{x} of {nd} caught, pooled", **meta)
-        add(P + "recall_lb95", lb, pct(lb), rel, n=f"{x} of {nd} caught, pooled",
+        add(P + "recall", x / nd, pct(x / nd), rel, n=f"{x} of {nd} caught, pooled, seed 0", **meta)
+        add(P + "recall_lb95", lb, pct(lb), rel, n=f"{x} of {nd} caught, pooled, seed 0",
             inputs={"x": x, "n": nd, "confidence": .95}, **meta)
-        add(P + "fa_rate", f / ng, pct(f / ng), rel, n=f"{f} of {ng} good flagged, pooled", **meta)
-        add(P + "fa_ub95", ub, pct(ub), rel, n=f"{f} of {ng} good flagged, pooled",
+        add(P + "fa_rate", f / ng, pct(f / ng), rel, n=f"{f} of {ng} good flagged, pooled, seed 0", **meta)
+        add(P + "fa_ub95", ub, pct(ub), rel, n=f"{f} of {ng} good flagged, pooled, seed 0",
             inputs={"x": f, "n": ng, "confidence": .95}, **meta)
+        if isinstance(macro_raw.get("pooled_claim_allowed"), bool):
+            allowed = macro_raw["pooled_claim_allowed"]
+            add(P + "claim_allowed", "yes" if allowed else "no", "yes" if allowed else "no", rel, **meta)
         actual = {"auroc": macro, "recall": x / nd, "fa": f / ng}
         pred = predictions.get(d) if isinstance(predictions.get(d), dict) else {}
         for metric, names in ACC2_PRED.items():

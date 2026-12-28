@@ -1,115 +1,814 @@
 {
  "_comment": "SYNTHETIC TEST FIXTURE: fake numbers for tests only, not a result. Never copy to experiments/.",
- "config_sha": "000000000000fa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4e",
+ "code_commit": "0fa4e0fa0fa4e0fa0fa4e0fa0fa4e0fa0fa4e0fa",
+ "config_sha256": "000000000000fa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4e",
  "datasets": {
   "ksdd2": {
    "categories": {
     "ksdd2": {
-     "fa": 0.0224,
-     "fa_cp95": [
-      0.0137,
-      0.0343
-     ],
-     "image_auroc": 0.93,
+     "aupro": null,
+     "fa": {
+      "mean": 0.0224,
+      "per_seed": [
+       {
+        "count": 20,
+        "cp95": [
+         0.0137,
+         0.0343
+        ],
+        "n": 894,
+        "seed": 0,
+        "value": 0.0224
+       },
+       {
+        "count": 21,
+        "cp95": [
+         0.0146,
+         0.0357
+        ],
+        "n": 894,
+        "seed": 1,
+        "value": 0.0235
+       },
+       {
+        "count": 19,
+        "cp95": [
+         0.0128,
+         0.033
+        ],
+        "n": 894,
+        "seed": 2,
+        "value": 0.0213
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.93,
+      "per_seed": [
+       0.93,
+       0.93,
+       0.93
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 246,
      "n_good": 894,
-     "recall": 0.813,
-     "recall_cp95": [
-      0.7586,
-      0.8597
-     ]
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 0.8,
+      "per_seed": [
+       0.8,
+       0.8,
+       0.8
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": null,
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 0.813,
+      "per_seed": [
+       {
+        "count": 200,
+        "cp95": [
+         0.7586,
+         0.8597
+        ],
+        "n": 246,
+        "seed": 0,
+        "value": 0.813
+       },
+       {
+        "count": 201,
+        "cp95": [
+         0.763,
+         0.8633
+        ],
+        "n": 246,
+        "seed": 1,
+        "value": 0.8171
+       },
+       {
+        "count": 199,
+        "cp95": [
+         0.7542,
+         0.8561
+        ],
+        "n": 246,
+        "seed": 2,
+        "value": 0.8089
+       }
+      ]
+     }
     }
    },
    "label": "DEVELOPMENT",
-   "macro_image_auroc": 0.93
+   "macro": {
+    "image_auroc_mean": 0.93,
+    "image_auroc_per_seed": [],
+    "n_categories": 1,
+    "pooled_claim_allowed": false,
+    "pooled_fa_seed0": {
+     "count": 20,
+     "n": 894,
+     "value": 0.0224
+    },
+    "pooled_recall_seed0": {
+     "count": 200,
+     "n": 246,
+     "value": 0.813
+    }
+   },
+   "status": "COMPLETE"
   },
   "mvtec_ad": {
    "categories": {
     "bottle": {
-     "fa": 0.0,
-     "fa_ub95": 0.1391,
-     "image_auroc": 0.999,
+     "aupro": null,
+     "fa": {
+      "mean": 0.0,
+      "per_seed": [
+       {
+        "count": 0,
+        "cp95": [
+         0.0,
+         0.1684
+        ],
+        "n": 20,
+        "seed": 0,
+        "value": 0.0
+       },
+       {
+        "count": 0,
+        "cp95": [
+         0.0,
+         0.1684
+        ],
+        "n": 20,
+        "seed": 1,
+        "value": 0.0
+       },
+       {
+        "count": 0,
+        "cp95": [
+         0.0,
+         0.1684
+        ],
+        "n": 20,
+        "seed": 2,
+        "value": 0.0
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.999,
+      "per_seed": [
+       0.999,
+       0.999,
+       0.999
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 63,
      "n_good": 20,
-     "oracle_recall_at_5fa": 1.0,
-     "recall": 1.0,
-     "recall_lb95": 0.9536
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 1.0,
+      "per_seed": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": null,
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 1.0,
+      "per_seed": [
+       {
+        "count": 63,
+        "cp95": [
+         0.9431,
+         1.0
+        ],
+        "n": 63,
+        "seed": 0,
+        "value": 1.0
+       },
+       {
+        "count": 63,
+        "cp95": [
+         0.9431,
+         1.0
+        ],
+        "n": 63,
+        "seed": 1,
+        "value": 1.0
+       },
+       {
+        "count": 63,
+        "cp95": [
+         0.9431,
+         1.0
+        ],
+        "n": 63,
+        "seed": 2,
+        "value": 1.0
+       }
+      ]
+     }
     },
     "screw": {
-     "fa": 0.0732,
-     "fa_ub95": 0.1784,
-     "image_auroc": 0.871,
+     "aupro": null,
+     "fa": {
+      "mean": 0.0732,
+      "per_seed": [
+       {
+        "count": 3,
+        "cp95": [
+         0.0154,
+         0.1992
+        ],
+        "n": 41,
+        "seed": 0,
+        "value": 0.0732
+       },
+       {
+        "count": 3,
+        "cp95": [
+         0.0154,
+         0.1992
+        ],
+        "n": 41,
+        "seed": 1,
+        "value": 0.0732
+       },
+       {
+        "count": 3,
+        "cp95": [
+         0.0154,
+         0.1992
+        ],
+        "n": 41,
+        "seed": 2,
+        "value": 0.0732
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.871,
+      "per_seed": [
+       0.87,
+       0.872,
+       0.871
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 119,
      "n_good": 41,
-     "oracle_recall_at_5fa": 0.75,
-     "recall": 0.6723,
-     "recall_lb95": 0.5946
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 0.75,
+      "per_seed": [
+       0.75,
+       0.75,
+       0.75
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": null,
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 0.6723,
+      "per_seed": [
+       {
+        "count": 80,
+        "cp95": [
+         0.5802,
+         0.7555
+        ],
+        "n": 119,
+        "seed": 0,
+        "value": 0.6723
+       },
+       {
+        "count": 79,
+        "cp95": [
+         0.5715,
+         0.7478
+        ],
+        "n": 119,
+        "seed": 1,
+        "value": 0.6639
+       },
+       {
+        "count": 81,
+        "cp95": [
+         0.589,
+         0.7631
+        ],
+        "n": 119,
+        "seed": 2,
+        "value": 0.6807
+       }
+      ]
+     }
     }
    },
    "label": "DEVELOPMENT",
-   "macro_image_auroc": 0.935
+   "macro": {
+    "image_auroc_mean": 0.935,
+    "image_auroc_per_seed": [],
+    "n_categories": 2,
+    "pooled_claim_allowed": false,
+    "pooled_fa_seed0": {
+     "count": 3,
+     "n": 61,
+     "value": 0.0492
+    },
+    "pooled_recall_seed0": {
+     "count": 143,
+     "n": 182,
+     "value": 0.7857
+    }
+   },
+   "status": "COMPLETE"
+  },
+  "mvtec_ad2": {
+   "categories": {},
+   "label": "CONFIRM",
+   "macro": {},
+   "status": "NOT_RUN"
   },
   "mvtec_ad2_partial": {
    "categories": {
     "can": {
-     "fa": 0.125,
-     "fa_ub95": 0.245,
-     "image_auroc": 0.701,
+     "aupro": null,
+     "fa": {
+      "mean": 0.125,
+      "per_seed": [
+       {
+        "count": 5,
+        "cp95": [
+         0.0419,
+         0.268
+        ],
+        "n": 40,
+        "seed": 0,
+        "value": 0.125
+       },
+       {
+        "count": 5,
+        "cp95": [
+         0.0419,
+         0.268
+        ],
+        "n": 40,
+        "seed": 1,
+        "value": 0.125
+       },
+       {
+        "count": 5,
+        "cp95": [
+         0.0419,
+         0.268
+        ],
+        "n": 40,
+        "seed": 2,
+        "value": 0.125
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.701,
+      "per_seed": [
+       0.7,
+       0.702,
+       0.701
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 40,
      "n_good": 40,
-     "recall": 0.5,
-     "recall_lb95": 0.3611
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 0.8,
+      "per_seed": [
+       0.8,
+       0.8,
+       0.8
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": null,
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 0.5,
+      "per_seed": [
+       {
+        "count": 20,
+        "cp95": [
+         0.338,
+         0.662
+        ],
+        "n": 40,
+        "seed": 0,
+        "value": 0.5
+       },
+       {
+        "count": 20,
+        "cp95": [
+         0.338,
+         0.662
+        ],
+        "n": 40,
+        "seed": 1,
+        "value": 0.5
+       },
+       {
+        "count": 20,
+        "cp95": [
+         0.338,
+         0.662
+        ],
+        "n": 40,
+        "seed": 2,
+        "value": 0.5
+       }
+      ]
+     }
     }
    },
+   "categories_missing": [
+    "vial"
+   ],
    "label": "PARTIAL",
-   "macro_image_auroc": 0.701
+   "macro": {
+    "image_auroc_mean": 0.701,
+    "image_auroc_per_seed": [],
+    "n_categories": 1,
+    "pooled_claim_allowed": false,
+    "pooled_fa_seed0": {
+     "count": 5,
+     "n": 40,
+     "value": 0.125
+    },
+    "pooled_recall_seed0": {
+     "count": 20,
+     "n": 40,
+     "value": 0.5
+    }
+   },
+   "status": "PARTIAL"
   },
   "visa_report": {
    "categories": {
     "candle": {
-     "aupro": 0.802,
-     "fa": 0.04,
-     "fa_ub95": 0.1206,
-     "image_auroc": 0.951,
+     "aupro": {
+      "mean": 0.802
+     },
+     "fa": {
+      "mean": 0.0467,
+      "per_seed": [
+       {
+        "count": 2,
+        "cp95": [
+         0.0049,
+         0.1371
+        ],
+        "n": 50,
+        "seed": 0,
+        "value": 0.04
+       },
+       {
+        "count": 2,
+        "cp95": [
+         0.0049,
+         0.1371
+        ],
+        "n": 50,
+        "seed": 1,
+        "value": 0.04
+       },
+       {
+        "count": 3,
+        "cp95": [
+         0.0125,
+         0.1655
+        ],
+        "n": 50,
+        "seed": 2,
+        "value": 0.06
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.951,
+      "per_seed": [
+       0.95,
+       0.952,
+       0.951
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 50,
      "n_good": 50,
-     "oracle_recall_at_5fa": 0.94,
-     "pixel_auroc": 0.951,
-     "recall": 0.9,
-     "recall_lb95": 0.8012
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 0.94,
+      "per_seed": [
+       0.94,
+       0.94,
+       0.94
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": {
+      "mean": 0.951
+     },
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 0.9,
+      "per_seed": [
+       {
+        "count": 45,
+        "cp95": [
+         0.7819,
+         0.9667
+        ],
+        "n": 50,
+        "seed": 0,
+        "value": 0.9
+       },
+       {
+        "count": 44,
+        "cp95": [
+         0.7569,
+         0.9547
+        ],
+        "n": 50,
+        "seed": 1,
+        "value": 0.88
+       },
+       {
+        "count": 46,
+        "cp95": [
+         0.8077,
+         0.9778
+        ],
+        "n": 50,
+        "seed": 2,
+        "value": 0.92
+       }
+      ]
+     }
     },
     "macaroni2": {
-     "fa": 0.08,
-     "fa_ub95": 0.1738,
-     "image_auroc": 0.802,
+     "aupro": null,
+     "fa": {
+      "mean": 0.08,
+      "per_seed": [
+       {
+        "count": 4,
+        "cp95": [
+         0.0222,
+         0.1923
+        ],
+        "n": 50,
+        "seed": 0,
+        "value": 0.08
+       },
+       {
+        "count": 4,
+        "cp95": [
+         0.0222,
+         0.1923
+        ],
+        "n": 50,
+        "seed": 1,
+        "value": 0.08
+       },
+       {
+        "count": 4,
+        "cp95": [
+         0.0222,
+         0.1923
+        ],
+        "n": 50,
+        "seed": 2,
+        "value": 0.08
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.802,
+      "per_seed": [
+       0.8,
+       0.802,
+       0.804
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 50,
      "n_good": 50,
-     "oracle_recall_at_5fa": 0.7,
-     "recall": 0.6,
-     "recall_lb95": 0.4739
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 0.7,
+      "per_seed": [
+       0.7,
+       0.7,
+       0.7
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": null,
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 0.6,
+      "per_seed": [
+       {
+        "count": 30,
+        "cp95": [
+         0.4518,
+         0.7359
+        ],
+        "n": 50,
+        "seed": 0,
+        "value": 0.6
+       },
+       {
+        "count": 31,
+        "cp95": [
+         0.4717,
+         0.7535
+        ],
+        "n": 50,
+        "seed": 1,
+        "value": 0.62
+       },
+       {
+        "count": 29,
+        "cp95": [
+         0.4321,
+         0.7181
+        ],
+        "n": 50,
+        "seed": 2,
+        "value": 0.58
+       }
+      ]
+     }
     },
     "pcb1": {
-     "fa": 0.06,
-     "fa_cp95": [
-      0.0125,
-      0.1655
-     ],
-     "image_auroc": 0.902,
+     "aupro": null,
+     "fa": {
+      "mean": 0.0533,
+      "per_seed": [
+       {
+        "count": 3,
+        "cp95": [
+         0.0125,
+         0.1655
+        ],
+        "n": 50,
+        "seed": 0,
+        "value": 0.06
+       },
+       {
+        "count": 3,
+        "cp95": [
+         0.0125,
+         0.1655
+        ],
+        "n": 50,
+        "seed": 1,
+        "value": 0.06
+       },
+       {
+        "count": 2,
+        "cp95": [
+         0.0049,
+         0.1371
+        ],
+        "n": 50,
+        "seed": 2,
+        "value": 0.04
+       }
+      ]
+     },
+     "image_auroc": {
+      "mean": 0.902,
+      "per_seed": [
+       0.9,
+       0.902,
+       0.904
+      ],
+      "std_ddof1": 0.004
+     },
      "n_defect": 50,
      "n_good": 50,
-     "recall": 0.82,
-     "recall_cp95": [
-      0.6856,
-      0.9142
-     ]
+     "oracle_recall_at_5fa": {
+      "label": "ORACLE, test-set-chosen, not deployment threshold",
+      "mean": 0.8,
+      "per_seed": [
+       0.8,
+       0.8,
+       0.8
+      ]
+     },
+     "per_defect_type": null,
+     "pixel_auroc": null,
+     "point_bar_pass": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "recall_at_threshold": {
+      "mean": 0.82,
+      "per_seed": [
+       {
+        "count": 41,
+        "cp95": [
+         0.6856,
+         0.9142
+        ],
+        "n": 50,
+        "seed": 0,
+        "value": 0.82
+       },
+       {
+        "count": 40,
+        "cp95": [
+         0.6628,
+         0.8997
+        ],
+        "n": 50,
+        "seed": 1,
+        "value": 0.8
+       },
+       {
+        "count": 42,
+        "cp95": [
+         0.7089,
+         0.9283
+        ],
+        "n": 50,
+        "seed": 2,
+        "value": 0.84
+       }
+      ]
+     }
     }
    },
    "label": "CONFIRM",
-   "macro_image_auroc": 0.885
+   "macro": {
+    "image_auroc_mean": 0.885,
+    "image_auroc_per_seed": [],
+    "n_categories": 3,
+    "pooled_claim_allowed": false,
+    "pooled_fa_seed0": {
+     "count": 9,
+     "n": 150,
+     "value": 0.06
+    },
+    "pooled_recall_seed0": {
+     "count": 116,
+     "n": 150,
+     "value": 0.7733
+    }
+   },
+   "status": "COMPLETE"
   }
  },
  "freeze_commit": "fa4efa4efa4efa4efa4efa4efa4efa4efa4efa4e",
- "pass_rule": "Synthetic pass rule for the test fixture",
+ "generated_utc": "2000-01-01T00:00:00Z",
+ "headline_rule": "Synthetic headline rule for the test fixture",
+ "oracle_note": "Synthetic oracle note for the test fixture",
  "predictions": {
   "mvtec_ad": {
    "macro_image_auroc": 0.97
@@ -122,5 +821,6 @@
    "recall": 0.85
   }
  },
- "run_commit": "0fa4e0fa0fa4e0fa0fa4e0fa0fa4e0fa0fa4e0fa"
+ "run_all_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "version": "synthetic-test"
 }

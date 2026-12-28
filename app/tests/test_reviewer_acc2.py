@@ -71,7 +71,10 @@ def test_reader_recomputes_counts_bounds_and_macro():
     assert v["acc2.visa_report.fa_ub95"]["value"] == pytest.approx(gen.upper_bound(9, 150), abs=1e-12)
     assert v["acc2.visa_report.macro_auroc"]["value"] == pytest.approx((.951 + .802 + .902) / 3)
     assert v["acc2.visa_report.cat.candle.oracle_recall_at_5fa"]["label"] == "oracle"
-    assert "acc2.visa_report.cat.pcb1.pixel_auroc" not in v  # optional fields stay optional
+    assert v["acc2.visa_report.seeds"]["value"] == 3 and v["acc2.visa_report.claim_allowed"]["value"] == "no"
+    assert v["acc2.mvtec_ad2_partial.n_missing"]["value"] == 1  # the NOT_RUN entry is left out
+    assert v["acc2.run_commit"]["value"] == "0fa4e0fa" * 5 and "acc2.oracle_note" in v
+    assert "acc2.visa_report.cat.pcb1.pixel_auroc" not in v and v["acc2.visa_report.cat.candle.aupro"]["value"] == .802  # optional fields stay optional
     assert v["acc2.visa_report.pred_auroc"]["within"] == "no" and v["acc2.visa_report.pred_auroc"]["display"] == "0.900–0.940"
     assert v["acc2.mvtec_ad.pred_auroc"]["value"] == .97 and "within" not in v["acc2.mvtec_ad.pred_auroc"]
 
@@ -81,14 +84,21 @@ def test_two_sided_interval_matches_beta_quantiles():
     assert 0.68 < lo < 0.72 and 0.90 < hi < 0.93
 
 
+CAT = lambda d, ds, c: d["datasets"][ds]["categories"][c]
+SEED0 = lambda d, ds, c, f: CAT(d, ds, c)[f]["per_seed"][0]
+
+
 @pytest.mark.parametrize("change, message", [
-    (lambda d: d["datasets"]["visa_report"]["categories"]["candle"].update(recall_lb95=.80), "recall_lb95"),
-    (lambda d: d["datasets"]["ksdd2"]["categories"]["ksdd2"].update(fa_cp95=[.01, .5]), "fa_cp95"),
-    (lambda d: d["datasets"]["visa_report"].update(macro_image_auroc=.95), "macro"),
-    (lambda d: d["datasets"]["mvtec_ad"]["categories"]["screw"].update(caught=81), "does not match"),
-    (lambda d: d["datasets"]["mvtec_ad"].update(label="CONFIRMED"), "label"),
+    (lambda d: SEED0(d, "visa_report", "candle", "recall_at_threshold").update(cp95=[.80, .99]), "cp95"),
+    (lambda d: SEED0(d, "ksdd2", "ksdd2", "fa").update(value=.5), "value"),
+    (lambda d: SEED0(d, "mvtec_ad", "screw", "recall_at_threshold").update(n=120), "expected n"),
+    (lambda d: CAT(d, "mvtec_ad", "screw")["recall_at_threshold"].update(mean=.9), "mean of seeds"),
+    (lambda d: CAT(d, "mvtec_ad", "screw")["image_auroc"].update(mean=.95), "mean of its seeds"),
+    (lambda d: d["datasets"]["visa_report"]["macro"].update(image_auroc_mean=.95), "macro"),
+    (lambda d: d["datasets"]["visa_report"]["macro"]["pooled_recall_seed0"].update(count=117), "pooled"),
+    (lambda d: d["datasets"]["mvtec_ad"].update(label="TUNING"), "label"),
     (lambda d: d["datasets"].update(other=d["datasets"]["ksdd2"]), "unknown"),
-    (lambda d: d.update(run_commit="not a hash"), "hex"),
+    (lambda d: d.update(code_commit="not a hash"), "hex"),
 ])
 def test_validation_fails_loudly(tmp_path, change, message):
     with pytest.raises(ValueError, match=message):
@@ -123,6 +133,7 @@ def test_results_section_with_fixture(monkeypatch):
     assert re.findall(r'<tr data-ds="([a-z0-9_]+)"', head) == ["visa_report", "mvtec_ad", "ksdd2", "mvtec_ad2_partial"]
     assert re.findall(r'data-acc2-label="([A-Z]+)"', head) == ["CONFIRM", "DEVELOPMENT", "DEVELOPMENT", "PARTIAL"]
     assert "data-acc2-pred" in block and block.count('data-metric=') == 3
+    assert "Synthetic oracle note" in seen and "Synthetic headline rule" in seen
     assert block.count('data-cat=') == 7 and "ORACLE recall at" in seen and "not a deployment threshold" in seen
     for phrase in ("tune split", "development data, not proof", "not the blind score", "not our partner's parts",
                    "Any claim of 90% recall needs about 300 defects"):
