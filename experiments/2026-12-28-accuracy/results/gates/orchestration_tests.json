@@ -1,0 +1,14 @@
+{
+  "tests": 4,
+  "passed": 4,
+  "failed": 0,
+  "exit_code": 0,
+  "duration_seconds": 11.31,
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1; python -B -m pytest experiments/2026-12-28-accuracy/tests/test_run_all.py -q",
+  "output": "4 passed in 11.31s",
+  "source": "Observed command result in this task; no rerun",
+  "run_all_canonical_sha256": "91788aeb4baa46001095e9156b8393ab03e5dfb059685470b5d355708f259ab7",
+  "recorded_utc": "2026-12-28T06:44:52.081022+00:00",
+  "execution_utc": "NOT RECORDED",
+  "scope": "Synthetic orchestration tests,not CI or accuracy measurements"
+}

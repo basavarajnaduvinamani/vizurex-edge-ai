@@ -25,7 +25,7 @@ No B accuracy claim or E2E speed claim. This is a negative constraint result; re
 |---|---|---|
 |Completed uncached candidate gates|3,eachn100;allfailed150msp95;timingCIs in source|experiments/2026-12-28-accuracy/results/results.json|
 |New-versionH/Bscoring|NOT RUN;noeligiblefreeze|experiments/2026-12-28-accuracy/results/results.json|
-|Research guards and orchestration tests|20guards,4orchestrationtests,separate invocations;not CI|experiments/2026-12-28-accuracy/results/gates/final_guards_v2.json;experiments/2026-12-28-accuracy/tests/test_run_all.py|
+|Research guards and orchestration tests|20guards,4orchestrationtests,separate invocations;not CI|experiments/2026-12-28-accuracy/results/gates/final_guards_v2.json;experiments/2026-12-28-accuracy/results/gates/orchestration_tests.json|
 
 APM: retained the product latency requirement and exposed the failed gate. Pre-doc: documented complete tuning results and excluded incomplete or latency-ineligible arms. SDE: implemented freeze-before-evaluation and resumable single-run orchestration.
 
