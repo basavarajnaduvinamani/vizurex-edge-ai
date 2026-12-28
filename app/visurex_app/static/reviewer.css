@@ -1635,3 +1635,4 @@
 .rv.pg-results .cmp .cmp-why h3{margin:0 0 8px;font-size:16px}
 .rv.pg-results .cmp .cmp-why ul{margin:0;padding-left:18px}
 .rv.pg-results .cmp .cmp-why li{margin:4px 0;line-height:1.45}
+@media (max-width:760px){.rv table.acc2t{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
