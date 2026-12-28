@@ -27,3 +27,6 @@ The exact-artifact promotion gate failed. No approved production release was com
 Strongest result: rollback recorded and existing public deployment preserved.
 Weakest gap: exact preview-to-production promotion rejected by Vercel.
 Next action: owner must choose whether to allow the production rebuild of the approved source; not performed as a successful release here.
+
+## Owner-approved retry
+Updated step 2 explicitly permits a new production build from exact source 88cd5a99a7b8ad26da3c656539c78922a25ccb42. Rollback rechecked before retry: https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app (dpl_3hJszA6GDyBwfCr9oc1cCPqC29ac). Build with --skip-domain, verify candidate content before assigning production domains.
