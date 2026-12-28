@@ -585,7 +585,34 @@
       "category": "carpet",
       "k": 4,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 1.0,
+      "image_auroc_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "caught": 89,
+      "n_defect": 89,
+      "false_alarms": 2,
+      "n_good": 28,
+      "recall_cp95": [
+        0.9593991424503682,
+        1.0
+      ],
+      "fa_cp95": [
+        0.008770496703527133,
+        0.23503477317459076
+      ],
+      "threshold": 0.18853918194770783,
+      "n_cal": 46,
+      "wall_time_s": 10.934564299997874,
+      "shared_extraction_wall_s": 0,
+      "config_override": {
+        "k": 4
+      },
+      "finished_utc": "2026-12-28T13:21:59Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\carpet_k4\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     },
     {
       "category": "carpet",
@@ -616,10 +643,10 @@
       "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
     },
     "4": {
-      "status": "NOT RUN",
-      "n_categories": 4,
+      "status": "DONE",
+      "n_categories": 5,
       "required_categories": 5,
-      "image_auroc": null,
+      "image_auroc": 0.9699629153421319,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
       "ci95": null,
       "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
