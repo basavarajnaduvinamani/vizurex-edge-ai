@@ -387,7 +387,34 @@
       "category": "bottle",
       "k": 4,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 0.9976190476190476,
+      "image_auroc_ci95": [
+        0.9904761904761904,
+        1.0
+      ],
+      "caught": 63,
+      "n_defect": 63,
+      "false_alarms": 3,
+      "n_good": 20,
+      "recall_cp95": [
+        0.9431276476679837,
+        1.0
+      ],
+      "fa_cp95": [
+        0.03207093718546371,
+        0.378926826545314
+      ],
+      "threshold": 0.16323576784133903,
+      "n_cal": 32,
+      "wall_time_s": 6.506261300004553,
+      "shared_extraction_wall_s": 0,
+      "config_override": {
+        "k": 4
+      },
+      "finished_utc": "2026-12-28T13:19:43Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\bottle_k4\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     },
     {
       "category": "bottle",
@@ -455,7 +482,7 @@
     },
     "4": {
       "status": "NOT RUN",
-      "n_categories": 2,
+      "n_categories": 3,
       "required_categories": 5,
       "image_auroc": null,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
