@@ -43,3 +43,18 @@ The owner changed the150msbar to1000ms before freeze. Original failed gates rema
 APM: made the changed owner requirement explicit before freezing. Pre-doc: committed predictions beforeH/B,and retained deadline-incomplete results aspartial. SDE: resumable per-image checkpoints and source-verified reuse.
 Do not say:fullPhaseBcomplete,allMVTeccomplete,KSDD2testedthisversion,glassesvalidated,1000mscamera-to-verdict.
 Interview1:Was thebar changed?Yes,byownerbeforefreeze;oldfailuresremain. Interview2:WasHusedtoselect?No,currentversionselectionusedT;Hwasgloballyseenbyolderwork. Interview3:CanpartialmacrostandforfullMVTec?No.
+
+## Post-preview frozen benchmark completion,28December2026
+|Fact|Number/status|Source|
+|---|---|---|
+|visa completion|COMPLETE;12categories;1082unique test images (counts,CIinapplicable)|experiments/2026-12-28-accuracy/results/POST_PREVIEW_COMPLETION.json|
+|mvtec completion|COMPLETE;15categories;1725unique test images (counts,CIinapplicable)|experiments/2026-12-28-accuracy/results/POST_PREVIEW_COMPLETION.json|
+|ksdd2 completion|COMPLETE;1categories;1004unique test images (counts,CIinapplicable)|experiments/2026-12-28-accuracy/results/POST_PREVIEW_COMPLETION.json|
+|mvtec_ad2 completion|NOT_RUN;0categories;0unique test images (counts,CIinapplicable)|experiments/2026-12-28-accuracy/results/POST_PREVIEW_COMPLETION.json|
+|MVTecpixelanalysis|15categories;256pxshorteredge;CINOTMEASURED|experiments/2026-12-28-accuracy/results/POST_PREVIEW_COMPLETION.json|
+|Frozenconfigandmodelcode|Unchanged,freezee3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1|experiments/2026-12-28-accuracy/results/POST_PREVIEW_COMPLETION.json|
+
+APM: kept owner latency criteria and visible failure/limits separate from dataset completion. Pre-doc: completed a pre-frozen evaluation with per-seed metrics and CPbounds. SDE: recovered interrupted normal calibration with an audit trail and used canonical dataset indexing.
+
+Do not say:industrialdeploymentvalidated,globallyunseenH,allcategoriespassedoperationalbar,AD2tested,glassesvalidated,native-resolutionpixelresults,previewCIgreen.
+Interview1:Didthemodelfreezechange?No,onlytheownerlatencycriterionchangedbeforefreeze;thefrozencodehashesmatch. Interview2:Weretestimagesrerun?Completedpredictionswereskipped;oneinterruptedtraining-normalcalibrationwastransparentlyretried. Interview3:Arethesefieldresults?No,publicbenchmarks,withMVTec/KSDD2labelleddevelopment.

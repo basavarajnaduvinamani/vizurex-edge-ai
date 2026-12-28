@@ -1,0 +1,80 @@
+{
+  "recorded_utc": "2026-12-28T09:35:02.171011+00:00",
+  "status": "DONE_REQUESTED_PHASE_B",
+  "result_commit": "b6540e20cd2d3be26dbe70a6a4e7d8f8e950ec60",
+  "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+  "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "frozen_code_unchanged": true,
+  "datasets": {
+    "visa": {
+      "status": "COMPLETE",
+      "categories": 12,
+      "n_unique_test_images": 1082,
+      "source": "results/phaseB_results.json"
+    },
+    "mvtec": {
+      "status": "COMPLETE",
+      "categories": 15,
+      "n_unique_test_images": 1725,
+      "source": "results/phaseB_results.json"
+    },
+    "ksdd2": {
+      "status": "COMPLETE",
+      "categories": 1,
+      "n_unique_test_images": 1004,
+      "source": "results/phaseB_results.json"
+    },
+    "mvtec_ad2": {
+      "status": "NOT_RUN",
+      "categories": 0,
+      "n_unique_test_images": 0,
+      "source": "results/phaseB_results.json"
+    }
+  },
+  "mvtec_pixel_categories": 15,
+  "inflight_records": 0,
+  "low_calibration": [
+    {
+      "dataset": "mvtec",
+      "category": "toothbrush",
+      "n_cal": 2,
+      "minimum_requested": 20,
+      "source": "results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\toothbrush\\manifest.json"
+    }
+  ],
+  "phase_c": {
+    "status": "BLOCKED_PENDING_OWNER_CLOUD_APPROVAL",
+    "triggers": [
+      {
+        "dataset": "visa",
+        "category": "macaroni2",
+        "oracle_recall_mean": 0.29333333333333333,
+        "source": "results/phaseB_results.json",
+        "label": "ORACLE,test-set-chosen"
+      },
+      {
+        "dataset": "mvtec",
+        "category": "screw",
+        "oracle_recall_mean": 0.7254901960784313,
+        "source": "results/phaseB_results.json",
+        "label": "ORACLE,test-set-chosen"
+      }
+    ],
+    "attempted": false
+  },
+  "preview": {
+    "url": "https://visurex-onboarding-4t6gufs3b-basavarajnaduvinamani34-1831.vercel.app",
+    "source_commit": "1bd92f25a9bca075028e8a3fd42c127b37f6b10e",
+    "evidence": "ops/inbox:ops/reports/T-PREVIEW-OWNER1000.json",
+    "verification": "AuthenticatedHTTPpassed;AppCIwasnotgreen;browserchecksNOTRUNafterautomaticreviewrejecteddevelopment-envretrieval"
+  },
+  "production": "HOLD,unchanged",
+  "limits": [
+    "Publicdata,notfieldvalidation",
+    "VisAHgloballyseenbyolderbaseline;MVTec/KSDD2DEVELOPMENT",
+    "Reference seeds do not multiply unique image count",
+    "Pixelmetrics256shorteredge,notnativeleaderboard;pixelCIsnotmeasured",
+    "One interrupted training-normal calibration retry documented;testpredictionsnotrepeated",
+    "AD2omittedbyowner;no private submission or cloud spending"
+  ]
+}
