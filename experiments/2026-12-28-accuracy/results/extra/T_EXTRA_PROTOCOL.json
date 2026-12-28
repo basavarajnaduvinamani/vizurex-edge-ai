@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-12-28T13:16:04.908780+00:00",
+  "task_source": "ops/inboxe7e4a2f:ops/tasks/T-EXTRA.md",
+  "label": "EXPLORATORY",
+  "order": [
+    "C",
+    "D"
+  ],
+  "hard_stop_ist": "2026-12-28T23:00:00+05:30",
+  "cpu_timebox_seconds": 2700,
+  "cpu": {
+    "device": "cpu",
+    "cuda_visible_devices": "",
+    "res": 448,
+    "k": 16,
+    "seed": 0,
+    "threads": 4,
+    "warmup": 20,
+    "timed": 100,
+    "selection": "Sortfullrelativetestpaths;first20warm,next100timed;nooverlap",
+    "scope": "Decode,resize,encode,PCA,1NN,score;bankenrollmentexcluded"
+  },
+  "curve": {
+    "categories": [
+      "screw",
+      "metal_nut",
+      "bottle",
+      "capsule",
+      "carpet"
+    ],
+    "k_order": [
+      8,
+      4,
+      1
+    ],
+    "seed": 0,
+    "res": 448,
+    "rot": 45,
+    "pct": 96,
+    "mask": "auto",
+    "baseline_k16": "savedPhaseBseed0only,no rerun",
+    "threshold": "sameheldouttrainnormalsasbaseline,linear96percentile,strictgreater",
+    "cache": "SharedcategoryfeaturesandPCAmasks,priorparityvalidatedcachepath;rowtimingsarenotstandaloneinferencebenchmarks"
+  },
+  "original_config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "helper_sha256": "9cf98d06809811abffcc6488e3a63a98680e51a0e2b5ac03f614c0b01f033ad2",
+  "tests": {
+    "passed": 5,
+    "failed": 0,
+    "exit_code": 0,
+    "scope": "New timing-selection and interruption guards only;no oldmodelgatererun",
+    "output": "5 passed in0.08s"
+  },
+  "production": "HOLD"
+}
