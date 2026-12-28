@@ -53,3 +53,14 @@ Pre-doc extension: Ran a labelled exploratory external-data smoke across all Vis
 |Final hosted tour|3 passed|ops/reports/T-B7b.md|
 
 SDE: verified a protected browser inspection preview with SHA-checked downloads and numerical parity guard. APM/pre-doc: no new impact or novelty claim. Do not say physical glasses, pilot, partner validation or production promotion completed. Interview: Does parity imply accuracy? No. Is single-run timing a benchmark? No. What remains? Physical capture validation and known missed defects.
+
+## Final protected preview,28December2026
+|Fact|Number/status|Source|
+|---|---|---|
+|Protectedpreview|1deployment;READY;sourceb94119f|ops/reports/T-PREVIEW-FINAL.json|
+|HTTPchecks|4routes+healthpassed;CIinapplicable|ops/reports/T-PREVIEW-FINAL.json|
+|Production|Unchanged,HOLD|ops/reports/T-PREVIEW-FINAL.json|
+
+APM: stagedcompletebenchmarkresultsforownerreview. Pre-doc: exposedrecordedresultswithlimits,no newexperimentclaim. SDE: deployedaprotectedpreviewfromanexactcommit.
+Do not say:productionpromoted,freshbrowserorLighthousegatespassed,newexperimentrun.
+Interview1:Wasproductionchanged?No. Interview2:Weretestsrerun?No;existinggreengateswerereportedbyowner;authenticatedHTTPchecksran. Interview3:Whichsourceisdeployed?b94119f.
