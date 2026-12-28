@@ -11,3 +11,9 @@ The dry run matched the requested skip-A3/no-AD2 scope. The one real chain compl
 Intervals are1000 length5-block bootstrap resamples on this laptop,not device-population evidence. Timings cover warm single-bank Python decode/resize/encoder/PCA/search,not camera/network/browser or glasses.
 
 New-model PhaseB and conditional cloudPhaseC remain blocked. Do not relax150ms,rerun a failed candidate for a better time,or report a frozen model. Preview integration may use the saved completed T results with these limits.
+
+Preview handoff: build/reviewer-v1 remains21405a4 at12:20IST; integration of these saved findings is not yet present. No new preview was deployed. T-PROD remainsHOLD.
+
+Strongest result: completed tuning and uncached latency records are pushed with negative results intact.
+Weakest gap: no candidate met the unchanged latency gate,so no frozen H/B evaluation.
+Next: Claude integrates the verified findings and signals the build commit;deploy that preview only.
