@@ -618,7 +618,34 @@
       "category": "carpet",
       "k": 1,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 1.0,
+      "image_auroc_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "caught": 89,
+      "n_defect": 89,
+      "false_alarms": 1,
+      "n_good": 28,
+      "recall_cp95": [
+        0.9593991424503682,
+        1.0
+      ],
+      "fa_cp95": [
+        0.0009037987556580578,
+        0.18347759754462367
+      ],
+      "threshold": 0.2573465287685392,
+      "n_cal": 46,
+      "wall_time_s": 9.22875439998461,
+      "shared_extraction_wall_s": 0,
+      "config_override": {
+        "k": 1
+      },
+      "finished_utc": "2026-12-28T13:22:12Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\carpet_k1\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     }
   ],
   "timing_scope": "Row elapsed includes cache extraction on firstk8 row;subsequentkrows reuse it. Shared extraction seconds are reported separately. Not standalone per-image latency.",
@@ -652,10 +679,10 @@
       "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
     },
     "1": {
-      "status": "NOT RUN",
-      "n_categories": 4,
+      "status": "DONE",
+      "n_categories": 5,
       "required_categories": 5,
-      "image_auroc": null,
+      "image_auroc": 0.9648573157300442,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
       "ci95": null,
       "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
