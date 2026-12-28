@@ -200,7 +200,7 @@ def test_evidence_simulator_defaults_and_query():
     text = get("/evidence")
     sim = re.search(r'<section class="blk sim".*?</section>', text, re.S).group()
     assert 'data-defects="29"' in sim and 'data-good="59"' in sim and 'id="f-ladder"' in sim
-    r, f = values["ksdd2.full.recall_lb95"]["value"], values["ksdd2.full.fa_ub95"]["value"]
+    r, f = values["acc2.ksdd2.recall_lb95"]["value"], values["acc2.ksdd2.fa_ub95"]["value"]
     t = sampling.trust_ladder(values["tools.example_p"]["value"], r, f)
     assert f'data-out="pieces" data-calc="f-ladder">{escape(sampling.count(t["pieces"]))}<' in sim
     assert f'data-out="joint" data-calc="f-ladder">{escape(sampling.pct(t["joint"]))}<' in sim

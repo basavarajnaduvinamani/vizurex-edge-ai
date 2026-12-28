@@ -15,8 +15,8 @@
 <p class="rbig"><b class="num">{{ num('compute.fact.gpu_gb') }}</b><span> GB of GPU memory</span></p>
 <ul class="rl"><li>One laptop GPU, <bdi data-ui-ordinal>GTX 1650</bdi>. No training: the model is frozen and compares patches.</li>
 <li><b class="num">{{ num('acc2.k') }}</b> good photos per part, no defect examples.</li>
-<li>CPU alone works too: <b class="num">{{ num('cpulat.p95_ms') }}</b> ms per image (<span data-ui-ordinal>p95</span>, laptop CPU). {{ rt('dev') }}</li>
-{% if full %}<li>With the GPU: <b class="num">{{ num('acc2.latency_p95_ms') }}</b> ms per image (<span data-ui-ordinal>p95</span>). {{ rt('dev') }}</li>
+<li>CPU alone works too: <b class="num">{{ num('cpulat.p95_ms') }}</b> ms per image, end to end (<span data-ui-ordinal>p95</span>, laptop CPU, reference bank already built). {{ rt('dev') }}</li>
+{% if full %}<li>With the GPU: <b class="num">{{ num('acc2.latency_p95_ms') }}</b> ms per image, end to end (<span data-ui-ordinal>p95</span>). {{ rt('dev') }}</li>
 <li>One developer, a {{ num('compute.fact.sprint_weeks') }}-week sprint.</li>{% endif %}</ul>
 <p class="rs">{{ src('compute.fact.gpu_gb', 'hardware') }} · {{ src('acc2.k', 'config') }} · {{ src('cpulat.p95_ms', 'CPU timing') }}{% if full %} · {{ src('acc2.latency_p95_ms', 'GPU timing') }} · {{ src('compute.fact.sprint_weeks', 'sprint') }}{% endif %}</p></li>
 <li class="rc" data-reach-step="got" data-src-scope><span class="rk"><i>B</i>What it achieved with that</span>

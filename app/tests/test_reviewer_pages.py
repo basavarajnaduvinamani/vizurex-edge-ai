@@ -16,7 +16,7 @@ def test_results_claims_and_order():
     assert text.index(">83.0%<", bench) < text.index(">95.6%<", bench)
     assert "Miss" in text
     assert 'data-claims="not"' in text
-    for line in ("Any result on real plant parts", "Latency on the target laptop or phone", "That the conveyor exists"):
+    for line in ("Any result on real plant parts", "Latency on the plant PC or a phone", "That the conveyor exists"):
         assert line in text
 
 

@@ -108,7 +108,7 @@ def test_capture_and_data_subsection():
     values = load_results()
     block = section(get("/results"), "cmp")
     cap = re.search(r'<div class="cmp-cap".*?</ol></div>', block, re.S).group()
-    assert "Capture and data: what really limits accuracy" in cap
+    assert "Capture and data: what really limits detection quality" in cap
     for part in ("angle", "evidence", "two300", "refs", "defects", "lesson", "projection"):
         assert f'data-cap="{part}"' in cap, part
     lb = values["compute.plan.lb_all_of_small"]

@@ -53,4 +53,4 @@
 <script type="application/json" data-table>{{ s.table_json|safe }}</script>
 </main>
 {% endblock %}
-{% block footer %}Tables: <span data-ui-ordinal>MIL-STD-105E</span> (public domain), cited, not ISO text. Bounds: {{ src('ksdd2.full.recall_lb95', 'results.csv') }} · {{ src('explore.screw.recall_lb95', 'screw breakdown') }}.{% endblock %}
+{% block footer %}Tables: <span data-ui-ordinal>MIL-STD-105E</span> (public domain), cited, not ISO text. Bounds: {% for o in s.options %}{{ src(o.rk) }}{% if not loop.last %} · {% endif %}{% endfor %}.{% endblock %}
