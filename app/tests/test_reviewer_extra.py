@@ -36,7 +36,7 @@ def test_optional_blocks_render_when_keys_exist(monkeypatch):
     check_numbers(model, values)
     results = get("/results")
     block = section(results, "fewshot")
-    assert block and "Exploratory" in block and block.count("<tr data-fewshot") == 1
+    assert block and "Exploratory" in block and '<tr data-fewshot="visa_report"' in block
     check_numbers(results, values)
 
 
