@@ -1,12 +1,44 @@
 {
-  "recorded_utc": "2026-12-28T13:22:46Z",
+  "recorded_utc": "2026-12-28T13:30:08.243556+00:00",
   "label": "EXPLORATORY",
   "rows_done": 15,
   "rows_required": 15,
-  "cpu_status": "NOT RUN",
+  "cpu_status": "DONE",
   "d_status": "DONE",
   "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
   "original_config_unchanged": true,
   "production": "HOLD",
-  "limits": "No retuning,reruns or independent test claim. Unfinished curve rows remain NOT RUN;no partial5categorymacro."
+  "limits": "No retuning,reruns or independent test claim. Unfinished curve rows remain NOT RUN;no partial5categorymacro.",
+  "status": "DONE",
+  "planned_order": [
+    "C",
+    "D"
+  ],
+  "actual_order": [
+    "Csetupfailedbeforeinference",
+    "Dcompleted",
+    "Cfirstmeasurementaftersetuprecovery"
+  ],
+  "order_deviation_source": "T_EXTRA_C_SETUP_RECOVERY.json",
+  "cpu_source": "cpu_latency.json",
+  "curve_source": "fewshot.json",
+  "cpu_only_verified": true,
+  "core_code_unchanged": true,
+  "per_row_commits": [
+    "ce169e1ae846601eb68c9c9258f037e4e4460f63|2026-12-28T18:52:12+05:30|T-EXTRA D: carpet k1 seed0 EXPLORATORY",
+    "78a9bd943ec3b5e370b4e2bbb58d3f6e68b3f00a|2026-12-28T18:52:00+05:30|T-EXTRA D: carpet k4 seed0 EXPLORATORY",
+    "5db74210d568e49fd73819b07d4e32054b647e66|2026-12-28T18:51:46+05:30|T-EXTRA D: carpet k8 seed0 EXPLORATORY",
+    "111dd2ac7d3819c9d32775205a80d1b16451677f|2026-12-28T18:51:02+05:30|T-EXTRA D: capsule k1 seed0 EXPLORATORY",
+    "a8cfef23fdf7e74accc8925a1284a9b276a0d338|2026-12-28T18:50:49+05:30|T-EXTRA D: capsule k4 seed0 EXPLORATORY",
+    "9fe7a3bb38d58eab830ae3a3baca62d2a42727f2|2026-12-28T18:50:36+05:30|T-EXTRA D: capsule k8 seed0 EXPLORATORY",
+    "6a1085fa943dc505367b99df7f7e307de5a436c3|2026-12-28T18:49:52+05:30|T-EXTRA D: bottle k1 seed0 EXPLORATORY",
+    "71ff9bb4b0efd7d4266883eee7e0014b60b1bd95|2026-12-28T18:49:44+05:30|T-EXTRA D: bottle k4 seed0 EXPLORATORY",
+    "f04006e71d6e826a973d657279dda51a4b65b74f|2026-12-28T18:49:34+05:30|T-EXTRA D: bottle k8 seed0 EXPLORATORY",
+    "ac4efaf533dccc10fa3c5c3b93fc4debd1334bbe|2026-12-28T18:49:03+05:30|T-EXTRA D: metal_nut k1 seed0 EXPLORATORY",
+    "085a440dc390a400c29174e183eb2a70c0e44b14|2026-12-28T18:48:54+05:30|T-EXTRA D: metal_nut k4 seed0 EXPLORATORY",
+    "db12383ed48a93410368db3ad39e367e0e31562c|2026-12-28T18:48:43+05:30|T-EXTRA D: metal_nut k8 seed0 EXPLORATORY",
+    "abcfb01c84cf9bf88f94c61b4a6ef2538442e8b3|2026-12-28T18:48:10+05:30|T-EXTRA D: screw k1 seed0 EXPLORATORY",
+    "7e8814cdcd42a37413eb6bcd66960752a4030725|2026-12-28T18:47:57+05:30|T-EXTRA D: screw k4 seed0 EXPLORATORY",
+    "6db743bfec928bc4197148472ceec3eac4563685|2026-12-28T18:47:43+05:30|T-EXTRA D: screw k8 seed0 EXPLORATORY"
+  ]
 }

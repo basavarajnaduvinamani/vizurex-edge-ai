@@ -58,3 +58,19 @@ APM: kept owner latency criteria and visible failure/limits separate from datase
 
 Do not say:industrialdeploymentvalidated,globallyunseenH,allcategoriespassedoperationalbar,AD2tested,glassesvalidated,native-resolutionpixelresults,previewCIgreen.
 Interview1:Didthemodelfreezechange?No,onlytheownerlatencycriterionchangedbeforefreeze;thefrozencodehashesmatch. Interview2:Weretestimagesrerun?Completedpredictionswereskipped;oneinterruptedtraining-normalcalibrationwastransparentlyretried. Interview3:Arethesefieldresults?No,publicbenchmarks,withMVTec/KSDD2labelleddevelopment.
+
+## T-EXTRA C/D,EXPLORATORY
+|Fact|Number and uncertainty|Source|
+|---|---|---|
+|Warm CPU p50_ms|704.4738499826053;n100;95percentCI[695.2309000043897, 719.065050012432]|experiments/2026-12-28-accuracy/results/extra/cpu_latency.json|
+|Warm CPU p95_ms|779.2951000184985;n100;95percentCI[766.2554150010692, 802.0240150086465]|experiments/2026-12-28-accuracy/results/extra/cpu_latency.json|
+|Warm CPU mean_ms|708.8259079999989;n100;95percentCI[700.103666175899, 717.4052142506553]|experiments/2026-12-28-accuracy/results/extra/cpu_latency.json|
+|FivecategorymacroimageAUROC,k16|0.9746871334561241;95percentCI[0.9604113282971649, 0.9865939223423031];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
+|FivecategorymacroimageAUROC,k8|0.9760720321284457;95percentCI[0.9619967628251064, 0.9874698840786277];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
+|FivecategorymacroimageAUROC,k4|0.9699629153421319;95percentCI[0.9542985229955792, 0.9832814061826132];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
+|FivecategorymacroimageAUROC,k1|0.9648573157300442;95percentCI[0.9488636342701504, 0.9790515320134963];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
+|Rowcommits|15/15,counterfactuallyk16baseline reused|experiments/2026-12-28-accuracy/results/extra/T_EXTRA_COMPLETION.json|
+
+APM: measuredwarmCPUscoringagainstthe1000msrequirementwithlimits. Pre-doc: evaluatedafixedfew-shotcurvewithconditionalimagebootstrapCIs. SDE: builtper-rowcommits,checkpointing,anddeadline-controlledCPU/GPUworkers.
+Do not say:independenttestdata,novelAnomalyDINO,three-seedcurve,cold-storagetiming,phone/glasseslatency,productionvalidated,CsuccessfullyranbeforeD.
+Interview1:Didtheoriginalconfigchange?No;variantschangedonlyk. Interview2:WhyCafterD?ThefirstCUDA-isolationpreflightfailedwithzeroinferences;DadvancedbeforeCPUsetuprecovery;thedeviationisrecorded. Interview3:Whatuncertaintyisnotmeasured?Reference-seed andunseen-categoryvariation;thiscurvehasseed0only.
