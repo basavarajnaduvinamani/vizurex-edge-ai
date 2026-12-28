@@ -5113,7 +5113,7 @@
     "n": "",
     "note": "Our request, not a paper figure: one GPU with 24 GB of memory",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 24
   },
   "compute.dev.visa_tune_k16": {
@@ -5124,7 +5124,7 @@
     "n": "",
     "note": "VisA tune half, k=16, macro image AUROC, mean of 3 reference seeds",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.9406370370370372
   },
   "compute.dev.visa_tune_k8": {
@@ -5135,18 +5135,18 @@
     "n": "",
     "note": "VisA tune half, k=8, macro image AUROC, mean of 3 reference seeds",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.9259592592592593
   },
   "compute.fact.ad2_blocked": {
-    "display": "blocked by disk space",
+    "display": "6 of 8 scenes downloaded; not yet scored",
     "evidence": "blob/df8bbdd0afd7771fb7cec1100254da5858e0ab89/experiments/2026-12-28-accuracy/acquisition/fabric-blocked.json",
     "kind": "fact",
     "label": "development",
     "n": "",
-    "note": "MVTec AD 2 download stopped: remaining categories did not fit on the laptop disk",
+    "note": "MVTec AD 2: 6 of 8 scenes downloaded (can, fruit_jelly, rice, sheet_metal, vial, wallplugs; acquisition log); fabric and walnuts blocked by laptop disk space; none scored yet (PREREG_2027.md Test 1)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": "blocked"
   },
   "compute.fact.bar_new_s": {
@@ -5157,7 +5157,7 @@
     "n": "",
     "note": "Latency bar raised by the owner before the freeze, seconds per image (1000 ms p95)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 1
   },
   "compute.fact.bar_old_s": {
@@ -5168,7 +5168,7 @@
     "n": "",
     "note": "Latency bar before the owner decision, seconds per image (150 ms)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.15
   },
   "compute.fact.fullshot_cap_min": {
@@ -5179,7 +5179,7 @@
     "n": "",
     "note": "Time cap for the full-shot step, minutes",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 35
   },
   "compute.fact.fullshot_done": {
@@ -5190,7 +5190,7 @@
     "n": "",
     "note": "Full-shot memory-bank rows finished inside the time cap",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 2
   },
   "compute.fact.fullshot_required": {
@@ -5201,7 +5201,7 @@
     "n": "",
     "note": "Full-shot rows required",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 36
   },
   "compute.fact.gpu_gb": {
@@ -5212,7 +5212,7 @@
     "n": "",
     "note": "Laptop GPU memory in GB: NVIDIA GeForce GTX 1650, 4 GB card (hardware name in the latency file)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 4
   },
   "compute.fact.own_bad": {
@@ -5223,7 +5223,7 @@
     "n": "",
     "note": "Real screws photographed, defective (about; owner-stated, phone photos, not a controlled setup)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 20
   },
   "compute.fact.own_good": {
@@ -5234,7 +5234,7 @@
     "n": "",
     "note": "Real screws photographed, good (about; owner-stated, phone photos, not a controlled setup)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 20
   },
   "compute.fact.plant_s": {
@@ -5245,7 +5245,7 @@
     "n": "",
     "note": "Plant target: a verdict per part",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": "2\u20133"
   },
   "compute.fact.sprint_weeks": {
@@ -5256,7 +5256,7 @@
     "n": "",
     "note": "Sprint length in weeks, one developer (owner-stated)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 2
   },
   "compute.fact.vitb_s": {
@@ -5267,7 +5267,7 @@
     "n": "",
     "note": "ViT-B/14 FP16 encoder p95 on the GTX 1650, in seconds (1033 ms, encoder only)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 1.0333047302246092
   },
   "compute.plan.bar_defects": {
@@ -5278,7 +5278,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): defective test pieces per part, at least",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 30
   },
   "compute.plan.bar_fa": {
@@ -5289,7 +5289,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): good pieces flagged, at most",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.05
   },
   "compute.plan.bar_good": {
@@ -5300,7 +5300,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): good test pieces per part, at least",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 150
   },
   "compute.plan.bar_lb": {
@@ -5311,7 +5311,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): one-sided 95% lower bound on the catch rate",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.8
   },
   "compute.plan.bar_lots": {
@@ -5322,7 +5322,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): held-out lots, at least (March)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 2
   },
   "compute.plan.bar_recall": {
@@ -5333,7 +5333,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): catch rate bar per part",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.9
   },
   "compute.plan.claim_caught": {
@@ -5344,7 +5344,7 @@
     "n": "",
     "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): caught out of 300 for the claim",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 281
   },
   "compute.plan.claim_defects": {
@@ -5355,7 +5355,7 @@
     "n": "",
     "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): defects per claim needed to prove 90% recall",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 300
   },
   "compute.plan.claim_lb95": {
@@ -5398,7 +5398,7 @@
     "n": "",
     "note": "Next-phase plan v7.2 (internal; pass bar \u00a72, dataset protocol \u00a76, month plan \u00a711): held-out good lots, at least (May)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 3
   },
   "compute.proj.dino2_fs_mvtec": {
@@ -5409,7 +5409,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: 8 normal shots per class, MVTec AD image AUROC 98.7",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.987
   },
   "compute.proj.dino2_fs_visa": {
@@ -5420,7 +5420,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: 8 normal shots per class, VisA image AUROC 97.4",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.974
   },
   "compute.proj.dino2_iters": {
@@ -5431,7 +5431,7 @@
     "n": "",
     "note": "Dinomaly2 Table 1: training iterations for MVTec AD and VisA",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 40000
   },
   "compute.proj.dinomaly_mvtec": {
@@ -5442,7 +5442,7 @@
     "n": "",
     "note": "Dinomaly abstract: multi-class unsupervised, MVTec AD image AUROC 99.6",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.996
   },
   "compute.proj.dinomaly_visa": {
@@ -5453,7 +5453,7 @@
     "n": "",
     "note": "Dinomaly abstract: multi-class unsupervised, VisA image AUROC 98.7",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.987
   },
   "compute.proj.full_mvtec": {
@@ -5464,7 +5464,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: full-shot multi-class, MVTec AD image AUROC 99.9",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.999
   },
   "compute.proj.full_visa": {
@@ -5475,7 +5475,7 @@
     "n": "",
     "note": "Dinomaly2 abstract: full-shot multi-class, VisA image AUROC 99.3",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.993
   },
   "compute.proj.hires_mvtec": {
@@ -5486,7 +5486,7 @@
     "n": "",
     "note": "AnomalyDINO README: DINOv2-S/14 at 672 px, MVTec AD, 16 shots, image AUROC 98.4 (mean of 3 seeds)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.984
   },
   "compute.proj.hires_px": {
@@ -5497,7 +5497,7 @@
     "n": "",
     "note": "AnomalyDINO README: input resolution of the higher-resolution rows",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 672
   },
   "compute.proj.hires_visa": {
@@ -5508,7 +5508,7 @@
     "n": "",
     "note": "AnomalyDINO README: DINOv2-S/14 at 672 px, VisA, 16 shots, image AUROC 94.8 (mean of 3 seeds)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.948
   },
   "compute.proj.patchcore_mvtec": {
@@ -5519,7 +5519,7 @@
     "n": "",
     "note": "PatchCore abstract: MVTec AD image AUROC up to 99.6, full training set, no network training",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 0.996
   },
   "compute.pub.adino_visa_k16": {
@@ -5530,7 +5530,7 @@
     "n": "",
     "note": "AnomalyDINO-S 448 px, VisA, 16 shots (WACV 2025)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 93.8
   },
   "compute.pub.adino_visa_k8": {
@@ -5541,7 +5541,7 @@
     "n": "",
     "note": "AnomalyDINO-S 448 px, VisA, 8 shots (WACV 2025, as recorded in our PROTOCOL.md)",
     "source": "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "f2a29234c8f4343e4a2d52ae660da5e80af48269",
     "value": 92.6
   },
   "cpulat.bar_ms": {
