@@ -1098,6 +1098,13 @@ def compute_roadmap(add, code_sha=None, path=None):
             f"computed:Clopper-Pearson one-sided 95% lower bound, {x} of {n} caught", label="computed",
             commit=code_sha, kind="plan", evidence="rule", note="Lower bound if the claim rule is met",
             inputs={"x": x, "n": n, "confidence": .95})
+    if "fact.own_bad" in entries:
+        n = entries["fact.own_bad"]["value"]
+        lb = cp_lower(n, n)
+        add("compute.plan.lb_all_of_small", lb, f"{lb * 100:.1f}%",
+            f"computed:Clopper-Pearson one-sided 95% lower bound, {n} of {n} caught", label="computed",
+            commit=code_sha, kind="plan", evidence="rule", note="Best possible lower bound with this few defects",
+            inputs={"x": n, "n": n, "confidence": .95})
 
 
 def generate():

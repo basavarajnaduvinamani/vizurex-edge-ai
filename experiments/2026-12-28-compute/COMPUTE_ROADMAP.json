@@ -282,6 +282,22 @@
       "kind": "plan",
       "evidence": "rule",
       "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): caught out of 300 for the claim"
+    },
+    "fact.own_good": {
+      "value": 20,
+      "display": "20",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "rule",
+      "note": "Real screws photographed, good (about; owner-stated, phone photos, not a controlled setup)"
+    },
+    "fact.own_bad": {
+      "value": 20,
+      "display": "20",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "rule",
+      "note": "Real screws photographed, defective (about; owner-stated, phone photos, not a controlled setup)"
     }
   }
 }

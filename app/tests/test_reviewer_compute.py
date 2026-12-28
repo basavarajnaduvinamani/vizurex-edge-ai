@@ -102,3 +102,23 @@ def test_constraints_given_rows_and_milestones():
     assert not re.search(r"\brs\.? ?\d", block.lower())
     for name in ("kumar", "raghu", "arkaprava"):
         assert name not in block.lower(), name
+
+
+def test_capture_and_data_subsection():
+    values = load_results()
+    block = section(get("/results"), "cmp")
+    cap = re.search(r'<div class="cmp-cap".*?</ol></div>', block, re.S).group()
+    assert "Capture and data: what really limits accuracy" in cap
+    for part in ("angle", "evidence", "two300", "refs", "defects", "lesson", "projection"):
+        assert f'data-cap="{part}"' in cap, part
+    lb = values["compute.plan.lb_all_of_small"]
+    assert lb["value"] < values["compute.plan.bar_recall"]["value"] and lb["source"].startswith("computed:")
+    for key in ("compute.plan.lb_all_of_small", "compute.dev.visa_tune_k8", "compute.dev.visa_tune_k16",
+                "compute.proj.full_visa", "compute.fact.fullshot_done", "mvtec.cat.bottle.auroc_k8", "screw.auroc_k8"):
+        assert f'data-src="{key}">{values[key]["display"]}<' in cap, key
+    # References improve accuracy; defects only make the claim provable. Never mixed up.
+    refs = re.search(r'<li data-cap="refs">.*?</li>', cap, re.S).group()
+    defects = re.search(r'<li data-cap="defects">.*?</li>', cap, re.S).group()
+    assert "good reference" in refs and "defect" not in refs.lower().replace("defects", "")
+    assert "not to improve it" in defects and "not a GPU" in defects
+    assert "not yet measured" in cap and "no single general model" not in block
