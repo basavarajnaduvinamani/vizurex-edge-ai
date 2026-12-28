@@ -150,7 +150,7 @@ def test_model_card_sources_and_overview():
     sources = get("/sources")
     assert 'id="g-visa"' in sources and "VisA benchmark (smoke run)" in sources
     overview = visible(get("/"))
-    assert "single-seed smoke run on VisA" in overview and "Not on plant parts." in overview
+    assert "VisA (a single-seed smoke run, then one frozen Accuracy v2 run on its report split)" in overview and "Not on plant parts." in overview
 
 
 def test_model_card_and_overview_absent(monkeypatch):
