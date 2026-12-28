@@ -687,5 +687,6 @@
       "ci95": null,
       "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
     }
-  }
+  },
+  "finished_utc": "2026-12-28T13:22:15Z"
 }
