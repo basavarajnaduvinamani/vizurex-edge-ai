@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T-ACC phaseB_results.json",
+  "type": "object",
+  "required": [
+    "version",
+    "config_sha256",
+    "freeze_commit",
+    "code_commit",
+    "run_all_sha256",
+    "generated_utc",
+    "datasets",
+    "headline_rule",
+    "oracle_note"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "config_sha256": {
+      "type": "string"
+    },
+    "freeze_commit": {
+      "type": "string",
+      "description": "commit that added CONFIG.json (before any Phase B)"
+    },
+    "code_commit": {
+      "type": "string",
+      "description": "HEAD when this file was written"
+    },
+    "run_all_sha256": {
+      "type": "string"
+    },
+    "generated_utc": {
+      "type": "string"
+    },
+    "headline_rule": {
+      "type": "string"
+    },
+    "oracle_note": {
+      "type": "string"
+    },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label",
+          "status",
+          "categories",
+          "macro"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "COMPLETE",
+              "PARTIAL",
+              "NOT_RUN"
+            ]
+          },
+          "categories_missing": {
+            "type": "array"
+          },
+          "categories": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "n_good",
+                "n_defect",
+                "image_auroc",
+                "recall_at_threshold",
+                "fa",
+                "oracle_recall_at_5fa",
+                "pixel_auroc",
+                "aupro",
+                "per_defect_type",
+                "point_bar_pass"
+              ],
+              "properties": {
+                "n_good": {
+                  "type": "integer"
+                },
+                "n_defect": {
+                  "type": "integer"
+                },
+                "image_auroc": {
+                  "$ref": "#/$defs/seeded"
+                },
+                "recall_at_threshold": {
+                  "$ref": "#/$defs/rate"
+                },
+                "fa": {
+                  "$ref": "#/$defs/rate"
+                },
+                "oracle_recall_at_5fa": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "per_seed",
+                    "mean"
+                  ]
+                },
+                "pixel_auroc": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "aupro": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "per_defect_type": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "seed0 (product reference seed) recall per folder type"
+                },
+                "point_bar_pass": {
+                  "type": "object",
+                  "description": "per seed: recall>=.90 AND fa<=.05"
+                }
+              }
+            }
+          },
+          "macro": {
+            "type": "object",
+            "required": [
+              "image_auroc_mean",
+              "image_auroc_per_seed",
+              "n_categories",
+              "pooled_recall_seed0",
+              "pooled_fa_seed0",
+              "pooled_claim_allowed"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "seeded": {
+      "type": "object",
+      "required": [
+        "mean",
+        "std_ddof1",
+        "per_seed"
+      ]
+    },
+    "rate": {
+      "type": "object",
+      "required": [
+        "per_seed",
+        "mean"
+      ],
+      "description": "per_seed: list of {seed,value,count,n,cp95:[lo,hi]} at the frozen normal-only threshold"
+    }
+  }
+}
