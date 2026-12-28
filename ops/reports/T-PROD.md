@@ -56,3 +56,19 @@ Status: DOING. Owner-approved source c4143cd.
 ROLLBACK: https://visurex-onboarding-dgif7h7mx-basavarajnaduvinamani34-1831.vercel.app
 Rollback deployment ID: dpl_2Ev1G4pgTbAbnDJYfQvw3JyFxp6Y.
 The previous T-PROD rollback remains historical; this is the rollback target for T-PROD2.
+
+### T-PROD2 outcome: DONE
+
+Exact source: c4143cd5bd352d83272f4d5e90f7422f64665e34.
+Live URL: https://visurex-demo.vercel.app
+Deployment: https://visurex-onboarding-rgjpyxgoz-basavarajnaduvinamani34-1831.vercel.app
+Deployment ID: dpl_EZ54pRq7Cyu2qjJLxqasW2M5hKCf.
+ROLLBACK: https://visurex-onboarding-dgif7h7mx-basavarajnaduvinamani34-1831.vercel.app
+
+Commands: detached checkout c4143cd; npm --prefix app run build:ort; python app/stage_vercel.py --name prod-footer-c4143cd; vercel deploy --prod --yes --scope basavarajnaduvinamani34-1831 --meta approvedSource=c4143cd5bd352d83272f4d5e90f7422f64665e34.
+
+All nine unauthenticated routes returned 200: /, /results, /try?step=1, /try?step=5, /evidence, /sampling, /model, /sources, /healthz. All eight HTML pages contain both footer strings: Built by Basavaraj A Naduvinamani; Under the guidance of. Home retains 94.0% and Model v2. Machine-readable source: T-PROD2-checks.json. Production public. No source/model changes made by Codex and no branch merges. Existing suites not rerun for this deployment-only task.
+
+Strongest result: approved footer source released; nine route gates pass.
+Weakest gap: route/content checks do not constitute a full functional regression.
+Next upgrade: none requested; keep the rollback deployment available.

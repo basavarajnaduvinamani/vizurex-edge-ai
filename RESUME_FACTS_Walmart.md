@@ -31,3 +31,19 @@ Do not say: full functional suite rerun; hardware tested; new model metrics meas
 1. Is the approved version live? Yes; exact source and production deployment recorded in T-PROD.md.
 2. What was checked? Nine unauthenticated routes, home/results content and home rendering.
 3. What remains outside this release check? Full workflow regression and physical hardware validation.
+
+## T-PROD2: footer release
+
+| Fact | Number / value | Source |
+|---|---|---|
+| Approved source | c4143cd5bd352d83272f4d5e90f7422f64665e34 | ops/reports/T-PROD.md |
+| Public routes passing | 9/9 | ops/reports/T-PROD2-checks.json |
+| HTML pages with author and guidance footer | 8/8 | ops/reports/T-PROD2-checks.json |
+
+APM: Released approved project attribution on the public reviewer demo.
+Pre-doc: No new experimental claim.
+SDE: Deployed exact approved source with public route and footer checks and a recorded rollback.
+Do not say: new model improvement; full functional suite rerun; physical-device testing.
+1. What changed? Footer credits in owner-approved commit c4143cd.
+2. What was checked? Nine public routes, footer strings on eight HTML pages, and existing home markers.
+3. How can it be recovered? Roll back to the deployment recorded in T-PROD.md for T-PROD2.
