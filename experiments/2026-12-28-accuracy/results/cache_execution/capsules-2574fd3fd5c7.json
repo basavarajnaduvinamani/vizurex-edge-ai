@@ -1,0 +1,13 @@
+{
+  "tasks": 562,
+  "unique_files": 562,
+  "seconds": 65.62298159999773,
+  "requested_batch_size": 16,
+  "oom_batch_sizes": [],
+  "blocks": [
+    11
+  ],
+  "peak_cuda_bytes": 570972672,
+  "storage": "raw model output dtype; FP32 A1,FP16 A2; memory-mapped per-image cache",
+  "workers": 0
+}

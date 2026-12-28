@@ -1,0 +1,13 @@
+
+## A1 VisA reproduction,28Dec2026
+|Fact|Number|Source|
+|---|---|---|
+|VisA T macro image AUROC,k8,3reference slices|0.9259592592592593;95%CI[0.9122257407407406, 0.9398687962962962];std(ddof1)0.003961875932604311|experiments/2026-12-28-accuracy/results/A1_SUMMARY.json|
+|VisA T macro image AUROC,k16,3reference slices|0.9406370370370372;95%CI[0.9278439814814815, 0.9527929629629631];std(ddof1)0.003936444678617807|experiments/2026-12-28-accuracy/results/A1_SUMMARY.json|
+|Unique T images|1080|experiments/2026-12-28-accuracy/results/A1_FACTS.json|
+|Research tests|12passed|experiments/2026-12-28-accuracy/results/gates/tests.json|
+
+APM: evaluated normal-only calibration with visible misses and false alarms on public data. Pre-doc: reproduced the published AnomalyDINO baseline on a fixed VisA tuning half with three reference slices and conditional bootstrap intervals. SDE: built a restartable cache with100-image original-path and10-image officialFAISS score guards.
+
+Do not say: novelAnomalyDINO,90%productrecall,150msE2Eachieved,physicalglassesvalidated,globallyunseenH,pilotimpact.
+Interview1: IsHgloballyunseen?No,it was in older baseline work. Interview2: DoesAUROCproveoperationalrecall?No,frozen thresholds still miss/falsealarm. Interview3: IscachedtimingE2E?No,100-image uncached freeze test remains required.

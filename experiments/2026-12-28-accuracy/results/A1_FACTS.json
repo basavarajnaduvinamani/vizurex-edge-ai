@@ -1,0 +1,13 @@
+{
+  "conditions": 72,
+  "categories": 12,
+  "reference_seeds": [
+    0,
+    1,
+    2
+  ],
+  "unique_T_images": 1080,
+  "unique_T_defects": 600,
+  "unique_T_good": 480,
+  "source": "results/phaseA.csv; unique images counted once at k8 seed0"
+}

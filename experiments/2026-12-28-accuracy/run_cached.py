@@ -39,6 +39,7 @@ def save_json(p,v):
 class CachedBackbone:
     is_cached=True
     def __init__(self,base,directory,layers):
+        if layers not in ('last','mid+last'):raise ValueError('Cached path supports only last or mid+last')
         self.base=base;self.directory=directory;self.layers=layers
         self.torch,self.device,self.fp16=base.torch,base.device,base.fp16
     def __call__(self,rgb):
@@ -48,8 +49,9 @@ class CachedBackbone:
         if self.layers=='last':f=last
         else:
             assert len(raw)==2
-            mid=torch.from_numpy(np.array(raw[0],copy=True)).float()
-            f=(torch.nn.functional.normalize(mid,dim=-1)+torch.nn.functional.normalize(last,dim=-1))/2
+            mid=torch.from_numpy(np.array(raw[0],copy=True)).float().to(self.device)
+            # Match the original GPU combination before any bank/query FP16 cast.
+            f=torch.stack([torch.nn.functional.normalize(mid,dim=-1),torch.nn.functional.normalize(last.to(self.device),dim=-1)]).mean(0)
         # Tensor shape metadata is adjacent, avoiding image preparation in the scoring loop.
         grid=tuple(json.loads(p.with_suffix('.json').read_text())['grid'])
         return f.to(self.device),last,grid
@@ -101,6 +103,9 @@ memo_mask.cache={}
 def run(a,batch_size,workers,keep_cache=False,layer_options=None,rot_options=None):
     if a.dataset!='visa' or a.subset!='tune':raise ValueError('Cached tuning path accepts VisA T only; report H is locked until freeze')
     split=json.loads(Path(a.split_file).read_text(encoding='utf-8'));assert split==R.make_visa_split(R.EXP/'splits/visa_1cls.csv')
+    from threadpoolctl import threadpool_limits
+    threadpool_limits(a.threads)
+    R.cv2.setNumThreads(a.threads)
     torch.set_num_threads(a.threads);torch.manual_seed(0)
     base=OriginalBackbone(a.backbone,a.res,'mid+last',a.weights,a.fp16,'cuda')
     cats=a.categories or R.VISA_CATEGORIES

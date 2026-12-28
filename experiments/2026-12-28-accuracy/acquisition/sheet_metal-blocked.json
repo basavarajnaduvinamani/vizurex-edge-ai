@@ -1,0 +1,5 @@
+{
+  "category": "sheet_metal",
+  "error": "Unexpected training filename; cannot safely select first references: sheet_metal/train/good/000_regular.png",
+  "time": "2026-12-28T01:51:31.580537+00:00"
+}

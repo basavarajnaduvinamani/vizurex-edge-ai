@@ -1,0 +1,303 @@
+{
+  "complete": true,
+  "rows": 72,
+  "settings": [
+    {
+      "k": 8,
+      "categories": 12,
+      "reference_seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_seed_macro": [
+        0.9216333333333334,
+        0.9268333333333333,
+        0.9294111111111111
+      ],
+      "macro_mean": 0.9259592592592593,
+      "macro_std_ddof1": 0.003961875932604311,
+      "macro_bootstrap_ci95": [
+        0.9122257407407406,
+        0.9398687962962962
+      ],
+      "target": 0.925,
+      "gap_percentage_points": 0.09592592592592153,
+      "within_one_point": true,
+      "within_three_points": true,
+      "per_category": [
+        {
+          "category": "candle",
+          "auroc_per_seed": [
+            0.9231999999999999,
+            0.9099999999999999,
+            0.9292
+          ],
+          "mean": 0.9207999999999998,
+          "std_ddof1": 0.009822423326246985
+        },
+        {
+          "category": "capsules",
+          "auroc_per_seed": [
+            1.0,
+            1.0,
+            0.9953333333333334
+          ],
+          "mean": 0.9984444444444445,
+          "std_ddof1": 0.0026943012562182134
+        },
+        {
+          "category": "cashew",
+          "auroc_per_seed": [
+            0.9096,
+            0.9304,
+            0.9456
+          ],
+          "mean": 0.9285333333333332,
+          "std_ddof1": 0.018072446799847937
+        },
+        {
+          "category": "chewinggum",
+          "auroc_per_seed": [
+            0.996,
+            0.9992,
+            0.9992
+          ],
+          "mean": 0.9981333333333334,
+          "std_ddof1": 0.0018475208614067912
+        },
+        {
+          "category": "fryum",
+          "auroc_per_seed": [
+            0.9808,
+            0.9792,
+            0.9688
+          ],
+          "mean": 0.9762666666666666,
+          "std_ddof1": 0.006515622252197657
+        },
+        {
+          "category": "macaroni1",
+          "auroc_per_seed": [
+            0.8832,
+            0.904,
+            0.8815999999999999
+          ],
+          "mean": 0.8896000000000001,
+          "std_ddof1": 0.012496399481450685
+        },
+        {
+          "category": "macaroni2",
+          "auroc_per_seed": [
+            0.708,
+            0.6975999999999999,
+            0.7288
+          ],
+          "mean": 0.7114666666666666,
+          "std_ddof1": 0.0158862624091803
+        },
+        {
+          "category": "pcb1",
+          "auroc_per_seed": [
+            0.8832,
+            0.8979999999999999,
+            0.9204000000000001
+          ],
+          "mean": 0.9005333333333333,
+          "std_ddof1": 0.018728943732451542
+        },
+        {
+          "category": "pcb2",
+          "auroc_per_seed": [
+            0.9132,
+            0.9264,
+            0.8964000000000001
+          ],
+          "mean": 0.9119999999999999,
+          "std_ddof1": 0.015035956903369957
+        },
+        {
+          "category": "pcb3",
+          "auroc_per_seed": [
+            0.9412,
+            0.9252,
+            0.9452
+          ],
+          "mean": 0.9372000000000001,
+          "std_ddof1": 0.010583005244258372
+        },
+        {
+          "category": "pcb4",
+          "auroc_per_seed": [
+            0.9596,
+            0.9728,
+            0.9752
+          ],
+          "mean": 0.9692,
+          "std_ddof1": 0.008399999999999979
+        },
+        {
+          "category": "pipe_fryum",
+          "auroc_per_seed": [
+            0.9616,
+            0.9792,
+            0.9672
+          ],
+          "mean": 0.9693333333333333,
+          "std_ddof1": 0.008991848160046573
+        }
+      ],
+      "bootstrap": "1000 stratified image resamples within each fixed category, shared across three reference seeds; not new-category or product uncertainty"
+    },
+    {
+      "k": 16,
+      "categories": 12,
+      "reference_seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_seed_macro": [
+        0.9361000000000002,
+        0.9431444444444445,
+        0.9426666666666668
+      ],
+      "macro_mean": 0.9406370370370372,
+      "macro_std_ddof1": 0.003936444678617807,
+      "macro_bootstrap_ci95": [
+        0.9278439814814815,
+        0.9527929629629631
+      ],
+      "target": 0.938,
+      "gap_percentage_points": 0.26370370370372154,
+      "within_one_point": true,
+      "within_three_points": true,
+      "per_category": [
+        {
+          "category": "candle",
+          "auroc_per_seed": [
+            0.9296000000000001,
+            0.9468,
+            0.9431999999999999
+          ],
+          "mean": 0.9398666666666666,
+          "std_ddof1": 0.009071567303026084
+        },
+        {
+          "category": "capsules",
+          "auroc_per_seed": [
+            1.0,
+            0.9933333333333334,
+            0.996
+          ],
+          "mean": 0.9964444444444446,
+          "std_ddof1": 0.003355481971231413
+        },
+        {
+          "category": "cashew",
+          "auroc_per_seed": [
+            0.9312,
+            0.9392,
+            0.96
+          ],
+          "mean": 0.9434666666666667,
+          "std_ddof1": 0.014866517189084074
+        },
+        {
+          "category": "chewinggum",
+          "auroc_per_seed": [
+            0.9992,
+            0.9992,
+            0.9992
+          ],
+          "mean": 0.9992,
+          "std_ddof1": 0.0
+        },
+        {
+          "category": "fryum",
+          "auroc_per_seed": [
+            0.9783999999999999,
+            0.9664,
+            0.9816
+          ],
+          "mean": 0.9754666666666667,
+          "std_ddof1": 0.008013322240702229
+        },
+        {
+          "category": "macaroni1",
+          "auroc_per_seed": [
+            0.9139999999999999,
+            0.9020000000000001,
+            0.8868
+          ],
+          "mean": 0.9009333333333333,
+          "std_ddof1": 0.013631336447074148
+        },
+        {
+          "category": "macaroni2",
+          "auroc_per_seed": [
+            0.7348000000000001,
+            0.798,
+            0.7575999999999999
+          ],
+          "mean": 0.7634666666666666,
+          "std_ddof1": 0.03200583280174618
+        },
+        {
+          "category": "pcb1",
+          "auroc_per_seed": [
+            0.9068,
+            0.952,
+            0.9472
+          ],
+          "mean": 0.9353333333333333,
+          "std_ddof1": 0.024826867167110148
+        },
+        {
+          "category": "pcb2",
+          "auroc_per_seed": [
+            0.926,
+            0.912,
+            0.9124
+          ],
+          "mean": 0.9168,
+          "std_ddof1": 0.00796994353806853
+        },
+        {
+          "category": "pcb3",
+          "auroc_per_seed": [
+            0.9463999999999999,
+            0.9368,
+            0.9404000000000001
+          ],
+          "mean": 0.9411999999999999,
+          "std_ddof1": 0.004849742261192812
+        },
+        {
+          "category": "pcb4",
+          "auroc_per_seed": [
+            0.9868000000000001,
+            0.988,
+            0.9907999999999999
+          ],
+          "mean": 0.9885333333333334,
+          "std_ddof1": 0.00205264057577865
+        },
+        {
+          "category": "pipe_fryum",
+          "auroc_per_seed": [
+            0.98,
+            0.984,
+            0.9968
+          ],
+          "mean": 0.9869333333333333,
+          "std_ddof1": 0.008775724091682332
+        }
+      ],
+      "bootstrap": "1000 stratified image resamples within each fixed category, shared across three reference seeds; not new-category or product uncertainty"
+    }
+  ],
+  "debug_required": false,
+  "continue_allowed_without_debug": true,
+  "limits": "VisA T only. Three deterministic reference slices, not independent test datasets. H was seen in older baseline work; no current H scoring. Image AUROC does not establish frozen-threshold recall/FA or latency readiness."
+}

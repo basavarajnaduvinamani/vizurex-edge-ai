@@ -1,0 +1,5 @@
+{
+  "category": "fruit_jelly",
+  "error": "Unexpected training filename; cannot safely select first references: fruit_jelly/train/good/000_regular.png",
+  "time": "2026-12-28T01:48:34.813901+00:00"
+}
