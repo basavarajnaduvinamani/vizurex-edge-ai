@@ -1,0 +1,313 @@
+{
+  "label": "EXPLORATORY",
+  "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "only_override": "k;originalCONFIGfileunchanged",
+  "categories": [
+    "screw",
+    "metal_nut",
+    "bottle",
+    "capsule",
+    "carpet"
+  ],
+  "k_order": [
+    8,
+    4,
+    1
+  ],
+  "seed": 0,
+  "threshold_rule": "96thpercentile linear,strictgreater;held-out train normals and first48reserve unchanged fromk16",
+  "rows": [
+    {
+      "category": "screw",
+      "k": 16,
+      "seed": 0,
+      "status": "EXISTING",
+      "image_auroc": 0.9141217462594794,
+      "image_auroc_ci95": [
+        0.8589874974379996,
+        0.958198401311744
+      ],
+      "caught": 77,
+      "n_defect": 119,
+      "false_alarms": 1,
+      "n_good": 41,
+      "threshold": 0.1446611816883087,
+      "recall_cp95": [
+        0.5541653701451916,
+        0.7324414687537422
+      ],
+      "fa_cp95": [
+        0.0006173168932865188,
+        0.12855402038414626
+      ],
+      "wall_time_s": null,
+      "source": "experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\screw\\result.json",
+      "rerun": false
+    },
+    {
+      "category": "metal_nut",
+      "k": 16,
+      "seed": 0,
+      "status": "EXISTING",
+      "image_auroc": 1.0,
+      "image_auroc_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "caught": 93,
+      "n_defect": 93,
+      "false_alarms": 3,
+      "n_good": 22,
+      "threshold": 0.15234611868858336,
+      "recall_cp95": [
+        0.9611110014657241,
+        1.0
+      ],
+      "fa_cp95": [
+        0.029055851128746674,
+        0.34912209725740806
+      ],
+      "wall_time_s": null,
+      "source": "experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\metal_nut\\result.json",
+      "rerun": false
+    },
+    {
+      "category": "bottle",
+      "k": 16,
+      "seed": 0,
+      "status": "EXISTING",
+      "image_auroc": 1.0,
+      "image_auroc_ci95": [
+        1.0,
+        1.0
+      ],
+      "caught": 63,
+      "n_defect": 63,
+      "false_alarms": 3,
+      "n_good": 20,
+      "threshold": 0.11324736714363098,
+      "recall_cp95": [
+        0.9431276476679837,
+        1.0
+      ],
+      "fa_cp95": [
+        0.03207093718546371,
+        0.378926826545314
+      ],
+      "wall_time_s": null,
+      "source": "experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\bottle\\result.json",
+      "rerun": false
+    },
+    {
+      "category": "capsule",
+      "k": 16,
+      "seed": 0,
+      "status": "EXISTING",
+      "image_auroc": 0.9593139210211409,
+      "image_auroc_ci95": [
+        0.91222576785002,
+        0.9936278420422816
+      ],
+      "caught": 89,
+      "n_defect": 109,
+      "false_alarms": 2,
+      "n_good": 23,
+      "threshold": 0.18614579248428345,
+      "recall_cp95": [
+        0.7309445885901193,
+        0.8841691679991207
+      ],
+      "fa_cp95": [
+        0.010709966037875886,
+        0.2803793359094109
+      ],
+      "wall_time_s": null,
+      "source": "experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\capsule\\result.json",
+      "rerun": false
+    },
+    {
+      "category": "carpet",
+      "k": 16,
+      "seed": 0,
+      "status": "EXISTING",
+      "image_auroc": 1.0,
+      "image_auroc_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "caught": 89,
+      "n_defect": 89,
+      "false_alarms": 3,
+      "n_good": 28,
+      "threshold": 0.16278116822242705,
+      "recall_cp95": [
+        0.9593991424503682,
+        1.0
+      ],
+      "fa_cp95": [
+        0.022665090639058947,
+        0.2822643957153243
+      ],
+      "wall_time_s": null,
+      "source": "experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\carpet\\result.json",
+      "rerun": false
+    },
+    {
+      "category": "screw",
+      "k": 8,
+      "seed": 0,
+      "status": "DONE",
+      "image_auroc": 0.9194507071121131,
+      "image_auroc_ci95": [
+        0.8667708546833367,
+        0.960862881738061
+      ],
+      "caught": 62,
+      "n_defect": 119,
+      "false_alarms": 1,
+      "n_good": 41,
+      "recall_cp95": [
+        0.4275230136903935,
+        0.6134234586161271
+      ],
+      "fa_cp95": [
+        0.0006173168932865188,
+        0.12855402038414626
+      ],
+      "threshold": 0.17735115885734554,
+      "n_cal": 54,
+      "wall_time_s": 44.75605039999937,
+      "shared_extraction_wall_s": 26.324736500013387,
+      "config_override": {
+        "k": 8
+      },
+      "finished_utc": "2026-12-28T13:17:43Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\screw_k8\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
+    },
+    {
+      "category": "screw",
+      "k": 4,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "screw",
+      "k": 1,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "metal_nut",
+      "k": 8,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "metal_nut",
+      "k": 4,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "metal_nut",
+      "k": 1,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "bottle",
+      "k": 8,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "bottle",
+      "k": 4,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "bottle",
+      "k": 1,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "capsule",
+      "k": 8,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "capsule",
+      "k": 4,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "capsule",
+      "k": 1,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "carpet",
+      "k": 8,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "carpet",
+      "k": 4,
+      "seed": 0,
+      "status": "NOT RUN"
+    },
+    {
+      "category": "carpet",
+      "k": 1,
+      "seed": 0,
+      "status": "NOT RUN"
+    }
+  ],
+  "timing_scope": "Row elapsed includes cache extraction on firstk8 row;subsequentkrows reuse it. Shared extraction seconds are reported separately. Not standalone per-image latency.",
+  "limits": "Public MVTec DEVELOPMENT,already scored;seed0only,no seed variance or new product claim;cached batched features use the previously parity-validated path",
+  "macro": {
+    "16": {
+      "status": "DONE",
+      "n_categories": 5,
+      "required_categories": 5,
+      "image_auroc": 0.9746871334561241,
+      "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
+      "ci95": null,
+      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+    },
+    "8": {
+      "status": "NOT RUN",
+      "n_categories": 1,
+      "required_categories": 5,
+      "image_auroc": null,
+      "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
+      "ci95": null,
+      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+    },
+    "4": {
+      "status": "NOT RUN",
+      "n_categories": 0,
+      "required_categories": 5,
+      "image_auroc": null,
+      "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
+      "ci95": null,
+      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+    },
+    "1": {
+      "status": "NOT RUN",
+      "n_categories": 0,
+      "required_categories": 5,
+      "image_auroc": null,
+      "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
+      "ci95": null,
+      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+    }
+  }
+}
