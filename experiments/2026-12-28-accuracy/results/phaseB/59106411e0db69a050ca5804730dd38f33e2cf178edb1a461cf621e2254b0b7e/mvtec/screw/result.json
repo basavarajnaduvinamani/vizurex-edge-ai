@@ -1,0 +1,285 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "screw",
+      "seed": 0,
+      "n_defect": 119,
+      "n_good": 41,
+      "auroc": 0.9141217462594794,
+      "threshold": 0.1446611816883087,
+      "caught": 77,
+      "recall": 0.6470588235294118,
+      "recall_cp95": [
+        0.5541653701451916,
+        0.7324414687537422
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.024390243902439025,
+      "fa_cp95": [
+        0.0006173168932865188,
+        0.12855402038414626
+      ],
+      "oracle_recall_at_5fa": 0.6974789915966386,
+      "oracle_fa": 0.04878048780487805,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "manipulated_front": {
+          "caught": 8,
+          "n": 24,
+          "recall": 0.3333333333333333,
+          "cp95": [
+            0.15630228570913526,
+            0.5532196156596481
+          ]
+        },
+        "scratch_head": {
+          "caught": 18,
+          "n": 24,
+          "recall": 0.75,
+          "cp95": [
+            0.5328871975773307,
+            0.902269590525467
+          ]
+        },
+        "scratch_neck": {
+          "caught": 24,
+          "n": 25,
+          "recall": 0.96,
+          "cp95": [
+            0.796483086077586,
+            0.9989878003006891
+          ]
+        },
+        "thread_side": {
+          "caught": 11,
+          "n": 23,
+          "recall": 0.4782608695652174,
+          "cp95": [
+            0.26819618617555346,
+            0.694121998508626
+          ]
+        },
+        "thread_top": {
+          "caught": 16,
+          "n": 23,
+          "recall": 0.6956521739130435,
+          "cp95": [
+            0.4708083339914933,
+            0.8678971203019001
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.8589874974379996,
+        0.958198401311744
+      ],
+      "recall_bootstrap_ci95": [
+        0.5630252100840336,
+        0.7226890756302521
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.07317073170731707
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "screw",
+      "seed": 1,
+      "n_defect": 119,
+      "n_good": 41,
+      "auroc": 0.9087927854068456,
+      "threshold": 0.15151031470298768,
+      "caught": 78,
+      "recall": 0.6554621848739496,
+      "recall_cp95": [
+        0.5628218855317937,
+        0.7401599672670114
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.024390243902439025,
+      "fa_cp95": [
+        0.0006173168932865188,
+        0.12855402038414626
+      ],
+      "oracle_recall_at_5fa": 0.6890756302521008,
+      "oracle_fa": 0.04878048780487805,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "manipulated_front": {
+          "caught": 8,
+          "n": 24,
+          "recall": 0.3333333333333333,
+          "cp95": [
+            0.15630228570913526,
+            0.5532196156596481
+          ]
+        },
+        "scratch_head": {
+          "caught": 16,
+          "n": 24,
+          "recall": 0.6666666666666666,
+          "cp95": [
+            0.4467803843403519,
+            0.8436977142908647
+          ]
+        },
+        "scratch_neck": {
+          "caught": 23,
+          "n": 25,
+          "recall": 0.92,
+          "cp95": [
+            0.7396941578947858,
+            0.9901604099812025
+          ]
+        },
+        "thread_side": {
+          "caught": 15,
+          "n": 23,
+          "recall": 0.6521739130434783,
+          "cp95": [
+            0.4273439630364944,
+            0.8362364016250501
+          ]
+        },
+        "thread_top": {
+          "caught": 16,
+          "n": 23,
+          "recall": 0.6956521739130435,
+          "cp95": [
+            0.4708083339914933,
+            0.8678971203019001
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.8503791760606683,
+        0.9549087927854067
+      ],
+      "recall_bootstrap_ci95": [
+        0.571218487394958,
+        0.7394957983193278
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.07317073170731707
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "screw",
+      "seed": 2,
+      "n_defect": 119,
+      "n_good": 41,
+      "auroc": 0.9383070301291248,
+      "threshold": 0.16614487266540523,
+      "caught": 61,
+      "recall": 0.5126050420168067,
+      "recall_cp95": [
+        0.41928400452854414,
+        0.6052838986310486
+      ],
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "fa_cp95": [
+        0.0,
+        0.08604383629402841
+      ],
+      "oracle_recall_at_5fa": 0.7899159663865546,
+      "oracle_fa": 0.04878048780487805,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "manipulated_front": {
+          "caught": 3,
+          "n": 24,
+          "recall": 0.125,
+          "cp95": [
+            0.02655931498624894,
+            0.3236113581888329
+          ]
+        },
+        "scratch_head": {
+          "caught": 12,
+          "n": 24,
+          "recall": 0.5,
+          "cp95": [
+            0.291241779836212,
+            0.708758220163788
+          ]
+        },
+        "scratch_neck": {
+          "caught": 22,
+          "n": 25,
+          "recall": 0.88,
+          "cp95": [
+            0.6878096927137647,
+            0.9745346033522668
+          ]
+        },
+        "thread_side": {
+          "caught": 10,
+          "n": 23,
+          "recall": 0.43478260869565216,
+          "cp95": [
+            0.23191419953823142,
+            0.6550533925476254
+          ]
+        },
+        "thread_top": {
+          "caught": 14,
+          "n": 23,
+          "recall": 0.6086956521739131,
+          "cp95": [
+            0.38541895738884957,
+            0.8029235760309856
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9014091002254561,
+        0.9692713670834187
+      ],
+      "recall_bootstrap_ci95": [
+        0.42016806722689076,
+        0.6050420168067226
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.92040718726515,
+  "reference_seed_std_ddof1": 0.01572904119323454,
+  "n_unique_images": 160,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

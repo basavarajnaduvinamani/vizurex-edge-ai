@@ -1,0 +1,177 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "toothbrush",
+      "seed": 0,
+      "n_defect": 30,
+      "n_good": 12,
+      "auroc": 0.9972222222222222,
+      "threshold": 0.23819791913032531,
+      "caught": 30,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.8842966917779722,
+        1.0
+      ],
+      "false_alarms": 3,
+      "false_alarm_rate": 0.25,
+      "fa_cp95": [
+        0.054860644527992726,
+        0.5718584618781891
+      ],
+      "oracle_recall_at_5fa": 0.9666666666666667,
+      "oracle_fa": 0.0,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "defective": {
+          "caught": 30,
+          "n": 30,
+          "recall": 1.0,
+          "cp95": [
+            0.8842966917779722,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9860416666666666,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.5
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "toothbrush",
+      "seed": 1,
+      "n_defect": 30,
+      "n_good": 12,
+      "auroc": 1.0,
+      "threshold": 0.193824809551239,
+      "caught": 30,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.8842966917779722,
+        1.0
+      ],
+      "false_alarms": 2,
+      "false_alarm_rate": 0.16666666666666666,
+      "fa_cp95": [
+        0.020862525460092374,
+        0.48413774868596715
+      ],
+      "oracle_recall_at_5fa": 1.0,
+      "oracle_fa": 0.0,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "defective": {
+          "caught": 30,
+          "n": 30,
+          "recall": 1.0,
+          "cp95": [
+            0.8842966917779722,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.4166666666666667
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "toothbrush",
+      "seed": 2,
+      "n_defect": 30,
+      "n_good": 12,
+      "auroc": 0.9916666666666667,
+      "threshold": 0.17515998792648316,
+      "caught": 30,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.8842966917779722,
+        1.0
+      ],
+      "false_alarms": 6,
+      "false_alarm_rate": 0.5,
+      "fa_cp95": [
+        0.21094463823929668,
+        0.7890553617607033
+      ],
+      "oracle_recall_at_5fa": 0.9333333333333333,
+      "oracle_fa": 0.0,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "defective": {
+          "caught": 30,
+          "n": 30,
+          "recall": 1.0,
+          "cp95": [
+            0.8842966917779722,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9666666666666667,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.25,
+        0.75
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.9962962962962963,
+  "reference_seed_std_ddof1": 0.0042431256434776144,
+  "n_unique_images": 42,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

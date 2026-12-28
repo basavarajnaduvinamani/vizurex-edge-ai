@@ -1,0 +1,46 @@
+{
+  "dataset": "mvtec",
+  "category": "leather",
+  "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "n_images": 124,
+  "rows": [
+    {
+      "pixel_auroc": 0.9881248046906398,
+      "pixel_aupro": 0.9680704776772808,
+      "n_pixels": 8126464,
+      "n_positive_pixels": 52658,
+      "n_regions": 99,
+      "fpr_limit": 0.3,
+      "seed": 0
+    },
+    {
+      "pixel_auroc": 0.9873959614545657,
+      "pixel_aupro": 0.9664810415947641,
+      "n_pixels": 8126464,
+      "n_positive_pixels": 52658,
+      "n_regions": 99,
+      "fpr_limit": 0.3,
+      "seed": 1
+    },
+    {
+      "pixel_auroc": 0.9888910306485601,
+      "pixel_aupro": 0.9665219370743433,
+      "n_pixels": 8126464,
+      "n_positive_pixels": 52658,
+      "n_regions": 99,
+      "fpr_limit": 0.3,
+      "seed": 2
+    }
+  ],
+  "shorter_side": 256,
+  "gaussian_sigma": 4,
+  "connectivity": 8,
+  "lost_positive_image_masks_at_evaluation_resolution": [],
+  "scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores.",
+  "confidence_interval": null,
+  "uncertainty": "Pixel CIs NOT MEASURED; pixels spatially dependent. Do not infer CI from pixel count.",
+  "limits": "Tiny masks that vanish under resize are listed; localization diagnostic only. No per-image map normalization.",
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\pixel_metrics.py --directory C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\leather --data-root C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+  "finished_utc": "2026-12-28T08:48:10Z",
+  "source_result_sha256": "17aadad133847157c6eb6708e917beb1b5c7b4a381ebfbb2b87d461338bbaf8c"
+}

@@ -1,0 +1,46 @@
+{
+  "dataset": "mvtec",
+  "category": "pill",
+  "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "n_images": 167,
+  "rows": [
+    {
+      "pixel_auroc": 0.9773716592622771,
+      "pixel_aupro": 0.9744819203393673,
+      "n_pixels": 10944512,
+      "n_positive_pixels": 367711,
+      "n_regions": 232,
+      "fpr_limit": 0.3,
+      "seed": 0
+    },
+    {
+      "pixel_auroc": 0.9747743754761603,
+      "pixel_aupro": 0.9728186786759245,
+      "n_pixels": 10944512,
+      "n_positive_pixels": 367711,
+      "n_regions": 232,
+      "fpr_limit": 0.3,
+      "seed": 1
+    },
+    {
+      "pixel_auroc": 0.9752556359422049,
+      "pixel_aupro": 0.9724670401399595,
+      "n_pixels": 10944512,
+      "n_positive_pixels": 367711,
+      "n_regions": 232,
+      "fpr_limit": 0.3,
+      "seed": 2
+    }
+  ],
+  "shorter_side": 256,
+  "gaussian_sigma": 4,
+  "connectivity": 8,
+  "lost_positive_image_masks_at_evaluation_resolution": [],
+  "scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores.",
+  "confidence_interval": null,
+  "uncertainty": "Pixel CIs NOT MEASURED; pixels spatially dependent. Do not infer CI from pixel count.",
+  "limits": "Tiny masks that vanish under resize are listed; localization diagnostic only. No per-image map normalization.",
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\pixel_metrics.py --directory C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\pill --data-root C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+  "finished_utc": "2026-12-28T08:49:14Z",
+  "source_result_sha256": "b467e178e54c9bf1a1ac7f818794fa83cc4e15316d3b71e658d52df452166909"
+}

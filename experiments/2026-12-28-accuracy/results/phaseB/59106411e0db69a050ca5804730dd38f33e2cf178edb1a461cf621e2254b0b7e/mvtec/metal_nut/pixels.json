@@ -1,0 +1,46 @@
+{
+  "dataset": "mvtec",
+  "category": "metal_nut",
+  "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "n_images": 115,
+  "rows": [
+    {
+      "pixel_auroc": 0.976271616873158,
+      "pixel_aupro": 0.9555469502947469,
+      "n_pixels": 7536640,
+      "n_positive_pixels": 883129,
+      "n_regions": 132,
+      "fpr_limit": 0.3,
+      "seed": 0
+    },
+    {
+      "pixel_auroc": 0.9760937323445493,
+      "pixel_aupro": 0.9538780475061611,
+      "n_pixels": 7536640,
+      "n_positive_pixels": 883129,
+      "n_regions": 132,
+      "fpr_limit": 0.3,
+      "seed": 1
+    },
+    {
+      "pixel_auroc": 0.9745812724023258,
+      "pixel_aupro": 0.9522843367830915,
+      "n_pixels": 7536640,
+      "n_positive_pixels": 883129,
+      "n_regions": 132,
+      "fpr_limit": 0.3,
+      "seed": 2
+    }
+  ],
+  "shorter_side": 256,
+  "gaussian_sigma": 4,
+  "connectivity": 8,
+  "lost_positive_image_masks_at_evaluation_resolution": [],
+  "scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores.",
+  "confidence_interval": null,
+  "uncertainty": "Pixel CIs NOT MEASURED; pixels spatially dependent. Do not infer CI from pixel count.",
+  "limits": "Tiny masks that vanish under resize are listed; localization diagnostic only. No per-image map normalization.",
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\pixel_metrics.py --directory C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\metal_nut --data-root C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+  "finished_utc": "2026-12-28T08:48:38Z",
+  "source_result_sha256": "52b082b899e8107e0895ee70b6263464fd6eb1b6fd6bec9af1471f2626685e05"
+}

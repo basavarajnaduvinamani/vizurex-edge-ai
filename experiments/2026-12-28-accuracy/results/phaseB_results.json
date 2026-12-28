@@ -2,9 +2,9 @@
   "version": "v1",
   "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
   "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
-  "code_commit": "4c521a81491af18bfbe648a65b531478c9fd4f45",
+  "code_commit": "18f82af2d95dcc4c81a3e08deb43bdc4b8318ae8",
   "run_all_sha256": "cc456f66c89e140a0547087beb328fe3a07defaeba3d31d048abdb7378b94604",
-  "generated_utc": "2026-12-28T08:35:43Z",
+  "generated_utc": "2026-12-28T08:52:13Z",
   "headline_rule": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300",
   "oracle_note": "oracle_recall_at_5fa is ORACLE (threshold chosen on the test set) and is never the headline",
   "datasets": {
@@ -1310,15 +1310,8 @@
     },
     "mvtec": {
       "label": "DEVELOPMENT (previously seen)",
-      "status": "PARTIAL",
-      "categories_missing": [
-        "screw",
-        "tile",
-        "toothbrush",
-        "transistor",
-        "wood",
-        "zipper"
-      ],
+      "status": "COMPLETE",
+      "categories_missing": [],
       "categories": {
         "bottle": {
           "n_good": 20,
@@ -1411,8 +1404,24 @@
             ],
             "mean": 1.0
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9904929661284009,
+            "std_ddof1": 9.66461135854333e-05,
+            "per_seed": [
+              0.9905830808097418,
+              0.9903909001969191,
+              0.9905049173785415
+            ]
+          },
+          "aupro": {
+            "mean": 0.9641926249356393,
+            "std_ddof1": 0.002029977692657868,
+            "per_seed": [
+              0.9664310429513222,
+              0.9636758468557785,
+              0.9624709849998169
+            ]
+          },
           "per_defect_type": {
             "broken_large": {
               "caught": 20,
@@ -1451,7 +1460,8 @@
             0.11324736714363098,
             0.11269959139823914,
             0.11689015483856201
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "cable": {
           "n_good": 58,
@@ -1544,8 +1554,24 @@
             ],
             "mean": 0.8731884057971014
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9452619196654295,
+            "std_ddof1": 0.007509214655939554,
+            "per_seed": [
+              0.9519091053104217,
+              0.9467601000644498,
+              0.9371165536214168
+            ]
+          },
+          "aupro": {
+            "mean": 0.8924318300431008,
+            "std_ddof1": 0.008494741302459438,
+            "per_seed": [
+              0.9003246020010869,
+              0.8935291275305964,
+              0.883441760597619
+            ]
+          },
           "per_defect_type": {
             "bent_wire": {
               "caught": 13,
@@ -1629,7 +1655,8 @@
             0.22376427340507507,
             0.21101437401771547,
             0.19300979161262513
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "capsule": {
           "n_good": 23,
@@ -1722,8 +1749,24 @@
             ],
             "mean": 0.6666666666666666
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9893209188941667,
+            "std_ddof1": 0.00010347969303807696,
+            "per_seed": [
+              0.9892485886974267,
+              0.9894394508781821,
+              0.9892747171068913
+            ]
+          },
+          "aupro": {
+            "mean": 0.9717617019036758,
+            "std_ddof1": 0.0006177798533243512,
+            "per_seed": [
+              0.9718225054890749,
+              0.9723468317025094,
+              0.9711157685194429
+            ]
+          },
           "per_defect_type": {
             "crack": {
               "caught": 18,
@@ -1780,7 +1823,8 @@
             0.18614579248428345,
             0.16212014484405518,
             0.18936252427101136
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "carpet": {
           "n_good": 28,
@@ -1873,8 +1917,24 @@
             ],
             "mean": 1.0
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.991305234237423,
+            "std_ddof1": 0.00035553566160491384,
+            "per_seed": [
+              0.9909640653817521,
+              0.9912780600608618,
+              0.9916735772696553
+            ]
+          },
+          "aupro": {
+            "mean": 0.9757170819731128,
+            "std_ddof1": 0.002798621778675896,
+            "per_seed": [
+              0.9766887392475447,
+              0.9779003721915985,
+              0.9725621344801954
+            ]
+          },
           "per_defect_type": {
             "color": {
               "caught": 19,
@@ -1931,7 +1991,8 @@
             0.16278116822242705,
             0.1639628255367276,
             0.14801245689392079
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "grid": {
           "n_good": 21,
@@ -2024,8 +2085,24 @@
             ],
             "mean": 0.9941520467836257
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.990628379498296,
+            "std_ddof1": 0.0011092031083022804,
+            "per_seed": [
+              0.9909897787248353,
+              0.9915118107438777,
+              0.9893835490261748
+            ]
+          },
+          "aupro": {
+            "mean": 0.9590503411734587,
+            "std_ddof1": 0.0037346101811116515,
+            "per_seed": [
+              0.9595472481047911,
+              0.9625116216377472,
+              0.9550921537778375
+            ]
+          },
           "per_defect_type": {
             "bent": {
               "caught": 12,
@@ -2082,7 +2159,8 @@
             0.16155585956573487,
             0.1775237205028534,
             0.16816744899749758
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "hazelnut": {
           "n_good": 40,
@@ -2175,8 +2253,24 @@
             ],
             "mean": 1.0
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9959950530615508,
+            "std_ddof1": 0.00013433742428069383,
+            "per_seed": [
+              0.9961501378167024,
+              0.9959146676922347,
+              0.9959203536757151
+            ]
+          },
+          "aupro": {
+            "mean": 0.9758192715759605,
+            "std_ddof1": 0.0016268413374242125,
+            "per_seed": [
+              0.9776856168480319,
+              0.9747012226807272,
+              0.9750709751991226
+            ]
+          },
           "per_defect_type": {
             "crack": {
               "caught": 18,
@@ -2224,7 +2318,8 @@
             0.22216969847679136,
             0.21426703691482543,
             0.2236306648254394
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "leather": {
           "n_good": 32,
@@ -2317,8 +2412,24 @@
             ],
             "mean": 1.0
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9881372655979218,
+            "std_ddof1": 0.00074761248609525,
+            "per_seed": [
+              0.9881248046906398,
+              0.9873959614545657,
+              0.9888910306485601
+            ]
+          },
+          "aupro": {
+            "mean": 0.967024485448796,
+            "std_ddof1": 0.0009060865944270259,
+            "per_seed": [
+              0.9680704776772808,
+              0.9664810415947641,
+              0.9665219370743433
+            ]
+          },
           "per_defect_type": {
             "color": {
               "caught": 19,
@@ -2375,7 +2486,8 @@
             0.12531289148330688,
             0.1205957064628601,
             0.1167494375705719
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "metal_nut": {
           "n_good": 22,
@@ -2468,8 +2580,24 @@
             ],
             "mean": 1.0
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9756488738733444,
+            "std_ddof1": 0.0009288382001566854,
+            "per_seed": [
+              0.976271616873158,
+              0.9760937323445493,
+              0.9745812724023258
+            ]
+          },
+          "aupro": {
+            "mean": 0.953903111528,
+            "std_ddof1": 0.0016314511593983041,
+            "per_seed": [
+              0.9555469502947469,
+              0.9538780475061611,
+              0.9522843367830915
+            ]
+          },
           "per_defect_type": {
             "bent": {
               "caught": 25,
@@ -2517,7 +2645,8 @@
             0.15234611868858336,
             0.1565497212409973,
             0.15319821667671202
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         },
         "pill": {
           "n_good": 26,
@@ -2610,8 +2739,24 @@
             ],
             "mean": 0.9030732860520093
           },
-          "pixel_auroc": null,
-          "aupro": null,
+          "pixel_auroc": {
+            "mean": 0.9758005568935474,
+            "std_ddof1": 0.0013817289527310844,
+            "per_seed": [
+              0.9773716592622771,
+              0.9747743754761603,
+              0.9752556359422049
+            ]
+          },
+          "aupro": {
+            "mean": 0.9732558797184172,
+            "std_ddof1": 0.0010762407342963891,
+            "per_seed": [
+              0.9744819203393673,
+              0.9728186786759245,
+              0.9724670401399595
+            ]
+          },
           "per_defect_type": {
             "color": {
               "caught": 19,
@@ -2686,38 +2831,1020 @@
             0.18507433843612672,
             0.17921912074089053,
             0.20337770771980285
-          ]
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
+        },
+        "screw": {
+          "n_good": 41,
+          "n_defect": 119,
+          "image_auroc": {
+            "mean": 0.92040718726515,
+            "std_ddof1": 0.01572904119323454,
+            "per_seed": [
+              0.9141217462594794,
+              0.9087927854068456,
+              0.9383070301291248
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.6470588235294118,
+                "count": 77,
+                "n": 119,
+                "cp95": [
+                  0.5541653701451916,
+                  0.7324414687537422
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.6554621848739496,
+                "count": 78,
+                "n": 119,
+                "cp95": [
+                  0.5628218855317937,
+                  0.7401599672670114
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.5126050420168067,
+                "count": 61,
+                "n": 119,
+                "cp95": [
+                  0.41928400452854414,
+                  0.6052838986310486
+                ]
+              }
+            ],
+            "mean": 0.6050420168067226
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.024390243902439025,
+                "count": 1,
+                "n": 41,
+                "cp95": [
+                  0.0006173168932865188,
+                  0.12855402038414626
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.024390243902439025,
+                "count": 1,
+                "n": 41,
+                "cp95": [
+                  0.0006173168932865188,
+                  0.12855402038414626
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.0,
+                "count": 0,
+                "n": 41,
+                "cp95": [
+                  0.0,
+                  0.08604383629402841
+                ]
+              }
+            ],
+            "mean": 0.016260162601626018
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.6974789915966386,
+              0.6890756302521008,
+              0.7899159663865546
+            ],
+            "mean": 0.7254901960784313
+          },
+          "pixel_auroc": {
+            "mean": 0.9886385879789561,
+            "std_ddof1": 0.0010939260893980088,
+            "per_seed": [
+              0.9875595331681518,
+              0.9886094284533271,
+              0.9897468023153895
+            ]
+          },
+          "aupro": {
+            "mean": 0.933901666090439,
+            "std_ddof1": 0.001182784535851792,
+            "per_seed": [
+              0.9329166488099733,
+              0.9335748549053667,
+              0.935213494555977
+            ]
+          },
+          "per_defect_type": {
+            "manipulated_front": {
+              "caught": 8,
+              "n": 24,
+              "recall": 0.3333333333333333,
+              "cp95": [
+                0.15630228570913526,
+                0.5532196156596481
+              ]
+            },
+            "scratch_head": {
+              "caught": 18,
+              "n": 24,
+              "recall": 0.75,
+              "cp95": [
+                0.5328871975773307,
+                0.902269590525467
+              ]
+            },
+            "scratch_neck": {
+              "caught": 24,
+              "n": 25,
+              "recall": 0.96,
+              "cp95": [
+                0.796483086077586,
+                0.9989878003006891
+              ]
+            },
+            "thread_side": {
+              "caught": 11,
+              "n": 23,
+              "recall": 0.4782608695652174,
+              "cp95": [
+                0.26819618617555346,
+                0.694121998508626
+              ]
+            },
+            "thread_top": {
+              "caught": 16,
+              "n": 23,
+              "recall": 0.6956521739130435,
+              "cp95": [
+                0.4708083339914933,
+                0.8678971203019001
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.1446611816883087,
+            0.15151031470298768,
+            0.16614487266540523
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
+        },
+        "tile": {
+          "n_good": 33,
+          "n_defect": 84,
+          "image_auroc": {
+            "mean": 1.0,
+            "std_ddof1": 0.0,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 84,
+                "n": 84,
+                "cp95": [
+                  0.9570350803704349,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 84,
+                "n": 84,
+                "cp95": [
+                  0.9570350803704349,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 84,
+                "n": 84,
+                "cp95": [
+                  0.9570350803704349,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.0,
+                "count": 0,
+                "n": 33,
+                "cp95": [
+                  0.0,
+                  0.10576281007457927
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.0,
+                "count": 0,
+                "n": 33,
+                "cp95": [
+                  0.0,
+                  0.10576281007457927
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.030303030303030304,
+                "count": 1,
+                "n": 33,
+                "cp95": [
+                  0.0007669120750481087,
+                  0.15759397227249683
+                ]
+              }
+            ],
+            "mean": 0.010101010101010102
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "pixel_auroc": {
+            "mean": 0.9532890704631295,
+            "std_ddof1": 0.00142011763556052,
+            "per_seed": [
+              0.95429494873981,
+              0.9539076886207875,
+              0.9516645740287911
+            ]
+          },
+          "aupro": {
+            "mean": 0.8753686232469828,
+            "std_ddof1": 0.00692288433122948,
+            "per_seed": [
+              0.8794066806391784,
+              0.8793242825625377,
+              0.8673749065392327
+            ]
+          },
+          "per_defect_type": {
+            "crack": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "glue_strip": {
+              "caught": 18,
+              "n": 18,
+              "recall": 1.0,
+              "cp95": [
+                0.8146980318621477,
+                1.0
+              ]
+            },
+            "gray_stroke": {
+              "caught": 16,
+              "n": 16,
+              "recall": 1.0,
+              "cp95": [
+                0.7940927857921772,
+                1.0
+              ]
+            },
+            "oil": {
+              "caught": 18,
+              "n": 18,
+              "recall": 1.0,
+              "cp95": [
+                0.8146980318621477,
+                1.0
+              ]
+            },
+            "rough": {
+              "caught": 15,
+              "n": 15,
+              "recall": 1.0,
+              "cp95": [
+                0.7819806390894659,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": true,
+            "1": true,
+            "2": true
+          },
+          "thresholds": [
+            0.1500324070453644,
+            0.1419945251941681,
+            0.13579841375350954
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
+        },
+        "toothbrush": {
+          "n_good": 12,
+          "n_defect": 30,
+          "image_auroc": {
+            "mean": 0.9962962962962963,
+            "std_ddof1": 0.0042431256434776144,
+            "per_seed": [
+              0.9972222222222222,
+              1.0,
+              0.9916666666666667
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 30,
+                "n": 30,
+                "cp95": [
+                  0.8842966917779722,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 30,
+                "n": 30,
+                "cp95": [
+                  0.8842966917779722,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 30,
+                "n": 30,
+                "cp95": [
+                  0.8842966917779722,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.25,
+                "count": 3,
+                "n": 12,
+                "cp95": [
+                  0.054860644527992726,
+                  0.5718584618781891
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.16666666666666666,
+                "count": 2,
+                "n": 12,
+                "cp95": [
+                  0.020862525460092374,
+                  0.48413774868596715
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.5,
+                "count": 6,
+                "n": 12,
+                "cp95": [
+                  0.21094463823929668,
+                  0.7890553617607033
+                ]
+              }
+            ],
+            "mean": 0.3055555555555555
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.9666666666666667,
+              1.0,
+              0.9333333333333333
+            ],
+            "mean": 0.9666666666666668
+          },
+          "pixel_auroc": {
+            "mean": 0.9921115542564015,
+            "std_ddof1": 0.0006631889682025548,
+            "per_seed": [
+              0.9913883906891722,
+              0.9926912998519093,
+              0.9922549722281226
+            ]
+          },
+          "aupro": {
+            "mean": 0.9534307582065723,
+            "std_ddof1": 0.00774648271200809,
+            "per_seed": [
+              0.9447450140742838,
+              0.9559225816351191,
+              0.9596246789103141
+            ]
+          },
+          "per_defect_type": {
+            "defective": {
+              "caught": 30,
+              "n": 30,
+              "recall": 1.0,
+              "cp95": [
+                0.8842966917779722,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.23819791913032531,
+            0.193824809551239,
+            0.17515998792648316
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
+        },
+        "transistor": {
+          "n_good": 60,
+          "n_defect": 40,
+          "image_auroc": {
+            "mean": 0.9827777777777778,
+            "std_ddof1": 0.006696979695134077,
+            "per_seed": [
+              0.98,
+              0.9904166666666667,
+              0.9779166666666665
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.925,
+                "count": 37,
+                "n": 40,
+                "cp95": [
+                  0.796135251267101,
+                  0.9842578201489585
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.925,
+                "count": 37,
+                "n": 40,
+                "cp95": [
+                  0.796135251267101,
+                  0.9842578201489585
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.75,
+                "count": 30,
+                "n": 40,
+                "cp95": [
+                  0.5880380198485702,
+                  0.873085201067155
+                ]
+              }
+            ],
+            "mean": 0.8666666666666667
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.03333333333333333,
+                "count": 2,
+                "n": 60,
+                "cp95": [
+                  0.004062624642093496,
+                  0.11528104441925167
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.016666666666666666,
+                "count": 1,
+                "n": 60,
+                "cp95": [
+                  0.00042187445234200883,
+                  0.08939905005748702
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.03333333333333333,
+                "count": 2,
+                "n": 60,
+                "cp95": [
+                  0.004062624642093496,
+                  0.11528104441925167
+                ]
+              }
+            ],
+            "mean": 0.02777777777777778
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.925,
+              0.975,
+              0.85
+            ],
+            "mean": 0.9166666666666666
+          },
+          "pixel_auroc": {
+            "mean": 0.9057588624603697,
+            "std_ddof1": 0.011776707421313003,
+            "per_seed": [
+              0.8933399148782168,
+              0.9167660589821813,
+              0.9071706135207112
+            ]
+          },
+          "aupro": {
+            "mean": 0.7258830010456547,
+            "std_ddof1": 0.01187646522594542,
+            "per_seed": [
+              0.7128436274936544,
+              0.7360812037305013,
+              0.7287241719128084
+            ]
+          },
+          "per_defect_type": {
+            "bent_lead": {
+              "caught": 10,
+              "n": 10,
+              "recall": 1.0,
+              "cp95": [
+                0.6915028921812392,
+                1.0
+              ]
+            },
+            "cut_lead": {
+              "caught": 9,
+              "n": 10,
+              "recall": 0.9,
+              "cp95": [
+                0.5549838829718047,
+                0.9974714214555382
+              ]
+            },
+            "damaged_case": {
+              "caught": 10,
+              "n": 10,
+              "recall": 1.0,
+              "cp95": [
+                0.6915028921812392,
+                1.0
+              ]
+            },
+            "misplaced": {
+              "caught": 8,
+              "n": 10,
+              "recall": 0.8,
+              "cp95": [
+                0.44390453769235844,
+                0.9747892736731666
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": true,
+            "1": true,
+            "2": false
+          },
+          "thresholds": [
+            0.19549000906944275,
+            0.18998726558685303,
+            0.19970254802703857
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
+        },
+        "wood": {
+          "n_good": 19,
+          "n_defect": 60,
+          "image_auroc": {
+            "mean": 0.9818713450292398,
+            "std_ddof1": 0.00535973765491908,
+            "per_seed": [
+              0.987719298245614,
+              0.9771929824561404,
+              0.9807017543859649
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 60,
+                "n": 60,
+                "cp95": [
+                  0.9403705077138331,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.9833333333333333,
+                "count": 59,
+                "n": 60,
+                "cp95": [
+                  0.910600949942513,
+                  0.999578125547658
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.9833333333333333,
+                "count": 59,
+                "n": 60,
+                "cp95": [
+                  0.910600949942513,
+                  0.999578125547658
+                ]
+              }
+            ],
+            "mean": 0.9888888888888889
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.42105263157894735,
+                "count": 8,
+                "n": 19,
+                "cp95": [
+                  0.2025214389771628,
+                  0.6650021559882646
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.42105263157894735,
+                "count": 8,
+                "n": 19,
+                "cp95": [
+                  0.2025214389771628,
+                  0.6650021559882646
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.42105263157894735,
+                "count": 8,
+                "n": 19,
+                "cp95": [
+                  0.2025214389771628,
+                  0.6650021559882646
+                ]
+              }
+            ],
+            "mean": 0.42105263157894735
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.95,
+              0.9,
+              0.9166666666666666
+            ],
+            "mean": 0.9222222222222222
+          },
+          "pixel_auroc": {
+            "mean": 0.942469519136313,
+            "std_ddof1": 0.0028914395300924933,
+            "per_seed": [
+              0.9442396682222244,
+              0.9440360464607936,
+              0.9391328427259211
+            ]
+          },
+          "aupro": {
+            "mean": 0.9348406405720615,
+            "std_ddof1": 0.006272644375269206,
+            "per_seed": [
+              0.940480287238194,
+              0.9359567868234153,
+              0.9280848476545749
+            ]
+          },
+          "per_defect_type": {
+            "color": {
+              "caught": 8,
+              "n": 8,
+              "recall": 1.0,
+              "cp95": [
+                0.6305833524471807,
+                1.0
+              ]
+            },
+            "combined": {
+              "caught": 11,
+              "n": 11,
+              "recall": 1.0,
+              "cp95": [
+                0.7150858470818455,
+                1.0
+              ]
+            },
+            "hole": {
+              "caught": 10,
+              "n": 10,
+              "recall": 1.0,
+              "cp95": [
+                0.6915028921812392,
+                1.0
+              ]
+            },
+            "liquid": {
+              "caught": 10,
+              "n": 10,
+              "recall": 1.0,
+              "cp95": [
+                0.6915028921812392,
+                1.0
+              ]
+            },
+            "scratch": {
+              "caught": 21,
+              "n": 21,
+              "recall": 1.0,
+              "cp95": [
+                0.8389023847809204,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.2184158763885497,
+            0.22145658087730402,
+            0.22062785696983334
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
+        },
+        "zipper": {
+          "n_good": 32,
+          "n_defect": 119,
+          "image_auroc": {
+            "mean": 0.9933473389355743,
+            "std_ddof1": 0.00313297096781744,
+            "per_seed": [
+              0.9947478991596639,
+              0.9897584033613446,
+              0.9955357142857143
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.9831932773109243,
+                "count": 117,
+                "n": 119,
+                "cp95": [
+                  0.9406066118655243,
+                  0.99795810768376
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.9915966386554622,
+                "count": 118,
+                "n": 119,
+                "cp95": [
+                  0.9540689995558822,
+                  0.9997872679417302
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.9663865546218487,
+                "count": 115,
+                "n": 119,
+                "cp95": [
+                  0.9161709907504949,
+                  0.9907669275533527
+                ]
+              }
+            ],
+            "mean": 0.9803921568627452
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.03125,
+                "count": 1,
+                "n": 32,
+                "cp95": [
+                  0.0007908685979525573,
+                  0.1621709941815115
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.09375,
+                "count": 3,
+                "n": 32,
+                "cp95": [
+                  0.019767180173284868,
+                  0.2502269506837947
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.03125,
+                "count": 1,
+                "n": 32,
+                "cp95": [
+                  0.0007908685979525573,
+                  0.1621709941815115
+                ]
+              }
+            ],
+            "mean": 0.052083333333333336
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.9915966386554622,
+              0.9411764705882353,
+              0.9915966386554622
+            ],
+            "mean": 0.9747899159663866
+          },
+          "pixel_auroc": {
+            "mean": 0.9388009536497984,
+            "std_ddof1": 0.005438193016140803,
+            "per_seed": [
+              0.9429239772194563,
+              0.932637679955273,
+              0.940841203774666
+            ]
+          },
+          "aupro": {
+            "mean": 0.8575344577864904,
+            "std_ddof1": 0.00870010536972694,
+            "per_seed": [
+              0.8629979722475855,
+              0.8475017183792487,
+              0.8621036827326369
+            ]
+          },
+          "per_defect_type": {
+            "broken_teeth": {
+              "caught": 18,
+              "n": 19,
+              "recall": 0.9473684210526315,
+              "cp95": [
+                0.7397193458047859,
+                0.9986683711958205
+              ]
+            },
+            "combined": {
+              "caught": 16,
+              "n": 16,
+              "recall": 1.0,
+              "cp95": [
+                0.7940927857921772,
+                1.0
+              ]
+            },
+            "fabric_border": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "fabric_interior": {
+              "caught": 16,
+              "n": 16,
+              "recall": 1.0,
+              "cp95": [
+                0.7940927857921772,
+                1.0
+              ]
+            },
+            "rough": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "split_teeth": {
+              "caught": 18,
+              "n": 18,
+              "recall": 1.0,
+              "cp95": [
+                0.8146980318621477,
+                1.0
+              ]
+            },
+            "squeezed_teeth": {
+              "caught": 15,
+              "n": 16,
+              "recall": 0.9375,
+              "cp95": [
+                0.697679261565468,
+                0.9984188882772341
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": true,
+            "1": false,
+            "2": true
+          },
+          "thresholds": [
+            0.12792179822921748,
+            0.13934550666809076,
+            0.14372783327102656
+          ],
+          "pixel_scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores."
         }
       },
       "macro": {
-        "n_categories": 9,
-        "image_auroc_mean": 0.985486320991789,
+        "n_categories": 15,
+        "image_auroc_mean": 0.9829384556153427,
         "image_auroc_per_seed": [
-          0.9878427497811175,
-          0.9845014910273859,
-          0.9841147221668637
+          0.9842930609278024,
+          0.9817782838091647,
+          0.9827440221090608
         ],
         "pooled_recall_seed0": {
-          "value": 0.9292803970223326,
-          "count": 749,
-          "n": 806,
+          "value": 0.9173290937996821,
+          "count": 1154,
+          "n": 1258,
           "cp95": [
-            0.9093423003566523,
-            0.9460009673569778
+            0.900719810936161,
+            0.9319548282351274
           ]
         },
         "pooled_fa_seed0": {
-          "value": 0.1037037037037037,
-          "count": 28,
-          "n": 270,
+          "value": 0.09207708779443255,
+          "count": 43,
+          "n": 467,
           "cp95": [
-            0.07002386725470695,
-            0.14638589644710268
+            0.06743872021885469,
+            0.12202207202082278
           ]
         },
         "pooled_claim_allowed": false,
-        "pixel_auroc_mean": null,
-        "aupro_mean": null,
+        "pixel_auroc_mean": 0.97091064771967,
+        "aupro_mean": 0.9276076983498907,
         "minimum_defect_count_met": true,
         "claim_limit": "Public benchmark results, not a partner-product validation; count alone does not establish the operational bar or independent sampling.",
         "scope": "Only the explicitly counted completed categories; no full-dataset claim while status is PARTIAL."

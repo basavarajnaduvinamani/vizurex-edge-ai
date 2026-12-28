@@ -1,0 +1,285 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "wood",
+      "seed": 0,
+      "n_defect": 60,
+      "n_good": 19,
+      "auroc": 0.987719298245614,
+      "threshold": 0.2184158763885497,
+      "caught": 60,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.9403705077138331,
+        1.0
+      ],
+      "false_alarms": 8,
+      "false_alarm_rate": 0.42105263157894735,
+      "fa_cp95": [
+        0.2025214389771628,
+        0.6650021559882646
+      ],
+      "oracle_recall_at_5fa": 0.95,
+      "oracle_fa": 0.0,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 8,
+          "n": 8,
+          "recall": 1.0,
+          "cp95": [
+            0.6305833524471807,
+            1.0
+          ]
+        },
+        "combined": {
+          "caught": 11,
+          "n": 11,
+          "recall": 1.0,
+          "cp95": [
+            0.7150858470818455,
+            1.0
+          ]
+        },
+        "hole": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "liquid": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "scratch": {
+          "caught": 21,
+          "n": 21,
+          "recall": 1.0,
+          "cp95": [
+            0.8389023847809204,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9666666666666666,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.21052631578947367,
+        0.631578947368421
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "wood",
+      "seed": 1,
+      "n_defect": 60,
+      "n_good": 19,
+      "auroc": 0.9771929824561404,
+      "threshold": 0.22145658087730402,
+      "caught": 59,
+      "recall": 0.9833333333333333,
+      "recall_cp95": [
+        0.910600949942513,
+        0.999578125547658
+      ],
+      "false_alarms": 8,
+      "false_alarm_rate": 0.42105263157894735,
+      "fa_cp95": [
+        0.2025214389771628,
+        0.6650021559882646
+      ],
+      "oracle_recall_at_5fa": 0.9,
+      "oracle_fa": 0.0,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 8,
+          "n": 8,
+          "recall": 1.0,
+          "cp95": [
+            0.6305833524471807,
+            1.0
+          ]
+        },
+        "combined": {
+          "caught": 11,
+          "n": 11,
+          "recall": 1.0,
+          "cp95": [
+            0.7150858470818455,
+            1.0
+          ]
+        },
+        "hole": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "liquid": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "scratch": {
+          "caught": 20,
+          "n": 21,
+          "recall": 0.9523809523809523,
+          "cp95": [
+            0.7618400900631789,
+            0.9987951165516364
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9473684210526316,
+        0.9964912280701754
+      ],
+      "recall_bootstrap_ci95": [
+        0.95,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.21052631578947367,
+        0.631578947368421
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "wood",
+      "seed": 2,
+      "n_defect": 60,
+      "n_good": 19,
+      "auroc": 0.9807017543859649,
+      "threshold": 0.22062785696983334,
+      "caught": 59,
+      "recall": 0.9833333333333333,
+      "recall_cp95": [
+        0.910600949942513,
+        0.999578125547658
+      ],
+      "false_alarms": 8,
+      "false_alarm_rate": 0.42105263157894735,
+      "fa_cp95": [
+        0.2025214389771628,
+        0.6650021559882646
+      ],
+      "oracle_recall_at_5fa": 0.9166666666666666,
+      "oracle_fa": 0.0,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 8,
+          "n": 8,
+          "recall": 1.0,
+          "cp95": [
+            0.6305833524471807,
+            1.0
+          ]
+        },
+        "combined": {
+          "caught": 11,
+          "n": 11,
+          "recall": 1.0,
+          "cp95": [
+            0.7150858470818455,
+            1.0
+          ]
+        },
+        "hole": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "liquid": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "scratch": {
+          "caught": 20,
+          "n": 21,
+          "recall": 0.9523809523809523,
+          "cp95": [
+            0.7618400900631789,
+            0.9987951165516364
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9526315789473685,
+        0.9973684210526316
+      ],
+      "recall_bootstrap_ci95": [
+        0.95,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.21052631578947367,
+        0.631578947368421
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.9818713450292398,
+  "reference_seed_std_ddof1": 0.00535973765491908,
+  "n_unique_images": 79,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

@@ -1,0 +1,46 @@
+{
+  "dataset": "mvtec",
+  "category": "toothbrush",
+  "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "n_images": 42,
+  "rows": [
+    {
+      "pixel_auroc": 0.9913883906891722,
+      "pixel_aupro": 0.9447450140742838,
+      "n_pixels": 2752512,
+      "n_positive_pixels": 42079,
+      "n_regions": 70,
+      "fpr_limit": 0.3,
+      "seed": 0
+    },
+    {
+      "pixel_auroc": 0.9926912998519093,
+      "pixel_aupro": 0.9559225816351191,
+      "n_pixels": 2752512,
+      "n_positive_pixels": 42079,
+      "n_regions": 70,
+      "fpr_limit": 0.3,
+      "seed": 1
+    },
+    {
+      "pixel_auroc": 0.9922549722281226,
+      "pixel_aupro": 0.9596246789103141,
+      "n_pixels": 2752512,
+      "n_positive_pixels": 42079,
+      "n_regions": 70,
+      "fpr_limit": 0.3,
+      "seed": 2
+    }
+  ],
+  "shorter_side": 256,
+  "gaussian_sigma": 4,
+  "connectivity": 8,
+  "lost_positive_image_masks_at_evaluation_resolution": [],
+  "scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores.",
+  "confidence_interval": null,
+  "uncertainty": "Pixel CIs NOT MEASURED; pixels spatially dependent. Do not infer CI from pixel count.",
+  "limits": "Tiny masks that vanish under resize are listed; localization diagnostic only. No per-image map normalization.",
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\pixel_metrics.py --directory C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\toothbrush --data-root C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+  "finished_utc": "2026-12-28T08:50:33Z",
+  "source_result_sha256": "2ecca9d3bccde97bcee3f70f749a34e4e4ab1f20cb04810ce0830f871a6250a8"
+}

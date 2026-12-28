@@ -1,0 +1,46 @@
+{
+  "dataset": "mvtec",
+  "category": "wood",
+  "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "n_images": 79,
+  "rows": [
+    {
+      "pixel_auroc": 0.9442396682222244,
+      "pixel_aupro": 0.940480287238194,
+      "n_pixels": 5177344,
+      "n_positive_pixels": 199940,
+      "n_regions": 168,
+      "fpr_limit": 0.3,
+      "seed": 0
+    },
+    {
+      "pixel_auroc": 0.9440360464607936,
+      "pixel_aupro": 0.9359567868234153,
+      "n_pixels": 5177344,
+      "n_positive_pixels": 199940,
+      "n_regions": 168,
+      "fpr_limit": 0.3,
+      "seed": 1
+    },
+    {
+      "pixel_auroc": 0.9391328427259211,
+      "pixel_aupro": 0.9280848476545749,
+      "n_pixels": 5177344,
+      "n_positive_pixels": 199940,
+      "n_regions": 168,
+      "fpr_limit": 0.3,
+      "seed": 2
+    }
+  ],
+  "shorter_side": 256,
+  "gaussian_sigma": 4,
+  "connectivity": 8,
+  "lost_positive_image_masks_at_evaluation_resolution": [],
+  "scope": "CPU analysis from saved frozen patch maps,not new inference; bilinear native upsample+sigma4 then256px-shorter-edge evaluation,GTnearest resize. Not native-resolution leaderboard scores.",
+  "confidence_interval": null,
+  "uncertainty": "Pixel CIs NOT MEASURED; pixels spatially dependent. Do not infer CI from pixel count.",
+  "limits": "Tiny masks that vanish under resize are listed; localization diagnostic only. No per-image map normalization.",
+  "command": "C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\pixel_metrics.py --directory C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\artifacts\\accuracy-worktree\\experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\wood --data-root C:\\Users\\Viraj\\OneDrive\\Desktop\\vizurex-edge-ai\\development\\data\\raw\\mvtec_ad",
+  "finished_utc": "2026-12-28T08:51:27Z",
+  "source_result_sha256": "d12358dd09d1b62174d3bf9b399a51d2da613b049a5a249d502dcebee4178d82"
+}
