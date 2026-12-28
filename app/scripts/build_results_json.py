@@ -1061,6 +1061,35 @@ def testset(add, part, rel):
     add(P + "threshold", threshold, f"{threshold:.4f}", rel, label="exploratory")
 
 
+# ---- What more compute unlocks: run facts, development values and published results of the same method family ----
+COMPUTE_JSON = "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json"
+COMPUTE_KINDS = ("fact", "dev", "pub", "proj", "ask")
+
+
+def compute_roadmap(add, path=None):
+    """compute.* rows from COMPUTE_ROADMAP.json; projections must name an http(s) source."""
+    rel = path or COMPUTE_JSON
+    file = ROOT / rel
+    if not file.is_file():
+        return
+    data = json.loads(file.read_text(encoding="utf-8"))
+    exp_commit = data["exp_commit"]
+    for key, row in data["entries"].items():
+        if row["kind"] not in COMPUTE_KINDS:
+            raise ValueError(f"{rel}: {key} has unknown kind {row['kind']!r}")
+        evidence = row["evidence"]
+        if row["kind"] in ("proj", "pub") and not evidence.startswith("https://"):
+            raise ValueError(f"{rel}: {key} needs a published source link")
+        if evidence.startswith("exp:"):
+            evidence = "blob/" + exp_commit + "/" + evidence[4:]
+        elif evidence.startswith("commit:"):
+            evidence = "commit/" + evidence[7:]
+        elif not evidence.startswith("https://") and evidence != "rule":
+            evidence = "blob/" + source_commit(evidence) + "/" + evidence
+        add("compute." + key, row["value"], row["display"], rel, label=row["label"], kind=row["kind"],
+            evidence=evidence, note=row["note"])
+
+
 def generate():
     values = {}
 
@@ -1215,6 +1244,7 @@ def generate():
     kconfirm(add, code_sha)
     visa(add)
     accuracy_v2(add, code_sha)
+    compute_roadmap(add)
     generate.explorer = breakdown(add)
     latency(add)
     live(add)

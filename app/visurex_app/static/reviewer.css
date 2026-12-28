@@ -1606,3 +1606,20 @@
 .rv.pg-results .kcf{padding-top:12px}
 .rv.pg-results .prc-cv{grid-column:1/-1;margin:0;padding-left:18px;font-size:14px;color:var(--ink2);display:grid;gap:4px}
 .rv.pg-results .kcf .prc-h p+p{margin-top:8px}
+/* What more compute unlocks: confirmed / development / projection chips and the two-column facts block. */
+.rv.pg-results .cmp .tag{margin-bottom:10px}
+.rv.pg-results .cmp .cchip{height:20px;margin:0 6px 0 0;padding:0 6px;font-size:12px;vertical-align:1px}
+.rv.pg-results .cmp .cchip.conf{color:var(--ink);border:1.5px solid var(--ink)}
+.rv.pg-results .cmp .cchip.dev{border-style:dashed}
+.rv.pg-results .cmp .cchip.proj{border-style:dotted;border-width:2px;color:var(--acc-ink,var(--muted))}
+.rv.pg-results .cmp .cchip.est{border-style:dotted}
+.rv.pg-results .cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--muted);font-size:14px}
+.rv.pg-results .cmp-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.rv.pg-results .cmp-c h3,.rv.pg-results .cmp-t{font-size:17px;margin:0 0 8px}
+.rv.pg-results .cmp-c ul{margin:0;padding-left:18px}
+.rv.pg-results .cmp-c li{margin:0 0 8px;line-height:1.5}
+.rv.pg-results .cmpt td small{display:block;color:var(--muted)}
+.rv.pg-results .cmp-l{margin:0 0 10px}
+.rv.pg-results .cmp-ask{margin-top:18px}
+.rv.pg-results .cmp-rule{font-weight:600;margin:10px 0 0}
+@media (max-width:760px){.rv.pg-results .cmp-g{grid-template-columns:1fr}}
