@@ -56,3 +56,13 @@ def test_incomplete_candidate_cannot_reach_latency_or_freeze(tmp_path,monkeypatc
     args=argparse.Namespace(k='full',selection_report=support,overrides=None,backbone='dinov2_vits14',res=448,layers='last',rot=0,fp16=False,coreset=.1)
     with pytest.raises(RuntimeError,match='no partial-arm selection'):FC.main(args)
     assert not (exp/'CONFIG.json').exists()
+
+def test_partial_ad2_acquisition_and_fullshot_sparse_data_are_rejected(tmp_path,monkeypatch):
+    exp=tmp_path/'experiment';(exp/'acquisition').mkdir(parents=True)
+    monkeypatch.setattr(F.R,'EXP',exp)
+    receipt=exp/'acquisition/can.json'
+    receipt.write_text(json.dumps(dict(complete=False,category='can')))
+    with pytest.raises(RuntimeError,match='incomplete'):F.verify_ad2_receipt(tmp_path,'can',16)
+    receipt.write_text(json.dumps(dict(complete=True,category='can',train_limit=48,files=[])))
+    with pytest.raises(RuntimeError,match='not full-shot'):F.verify_ad2_receipt(tmp_path,'can','full')
+    with pytest.raises(RuntimeError,match='no retained files'):F.verify_ad2_receipt(tmp_path,'can',16)

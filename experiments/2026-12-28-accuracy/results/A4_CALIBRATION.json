@@ -1,0 +1,182 @@
+{
+  "phase": "A4",
+  "status": "NORMAL_ONLY_RULE_IMPLEMENTED_AND_APPLIED_ON_T",
+  "percentile": 96,
+  "quantile_method": "linear",
+  "decision": "score strictly greater than threshold",
+  "source": "results/phaseA.csv",
+  "code": "run_phaseA.py:reference_and_calibration and threshold_from_normals",
+  "calibration_split": "20percent floor of sorted training normals beyond reservedfirst48,default_rng0,excluding references",
+  "test_normals_used": false,
+  "rows": [
+    {
+      "category": "candle",
+      "n_cal_per_seed": [
+        170,
+        170,
+        170
+      ],
+      "thresholds": [
+        0.1861274062503466,
+        0.16991771979765455,
+        0.1785290455818175
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "capsules",
+      "n_cal_per_seed": [
+        98,
+        98,
+        98
+      ],
+      "thresholds": [
+        0.12292679166793823,
+        0.12519161701202391,
+        0.12029540554682412
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "cashew",
+      "n_cal_per_seed": [
+        80,
+        80,
+        80
+      ],
+      "thresholds": [
+        0.13112289714813233,
+        0.12819996523857116,
+        0.1372342212200165
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "chewinggum",
+      "n_cal_per_seed": [
+        81,
+        81,
+        81
+      ],
+      "thresholds": [
+        0.12997658451398214,
+        0.13061584333578746,
+        0.13539649546146393
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "fryum",
+      "n_cal_per_seed": [
+        80,
+        80,
+        80
+      ],
+      "thresholds": [
+        0.10780258814493815,
+        0.1052496010462443,
+        0.10770148897171021
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "macaroni1",
+      "n_cal_per_seed": [
+        170,
+        170,
+        170
+      ],
+      "thresholds": [
+        0.1133504737218221,
+        0.11487760782241814,
+        0.11559687026341754
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "macaroni2",
+      "n_cal_per_seed": [
+        170,
+        170,
+        170
+      ],
+      "thresholds": [
+        0.15991527859369914,
+        0.1446277414957682,
+        0.14302547248204545
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "pcb1",
+      "n_cal_per_seed": [
+        171,
+        171,
+        171
+      ],
+      "thresholds": [
+        0.1391802980349614,
+        0.13153887345240664,
+        0.12454744394008929
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "pcb2",
+      "n_cal_per_seed": [
+        170,
+        170,
+        170
+      ],
+      "thresholds": [
+        0.13165165662765502,
+        0.1324094862204331,
+        0.13817905499384947
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "pcb3",
+      "n_cal_per_seed": [
+        171,
+        171,
+        171
+      ],
+      "thresholds": [
+        0.14440923109650608,
+        0.13936208188533783,
+        0.14474048241972923
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "pcb4",
+      "n_cal_per_seed": [
+        171,
+        171,
+        171
+      ],
+      "thresholds": [
+        0.1366947789986928,
+        0.15650168458620708,
+        0.16612548331419624
+      ],
+      "all_at_least20": true
+    },
+    {
+      "category": "pipe_fryum",
+      "n_cal_per_seed": [
+        80,
+        80,
+        80
+      ],
+      "thresholds": [
+        0.1968889613585039,
+        0.20500337969173085,
+        0.18667839245362716
+      ],
+      "all_at_least20": true
+    }
+  ],
+  "limits": "Tuning results are not frozen H/B results; AD2official validation counts audited separately at evaluation. Calibration rule does not guarantee5percentfalsealarms after domain shift."
+}

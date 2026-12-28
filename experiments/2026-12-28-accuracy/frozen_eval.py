@@ -13,6 +13,19 @@ import run_cached as C
 
 def canonical_sha(p):return hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 
+def verify_ad2_receipt(root,cat,k):
+    receipt=R.EXP/'acquisition'/f'{cat}.json'
+    if not receipt.is_file():raise RuntimeError('AD2 acquisition receipt missing: '+cat)
+    record=json.loads(receipt.read_text())
+    if not record.get('complete') or record.get('category')!=cat:raise RuntimeError('AD2 category acquisition incomplete: '+cat)
+    if k=='full' and record.get('train_limit',0):raise RuntimeError('Full-shot requires remaining AD2 training normals; sparse acquisition is not full-shot')
+    if not record.get('files'):raise RuntimeError('AD2 receipt has no retained files')
+    root=root.resolve()
+    for item in record['files']:
+        p=(root/item['path']).resolve()
+        if not p.is_relative_to(root) or not p.is_file() or p.stat().st_size!=item['bytes']:raise RuntimeError('AD2 retained file missing or changed: '+item['path'])
+    return dict(path=str(receipt),sha256=canonical_sha(receipt),archive_sha256=record.get('archive_sha256'),train_limit=record.get('train_limit',0))
+
 def verify_freeze(path):
     path=path.resolve();raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest()
     expected=path.with_suffix('.sha256').read_text().split()[0]
@@ -164,11 +177,8 @@ def run(a):
     model=R.Backbone(config['backbone'],config['res'],config['layers'],config['weights'],config['fp16'],'cuda')
     models={config['res']:model}
     seeds=config['seeds'];k=config['k'];root=a.data_root.resolve()
-    if a.dataset=='mvtec_ad2' and k=='full':
-        for cat in a.categories:
-            receipt=R.EXP/'acquisition'/f'{cat}.json'
-            if receipt.exists() and json.loads(receipt.read_text()).get('train_limit',0):raise RuntimeError('Full-shot requires remaining AD2 training normals; do not treat sparse acquisition as full-shot')
     for cat in a.categories:
+        acquisition=verify_ad2_receipt(root,cat,k) if a.dataset=='mvtec_ad2' else None
         resolution=overrides.get(a.dataset,{}).get(cat,{}).get('res',config['res'])
         if resolution not in models:models[resolution]=R.Backbone(config['backbone'],resolution,config['layers'],config['weights'],config['fp16'],'cuda')
         model=models[resolution]
@@ -189,6 +199,7 @@ def run(a):
         C.save_json(out/'manifest.json',dict(freeze_sha256=digest,freeze_commit=commit,dataset=a.dataset,category=cat,
             references=[[it.key for it in r] for r in refs],calibration=[it.key for it in cal],tests=[it.key for it in test],thresholds=taus.tolist(),n_cal=len(cal),masking=masking,
             input_smaller_edge=resolution,
+            acquisition=acquisition,
             pixels=dict(shorter_side=config.get('pixel_side',256),gaussian_sigma=4,region_connectivity=8,fpr_limit=.3),
             subset='H,seen by older baselines' if a.dataset=='visa' else 'DEVELOPMENT,previously seen' if a.dataset in ['mvtec','ksdd2'] else 'new version public AD2 evaluation'))
         records=record_images(model,banks,test,masking,out/'test','TEST')

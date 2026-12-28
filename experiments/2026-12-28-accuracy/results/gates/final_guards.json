@@ -1,0 +1,17 @@
+{
+  "n_tests": 19,
+  "passed": 19,
+  "failed": 0,
+  "exit_code": 0,
+  "utc": "2026-12-28T02:59:53.284977+00:00",
+  "scope": "Research unit guards and AST parse of experiment scripts; synthetic data only,not accuracy validation",
+  "command": "Preimport torch/run_cached,torch threads4; pytest experiments/2026-12-28-accuracy/tests -q with plugin autoload disabled",
+  "runtime_notice": "pyreadline3 Console destructor reports a Windows invalid-handle warning after successful tests; process exit0,raw log retained locally",
+  "code_sha256": {
+    "run_phaseA.py": "d1ab41f26376043fef3f505ebdabbb634fe0ddfc9ab184a12152c0d4d8c697fa",
+    "run_cached.py": "3fdea1d7bc667cf2ca553c221e912b14fada4ecfe39ad20897c46214c9214689",
+    "frozen_eval.py": "b72e30af17381d2aecbf8a1dc3ed0c4fc88f42d9a6ca87836f57725c4e583c5e",
+    "freeze_candidate.py": "a0b378e0f74699bfad13cba837744ff53c35909adeba6ba75023c398fc4bcec9",
+    "pixel_metrics.py": "6dce38bfb09ec43ec8937409c8f6db1b6f2ca19ba532180990a883b626f38f16"
+  }
+}
