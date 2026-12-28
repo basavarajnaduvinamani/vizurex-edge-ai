@@ -72,3 +72,8 @@ All nine unauthenticated routes returned 200: /, /results, /try?step=1, /try?ste
 Strongest result: approved footer source released; nine route gates pass.
 Weakest gap: route/content checks do not constitute a full functional regression.
 Next upgrade: none requested; keep the rollback deployment available.
+
+## T-PROD3: site update
+Status: DOING. Approved source e931e9270d0bb3ba4d8143b2f36cef3e9a804cd0.
+ROLLBACK: https://visurex-onboarding-rgjpyxgoz-basavarajnaduvinamani34-1831.vercel.app
+Rollback deployment ID: dpl_EZ54pRq7Cyu2qjJLxqasW2M5hKCf. Resolved from the public alias before deployment.
