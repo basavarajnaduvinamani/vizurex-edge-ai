@@ -84,3 +84,13 @@ Interview1:Productionchanged?No. Interview2:Testsrerun?OnlyHTTPchecks,nofullsuit
 APM: stagedworkforreview. Pre-doc: nonewexperimentclaim. SDE: protectedpreviewfromanexactcommit.
 Do not say:productionpromoted,freshbrowserorLighthousegatespassed.
 Interview1:Productionchanged?No. Interview2:Suitesrerun?No;authenticatedHTTPchecksran. Interview3:Deployedsource?8b4d2a8.
+
+## Protected preview 88cd5a9
+|Fact|Number/status|Source|
+|---|---|---|
+|Preview|1 deployment, READY, commit 88cd5a9|ops/reports/T-PREVIEW-88cd5a9.json|
+|HTTP checks|4 routes + health passed; nonstatistical, CI inapplicable|ops/reports/T-PREVIEW-88cd5a9.json|
+|Production|Unchanged, HOLD|ops/reports/T-PREVIEW-88cd5a9.json|
+APM: staged the work for review. Pre-doc: no new experiment claim. SDE: deployed an exact commit as a protected preview.
+Do not say: production promoted, fresh browser or Lighthouse gates passed.
+Interview 1: Was production changed? No. Interview 2: Were suites rerun? No; authenticated HTTP checks ran. Interview 3: Which source is deployed? 88cd5a9.
