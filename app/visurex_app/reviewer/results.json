@@ -3352,7 +3352,7 @@
     "n": "3 seeds",
     "source": "experiments/2026-12-27-breakdown/screw_per_type_recall.csv",
     "source_commit": "c84a971b86005fc8e8948406d5f6912fc5ef0565",
-    "value": 0.3611111111111111
+    "value": 0.36111111111111116
   },
   "breakdown.exp.scratch_head.recall_hi": {
     "display": "54%",
