@@ -121,12 +121,35 @@ def greedy_coreset(features, ratio, proj_dim=128, seed=0, device='cpu', max_size
     mind = torch.full((n,), float('inf'), device=device)
     chosen = [first]
     last = z[first:first + 1]
-    for _ in range(m - 1):
+    # Optional exact-state checkpoint; no sampler rule or requested ratio changes.
+    checkpoint = None
+    if os.environ.get('VISUREX_CORESET_CHECKPOINT'):
+        digest=hashlib.sha256()
+        for i in range(0,n,65536):digest.update(np.ascontiguousarray(features[i:i+65536]).view(np.uint8))
+        identity=hashlib.sha256(json.dumps([digest.hexdigest(),ratio,proj_dim,seed,str(device),m]).encode()).hexdigest()
+        checkpoint=Path(os.environ['VISUREX_CORESET_CHECKPOINT'])/(identity+'.npz')
+        checkpoint.parent.mkdir(parents=True,exist_ok=True)
+        if checkpoint.exists():
+            with np.load(checkpoint) as previous:
+                chosen=previous['chosen'].tolist()
+                mind=torch.from_numpy(previous['mind']).to(device)
+            last=z[chosen[-1]:chosen[-1]+1]
+    def persist():
+        if checkpoint is not None:
+            tmp=checkpoint.with_suffix('.tmp')
+            with tmp.open('wb') as f:np.savez(f,chosen=np.array(chosen),mind=mind.cpu().numpy())
+            tmp.replace(checkpoint)
+    for iteration in range(len(chosen)-1,m-1):
+        if iteration%100==0 and os.environ.get('VISUREX_PHASE_DEADLINE_EPOCH') and time.time()>float(os.environ['VISUREX_PHASE_DEADLINE_EPOCH']):
+            persist();raise TimeoutError('Strict phase deadline reached; incomplete coreset is never used')
         d = ((z - last) ** 2).sum(1, dtype=torch.float32)
         mind = torch.minimum(mind, d)
         nxt = int(torch.argmax(mind))
         chosen.append(nxt)
         last = z[nxt:nxt + 1]
+        if len(chosen)==20 or len(chosen)%1000==0:
+            persist();print('CORESET',len(chosen),m,flush=True)
+    persist()
     return np.array(sorted(chosen))
 
 
@@ -342,6 +365,7 @@ def use_mask(a, dataset, cat):
 def score_items(model, items, bank, masking, want_maps, pixel_side, sync):
     scores, times, pix_s, pix_y = [], [], [], []
     for it in items:
+        if os.environ.get('VISUREX_PHASE_DEADLINE_EPOCH') and time.time()>float(os.environ['VISUREX_PHASE_DEADLINE_EPOCH']):raise TimeoutError('Strict phase deadline; unfinished score row not published')
         t0 = time.perf_counter()
         rgb = read_rgb(it.path)
         feats, last, grid = model(rgb)
@@ -372,6 +396,7 @@ def build_bank(model, refs, angles, coreset, device, seed, fp16):
     torch = model.torch
     feats = []
     for it in refs:
+        if os.environ.get('VISUREX_PHASE_DEADLINE_EPOCH') and time.time()>float(os.environ['VISUREX_PHASE_DEADLINE_EPOCH']):raise TimeoutError('Strict phase deadline during bank assembly')
         rgb = read_rgb(it.path)
         for ang in angles:  # references are NOT masked (AnomalyDINO default mask_ref_images=False)
             f, _, _ = model(rotate_image(rgb, ang) if ang else rgb)

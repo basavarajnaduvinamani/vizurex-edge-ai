@@ -78,6 +78,7 @@ def prefill(base,tasks,directory,batch_size,workers,dual):
             if len(items)==1:raise
             middle=len(items)//2;batch(items[:middle]);batch(items[middle:])
     for items in loader:
+        if os.environ.get('VISUREX_PHASE_DEADLINE_EPOCH') and time.time()>float(os.environ['VISUREX_PHASE_DEADLINE_EPOCH']):raise TimeoutError('Strict phase deadline during feature extraction')
         groups=defaultdict(list)
         for it in items:
             if not (directory/(it[0]+'.npy')).exists():groups[tuple(it[1].shape)].append(it)

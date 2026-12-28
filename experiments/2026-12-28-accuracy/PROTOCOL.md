@@ -31,3 +31,5 @@ A2 rotation0/45 and layerlast/mid+last share one extraction pass. Rotation30 ref
 Follow-up: all12research tests passed in0.31s after normal preimport of torch/run_cached before pytest collection; no assertions changed. Earlier stalled collection traces retained under artifacts/t-acc-*.log. Official Vial/Wallplugs acquisitions complete; no inference on AD2 before freeze. Full8-category AD2 remains unavailable within the current local storage plan; two-category scope is explicitly partial.
 
 A2 pre-declared rotation30 gate: compare the highest complete12-category3-seed macro AUROC among rotation45 variants against the highest among rotation0 variants (overlast/mid+last,k8/16). Run30-degree grid only if this difference>=.003; otherwise mark pruned. No H or other dataset participates.
+
+A2b: strict35-minute wall-clock deadline enforced during extraction, bank assembly, selection and scoring. Coreset checkpoints save exact chosen indices and minimum-distance state every1000iterations and atdeadline; no truncated coreset is returned.13research tests passed including interrupted-vs-uninterrupted identical CPU selection. Incomplete arm cannot enter winner selection.

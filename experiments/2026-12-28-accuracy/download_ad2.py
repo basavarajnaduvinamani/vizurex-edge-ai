@@ -30,9 +30,9 @@ def download(root,cat,train_limit=0):
                 if not m.isfile():continue
                 if not {'train','validation','test_public'} & set(Path(m.name).parts):skipped+=1;continue
                 if train_limit and 'train' in Path(m.name).parts:
-                    stem=Path(m.name).stem
-                    if not stem.isdigit():raise RuntimeError('Unexpected training filename; cannot safely select first references: '+m.name)
-                    if int(stem)>=train_limit:skipped+=1;continue
+                    stem=Path(m.name).stem;prefix=stem.split('_',1)[0]
+                    if not prefix.isdigit():raise RuntimeError('Unexpected training filename; cannot safely select first references: '+m.name)
+                    if int(prefix)>=train_limit:skipped+=1;continue
                 dest=(root/m.name).resolve()
                 assert dest.is_relative_to(base),'Unsafe archive path'
                 if shutil.disk_usage(root).free-m.size<3*1024**3:raise RuntimeError('Keep 3GiB free for accuracy-study caches; remaining AD2 acquisition blocked by disk')

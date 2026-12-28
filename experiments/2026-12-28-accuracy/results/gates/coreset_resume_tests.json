@@ -1,0 +1,6 @@
+{
+  "passed": 13,
+  "failed": 0,
+  "scope": "Research tests including interrupted exact-state coreset resume; no sampler ratio/rule change",
+  "command": "Preimport torch/run_cached,pytest tests -q"
+}

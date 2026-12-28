@@ -25,3 +25,15 @@ def test_cache_miss_never_silently_runs_another_forward(tmp_path):
     model=C.CachedBackbone(Base(),tmp_path,'last')
     import pytest
     with pytest.raises(RuntimeError,match='refusing hidden forward'):model(np.zeros((8,8,3),np.uint8))
+
+def test_interrupted_coreset_resumes_identical_selection(tmp_path,monkeypatch):
+    import pytest
+    raw=np.random.default_rng(4).normal(size=(400,16)).astype(np.float32)
+    expected=C.R.greedy_coreset(raw,.1,proj_dim=8,seed=7)
+    monkeypatch.setenv('VISUREX_CORESET_CHECKPOINT',str(tmp_path))
+    monkeypatch.setenv('VISUREX_PHASE_DEADLINE_EPOCH','0')
+    with pytest.raises(TimeoutError):C.R.greedy_coreset(raw,.1,proj_dim=8,seed=7)
+    assert len(list(tmp_path.glob('*.npz')))==1
+    monkeypatch.delenv('VISUREX_PHASE_DEADLINE_EPOCH')
+    actual=C.R.greedy_coreset(raw,.1,proj_dim=8,seed=7)
+    assert np.array_equal(actual,expected)
