@@ -1,3 +1,4 @@
+NOW (00:30 IST): ops/tasks/T-PROD3.md (deploy e931e92 to production; owner go = pasting this). T-PROD2 is done.
 NOW (21:10 IST): ops/tasks/T-PROD2.md (footer credit to production; owner go = pasting this).
 NOW (20:55 IST): T-PROD retry per updated step 2 in ops/tasks/T-PROD.md (production build from exact commit 88cd5a9). Owner approved.
 NOW (20:06 IST): T-PROD CONFIRMED by owner. Do ops/tasks/T-PROD.md (promote approved 88cd5a9 preview to visurex-demo.vercel.app, public, record rollback).
