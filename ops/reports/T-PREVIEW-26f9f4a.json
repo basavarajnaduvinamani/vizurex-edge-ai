@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-28T10:17:51.812887+00:00",
+  "url": "https://visurex-onboarding-nojstpuya-basavarajnaduvinamani34-1831.vercel.app",
+  "deployment_id": "dpl_DbfszMNgrUcEEHRKV9ToiUDBduCo",
+  "commit": "26f9f4a1ac04be561ff1b7bccaba22f08a431c78",
+  "ready": true,
+  "target": "protected preview",
+  "build_ort": true,
+  "http_checks": {
+    "home": {
+      "expected_content": true,
+      "main": true,
+      "auth_page": false
+    },
+    "results": {
+      "expected_content": true,
+      "main": true,
+      "auth_page": false
+    },
+    "try": {
+      "expected_content": true,
+      "main": true,
+      "auth_page": false
+    },
+    "evidence": {
+      "expected_content": true,
+      "main": true,
+      "auth_page": false
+    }
+  },
+  "home_value_markers": {
+    "0.983": true,
+    "0.940": true,
+    "0.953": true
+  },
+  "health": {
+    "ok": true,
+    "mode": "demo",
+    "version": "0.1.0"
+  },
+  "unauthenticated_status": 302,
+  "production_unchanged": true,
+  "production_urls": [
+    "https://visurex-onboarding-7c3666m5t-basavarajnaduvinamani34-1831.vercel.app",
+    "https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app",
+    "https://visurex-onboarding-asdalyc1c-basavarajnaduvinamani34-1831.vercel.app",
+    "https://visurex-onboarding-b0v1qksos-basavarajnaduvinamani34-1831.vercel.app",
+    "https://visurex-onboarding-jvbwzukal-basavarajnaduvinamani34-1831.vercel.app",
+    "https://visurex-onboarding-pug2sz61w-basavarajnaduvinamani34-1831.vercel.app"
+  ],
+  "deployment_count_this_task": 1,
+  "browser_tests": "Not rerun;authenticatedHTTPchecks only",
+  "tests": "No existing test suites rerun"
+}

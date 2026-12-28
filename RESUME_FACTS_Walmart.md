@@ -64,3 +64,13 @@ SDE: verified a protected browser inspection preview with SHA-checked downloads 
 APM: stagedcompletebenchmarkresultsforownerreview. Pre-doc: exposedrecordedresultswithlimits,no newexperimentclaim. SDE: deployedaprotectedpreviewfromanexactcommit.
 Do not say:productionpromoted,freshbrowserorLighthousegatespassed,newexperimentrun.
 Interview1:Wasproductionchanged?No. Interview2:Weretestsrerun?No;existinggreengateswerereportedbyowner;authenticatedHTTPchecksran. Interview3:Whichsourceisdeployed?b94119f.
+
+## Protectedpreview26f9f4a
+|Fact|Number/status|Source|
+|---|---|---|
+|Preview|1deployment,READY,source26f9f4a|ops/reports/T-PREVIEW-26f9f4a.json|
+|Checks|4routes+health;nonstatistical,CIinapplicable|ops/reports/T-PREVIEW-26f9f4a.json|
+|Production|Unchanged,HOLD|ops/reports/T-PREVIEW-26f9f4a.json|
+APM: stagedresultsforreview. Pre-doc: nonewexperimentclaim. SDE: deployedanexactsourcecommitwithauthenticatedHTTPchecks.
+Do not say:productionpromoted,freshbrowserorLighthousegatespassed.
+Interview1:Productionchanged?No. Interview2:Testsrerun?OnlyHTTPchecks,nofullsuite. Interview3:Deployedsource?26f9f4a.
