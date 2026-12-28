@@ -801,6 +801,138 @@ def tested(add, values, code_sha=None):
             "the KolektorSDD2 test normals already counted)", **kw)
 
 
+# ---- T-EXTRA A+B: bootstrap intervals on the Model v2 macro AUROCs, MVTec AD recall per defect type ----
+EXTRA_DIR = "experiments/2026-12-28-accuracy/results/extra"
+EXTRA_AB = EXTRA_DIR + "/bootstrap_defect_types.json"
+EXTRA_CPU = EXTRA_DIR + "/cpu_latency.json"
+EXTRA_FEWSHOT = EXTRA_DIR + "/fewshot.json"
+MVTEC_NAMES = {"metal_nut": "Metal nut"}
+
+
+def recall_display(value):
+    """Whole percent, except a rate just under 1 keeps a decimal so it never reads as 100%."""
+    shown = f"{value * 100:.0f}%"
+    return f"{value * 100:.1f}%" if shown == "100%" and value < 1 else shown
+
+
+def extra_ab(add, values, path=None):
+    """acc2.<d>.ci95_lo/hi from the stratified bootstrap and defects.* per MVTec AD defect type.
+    The bootstrap macro must equal the Model v2 macro already in results.json; counts are computed here."""
+    rel = path or EXTRA_AB
+    if not (ROOT / rel).is_file() or "acc2.status" not in values:
+        return
+    data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    commit = source_commit(rel)
+    for name, ds in sorted((data.get("datasets") or {}).items()):
+        d = ACC2_ALIASES.get(name.lower())
+        if d is None or f"acc2.{d}.macro_auroc" not in values:
+            continue
+        macro = values[f"acc2.{d}.macro_auroc"]
+        if abs(float(ds["macro_auroc"]) - macro["value"]) > ACC2_TOL:
+            raise ValueError(f"bootstrap: {name} macro {ds['macro_auroc']} != Model v2 macro {macro['value']}")
+        lo, hi = (float(v) for v in ds["macro_ci95"])
+        assert 0 <= lo <= macro["value"] <= hi <= 1, name
+        meta = dict(label=macro["label"], n="95% bootstrap percentile interval, 2,000 stratified resamples")
+        # Lower end in percent points, shown without its % sign ("92.7–95.2%"); upper end as a percent.
+        add(f"acc2.{d}.ci95_lo", lo * 100, f"{lo * 100:.1f}", rel, unit="percent points", **meta)
+        add(f"acc2.{d}.ci95_hi", hi, auc(hi), rel, **meta)
+    types = data.get("defect_types") or {}
+    if not types or "acc2.mvtec_ad.n_defect" not in values:
+        return
+    rows = []
+    for cat, by_type in sorted(types.items()):
+        for kind, row in sorted(by_type.items()):
+            if not re.fullmatch(r"[a-z0-9_]+", cat + kind):
+                raise ValueError(f"defect type name {cat}/{kind}")
+            n, recall = int(row["n"]), float(row["recall_mean_seeds"])
+            assert n >= 1 and 0 <= recall <= 1 and 0 <= int(row["caught_seed0"]) <= n, (cat, kind)
+            rows.append((cat, kind, n, recall))
+            P = f"defects.type.{cat}.{kind}."
+            cname = MVTEC_NAMES.get(cat, cat.replace("_", " ").capitalize())
+            meta = dict(label="development", caveat=ACC2_CAVEATS["mvtec_ad"], cat_name=cname,
+                        name=kind.replace("_", " "))
+            add(P + "n", n, str(n), rel, n="defective test images of this type", **meta)
+            add(P + "recall", recall, recall_display(recall), rel, n=f"of {n} caught, mean over 3 seeds", **meta)
+    total = sum(r[2] for r in rows)
+    if total != values["acc2.mvtec_ad.n_defect"]["value"]:
+        raise ValueError(f"defect types: {total} defects != Model v2 MVTec AD n_defect")
+    kw = dict(label="computed", commit=commit, inputs={"file": rel})
+    full = sum(r[3] == 1 for r in rows)
+    ninety = sum(r[3] >= .9 for r in rows)
+    add("defects.n_types", len(rows), str(len(rows)), "computed:count of MVTec AD defect types in defect_types", **kw)
+    add("defects.n_defects", total, f"{total:,}", "computed:sum of n over MVTec AD defect types", **kw)
+    add("defects.n_full", full, str(full),
+        "computed:defect types with recall_mean_seeds = 1 (every defect caught on every seed)", **kw)
+    add("defects.n_90", ninety, str(ninety), "computed:defect types with recall_mean_seeds >= 0.90", **kw)
+    order = sorted(rows, key=lambda r: (r[3], r[0], r[1]))
+    for rank, (cat, kind, _, _) in enumerate(order[:3], 1):
+        add(f"defects.hardest_{rank}", f"{cat}.{kind}", kind.replace("_", " "),
+            "computed:defect types ordered by recall_mean_seeds, lowest first", **kw)
+
+
+def extra_cpu(add, path=None):
+    """cpulat.*: CPU-only scoring latency, only when cpu_latency.json is present."""
+    rel = path or EXTRA_CPU
+    if not (ROOT / rel).is_file():
+        return
+    data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    meta = dict(label="development", caveat="Development laptop CPU, scoring only, not end-to-end capture.")
+    n = int(data["n_timed"])
+    for field in ("p50_ms", "p95_ms", "bar_ms"):
+        if field in data:
+            value = float(data[field])
+            add("cpulat." + field, value, f"{value:,.0f}", rel, n=f"{n} timed runs", **meta)
+    add("cpulat.n_timed", n, f"{n:,}" if n >= 1000 else str(n), rel, **meta)
+    add("cpulat.hardware", str(data["hardware"]), str(data["hardware"]), rel, **meta)
+
+
+FEWSHOT_KS = (1, 4, 8)
+
+
+def _fewshot_value(obj):
+    if isinstance(obj, dict):
+        obj = _pick(obj, ("image_auroc", "image_auroc_mean", "auroc", "mean"))
+    if obj is None:
+        return None
+    value = float(obj)
+    if not 0 <= value <= 1:
+        raise ValueError(f"few-shot AUROC {value} is not in 0..1")
+    return value
+
+
+def extra_fewshot(add, values, path=None):
+    """fewshot.<d>.k<k>: macro image AUROC per number of good references, only when fewshot.json is present.
+    k=16 is the frozen Model v2 run itself (acc2.<d>.macro_auroc), not re-read here."""
+    rel = path or EXTRA_FEWSHOT
+    if not (ROOT / rel).is_file():
+        return
+    data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    sets = data.get("datasets") if isinstance(data.get("datasets"), dict) else {data.get("dataset", "visa"): data}
+    meta = dict(label="exploratory", caveat="Fewer good references than the frozen config; settings otherwise frozen.")
+    for name, ds in sorted(sets.items()):
+        d = ACC2_ALIASES.get(str(name).lower())
+        if d is None:
+            raise ValueError(f"few-shot: unknown dataset {name!r}; map it in ACC2_ALIASES")
+        macro = ds.get("macro") or {}
+        cats = ds.get("categories") or {}
+        for k in FEWSHOT_KS:
+            value = _fewshot_value(macro.get(str(k), macro.get(f"k{k}")))
+            per_cat = {c: _fewshot_value(v.get(str(k), v.get(f"k{k}"))) for c, v in cats.items()}
+            per_cat = {c: v for c, v in per_cat.items() if v is not None}
+            if per_cat:
+                mean = sum(per_cat.values()) / len(per_cat)
+                if value is not None and abs(value - mean) > ACC2_TOL:
+                    raise ValueError(f"few-shot: {name} k={k} macro {value} != mean of categories {mean:.6f}")
+                value = mean if value is None else value
+            if value is None:
+                continue
+            n = f"macro over {len(per_cat)} categories" if per_cat else "macro"
+            add(f"fewshot.{d}.k{k}", value, auc(value), rel, n=n, k=k, **meta)
+            for c, v in sorted(per_cat.items()):
+                if re.fullmatch(r"[a-z0-9_]+", c):
+                    add(f"fewshot.{d}.cat.{c}.k{k}", v, auc(v), rel, k=k, **meta)
+
+
 # ---- T-B11: per-image scores (threshold explorer) and per-defect-type recall ----
 BREAKDOWN_DIR = "experiments/2026-12-27-breakdown"
 EXPLORER = ROOT / "app/visurex_app/reviewer/explorer.json"
@@ -1391,6 +1523,9 @@ def generate():
     visa(add)
     accuracy_v2(add, code_sha)
     tested(add, values, code_sha)
+    extra_ab(add, values)
+    extra_cpu(add)
+    extra_fewshot(add, values)
     compute_roadmap(add, code_sha)
     generate.explorer = breakdown(add)
     latency(add)

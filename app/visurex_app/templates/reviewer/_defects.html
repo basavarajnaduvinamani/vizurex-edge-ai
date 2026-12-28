@@ -1,0 +1,17 @@
+{# What it catches, by defect type (T-EXTRA B): Model v2 recall per MVTec AD defect type, mean over seeds. Counts are computed in the generator (defects.*); rows come from defect_rows(), best first. #}
+{% from 'reviewer/_num.html' import num, src with context %}
+{% if dtypes and 'defects.n_types' in results and 'acc2.mvtec_ad.seeds' in results %}{% set DS = evidence_url(dtypes[0] ~ 'recall') %}
+{% macro drow(P) -%}
+{% set r = results[P ~ 'recall'] %}<tr data-dtype="{{ P[14:-1] }}"{% if r.value == 1 %} data-full{% endif %}><td>{{ r.cat_name }}</td><td>{{ r.name|capitalize }}</td><td class="r">{{ num(P ~ 'n') }}</td><td class="r"><b>{{ num(P ~ 'recall') }}</b></td></tr>
+{%- endmacro %}
+<section class="blk defects" aria-labelledby="def-h" id="defects" data-defects="{{ dtypes|length }}"><div class="shead"><div><span class="tag dash" data-hl-tag="development">Development · MVTec AD</span><h2 id="def-h">What it catches, by defect type</h2><p class="sub">Model <span data-ui-ordinal>v2</span> on every defect type in the {{ num('acc2.mvtec_ad.n_categories') }} MVTec AD categories, {{ num('defects.n_defects') }} defective test images in all. Caught: the share of that type’s defects flagged at the frozen threshold, mean of {{ num('acc2.mvtec_ad.seeds') }} reference seeds. Development data: these test images were seen in earlier sweeps.</p></div><span class="srcs"><a class="src" href="{{ DS }}"><span data-ui-ordinal>{{ results[dtypes[0] ~ 'recall'].source.rsplit('/', 1)[-1] }}</span></a> · {{ src('defects.n_full', 'counts') }}</span></div>
+<p class="def-strip" data-defects-strip><span><b>{{ num('defects.n_full') }}</b> of {{ num('defects.n_types') }} defect types caught every time</span><i aria-hidden="true">·</i> <span><b>{{ num('defects.n_90') }}</b> at {{ num('text.90pct') }} or more</span></p>
+<h3 class="how-h3">The hardest six</h3>
+<div class="tscroll" tabindex="0" role="region" aria-label="Hardest MVTec AD defect types, table"><table class="t num deft" data-defects-hardest><thead><tr><th>Category</th><th>Defect type</th><th class="r">Defects</th><th class="r">Caught · mean of {{ num('acc2.mvtec_ad.seeds') }} seeds</th></tr></thead><tbody>
+{% for P in dtypes[-6:]|reverse %}{{ drow(P) }}{% endfor %}
+</tbody></table></div>
+<p class="sub" data-defects-why>Cable swap is a logical defect: every cable is present and undamaged, only in the wrong position, and comparing each patch with good patches cannot see a wrong arrangement. The screw types are small changes to the thread and head of a part lying at a random angle; a fixed jig is the next step.</p>
+<details class="fold" id="defects-table" data-fold="defects"><summary><span class="fs-t">All defect types</span><span class="fs-n num">{{ num('defects.n_types') }} types · best first</span></summary><div class="tscroll" tabindex="0" role="region" aria-label="Every MVTec AD defect type, table"><table class="t num deft"><thead><tr><th>Category</th><th>Defect type</th><th class="r">Defects</th><th class="r">Caught · mean of {{ num('acc2.mvtec_ad.seeds') }} seeds</th></tr></thead><tbody>
+{% for P in dtypes %}{{ drow(P) }}{% endfor %}
+</tbody></table></div></details>
+</section>{% endif %}

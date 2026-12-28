@@ -179,6 +179,12 @@ def acc2_rows(values):
     return rows
 
 
+def defect_rows(values):
+    """MVTec AD defect types as "defects.type.<cat>.<type>." prefixes, highest recall first (ties by name)."""
+    keys = [k[:-len("recall")] for k in values if k.startswith("defects.type.") and k.endswith(".recall")]
+    return sorted(keys, key=lambda k: (-values[k + "recall"]["value"], k))
+
+
 def latency_rows(values):
     """Latency rows present in results.json (latency.<slug>.p50_ms), in generator order."""
     rows = [k.split(".")[1] for k in values if k.startswith("latency.") and k.endswith(".p50_ms")]
@@ -355,9 +361,12 @@ def build_router(ident, env):
         pack = load_pack()
         misses = [s for s in pack.samples if not s["good"] and not s["flagged"]] if pack.state == "ok" else []
         latency = latency_rows(values)
+        # MVTec AD recall per defect type (T-EXTRA B): best first; the hardest six are shown open.
+        dtypes = defect_rows(values)
+        fewshot = [d for d in ACC2_ORDER if any(f"fewshot.{d}.k{k}" in values for k in (1, 4, 8))]
         return render(2, "Results & method", "reviewer/results.html", "results", path="/results", cats=cats, ksdd2=ksdd2, visa=visa,
                       explore=explore, explore_names=EXPLORE, types=types, type_names=TYPE_NAMES, misses=misses,
-                      latency=latency, pack=pack, acc2=acc2_rows(values))
+                      latency=latency, pack=pack, acc2=acc2_rows(values), dtypes=dtypes, fewshot=fewshot)
 
     @router.get("/results/explorer.json")
     def explorer_data():
