@@ -7524,6 +7524,246 @@
     "source_commit": "3460b34b2d5cbd4aebed96aef712649008f6bbb0",
     "value": 0.14570550339142996
   },
+  "fewshot.mvtec_ad.cat.bottle.k1": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "99.8%",
+    "k": 1,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9984126984126984
+  },
+  "fewshot.mvtec_ad.cat.bottle.k16": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 16,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.bottle.k4": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "99.8%",
+    "k": 4,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9976190476190476
+  },
+  "fewshot.mvtec_ad.cat.bottle.k8": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 8,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.capsule.k1": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "94.0%",
+    "k": 1,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9397686477861986
+  },
+  "fewshot.mvtec_ad.cat.capsule.k16": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "95.9%",
+    "k": 16,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9593139210211409
+  },
+  "fewshot.mvtec_ad.cat.capsule.k4": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "94.2%",
+    "k": 4,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9417630634224172
+  },
+  "fewshot.mvtec_ad.cat.capsule.k8": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "96.1%",
+    "k": 8,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9609094535301157
+  },
+  "fewshot.mvtec_ad.cat.carpet.k1": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 1,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.carpet.k16": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 16,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.carpet.k4": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 4,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.carpet.k8": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 8,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.metal_nut.k1": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "99.7%",
+    "k": 1,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9965786901270772
+  },
+  "fewshot.mvtec_ad.cat.metal_nut.k16": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 16,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.metal_nut.k4": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 4,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.metal_nut.k8": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "100.0%",
+    "k": 8,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 1.0
+  },
+  "fewshot.mvtec_ad.cat.screw.k1": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "89.0%",
+    "k": 1,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.8895265423242468
+  },
+  "fewshot.mvtec_ad.cat.screw.k16": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "91.4%",
+    "k": 16,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9141217462594794
+  },
+  "fewshot.mvtec_ad.cat.screw.k4": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "91.0%",
+    "k": 4,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9104324656691944
+  },
+  "fewshot.mvtec_ad.cat.screw.k8": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "91.9%",
+    "k": 8,
+    "label": "exploratory",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9194507071121131
+  },
+  "fewshot.mvtec_ad.k1": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "96.5%",
+    "k": 1,
+    "label": "exploratory",
+    "n": "macro over 5 categories",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9648573157300442
+  },
+  "fewshot.mvtec_ad.k16": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "97.5%",
+    "k": 16,
+    "label": "exploratory",
+    "n": "macro over 5 categories",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9746871334561241
+  },
+  "fewshot.mvtec_ad.k4": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "97.0%",
+    "k": 4,
+    "label": "exploratory",
+    "n": "macro over 5 categories",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9699629153421319
+  },
+  "fewshot.mvtec_ad.k8": {
+    "caveat": "Fewer good references than the frozen config; settings otherwise frozen.",
+    "display": "97.6%",
+    "k": 8,
+    "label": "exploratory",
+    "n": "macro over 5 categories",
+    "source": "experiments/2026-12-28-accuracy/results/extra/fewshot.json",
+    "source_commit": "",
+    "value": 0.9760720321284457
+  },
   "kconfirm.auroc": {
     "display": "96.7%",
     "label": "published",

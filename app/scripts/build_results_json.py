@@ -886,7 +886,7 @@ def extra_cpu(add, path=None):
     add("cpulat.hardware", str(data["hardware"]), str(data["hardware"]), rel, **meta)
 
 
-FEWSHOT_KS = (1, 4, 8)
+FEWSHOT_KS = (1, 4, 8, 16)
 
 
 def _fewshot_value(obj):
@@ -907,6 +907,13 @@ def extra_fewshot(add, values, path=None):
     if not (ROOT / rel).is_file():
         return
     data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    if isinstance(data.get("rows"), list):
+        # T-EXTRA D layout: MVTec AD rows (category, k, image_auroc); k=16 rows are the frozen seed-0 values.
+        cats = {}
+        for r in data["rows"]:
+            if r.get("status") in ("DONE", "EXISTING") and r.get("image_auroc") is not None:
+                cats.setdefault(r["category"], {})[str(r["k"])] = r["image_auroc"]
+        data = {"dataset": data.get("dataset", "mvtec"), "macro": data.get("macro") or {}, "categories": cats}
     sets = data.get("datasets") if isinstance(data.get("datasets"), dict) else {data.get("dataset", "visa"): data}
     meta = dict(label="exploratory", caveat="Fewer good references than the frozen config; settings otherwise frozen.")
     for name, ds in sorted(sets.items()):

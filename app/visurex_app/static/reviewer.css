@@ -1728,3 +1728,4 @@
 @media (min-width:761px){.rv.pg-landing .hl[data-hl]{grid-template-columns:minmax(0,.86fr) minmax(0,1fr) minmax(0,1.14fr)}}
 @media (max-width:760px){.rv.pg-results .defects .deft{font-size:14px}.rv.pg-results .defects .deft :is(td,th){padding-right:10px}.rv.pg-results .defects .deft :is(td,th):last-child{padding-right:0}}
 @media (max-width:760px){.rv .hl-i .hl-ci{white-space:nowrap;font-size:11px;letter-spacing:-.01em}}
+.rv .fs-take{margin:12px 0 4px;font-size:15px;line-height:1.5;color:var(--ink2)}
