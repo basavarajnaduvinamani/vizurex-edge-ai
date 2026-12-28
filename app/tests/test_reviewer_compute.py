@@ -99,5 +99,6 @@ def test_constraints_given_rows_and_milestones():
         given = re.search(r'<tr data-given="parts">.*?</tr>', block, re.S).group()
         assert 'data-src="kconfirm.caught"' in given and 'data-src="compute.plan.bar_lb"' in given
     assert "pre-registered, run-once test" in block
-    for name in ("kumar", "raghu", "arkaprava", "rs "):
+    assert not re.search(r"\brs\.? ?\d", block.lower())
+    for name in ("kumar", "raghu", "arkaprava"):
         assert name not in block.lower(), name
