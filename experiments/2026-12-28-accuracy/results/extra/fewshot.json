@@ -519,7 +519,34 @@
       "category": "capsule",
       "k": 1,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 0.9397686477861986,
+      "image_auroc_ci95": [
+        0.8743418428400479,
+        0.9864479457518947
+      ],
+      "caught": 67,
+      "n_defect": 109,
+      "false_alarms": 1,
+      "n_good": 23,
+      "recall_cp95": [
+        0.5166281715735537,
+        0.7063329875008107
+      ],
+      "fa_cp95": [
+        0.0011001686304414995,
+        0.2194866074534804
+      ],
+      "threshold": 0.29936786913871766,
+      "n_cal": 34,
+      "wall_time_s": 10.094670899998164,
+      "shared_extraction_wall_s": 0,
+      "config_override": {
+        "k": 1
+      },
+      "finished_utc": "2026-12-28T13:21:02Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\capsule_k1\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     },
     {
       "category": "carpet",
@@ -572,7 +599,7 @@
     },
     "1": {
       "status": "NOT RUN",
-      "n_categories": 3,
+      "n_categories": 4,
       "required_categories": 5,
       "image_auroc": null,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
