@@ -1635,4 +1635,13 @@
 .rv.pg-results .cmp .cmp-why h3{margin:0 0 8px;font-size:16px}
 .rv.pg-results .cmp .cmp-why ul{margin:0;padding-left:18px}
 .rv.pg-results .cmp .cmp-why li{margin:4px 0;line-height:1.45}
-@media (max-width:760px){.rv table.acc2t{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.rv .tscroll:has(> table.acc2t){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.rv.pg-landing .hero .side .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:18px 0 4px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line,#d9dcde)}
+.rv.pg-landing .hero .side .hl-i{display:flex;flex-direction:column;gap:2px;padding:12px 12px 12px 0;color:inherit;text-decoration:none}
+.rv.pg-landing .hero .side .hl-i+.hl-i{padding-left:12px;border-left:1px solid var(--line,#d9dcde)}
+.rv.pg-landing .hero .side .hl-i b{font-size:34px;line-height:1.05;font-weight:700;color:var(--acc);letter-spacing:-.02em}
+.rv.pg-landing .hero .side .hl-i span{font-size:13px;line-height:1.35;color:var(--ink2)}
+.rv.pg-landing .hero .side .hl-i:hover span{text-decoration:underline}
+.rv.pg-landing .hero .side p.hl-n{grid-column:1/-1;margin:0;padding:8px 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
+@media (max-width:760px){.rv.pg-landing .hero .side .hl-i b{font-size:26px}}
