@@ -1,4 +1,2651 @@
 {
+  "acc2.claim_caught": {
+    "display": "281",
+    "label": "rule",
+    "n": "",
+    "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 281
+  },
+  "acc2.claim_defects": {
+    "display": "300",
+    "label": "rule",
+    "n": "",
+    "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 300
+  },
+  "acc2.claim_recall": {
+    "display": "90%",
+    "label": "rule",
+    "n": "",
+    "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9
+  },
+  "acc2.config_sha": {
+    "display": "59106411e0db",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e"
+  },
+  "acc2.freeze_commit": {
+    "display": "e3df2d1",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1"
+  },
+  "acc2.mvtec_ad.cat.bottle.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "63",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 63
+  },
+  "acc2.mvtec_ad.cat.bottle.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "15.0%",
+    "label": "partial",
+    "n": "3 of 20 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.15
+  },
+  "acc2.mvtec_ad.cat.bottle.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "34.4%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 20,
+      "x": 3
+    },
+    "label": "partial",
+    "n": "3 of 20 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.34366380431428184
+  },
+  "acc2.mvtec_ad.cat.bottle.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.mvtec_ad.cat.bottle.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1.000",
+    "label": "partial",
+    "n": "20 good, 63 defective, mean of 3 seeds",
+    "name": "Bottle",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.bottle.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "of 63 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.bottle.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "63",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 63
+  },
+  "acc2.mvtec_ad.cat.bottle.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "20",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 20
+  },
+  "acc2.mvtec_ad.cat.bottle.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "100.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.bottle.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "partial",
+    "n": "63 of 63 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.bottle.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "95.4%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 63,
+      "x": 63
+    },
+    "label": "partial",
+    "n": "63 of 63 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9535615485160618
+  },
+  "acc2.mvtec_ad.cat.cable.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "76",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 76
+  },
+  "acc2.mvtec_ad.cat.cable.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.0%",
+    "label": "partial",
+    "n": "0 of 58 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0
+  },
+  "acc2.mvtec_ad.cat.cable.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "5.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 58,
+      "x": 0
+    },
+    "label": "partial",
+    "n": "0 of 58 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.05033933833042012
+  },
+  "acc2.mvtec_ad.cat.cable.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.cable.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.944",
+    "label": "partial",
+    "n": "58 good, 92 defective, mean of 3 seeds",
+    "name": "Cable",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9441529235382308
+  },
+  "acc2.mvtec_ad.cat.cable.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "16",
+    "label": "partial",
+    "n": "of 92 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 16
+  },
+  "acc2.mvtec_ad.cat.cable.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 92
+  },
+  "acc2.mvtec_ad.cat.cable.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "58",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 58
+  },
+  "acc2.mvtec_ad.cat.cable.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "87.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8731884057971014
+  },
+  "acc2.mvtec_ad.cat.cable.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "82.6%",
+    "label": "partial",
+    "n": "76 of 92 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8260869565217391
+  },
+  "acc2.mvtec_ad.cat.cable.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "74.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 92,
+      "x": 76
+    },
+    "label": "partial",
+    "n": "76 of 92 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7479164860764813
+  },
+  "acc2.mvtec_ad.cat.capsule.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "89",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 89
+  },
+  "acc2.mvtec_ad.cat.capsule.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "8.7%",
+    "label": "partial",
+    "n": "2 of 23 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.08695652173913043
+  },
+  "acc2.mvtec_ad.cat.capsule.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "24.9%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 23,
+      "x": 2
+    },
+    "label": "partial",
+    "n": "2 of 23 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.24924874982025966
+  },
+  "acc2.mvtec_ad.cat.capsule.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "2",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 2
+  },
+  "acc2.mvtec_ad.cat.capsule.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.954",
+    "label": "partial",
+    "n": "23 good, 109 defective, mean of 3 seeds",
+    "name": "Capsule",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9539954793245581
+  },
+  "acc2.mvtec_ad.cat.capsule.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "20",
+    "label": "partial",
+    "n": "of 109 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 20
+  },
+  "acc2.mvtec_ad.cat.capsule.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "109",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 109
+  },
+  "acc2.mvtec_ad.cat.capsule.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "23",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 23
+  },
+  "acc2.mvtec_ad.cat.capsule.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "66.7%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6666666666666666
+  },
+  "acc2.mvtec_ad.cat.capsule.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "81.7%",
+    "label": "partial",
+    "n": "89 of 109 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8165137614678899
+  },
+  "acc2.mvtec_ad.cat.capsule.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "74.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 109,
+      "x": 89
+    },
+    "label": "partial",
+    "n": "89 of 109 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7446508856699517
+  },
+  "acc2.mvtec_ad.cat.carpet.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "89",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 89
+  },
+  "acc2.mvtec_ad.cat.carpet.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10.7%",
+    "label": "partial",
+    "n": "3 of 28 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.10714285714285714
+  },
+  "acc2.mvtec_ad.cat.carpet.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "25.4%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 28,
+      "x": 3
+    },
+    "label": "partial",
+    "n": "3 of 28 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.2541697364509144
+  },
+  "acc2.mvtec_ad.cat.carpet.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.mvtec_ad.cat.carpet.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1.000",
+    "label": "partial",
+    "n": "28 good, 89 defective, mean of 3 seeds",
+    "name": "Carpet",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.carpet.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "of 89 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.carpet.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "89",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 89
+  },
+  "acc2.mvtec_ad.cat.carpet.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "28",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 28
+  },
+  "acc2.mvtec_ad.cat.carpet.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "100.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.carpet.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "partial",
+    "n": "89 of 89 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.carpet.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "96.7%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 89,
+      "x": 89
+    },
+    "label": "partial",
+    "n": "89 of 89 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9669002787637259
+  },
+  "acc2.mvtec_ad.cat.grid.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "57",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 57
+  },
+  "acc2.mvtec_ad.cat.grid.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "47.6%",
+    "label": "partial",
+    "n": "10 of 21 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.47619047619047616
+  },
+  "acc2.mvtec_ad.cat.grid.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "67.2%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 21,
+      "x": 10
+    },
+    "label": "partial",
+    "n": "10 of 21 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6718912848986434
+  },
+  "acc2.mvtec_ad.cat.grid.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 10
+  },
+  "acc2.mvtec_ad.cat.grid.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.998",
+    "label": "partial",
+    "n": "21 good, 57 defective, mean of 3 seeds",
+    "name": "Grid",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9977722082985241
+  },
+  "acc2.mvtec_ad.cat.grid.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "of 57 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.grid.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "57",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 57
+  },
+  "acc2.mvtec_ad.cat.grid.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "21",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 21
+  },
+  "acc2.mvtec_ad.cat.grid.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "99.4%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9941520467836257
+  },
+  "acc2.mvtec_ad.cat.grid.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "partial",
+    "n": "57 of 57 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.grid.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "94.9%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 57,
+      "x": 57
+    },
+    "label": "partial",
+    "n": "57 of 57 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9488005163229608
+  },
+  "acc2.mvtec_ad.cat.hazelnut.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "70",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 70
+  },
+  "acc2.mvtec_ad.cat.hazelnut.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "2.5%",
+    "label": "partial",
+    "n": "1 of 40 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.025
+  },
+  "acc2.mvtec_ad.cat.hazelnut.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11.3%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 40,
+      "x": 1
+    },
+    "label": "partial",
+    "n": "1 of 40 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.11318836094473755
+  },
+  "acc2.mvtec_ad.cat.hazelnut.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.mvtec_ad.cat.hazelnut.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1.000",
+    "label": "partial",
+    "n": "40 good, 70 defective, mean of 3 seeds",
+    "name": "Hazelnut",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9996428571428572
+  },
+  "acc2.mvtec_ad.cat.hazelnut.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "of 70 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.hazelnut.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "70",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 70
+  },
+  "acc2.mvtec_ad.cat.hazelnut.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "40",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 40
+  },
+  "acc2.mvtec_ad.cat.hazelnut.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "100.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.hazelnut.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "partial",
+    "n": "70 of 70 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.hazelnut.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "95.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 70,
+      "x": 70
+    },
+    "label": "partial",
+    "n": "70 of 70 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9581066559331114
+  },
+  "acc2.mvtec_ad.cat.leather.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 92
+  },
+  "acc2.mvtec_ad.cat.leather.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "15.6%",
+    "label": "partial",
+    "n": "5 of 32 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.15625
+  },
+  "acc2.mvtec_ad.cat.leather.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "30.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 32,
+      "x": 5
+    },
+    "label": "partial",
+    "n": "5 of 32 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.30084169426544805
+  },
+  "acc2.mvtec_ad.cat.leather.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "5",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 5
+  },
+  "acc2.mvtec_ad.cat.leather.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1.000",
+    "label": "partial",
+    "n": "32 good, 92 defective, mean of 3 seeds",
+    "name": "Leather",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.leather.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "of 92 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.leather.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 92
+  },
+  "acc2.mvtec_ad.cat.leather.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "32",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 32
+  },
+  "acc2.mvtec_ad.cat.leather.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "100.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.leather.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "partial",
+    "n": "92 of 92 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.leather.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "96.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 92,
+      "x": 92
+    },
+    "label": "partial",
+    "n": "92 of 92 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9679621368245482
+  },
+  "acc2.mvtec_ad.cat.metal_nut.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "93",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 93
+  },
+  "acc2.mvtec_ad.cat.metal_nut.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "13.6%",
+    "label": "partial",
+    "n": "3 of 22 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.13636363636363635
+  },
+  "acc2.mvtec_ad.cat.metal_nut.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "31.6%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 22,
+      "x": 3
+    },
+    "label": "partial",
+    "n": "3 of 22 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.31591280802224536
+  },
+  "acc2.mvtec_ad.cat.metal_nut.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.mvtec_ad.cat.metal_nut.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1.000",
+    "label": "partial",
+    "n": "22 good, 93 defective, mean of 3 seeds",
+    "name": "Metal nut",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.metal_nut.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "partial",
+    "n": "of 93 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.metal_nut.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "93",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 93
+  },
+  "acc2.mvtec_ad.cat.metal_nut.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "22",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 22
+  },
+  "acc2.mvtec_ad.cat.metal_nut.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "100.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.metal_nut.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "partial",
+    "n": "93 of 93 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.metal_nut.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "96.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 93,
+      "x": 93
+    },
+    "label": "partial",
+    "n": "93 of 93 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9683011110088852
+  },
+  "acc2.mvtec_ad.cat.pill.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "120",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 120
+  },
+  "acc2.mvtec_ad.cat.pill.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3.8%",
+    "label": "partial",
+    "n": "1 of 26 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.038461538461538464
+  },
+  "acc2.mvtec_ad.cat.pill.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "17.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 26,
+      "x": 1
+    },
+    "label": "partial",
+    "n": "1 of 26 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.16983122300038345
+  },
+  "acc2.mvtec_ad.cat.pill.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.mvtec_ad.cat.pill.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.974",
+    "label": "partial",
+    "n": "26 good, 141 defective, mean of 3 seeds",
+    "name": "Pill",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9738134206219312
+  },
+  "acc2.mvtec_ad.cat.pill.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "21",
+    "label": "partial",
+    "n": "of 141 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 21
+  },
+  "acc2.mvtec_ad.cat.pill.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "141",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 141
+  },
+  "acc2.mvtec_ad.cat.pill.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "26",
+    "label": "partial",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 26
+  },
+  "acc2.mvtec_ad.cat.pill.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "90.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9030732860520093
+  },
+  "acc2.mvtec_ad.cat.pill.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "85.1%",
+    "label": "partial",
+    "n": "120 of 141 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.851063829787234
+  },
+  "acc2.mvtec_ad.cat.pill.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "79.3%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 141,
+      "x": 120
+    },
+    "label": "partial",
+    "n": "120 of 141 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7926572271015776
+  },
+  "acc2.mvtec_ad.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "749",
+    "label": "partial",
+    "n": "pooled over 9 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 749
+  },
+  "acc2.mvtec_ad.claim_allowed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "no",
+    "label": "partial",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "no"
+  },
+  "acc2.mvtec_ad.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10.4%",
+    "label": "partial",
+    "n": "28 of 270 good flagged, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.1037037037037037
+  },
+  "acc2.mvtec_ad.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "13.9%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 270,
+      "x": 28
+    },
+    "label": "partial",
+    "n": "28 of 270 good flagged, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.13941216707721713
+  },
+  "acc2.mvtec_ad.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "28",
+    "label": "partial",
+    "n": "pooled over 9 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 28
+  },
+  "acc2.mvtec_ad.label": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "PARTIAL",
+    "label": "partial",
+    "n": "",
+    "name": "MVTec AD",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "PARTIAL"
+  },
+  "acc2.mvtec_ad.macro_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.985",
+    "label": "partial",
+    "n": "mean of 9 categories",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.985486320991789
+  },
+  "acc2.mvtec_ad.n_categories": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "9",
+    "label": "partial",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 9
+  },
+  "acc2.mvtec_ad.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "806",
+    "label": "partial",
+    "n": "pooled over 9 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 806
+  },
+  "acc2.mvtec_ad.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "270",
+    "label": "partial",
+    "n": "pooled over 9 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 270
+  },
+  "acc2.mvtec_ad.n_missing": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "6",
+    "label": "partial",
+    "n": "categories not run",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 6
+  },
+  "acc2.mvtec_ad.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92.9%",
+    "label": "partial",
+    "n": "749 of 806 caught, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9292803970223326
+  },
+  "acc2.mvtec_ad.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "91.3%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 806,
+      "x": 749
+    },
+    "label": "partial",
+    "n": "749 of 806 caught, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.912603359306797
+  },
+  "acc2.mvtec_ad.seeds": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3",
+    "label": "partial",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.oracle_note": {
+    "display": "oracle_recall_at_5fa is ORACLE (threshold chosen on the test set) and is never the headline",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "oracle_recall_at_5fa is ORACLE (threshold chosen on the test set) and is never the headline"
+  },
+  "acc2.pass_rule": {
+    "display": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300"
+  },
+  "acc2.run_commit": {
+    "display": "f59331a",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "f59331ad02aa08db9276ceb6412f3d28b1c7248b"
+  },
+  "acc2.status": {
+    "display": "Done",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "done"
+  },
+  "acc2.visa_report.cat.candle.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "38",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 38
+  },
+  "acc2.visa_report.cat.candle.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "6.0%",
+    "label": "published",
+    "n": "3 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.06
+  },
+  "acc2.visa_report.cat.candle.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "14.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 3
+    },
+    "label": "published",
+    "n": "3 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.14783717636418123
+  },
+  "acc2.visa_report.cat.candle.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "3",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.visa_report.cat.candle.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.936",
+    "label": "published",
+    "n": "50 good, 50 defective, mean of 3 seeds",
+    "name": "Candle",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9362666666666666
+  },
+  "acc2.visa_report.cat.candle.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "12",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 12
+  },
+  "acc2.visa_report.cat.candle.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.candle.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.candle.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "71.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7133333333333333
+  },
+  "acc2.visa_report.cat.candle.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "76.0%",
+    "label": "published",
+    "n": "38 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.76
+  },
+  "acc2.visa_report.cat.candle.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "64.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 38
+    },
+    "label": "published",
+    "n": "38 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6403443031678688
+  },
+  "acc2.visa_report.cat.capsules.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "42",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 42
+  },
+  "acc2.visa_report.cat.capsules.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.0%",
+    "label": "published",
+    "n": "0 of 30 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0
+  },
+  "acc2.visa_report.cat.capsules.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "9.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 30,
+      "x": 0
+    },
+    "label": "published",
+    "n": "0 of 30 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.09503385285530414
+  },
+  "acc2.visa_report.cat.capsules.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.visa_report.cat.capsules.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.978",
+    "label": "published",
+    "n": "30 good, 50 defective, mean of 3 seeds",
+    "name": "Capsules",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9775555555555556
+  },
+  "acc2.visa_report.cat.capsules.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "8",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 8
+  },
+  "acc2.visa_report.cat.capsules.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.capsules.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "30",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 30
+  },
+  "acc2.visa_report.cat.capsules.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "83.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8333333333333334
+  },
+  "acc2.visa_report.cat.capsules.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "84.0%",
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.84
+  },
+  "acc2.visa_report.cat.capsules.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "73.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 42
+    },
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7297799224735874
+  },
+  "acc2.visa_report.cat.cashew.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "43",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 43
+  },
+  "acc2.visa_report.cat.cashew.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.0%",
+    "label": "published",
+    "n": "0 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0
+  },
+  "acc2.visa_report.cat.cashew.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "11.3%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 25,
+      "x": 0
+    },
+    "label": "published",
+    "n": "0 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.11292814500684323
+  },
+  "acc2.visa_report.cat.cashew.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.visa_report.cat.cashew.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.968",
+    "label": "published",
+    "n": "25 good, 50 defective, mean of 3 seeds",
+    "name": "Cashew",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9682666666666666
+  },
+  "acc2.visa_report.cat.cashew.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "7",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 7
+  },
+  "acc2.visa_report.cat.cashew.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.cashew.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "25",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 25
+  },
+  "acc2.visa_report.cat.cashew.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "89.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8933333333333334
+  },
+  "acc2.visa_report.cat.cashew.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "86.0%",
+    "label": "published",
+    "n": "43 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.86
+  },
+  "acc2.visa_report.cat.cashew.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "75.3%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 43
+    },
+    "label": "published",
+    "n": "43 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7530647982687908
+  },
+  "acc2.visa_report.cat.chewinggum.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "48",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 48
+  },
+  "acc2.visa_report.cat.chewinggum.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "12.0%",
+    "label": "published",
+    "n": "3 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.12
+  },
+  "acc2.visa_report.cat.chewinggum.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "28.2%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 25,
+      "x": 3
+    },
+    "label": "published",
+    "n": "3 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.2817225079777141
+  },
+  "acc2.visa_report.cat.chewinggum.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "3",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.visa_report.cat.chewinggum.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.981",
+    "label": "published",
+    "n": "25 good, 50 defective, mean of 3 seeds",
+    "name": "Chewing gum",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9808
+  },
+  "acc2.visa_report.cat.chewinggum.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "2",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 2
+  },
+  "acc2.visa_report.cat.chewinggum.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.chewinggum.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "25",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 25
+  },
+  "acc2.visa_report.cat.chewinggum.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "91.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9133333333333334
+  },
+  "acc2.visa_report.cat.chewinggum.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "96.0%",
+    "label": "published",
+    "n": "48 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.96
+  },
+  "acc2.visa_report.cat.chewinggum.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "87.9%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 48
+    },
+    "label": "published",
+    "n": "48 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8793858445779559
+  },
+  "acc2.visa_report.cat.fryum.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "47",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 47
+  },
+  "acc2.visa_report.cat.fryum.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "4.0%",
+    "label": "published",
+    "n": "1 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.04
+  },
+  "acc2.visa_report.cat.fryum.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "17.6%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 25,
+      "x": 1
+    },
+    "label": "published",
+    "n": "1 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.17612071060451803
+  },
+  "acc2.visa_report.cat.fryum.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "1",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.visa_report.cat.fryum.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.985",
+    "label": "published",
+    "n": "25 good, 50 defective, mean of 3 seeds",
+    "name": "Fryum",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9847999999999999
+  },
+  "acc2.visa_report.cat.fryum.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "3",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.visa_report.cat.fryum.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.fryum.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "25",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 25
+  },
+  "acc2.visa_report.cat.fryum.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "92.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9199999999999999
+  },
+  "acc2.visa_report.cat.fryum.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "94.0%",
+    "label": "published",
+    "n": "47 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.94
+  },
+  "acc2.visa_report.cat.fryum.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "85.2%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 47
+    },
+    "label": "published",
+    "n": "47 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8521628236358187
+  },
+  "acc2.visa_report.cat.macaroni1.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "33",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 33
+  },
+  "acc2.visa_report.cat.macaroni1.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "6.0%",
+    "label": "published",
+    "n": "3 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.06
+  },
+  "acc2.visa_report.cat.macaroni1.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "14.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 3
+    },
+    "label": "published",
+    "n": "3 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.14783717636418123
+  },
+  "acc2.visa_report.cat.macaroni1.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "3",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.visa_report.cat.macaroni1.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.864",
+    "label": "published",
+    "n": "50 good, 50 defective, mean of 3 seeds",
+    "name": "Macaroni 1",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8642666666666666
+  },
+  "acc2.visa_report.cat.macaroni1.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "17",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 17
+  },
+  "acc2.visa_report.cat.macaroni1.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.macaroni1.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.macaroni1.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "58.7%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.5866666666666667
+  },
+  "acc2.visa_report.cat.macaroni1.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "66.0%",
+    "label": "published",
+    "n": "33 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.66
+  },
+  "acc2.visa_report.cat.macaroni1.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "53.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 33
+    },
+    "label": "published",
+    "n": "33 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.534700918935402
+  },
+  "acc2.visa_report.cat.macaroni2.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "6",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 6
+  },
+  "acc2.visa_report.cat.macaroni2.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "2.0%",
+    "label": "published",
+    "n": "1 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.02
+  },
+  "acc2.visa_report.cat.macaroni2.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "9.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 1
+    },
+    "label": "published",
+    "n": "1 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.09139813071969739
+  },
+  "acc2.visa_report.cat.macaroni2.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "1",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.visa_report.cat.macaroni2.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.748",
+    "label": "published",
+    "n": "50 good, 50 defective, mean of 3 seeds",
+    "name": "Macaroni 2",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7482666666666667
+  },
+  "acc2.visa_report.cat.macaroni2.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "44",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 44
+  },
+  "acc2.visa_report.cat.macaroni2.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.macaroni2.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.macaroni2.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "29.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.29333333333333333
+  },
+  "acc2.visa_report.cat.macaroni2.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "12.0%",
+    "label": "published",
+    "n": "6 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.12
+  },
+  "acc2.visa_report.cat.macaroni2.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "5.4%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 6
+    },
+    "label": "published",
+    "n": "6 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.05357140284013068
+  },
+  "acc2.visa_report.cat.pcb1.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "41",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 41
+  },
+  "acc2.visa_report.cat.pcb1.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "4.0%",
+    "label": "published",
+    "n": "2 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.04
+  },
+  "acc2.visa_report.cat.pcb1.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "12.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 2
+    },
+    "label": "published",
+    "n": "2 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.12061415542204414
+  },
+  "acc2.visa_report.cat.pcb1.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "2",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 2
+  },
+  "acc2.visa_report.cat.pcb1.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.977",
+    "label": "published",
+    "n": "50 good, 50 defective, mean of 3 seeds",
+    "name": "PCB 1",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9768
+  },
+  "acc2.visa_report.cat.pcb1.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "9",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 9
+  },
+  "acc2.visa_report.cat.pcb1.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pcb1.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pcb1.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "86.7%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8666666666666667
+  },
+  "acc2.visa_report.cat.pcb1.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "82.0%",
+    "label": "published",
+    "n": "41 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.82
+  },
+  "acc2.visa_report.cat.pcb1.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "70.7%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 41
+    },
+    "label": "published",
+    "n": "41 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7069094193434216
+  },
+  "acc2.visa_report.cat.pcb2.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "34",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 34
+  },
+  "acc2.visa_report.cat.pcb2.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.0%",
+    "label": "published",
+    "n": "0 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0
+  },
+  "acc2.visa_report.cat.pcb2.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "5.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 0
+    },
+    "label": "published",
+    "n": "0 of 50 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.05815507911697227
+  },
+  "acc2.visa_report.cat.pcb2.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.visa_report.cat.pcb2.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.911",
+    "label": "published",
+    "n": "50 good, 50 defective, mean of 3 seeds",
+    "name": "PCB 2",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9112
+  },
+  "acc2.visa_report.cat.pcb2.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "16",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 16
+  },
+  "acc2.visa_report.cat.pcb2.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pcb2.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pcb2.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "71.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7133333333333333
+  },
+  "acc2.visa_report.cat.pcb2.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "68.0%",
+    "label": "published",
+    "n": "34 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.68
+  },
+  "acc2.visa_report.cat.pcb2.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "55.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 34
+    },
+    "label": "published",
+    "n": "34 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.5553767041811581
+  },
+  "acc2.visa_report.cat.pcb3.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "42",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 42
+  },
+  "acc2.visa_report.cat.pcb3.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "2.0%",
+    "label": "published",
+    "n": "1 of 51 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0196078431372549
+  },
+  "acc2.visa_report.cat.pcb3.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "9.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 51,
+      "x": 1
+    },
+    "label": "published",
+    "n": "1 of 51 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.08967153829142849
+  },
+  "acc2.visa_report.cat.pcb3.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "1",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.visa_report.cat.pcb3.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.965",
+    "label": "published",
+    "n": "51 good, 50 defective, mean of 3 seeds",
+    "name": "PCB 3",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9647058823529412
+  },
+  "acc2.visa_report.cat.pcb3.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "8",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 8
+  },
+  "acc2.visa_report.cat.pcb3.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pcb3.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "51",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 51
+  },
+  "acc2.visa_report.cat.pcb3.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "90.7%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9066666666666666
+  },
+  "acc2.visa_report.cat.pcb3.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "84.0%",
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.84
+  },
+  "acc2.visa_report.cat.pcb3.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "73.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 42
+    },
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7297799224735874
+  },
+  "acc2.visa_report.cat.pcb4.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "42",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 42
+  },
+  "acc2.visa_report.cat.pcb4.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.0%",
+    "label": "published",
+    "n": "0 of 51 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0
+  },
+  "acc2.visa_report.cat.pcb4.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "5.7%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 51,
+      "x": 0
+    },
+    "label": "published",
+    "n": "0 of 51 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.05704795236044278
+  },
+  "acc2.visa_report.cat.pcb4.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.visa_report.cat.pcb4.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.991",
+    "label": "published",
+    "n": "51 good, 50 defective, mean of 3 seeds",
+    "name": "PCB 4",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9912418300653595
+  },
+  "acc2.visa_report.cat.pcb4.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "8",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 8
+  },
+  "acc2.visa_report.cat.pcb4.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pcb4.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "51",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 51
+  },
+  "acc2.visa_report.cat.pcb4.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "97.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9733333333333333
+  },
+  "acc2.visa_report.cat.pcb4.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "84.0%",
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.84
+  },
+  "acc2.visa_report.cat.pcb4.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "73.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 42
+    },
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7297799224735874
+  },
+  "acc2.visa_report.cat.pipe_fryum.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "42",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 42
+  },
+  "acc2.visa_report.cat.pipe_fryum.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "4.0%",
+    "label": "published",
+    "n": "1 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.04
+  },
+  "acc2.visa_report.cat.pipe_fryum.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "17.6%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 25,
+      "x": 1
+    },
+    "label": "published",
+    "n": "1 of 25 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.17612071060451803
+  },
+  "acc2.visa_report.cat.pipe_fryum.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "1",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.visa_report.cat.pipe_fryum.image_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.971",
+    "label": "published",
+    "n": "25 good, 50 defective, mean of 3 seeds",
+    "name": "Pipe fryum",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9706666666666667
+  },
+  "acc2.visa_report.cat.pipe_fryum.missed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "8",
+    "label": "published",
+    "n": "of 50 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 8
+  },
+  "acc2.visa_report.cat.pipe_fryum.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "50",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 50
+  },
+  "acc2.visa_report.cat.pipe_fryum.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "25",
+    "label": "published",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 25
+  },
+  "acc2.visa_report.cat.pipe_fryum.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "83.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8333333333333334
+  },
+  "acc2.visa_report.cat.pipe_fryum.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "84.0%",
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.84
+  },
+  "acc2.visa_report.cat.pipe_fryum.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "73.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 50,
+      "x": 42
+    },
+    "label": "published",
+    "n": "42 of 50 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7297799224735874
+  },
+  "acc2.visa_report.caught": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "458",
+    "label": "published",
+    "n": "pooled over 12 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 458
+  },
+  "acc2.visa_report.claim_allowed": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "no",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "no"
+  },
+  "acc2.visa_report.fa_rate": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "3.1%",
+    "label": "published",
+    "n": "15 of 482 good flagged, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.03112033195020747
+  },
+  "acc2.visa_report.fa_ub95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "4.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 482,
+      "x": 15
+    },
+    "label": "published",
+    "n": "15 of 482 good flagged, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.04751621344390196
+  },
+  "acc2.visa_report.false_alarms": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "15",
+    "label": "published",
+    "n": "pooled over 12 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 15
+  },
+  "acc2.visa_report.label": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "CONFIRM",
+    "label": "published",
+    "n": "",
+    "name": "VisA (report split)",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "CONFIRM"
+  },
+  "acc2.visa_report.macro_auroc": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "0.940",
+    "label": "published",
+    "n": "mean of 12 categories",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9395697167755991
+  },
+  "acc2.visa_report.n_categories": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "12",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 12
+  },
+  "acc2.visa_report.n_defect": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "600",
+    "label": "published",
+    "n": "pooled over 12 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 600
+  },
+  "acc2.visa_report.n_good": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "482",
+    "label": "published",
+    "n": "pooled over 12 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 482
+  },
+  "acc2.visa_report.recall": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "76.3%",
+    "label": "published",
+    "n": "458 of 600 caught, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7633333333333333
+  },
+  "acc2.visa_report.recall_lb95": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "73.3%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 600,
+      "x": 458
+    },
+    "label": "published",
+    "n": "458 of 600 caught, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7330255166309911
+  },
+  "acc2.visa_report.seeds": {
+    "caveat": "Config tuned on the VisA tune split, then frozen; scored once on the separate VisA report split.",
+    "display": "3",
+    "label": "published",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
   "bottle.axis.hi": {
     "display": "0.46",
     "inputs": {
@@ -1295,7 +3942,7 @@
     "n": "",
     "note": "Lower bound if the claim rule is met",
     "source": "computed:Clopper-Pearson one-sided 95% lower bound, 281 of 300 caught",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9084514029799071
   },
   "compute.plan.may_lots": {
@@ -1457,7 +4104,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 29
   },
   "evidence.assist_fa_ub95": {
@@ -1471,7 +4118,7 @@
     "label": "computed",
     "n": "59 good",
     "source": "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.049507609888226944
   },
   "evidence.assist_good": {
@@ -1479,7 +4126,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 59
   },
   "evidence.assist_recall_lb95": {
@@ -1493,7 +4140,7 @@
     "label": "computed",
     "n": "29 defective",
     "source": "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9018553723227043
   },
   "explore.ksdd2.caught": {
@@ -1691,7 +4338,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.0
   },
   "fa.0_of_41_upper95": {
@@ -1704,7 +4351,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.07046111727016408
   },
   "fa.1_of_41_observed": {
@@ -1716,7 +4363,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.024390243902439025
   },
   "fa.1_of_41_upper95": {
@@ -1729,7 +4376,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.11055312897984335
   },
   "fa.2_of_41_observed": {
@@ -1741,7 +4388,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.04878048780487805
   },
   "fa.2_of_41_upper95": {
@@ -1754,7 +4401,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.14570550339142996
   },
   "kconfirm.auroc": {
@@ -1891,7 +4538,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:product bar = 90% recall, as in the screw pre-registered bar",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9
   },
   "kconfirm.recall": {
@@ -3919,7 +6566,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0
   },
   "text.000": {
@@ -3927,7 +6574,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": "000"
   },
   "text.001": {
@@ -3935,7 +6582,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": "001"
   },
   "text.0_13": {
@@ -3943,7 +6590,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.13
   },
   "text.0_27": {
@@ -3951,7 +6598,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.27
   },
   "text.0_5": {
@@ -3959,7 +6606,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.5
   },
   "text.0_50": {
@@ -3967,7 +6614,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.5
   },
   "text.0_6": {
@@ -3975,7 +6622,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.6
   },
   "text.0_60": {
@@ -3983,7 +6630,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.6
   },
   "text.0_7": {
@@ -3991,7 +6638,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.7
   },
   "text.0_70": {
@@ -3999,7 +6646,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.7
   },
   "text.0_75": {
@@ -4007,7 +6654,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.75
   },
   "text.0_8": {
@@ -4015,7 +6662,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.8
   },
   "text.0_80": {
@@ -4023,7 +6670,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.8
   },
   "text.0_9": {
@@ -4031,7 +6678,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9
   },
   "text.0_90": {
@@ -4039,7 +6686,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9
   },
   "text.1": {
@@ -4047,7 +6694,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1
   },
   "text.100_0pct": {
@@ -4055,7 +6702,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
   "text.100pct": {
@@ -4063,7 +6710,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
   "text.1024": {
@@ -4071,7 +6718,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1024
   },
   "text.14": {
@@ -4079,7 +6726,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 14
   },
   "text.16": {
@@ -4087,7 +6734,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 16
   },
   "text.1_0": {
@@ -4095,7 +6742,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
   "text.1_00": {
@@ -4103,7 +6750,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
   "text.2": {
@@ -4111,7 +6758,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 2
   },
   "text.2026": {
@@ -4119,7 +6766,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 2026
   },
   "text.224": {
@@ -4127,7 +6774,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 224
   },
   "text.26": {
@@ -4135,7 +6782,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 26
   },
   "text.3": {
@@ -4143,7 +6790,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 3
   },
   "text.4": {
@@ -4151,7 +6798,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 4
   },
   "text.448": {
@@ -4159,7 +6806,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 448
   },
   "text.5": {
@@ -4167,7 +6814,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 5
   },
   "text.5pct": {
@@ -4175,7 +6822,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.05
   },
   "text.64": {
@@ -4183,7 +6830,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 64
   },
   "text.8": {
@@ -4191,7 +6838,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 8
   },
   "text.95pct": {
@@ -4199,7 +6846,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.95
   },
   "tools.example_aql": {
@@ -4207,7 +6854,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
   "tools.example_lot": {
@@ -4215,7 +6862,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 5000
   },
   "tools.example_p": {
@@ -4223,7 +6870,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.01
   },
   "tools.table_source": {
@@ -4239,7 +6886,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 5
   },
   "try.setup.views": {
@@ -4247,7 +6894,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B10 simulated part setup (owner-approved)",
-    "source_commit": "c7e4552759e4bbb1c6e0e80fb1379d90446c8653",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 4
   },
   "tryit.good_000.flagged": {
