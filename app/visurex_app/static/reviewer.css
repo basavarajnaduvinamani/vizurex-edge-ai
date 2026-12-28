@@ -1615,6 +1615,7 @@
 .rv.pg-results .cmp .cchip.dev{border-style:dashed}
 .rv.pg-results .cmp .cchip.proj{border-style:dotted;border-width:2px;color:var(--acc-ink,var(--muted))}
 .rv.pg-results .cmp .cchip.est{border-style:dotted}
+.rv.pg-results .cmp .cchip.prereg{color:var(--ink);border:3px double var(--ink)}
 .rv.pg-results .cmp-key{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--muted);font-size:14px}
 .rv.pg-results .cmp-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
 .rv.pg-results .cmp-c h3,.rv.pg-results .cmp-t{font-size:17px;margin:0 0 8px}
@@ -1756,6 +1757,7 @@
 .rv .reach a.src{color:#cfd5d8;text-decoration-color:#6f777c}
 .rv .reach .rt{color:#cfd5d8;border-color:#6f777c}
 .rv .reach .rt.conf{color:#fff;border-color:#fff}
+.rv .reach .rt.prereg{color:#fff;border:3px double #fff}
 .rv .reach .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;margin:32px 0 0;padding:0;border-top:2px solid #fff}
 .rv .reach .rc{display:flex;flex-direction:column;gap:12px;margin:0;padding:20px 22px 4px 0;min-width:0}
 .rv .reach .rc+.rc{padding-left:22px;border-left:1px solid #3a4246}
