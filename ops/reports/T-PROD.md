@@ -30,3 +30,23 @@ Next action: owner must choose whether to allow the production rebuild of the ap
 
 ## Owner-approved retry
 Updated step 2 explicitly permits a new production build from exact source 88cd5a99a7b8ad26da3c656539c78922a25ccb42. Rollback rechecked before retry: https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app (dpl_3hJszA6GDyBwfCr9oc1cCPqC29ac). Build with --skip-domain, verify candidate content before assigning production domains.
+
+## Retry outcome: DONE
+
+Live: https://visurex-demo.vercel.app
+Production deployment: https://visurex-onboarding-dgif7h7mx-basavarajnaduvinamani34-1831.vercel.app
+Deployment ID: dpl_2Ev1G4pgTbAbnDJYfQvw3JyFxp6Y.
+Exact source: 88cd5a99a7b8ad26da3c656539c78922a25ccb42 (detached worktree verified before build).
+ROLLBACK remains: https://visurex-onboarding-90o5xpdgq-basavarajnaduvinamani34-1831.vercel.app
+
+Execution: npm --prefix app run build:ort; python app/stage_vercel.py --name prod-approved-88cd5a9; vercel deploy --prod --skip-domain --yes (same linked project). Candidate home and results content checked using authenticated Vercel curl before promotion. HTML tags were stripped for visible-text assertions (Model and v2 are separated by a span).
+
+Set project ssoProtection.deploymentType to prod_deployment_urls_and_all_previews: production domains public, preview/deployment URLs remain protected. Promoted the Ready production-target deployment through POST /v10/projects/<project>/promote/<deployment>. No source edits, newer commit, or branch merges.
+
+Unauthenticated checks: all 9 routes HTTP 200: /, /results, /try?step=1, /try?step=5, /evidence, /sampling, /model, /sources, /healthz. Home contains 94.0% and Model v2; results contains What we tested. Source: T-PROD-checks.json.
+
+Headless Chrome home check: visible expected text, no page errors. Screenshot visually reviewed; new home renders with screw image and current results. Source: T-PROD-browser.json and shots/T-PROD/home.png. Final vercel inspect resolves the public alias to dpl_2Ev1G4pgTbAbnDJYfQvw3JyFxp6Y.
+
+Strongest result: approved exact-source production build public; all required route gates pass.
+Weakest gap: this is a release smoke check, not new full functional or hardware validation.
+Next upgrade: none in this task; retain rollback for recovery.

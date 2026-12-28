@@ -14,3 +14,20 @@ Do not say: promoted approved preview; production checks passed; new version liv
 1. Was the approved preview released? No; Vercel rejected direct promotion of a preview-target deployment.
 2. Was the previous live site preserved? Yes; final CLI inspection resolved the public alias to the recorded rollback deployment.
 3. Was a new deployment created? Yes, the CLI created a separate production-target deployment, which has no public aliases and was not accepted as the approved artifact.
+
+## T-PROD owner-approved retry (supersedes blocked release outcome above)
+
+| Fact | Number / value | Source |
+|---|---|---|
+| Approved production source | 88cd5a99a7b8ad26da3c656539c78922a25ccb42 | ops/reports/T-PROD.md |
+| Required public routes passing HTTP 200 | 9/9 | ops/reports/T-PROD-checks.json |
+| Home browser page errors | 0 | ops/reports/T-PROD-browser.json |
+| Live URL | https://visurex-demo.vercel.app | ops/reports/T-PROD.md |
+
+APM: Released the approved reviewer demo with public access and a recorded rollback.
+Pre-doc: No new research result from deployment.
+SDE: Released exact approved source with nine public route checks and a browser screenshot.
+Do not say: full functional suite rerun; hardware tested; new model metrics measured.
+1. Is the approved version live? Yes; exact source and production deployment recorded in T-PROD.md.
+2. What was checked? Nine unauthenticated routes, home/results content and home rendering.
+3. What remains outside this release check? Full workflow regression and physical hardware validation.
