@@ -657,8 +657,11 @@
       "required_categories": 5,
       "image_auroc": 0.9746871334561241,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
-      "ci95": null,
-      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+      "ci95": [
+        0.9604113282971649,
+        0.9865939223423031
+      ],
+      "uncertainty": "1000 within-label image bootstrap draws,paired across k,fixed5categories,seed20261228. Conditional seed0 reference banks;not new-category or reference-seed uncertainty."
     },
     "8": {
       "status": "DONE",
@@ -666,8 +669,11 @@
       "required_categories": 5,
       "image_auroc": 0.9760720321284457,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
-      "ci95": null,
-      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+      "ci95": [
+        0.9619967628251064,
+        0.9874698840786277
+      ],
+      "uncertainty": "1000 within-label image bootstrap draws,paired across k,fixed5categories,seed20261228. Conditional seed0 reference banks;not new-category or reference-seed uncertainty."
     },
     "4": {
       "status": "DONE",
@@ -675,8 +681,11 @@
       "required_categories": 5,
       "image_auroc": 0.9699629153421319,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
-      "ci95": null,
-      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+      "ci95": [
+        0.9542985229955792,
+        0.9832814061826132
+      ],
+      "uncertainty": "1000 within-label image bootstrap draws,paired across k,fixed5categories,seed20261228. Conditional seed0 reference banks;not new-category or reference-seed uncertainty."
     },
     "1": {
       "status": "DONE",
@@ -684,8 +693,11 @@
       "required_categories": 5,
       "image_auroc": 0.9648573157300442,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
-      "ci95": null,
-      "uncertainty": "Macro CI not computed;per-category conditional image bootstrap CIs provided;reference-seed variation unmeasured"
+      "ci95": [
+        0.9488636342701504,
+        0.9790515320134963
+      ],
+      "uncertainty": "1000 within-label image bootstrap draws,paired across k,fixed5categories,seed20261228. Conditional seed0 reference banks;not new-category or reference-seed uncertainty."
     }
   },
   "finished_utc": "2026-12-28T13:22:15Z"

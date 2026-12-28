@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-28T13:22:46Z",
+  "label": "EXPLORATORY",
+  "rows_done": 15,
+  "rows_required": 15,
+  "cpu_status": "NOT RUN",
+  "d_status": "DONE",
+  "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "original_config_unchanged": true,
+  "production": "HOLD",
+  "limits": "No retuning,reruns or independent test claim. Unfinished curve rows remain NOT RUN;no partial5categorymacro."
+}
