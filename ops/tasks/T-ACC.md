@@ -39,3 +39,4 @@ No site deploy/preview during A/B: one push and one "[codex] DONE" comment per p
 - Don't paste numbers into chat beyond a 3-line summary; results.json is the source.
 - If the limit is near: commit checkpoints first, then a one-line status naming the exact resume command.
 - Bars unchanged: tune/report split, freeze before Phase B, 3 seeds, thresholds from normals, CP bounds, every config logged.
+RESUME 11:40: run `python experiments\2026-12-28-accuracy\run_all.py --resume --visa-root <VISA> --mvtec-root <MVTEC> --ksdd2-root <KSDD2> --ad2-root <AD2> *>> artifacts\run_all.log` from experiments/2026-12-28-accuracy/run_all.py (Claude, 4219e32); verify --dry-run first; fix if it disagrees with PROTOCOL.
