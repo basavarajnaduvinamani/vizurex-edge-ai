@@ -686,6 +686,73 @@ ACC2_CONFIG = "experiments/2026-12-28-accuracy/CONFIG.json"
 TESTED_SETS = ("visa_report", "mvtec_ad", "ksdd2")
 
 
+BACKBONE_NAMES = {"dinov2_vits14": "DINOv2 ViT-S/14"}
+
+
+def acc2_settings(add, cfg):
+    """acc2.cfg.*: the frozen Model v2 settings exactly as CONFIG.json records them (for /model#how).
+    Only fields CONFIG.json states are added; nothing is filled in from other runs."""
+    kw = dict(label="rule")
+
+    def put(key, value, display, n=""):
+        add("acc2.cfg." + key, value, display, ACC2_CONFIG, n=n, **kw)
+
+    if cfg.get("backbone") in BACKBONE_NAMES:
+        put("backbone", cfg["backbone"], BACKBONE_NAMES[cfg["backbone"]], n="frozen encoder")
+    if isinstance(cfg.get("res"), int):
+        put("res", cfg["res"], str(cfg["res"]), n="input resolution, px")
+    overrides = {c: o["res"] for c, o in (cfg.get("overrides") or {}).get("visa", {}).items() if "res" in o}
+    if overrides:
+        hi = set(overrides.values())
+        assert len(hi) == 1, overrides
+        hi = hi.pop()
+        put("res_override", hi, str(hi), n="input resolution for the listed VisA categories, px")
+        put("res_override_n", len(overrides), str(len(overrides)), n="VisA categories at the higher resolution")
+        put("res_override_cats", sorted(overrides), ", ".join(sorted(overrides)))
+    if isinstance(cfg.get("layers"), str):
+        put("layers", cfg["layers"], cfg["layers"], n="encoder layer used for patch features")
+    if isinstance(cfg.get("rot"), int):
+        put("rot", cfg["rot"], str(cfg["rot"]), n="reference rotation setting, degrees")
+    if isinstance(cfg.get("fp16"), bool):
+        put("precision", "fp16" if cfg["fp16"] else "fp32", "FP16" if cfg["fp16"] else "FP32")
+    if isinstance(cfg.get("coreset"), int):
+        put("coreset", cfg["coreset"], str(cfg["coreset"]), n="coreset setting (0 = every reference patch kept)")
+    if isinstance(cfg.get("mask"), str):
+        put("mask", cfg["mask"], cfg["mask"], n="background mask setting")
+    if isinstance(cfg.get("pct"), (int, float)):
+        put("pct", cfg["pct"], f'{cfg["pct"]:.0f}', n="threshold percentile of good-image scores")
+    if isinstance(cfg.get("pixel_side"), int):
+        put("pixel_side", cfg["pixel_side"], str(cfg["pixel_side"]), n="side of the pixel-metric grid, px")
+    if isinstance(cfg.get("weights"), str):
+        put("weights", cfg["weights"], cfg["weights"])
+    if isinstance(cfg.get("dinov2_source_commit"), str):
+        put("dinov2_commit", cfg["dinov2_source_commit"], cfg["dinov2_source_commit"][:7])
+    if isinstance(cfg.get("weight_sha256"), str):
+        put("weight_sha8", cfg["weight_sha256"], cfg["weight_sha256"][:8])
+    if isinstance(cfg.get("product_reference_seed"), int):
+        put("product_seed", cfg["product_reference_seed"], str(cfg["product_reference_seed"]))
+    calib = cfg.get("calibration") or ""
+    m = re.search(r"(\d+)% of remaining", calib)
+    if m:
+        put("calib_frac", int(m.group(1)) / 100, m.group(1) + "%",
+            n="share of the remaining good training images held out to set the threshold")
+
+
+ACC2_PREDICTIONS = "experiments/2026-12-28-accuracy/PREDICTIONS.md"
+
+
+def acc2_predictions(add):
+    """The VisA held-out macro AUROC written down before the held-out half was scored (PREDICTIONS.md)."""
+    file = ROOT / ACC2_PREDICTIONS
+    if not file.is_file():
+        return
+    m = re.search(r"VisA H macro point prior: ([0-9.]+)", file.read_text(encoding="utf-8"))
+    if m:
+        value = float(m.group(1))
+        add("acc2.pred.visa_h_auroc", value, auc(value), ACC2_PREDICTIONS, label="rule",
+            n="VisA held-out macro image AUROC expected before scoring (tune-half result, with selection optimism)")
+
+
 def tested(add, values, code_sha=None):
     """tested.* totals over the Model v2 datasets, plus the frozen config's reference count and latency gate.
     Every total is a sum of keys already in results.json; nothing is shown when Model v2 is not merged."""
@@ -701,7 +768,9 @@ def tested(add, values, code_sha=None):
                 n=f'p95 over {cfg["latency_n"]} timed runs, development laptop')
             add("acc2.latency_n", cfg["latency_n"], str(cfg["latency_n"]), ACC2_CONFIG, label="development")
         if isinstance(cfg.get("latency_bar_ms"), (int, float)):
-            add("acc2.latency_bar_ms", cfg["latency_bar_ms"], f'{cfg["latency_bar_ms"]:.0f}', ACC2_CONFIG, label="rule")
+            add("acc2.latency_bar_ms", cfg["latency_bar_ms"], f'{cfg["latency_bar_ms"]:,.0f}', ACC2_CONFIG, label="rule")
+        acc2_settings(add, cfg)
+        acc2_predictions(add)
     sets = [d for d in TESTED_SETS if f"acc2.{d}.n_good" in values]
     if not sets:
         return
@@ -1342,7 +1411,22 @@ def generate():
             value, display, "rule:T-B3 approved mockup presentation and fixed method",
             label="rule", commit=code_sha)
     add("probe.commit_short", source_commit(probe), source_commit(probe)[:7], probe)
+    group_counts(values)
     return values
+
+
+# Count keys (images, defects, caught, references, ...) read better with thousands separators: 4,057 not 4057.
+# Pixel sizes, byte sizes, years and other non-count values keep their plain display.
+COUNT_LEAVES = {"caught", "missed", "false_alarms", "n_defect", "n_good", "defects", "good", "images",
+                "distinct_images", "image_scores", "references", "bank_patches", "claim_caught", "claim_defects"}
+
+
+def group_counts(values):
+    for key, row in values.items():
+        v = row["value"]
+        if (key.rsplit(".", 1)[-1] in COUNT_LEAVES and isinstance(v, int) and not isinstance(v, bool)
+                and abs(v) >= 1000 and row["display"] == str(v)):
+            row["display"] = f"{v:,}"
 
 
 if __name__ == "__main__":

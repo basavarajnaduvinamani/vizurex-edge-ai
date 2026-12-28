@@ -126,17 +126,15 @@ def test_overview_names_the_best_result_from_keys():
     d = lambda k: values[k]["display"]
     assert items == [
         "What we tested: {} test images across {} categories".format(d("tested.distinct_images"), d("tested.n_categories")),
-        "VisA (held-out half), Model v2: {} of {} defects caught, {} of {} good flagged".format(
-            d("acc2.visa_report.caught"), d("acc2.visa_report.n_defect"), d("acc2.visa_report.false_alarms"),
-            d("acc2.visa_report.n_good")),
         "Pre-registered KolektorSDD2 check: passed, {} of {} defects caught".format(d("kconfirm.caught"), d("kconfirm.n_defect")),
-        "Screw, Model v2: AUROC {} → {}; {} of {} defects caught; a fixed jig is the next step".format(
-            d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc"), d("acc2.mvtec_ad.cat.screw.caught"),
-            d("acc2.mvtec_ad.cat.screw.n_defect")),
-        "Pre-registered screw test: missed its bar, published as is",
+        "Screw: pre-registered test missed its bar; Model v2 lifted it from {} to {} AUROC".format(
+            d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc")),
         "All sources"]
-    assert 'href="/results#acc2"' in line and 'href="/results#prereg"' in line and 'href="/results#hardest"' in line
-    assert 'href="/results#kconfirm"' in line and 'href="/results#tested"' in line
+    assert d("tested.distinct_images") == "4,057"
+    assert 'href="/results#prereg"' in line and 'href="/results#kconfirm"' in line and 'href="/results#tested"' in line
+    ran = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.search(r'<p class="hl-ran".*?</p>', text, re.S).group())).strip()
+    assert ran == "Built with One laptop GPU (GTX 1650, {} GB) · no training · {} good photos per part, no defect examples · {} ms per image (p95)".format(
+        d("compute.fact.gpu_gb"), d("acc2.k"), d("acc2.latency_p95_ms"))
     results = get("/results")
     assert 'id="ksdd2"' in results and 'id="prereg"' in results
 

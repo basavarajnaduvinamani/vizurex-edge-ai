@@ -1,10 +1,12 @@
 {% extends 'reviewer/base.html' %}
 {% from 'reviewer/_num.html' import num, src, xm, caveat with context %}
 {% block main %}
-<main id="main-content" class="wrap tool mcard"><div class="phead"><div><span class="tag dash">Exploratory model · not a claim</span><h1>Model card</h1></div>
-<p>The model behind Try it, as its export describes it. Every number below is read from results.json and links to its source. Encoder {{ num('card.encoder_sha8') }} · exported at commit {{ num('card.export_commit') }} on {{ num('card.created') }}.</p></div>
+<main id="main-content" class="wrap tool mcard"><div class="phead"><div>{% if acc2 and 'acc2.cfg.backbone' in results %}<span class="tag dash">Model <span data-ui-ordinal>v2</span>: frozen · Try it model: exploratory, not a claim</span>{% else %}<span class="tag dash">Exploratory model · not a claim</span>{% endif %}<h1>Model card</h1></div>
+<p>{% if acc2 and 'acc2.cfg.backbone' in results %}Two models appear on this site. <b>Model <span data-ui-ordinal>v2</span></b>, the frozen model behind the benchmark results: <a href="#how">how it works</a>, first below. <b>The Try it model</b>, an earlier exploratory export that runs in the browser: its card follows. {% else %}The model behind Try it, as its export describes it. {% endif %}Every number below is read from results.json and links to its source.</p></div>
+{% include 'reviewer/_how.html' %}
+<p class="mc-sub" id="tryit-model" data-src-scope><b>Try it model</b> (exploratory, runs in the browser) · encoder {{ num('card.encoder_sha8') }} · exported at commit {{ num('card.export_commit') }} on {{ num('card.created') }} {{ src('card.encoder_sha8', 'bank.json') }}</p>
 {% call caveat() %}Settings ({{ num('card.input_px') }} px, k={{ num('card.k') }}) were chosen after the published run. The pre-registered run and the published baseline below are the evidence.{% endcall %}
-<section class="blk mc2" aria-labelledby="mc-model"><div><h2 id="mc-model">Model</h2>
+<section class="blk mc2" aria-labelledby="mc-model"><div><h2 id="mc-model">Model{% if acc2 and 'acc2.cfg.backbone' in results %} · Try it export{% endif %}</h2>
 <dl class="kv num">
 <div><dt>Backbone</dt><dd>{{ num('card.backbone') }}<small>DINOv{{ num('text.2') }} ViT-S/{{ num('text.14') }} via timm, frozen; no training on any part</small></dd></div>
 <div><dt>Input</dt><dd>Resize to {{ num('card.resize_px') }} px, centre crop {{ num('card.input_px') }} px, ImageNet normalisation<small>{{ num('card.patch_grid') }} × {{ num('card.patch_grid') }} patches of {{ num('text.14') }} px, {{ num('card.dim') }} features each</small></dd></div>

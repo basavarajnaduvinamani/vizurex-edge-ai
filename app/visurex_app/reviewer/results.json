@@ -1,4 +1,145 @@
 {
+  "acc2.cfg.backbone": {
+    "display": "DINOv2 ViT-S/14",
+    "label": "rule",
+    "n": "frozen encoder",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "dinov2_vits14"
+  },
+  "acc2.cfg.calib_frac": {
+    "display": "20%",
+    "label": "rule",
+    "n": "share of the remaining good training images held out to set the threshold",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.2
+  },
+  "acc2.cfg.coreset": {
+    "display": "0",
+    "label": "rule",
+    "n": "coreset setting (0 = every reference patch kept)",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.cfg.dinov2_commit": {
+    "display": "7764ea0",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+  },
+  "acc2.cfg.layers": {
+    "display": "last",
+    "label": "rule",
+    "n": "encoder layer used for patch features",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "last"
+  },
+  "acc2.cfg.mask": {
+    "display": "auto",
+    "label": "rule",
+    "n": "background mask setting",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "auto"
+  },
+  "acc2.cfg.pct": {
+    "display": "96",
+    "label": "rule",
+    "n": "threshold percentile of good-image scores",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 96.0
+  },
+  "acc2.cfg.pixel_side": {
+    "display": "256",
+    "label": "rule",
+    "n": "side of the pixel-metric grid, px",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 256
+  },
+  "acc2.cfg.precision": {
+    "display": "FP32",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "fp32"
+  },
+  "acc2.cfg.product_seed": {
+    "display": "0",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.cfg.res": {
+    "display": "448",
+    "label": "rule",
+    "n": "input resolution, px",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 448
+  },
+  "acc2.cfg.res_override": {
+    "display": "672",
+    "label": "rule",
+    "n": "input resolution for the listed VisA categories, px",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 672
+  },
+  "acc2.cfg.res_override_cats": {
+    "display": "macaroni2, pcb1, pcb2, pcb3",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": [
+      "macaroni2",
+      "pcb1",
+      "pcb2",
+      "pcb3"
+    ]
+  },
+  "acc2.cfg.res_override_n": {
+    "display": "4",
+    "label": "rule",
+    "n": "VisA categories at the higher resolution",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 4
+  },
+  "acc2.cfg.rot": {
+    "display": "45",
+    "label": "rule",
+    "n": "reference rotation setting, degrees",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 45
+  },
+  "acc2.cfg.weight_sha8": {
+    "display": "b938bf1b",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "acc2.cfg.weights": {
+    "display": "hub",
+    "label": "rule",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/CONFIG.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "hub"
+  },
   "acc2.claim_caught": {
     "display": "281",
     "label": "rule",
@@ -294,7 +435,7 @@
     "value": 3
   },
   "acc2.latency_bar_ms": {
-    "display": "1000",
+    "display": "1,000",
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/CONFIG.json",
@@ -2239,7 +2380,7 @@
   },
   "acc2.mvtec_ad.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1154",
+    "display": "1,154",
     "label": "development",
     "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2317,7 +2458,7 @@
   },
   "acc2.mvtec_ad.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "1258",
+    "display": "1,258",
     "label": "development",
     "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -2380,6 +2521,14 @@
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "a9f58534205cffd9446ee02454457211dcc537a0",
     "value": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300"
+  },
+  "acc2.pred.visa_h_auroc": {
+    "display": "95.1%",
+    "label": "rule",
+    "n": "VisA held-out macro image AUROC expected before scoring (tune-half result, with selection optimism)",
+    "source": "experiments/2026-12-28-accuracy/PREDICTIONS.md",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9508814814814815
   },
   "acc2.run_commit": {
     "display": "403b5e7",
@@ -4746,7 +4895,7 @@
     "value": "vit_small_patch14_dinov2.lvd142m"
   },
   "card.bank_patches": {
-    "display": "16384",
+    "display": "16,384",
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/model/bank.json",
@@ -5886,7 +6035,7 @@
     "value": 406
   },
   "kdemo.calib.references": {
-    "display": "1668",
+    "display": "1,668",
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/ksdd2/calibration.json",
@@ -7703,7 +7852,7 @@
     "value": 41
   },
   "tested.distinct_images": {
-    "display": "4057",
+    "display": "4,057",
     "label": "computed",
     "n": "",
     "source": "computed:tested.images + kconfirm.n_defect (never-scored KolektorSDD2 defects; its good images are the KolektorSDD2 test normals already counted)",
@@ -7711,7 +7860,7 @@
     "value": 4057
   },
   "tested.image_scores": {
-    "display": "11433",
+    "display": "11,433",
     "label": "computed",
     "n": "",
     "source": "computed:tested.images x tested.seeds (every test image scored once per seed)",
@@ -7719,7 +7868,7 @@
     "value": 11433
   },
   "tested.images": {
-    "display": "3811",
+    "display": "3,811",
     "label": "computed",
     "n": "",
     "source": "computed:tested.n_good + tested.n_defect (visa_report + mvtec_ad + ksdd2)",
@@ -7743,7 +7892,7 @@
     "value": 3
   },
   "tested.n_defect": {
-    "display": "1968",
+    "display": "1,968",
     "label": "computed",
     "n": "",
     "source": "computed:sum of n_defect over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
@@ -7751,7 +7900,7 @@
     "value": 1968
   },
   "tested.n_good": {
-    "display": "1843",
+    "display": "1,843",
     "label": "computed",
     "n": "",
     "source": "computed:sum of n_good over the frozen-run datasets (visa_report + mvtec_ad + ksdd2)",
@@ -9959,7 +10108,7 @@
   },
   "visa.k16.defects": {
     "caveat": "VisA (Zou et al., ECCV 2022), CC BY 4.0; single seed, not pre-registered; smoke run",
-    "display": "1200",
+    "display": "1,200",
     "label": "exploratory",
     "n": "pooled over 12 categories",
     "source": "experiments/2026-12-27-visa/results.csv",

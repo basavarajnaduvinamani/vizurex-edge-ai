@@ -50,7 +50,7 @@ def test_sources_and_rounding():
         value, display = row["value"], row["display"]
         if isinstance(value, (int, float)):
             percent = display.endswith("%")
-            number = display.rstrip("%")
+            number = display.rstrip("%").replace(",", "")
             decimals = len(number.split(".")[1]) if "." in number else 0
             assert number == f"{value * (100 if percent else 1):.{decimals}f}", key
     for key, expected in (("mvtec.macro_auroc_k8", "95.6%"),

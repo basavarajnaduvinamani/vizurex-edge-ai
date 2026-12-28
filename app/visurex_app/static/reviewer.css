@@ -1675,3 +1675,38 @@
 .rv.pg-results .tscroll table.tstt :is(th,td)+:is(th,td){padding-left:10px}
 @media (max-width:760px){.rv.pg-results .tested .tst-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.rv.pg-results .tested .tst-strip>div:nth-child(3){padding-left:0;border-left:0}.rv.pg-results .tested .tst-strip>div:nth-child(n+3){border-top:1px solid var(--rule)}.rv.pg-results .tested .tst-strip dd:not(.tst-p){font-size:28px}}
 .rv.pg-results .tstt th{white-space:normal;vertical-align:bottom}.rv.pg-results .tstt th.r{max-width:8.5em}
+/* Overview hero: what the results ran on (label + tabular values), then the one-line AUROC definition. */
+.rv.pg-landing .hl p.hl-ran{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 12px;max-width:none;margin:0;padding:9px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.rv.pg-landing .hl p.hl-ran .hl-k{flex:none;font:600 11px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rv.pg-landing .hl p.hl-ran .hl-v{min-width:0;font-variant-numeric:tabular-nums}
+.rv.pg-landing .hl p.hl-ran .hl-v>i{font-style:normal;color:var(--m3);margin:0 6px}
+.rv.pg-landing .hl p.hl-ran .hl-v>span{white-space:nowrap}
+.rv.pg-landing .hl p.hl-ran .hl-v>span.hl-s{margin-left:10px}
+.rv.pg-landing .hl p.hl-ran .hl-v data{font-weight:600;color:var(--ink)}
+.rv.pg-landing .hl p.hl-ran .hl-s{color:var(--muted)}
+.rv.pg-landing .hl p.hl-ran+p.hl-n{padding-top:4px}
+@media (max-width:760px){.rv.pg-landing .hl p.hl-ran{flex-direction:column;gap:2px}.rv.pg-landing .hl p.hl-ran .hl-v>i{display:none}.rv.pg-landing .hl p.hl-ran .hl-v{display:flex;flex-direction:column;gap:1px}.rv.pg-landing .hl p.hl-ran .hl-v>span{white-space:normal}.rv.pg-landing .hl p.hl-ran .hl-v>span.hl-s{margin-left:0}}
+@media (min-width:1081px){.rv.pg-landing .hero .side>p:not(.ctanote){max-width:54ch;margin:22px 0 26px}.rv.pg-landing .hero .side ul.best{margin:10px 0 18px}.rv.pg-landing .hero .side ul.best li.best-s{order:1}.rv.pg-landing .hero .side ul.best li:not(:first-child):not(.best-s){order:2}}
+/* /model#how: Model v2 pipeline, protocol and compute, settings table, comparison. */
+.rv .mcard .how{margin-top:8px}
+.rv .mcard .how-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.rv .mcard .how-steps>li{display:flex;gap:10px;padding:14px 14px 16px 0;min-width:0}
+.rv .mcard .how-steps>li+li{padding-left:14px;border-left:1px solid var(--rule)}
+.rv .mcard .how-steps em{flex:none;font:600 12px/20px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;width:22px;height:22px;text-align:center;border:1px solid var(--ink);border-radius:50%;color:var(--ink)}
+.rv .mcard .how-steps b{display:block;font-size:16px;margin:1px 0 6px}
+.rv .mcard .how-steps p{margin:0;font-size:14px;line-height:1.5;color:var(--ink2);max-width:none}
+.rv .mcard .how-steps p .src{white-space:nowrap}
+.rv .mcard .how-note{margin:10px 0 0;font-size:13px;color:var(--muted);max-width:none}
+.rv .mcard .how-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:28px}
+.rv .mcard .how-cols h3,.rv .mcard .how-h3{font-size:17px;margin:0 0 8px}
+.rv .mcard .how-h3{margin-top:32px}
+.rv .mcard .how-l{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.rv .mcard .how-l li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.5}
+.rv .mcard .how-l li .src{flex:none;white-space:nowrap}
+.rv .mcard .how-t td:first-child{color:var(--muted);white-space:nowrap}
+.rv .mcard .how-t td:last-child,.rv .mcard .how-c td:last-child{white-space:nowrap}
+.rv .mcard .how-c td .tag{white-space:nowrap}
+.rv .mcard .mc-sub{margin:40px 0 0;padding-top:18px;border-top:2px solid var(--ink);font-size:15px;max-width:none}
+@media (max-width:1080px){.rv .mcard .how-steps{grid-template-columns:minmax(0,1fr)}.rv .mcard .how-steps>li+li{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.rv .mcard .how-cols{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media (max-width:760px){.rv .mcard .how-l li{flex-direction:column;gap:2px}.rv .mcard .tscroll .t.how-t,.rv .mcard .tscroll .t.how-c{min-width:560px}}
+.rv .mcard .tscroll table.how-c :is(th,td)+:is(th,td),.rv .mcard .tscroll table.how-t :is(th,td)+:is(th,td){padding-left:16px}
