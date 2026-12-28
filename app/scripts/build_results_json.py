@@ -805,7 +805,7 @@ def breakdown(add, folder=None):
     for (model, kind), seeds in sorted(per_type.items()):
         rel = seeds[0]["src"]
         P = f"breakdown.{model}.{kind}."
-        mean = sum(s["recall"] for s in seeds) / len(seeds)
+        mean = math.fsum(s["recall"] for s in seeds) / len(seeds)  # exact sum: same bytes on every OS and file order
         label = "exploratory" if model == "exp" else "published"
         add(P + "recall", mean, f"{mean * 100:.0f}%", rel, label=label, n=f"{len(seeds)} seeds" if len(seeds) > 1 else "")
         add(P + "seeds", len(seeds), str(len(seeds)), rel, label=label)
