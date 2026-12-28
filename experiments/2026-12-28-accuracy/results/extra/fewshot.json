@@ -222,7 +222,34 @@
       "category": "screw",
       "k": 1,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 0.8895265423242468,
+      "image_auroc_ci95": [
+        0.8313076450092232,
+        0.9368876819020292
+      ],
+      "caught": 69,
+      "n_defect": 119,
+      "false_alarms": 1,
+      "n_good": 41,
+      "recall_cp95": [
+        0.4858974571681559,
+        0.6696964588361524
+      ],
+      "fa_cp95": [
+        0.0006173168932865188,
+        0.12855402038414626
+      ],
+      "threshold": 0.24087927746772764,
+      "n_cal": 54,
+      "wall_time_s": 9.914000499993563,
+      "shared_extraction_wall_s": 0,
+      "config_override": {
+        "k": 1
+      },
+      "finished_utc": "2026-12-28T13:18:10Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\screw_k1\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     },
     {
       "category": "metal_nut",
@@ -329,7 +356,7 @@
     },
     "1": {
       "status": "NOT RUN",
-      "n_categories": 0,
+      "n_categories": 1,
       "required_categories": 5,
       "image_auroc": null,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
