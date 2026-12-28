@@ -77,3 +77,23 @@ Next upgrade: none requested; keep the rollback deployment available.
 Status: DOING. Approved source e931e9270d0bb3ba4d8143b2f36cef3e9a804cd0.
 ROLLBACK: https://visurex-onboarding-rgjpyxgoz-basavarajnaduvinamani34-1831.vercel.app
 Rollback deployment ID: dpl_EZ54pRq7Cyu2qjJLxqasW2M5hKCf. Resolved from the public alias before deployment.
+
+### T-PROD3 outcome: DONE after rollback and verified re-promotion
+
+Exact source: e931e9270d0bb3ba4d8143b2f36cef3e9a804cd0.
+Live: https://visurex-demo.vercel.app
+Deployment: https://visurex-onboarding-f34kjgzkr-basavarajnaduvinamani34-1831.vercel.app
+Deployment ID: dpl_2fpUCPoZ42sTbW1C6H3UkZrLoT2S.
+ROLLBACK: https://visurex-onboarding-rgjpyxgoz-basavarajnaduvinamani34-1831.vercel.app (dpl_EZ54pRq7Cyu2qjJLxqasW2M5hKCf).
+
+Built from the exact detached source: npm --prefix app run build:ort; python app/stage_vercel.py --name prod-site-e931e92; vercel deploy --prod --yes, same linked project/settings.
+
+Initial public home check returned the previous copy (required new headings absent; Missed by present). Rolled back immediately; CLI confirmed rollback, and subsequent inspection resolved the old deployment. Initial failure preserved in T-PROD3-initial-checks.json.
+
+Diagnostic authenticated request to the new deployment's own URL passed all three new-copy checks (What it catches=true, path toward 100%=true, Missed by=false). The differing public response was consistent with domain propagation. Re-promoted the SAME production deployment via API (no rebuild), waited for vercel inspect of the public alias to resolve its exact deployment ID, then checked all required routes again. No source edits or gate weakening.
+
+Final unauthenticated checks: 9/9 HTTP 200: /, /results, /try?step=1, /try?step=5, /evidence, /sampling, /model, /sources, /healthz. All 8 HTML pages show both author and guidance footer text. Home shows 94.0%, What it catches, path toward 100%; does not contain Missed by. Full source: T-PROD3-checks.json. Public access verified without credentials. No code/model/results changes or branch merges performed by Codex. Existing suites not rerun for this deployment-only task.
+
+Strongest result: approved site update public and all required gates pass.
+Weakest gap: initial alias propagation briefly returned previous copy; rollback and recovery recorded.
+Next upgrade: await resolved deployment identity before future public content checks.

@@ -47,3 +47,20 @@ Do not say: new model improvement; full functional suite rerun; physical-device 
 1. What changed? Footer credits in owner-approved commit c4143cd.
 2. What was checked? Nine public routes, footer strings on eight HTML pages, and existing home markers.
 3. How can it be recovered? Roll back to the deployment recorded in T-PROD.md for T-PROD2.
+
+## T-PROD3: site update release
+
+| Fact | Number / value | Source |
+|---|---|---|
+| Approved source | e931e9270d0bb3ba4d8143b2f36cef3e9a804cd0 | ops/reports/T-PROD.md |
+| Final public routes passing | 9/9 | ops/reports/T-PROD3-checks.json |
+| HTML pages with footer checks passing | 8/8 | ops/reports/T-PROD3-checks.json |
+| Initial failed home gate | 1 | ops/reports/T-PROD3-initial-checks.json |
+
+APM: Released approved reviewer-site copy with a recorded rollback and recovery.
+Pre-doc: No new experimental result.
+SDE: Released exact approved source and verified all nine public routes after domain resolution.
+Do not say: no release issue occurred; new model/result changes; full regression or hardware test rerun.
+1. Did the first check pass? No; old home copy was returned and rollback was immediate.
+2. What recovered it? Verified candidate directly, re-promoted same build, waited for exact public alias identity, reran all gates.
+3. What remains outside these checks? Full workflow regression and physical hardware validation.

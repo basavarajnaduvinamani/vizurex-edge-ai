@@ -1,0 +1,17 @@
+{
+  "checkedUtc": "2026-12-28T19:01:06.817Z",
+  "source": "e931e9270d0bb3ba4d8143b2f36cef3e9a804cd0",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "pass": false,
+      "author": true,
+      "guides": true,
+      "home94": true,
+      "catches": false,
+      "path100": false,
+      "noMissedBy": false
+    }
+  ]
+}
