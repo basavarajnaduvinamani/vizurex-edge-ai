@@ -1,0 +1,339 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "pill",
+      "seed": 0,
+      "n_defect": 141,
+      "n_good": 26,
+      "auroc": 0.9789961811238407,
+      "threshold": 0.18507433843612672,
+      "caught": 120,
+      "recall": 0.851063829787234,
+      "recall_cp95": [
+        0.781388857534873,
+        0.905379821659223
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.038461538461538464,
+      "fa_cp95": [
+        0.0009732878933350303,
+        0.19636964676253896
+      ],
+      "oracle_recall_at_5fa": 0.9574468085106383,
+      "oracle_fa": 0.038461538461538464,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 19,
+          "n": 25,
+          "recall": 0.76,
+          "cp95": [
+            0.5487119821833135,
+            0.9064355606682571
+          ]
+        },
+        "combined": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "contamination": {
+          "caught": 19,
+          "n": 21,
+          "recall": 0.9047619047619048,
+          "cp95": [
+            0.6962255930860758,
+            0.9882506821155542
+          ]
+        },
+        "crack": {
+          "caught": 16,
+          "n": 26,
+          "recall": 0.6153846153846154,
+          "cp95": [
+            0.40570753529859144,
+            0.7977397563449796
+          ]
+        },
+        "faulty_imprint": {
+          "caught": 17,
+          "n": 19,
+          "recall": 0.8947368421052632,
+          "cp95": [
+            0.668623335543234,
+            0.9869878356282226
+          ]
+        },
+        "pill_type": {
+          "caught": 9,
+          "n": 9,
+          "recall": 1.0,
+          "cp95": [
+            0.6637328831200571,
+            1.0
+          ]
+        },
+        "scratch": {
+          "caught": 23,
+          "n": 24,
+          "recall": 0.9583333333333334,
+          "cp95": [
+            0.7887983165430269,
+            0.9989456475545303
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9498022367703219,
+        0.9978177850518276
+      ],
+      "recall_bootstrap_ci95": [
+        0.7943262411347518,
+        0.9078014184397163
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.11538461538461539
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "pill",
+      "seed": 1,
+      "n_defect": 141,
+      "n_good": 26,
+      "auroc": 0.9738134206219312,
+      "threshold": 0.17921912074089053,
+      "caught": 127,
+      "recall": 0.900709219858156,
+      "recall_cp95": [
+        0.8390197377707314,
+        0.944645838522637
+      ],
+      "false_alarms": 2,
+      "false_alarm_rate": 0.07692307692307693,
+      "fa_cp95": [
+        0.009455391003712744,
+        0.25130291669537386
+      ],
+      "oracle_recall_at_5fa": 0.8297872340425532,
+      "oracle_fa": 0.038461538461538464,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 19,
+          "n": 25,
+          "recall": 0.76,
+          "cp95": [
+            0.5487119821833135,
+            0.9064355606682571
+          ]
+        },
+        "combined": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "contamination": {
+          "caught": 21,
+          "n": 21,
+          "recall": 1.0,
+          "cp95": [
+            0.8389023847809204,
+            1.0
+          ]
+        },
+        "crack": {
+          "caught": 22,
+          "n": 26,
+          "recall": 0.8461538461538461,
+          "cp95": [
+            0.6513212144646386,
+            0.9564365234610761
+          ]
+        },
+        "faulty_imprint": {
+          "caught": 16,
+          "n": 19,
+          "recall": 0.8421052631578947,
+          "cp95": [
+            0.6042154487333258,
+            0.9661737509982353
+          ]
+        },
+        "pill_type": {
+          "caught": 9,
+          "n": 9,
+          "recall": 1.0,
+          "cp95": [
+            0.6637328831200571,
+            1.0
+          ]
+        },
+        "scratch": {
+          "caught": 23,
+          "n": 24,
+          "recall": 0.9583333333333334,
+          "cp95": [
+            0.7887983165430269,
+            0.9989456475545303
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9459901800327333,
+        0.9934533551554828
+      ],
+      "recall_bootstrap_ci95": [
+        0.851063829787234,
+        0.9432624113475178
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.19230769230769232
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "pill",
+      "seed": 2,
+      "n_defect": 141,
+      "n_good": 26,
+      "auroc": 0.9686306601200219,
+      "threshold": 0.20337770771980285,
+      "caught": 116,
+      "recall": 0.8226950354609929,
+      "recall_cp95": [
+        0.7494889171899428,
+        0.8818480167033378
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.038461538461538464,
+      "fa_cp95": [
+        0.0009732878933350303,
+        0.19636964676253896
+      ],
+      "oracle_recall_at_5fa": 0.9219858156028369,
+      "oracle_fa": 0.038461538461538464,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 14,
+          "n": 25,
+          "recall": 0.56,
+          "cp95": [
+            0.34928163399133577,
+            0.7559763348527919
+          ]
+        },
+        "combined": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "contamination": {
+          "caught": 19,
+          "n": 21,
+          "recall": 0.9047619047619048,
+          "cp95": [
+            0.6962255930860758,
+            0.9882506821155542
+          ]
+        },
+        "crack": {
+          "caught": 19,
+          "n": 26,
+          "recall": 0.7307692307692307,
+          "cp95": [
+            0.5221252103061684,
+            0.884267786708496
+          ]
+        },
+        "faulty_imprint": {
+          "caught": 16,
+          "n": 19,
+          "recall": 0.8421052631578947,
+          "cp95": [
+            0.6042154487333258,
+            0.9661737509982353
+          ]
+        },
+        "pill_type": {
+          "caught": 9,
+          "n": 9,
+          "recall": 1.0,
+          "cp95": [
+            0.6637328831200571,
+            1.0
+          ]
+        },
+        "scratch": {
+          "caught": 22,
+          "n": 24,
+          "recall": 0.9166666666666666,
+          "cp95": [
+            0.7300271984423964,
+            0.9897436587187498
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.94189852700491,
+        0.9888161483906165
+      ],
+      "recall_bootstrap_ci95": [
+        0.7588652482269503,
+        0.8794326241134752
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.11538461538461539
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.9738134206219312,
+  "reference_seed_std_ddof1": 0.005182760501909411,
+  "n_unique_images": 167,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

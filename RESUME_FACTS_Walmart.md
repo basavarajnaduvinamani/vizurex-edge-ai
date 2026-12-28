@@ -31,3 +31,15 @@ APM: retained the product latency requirement and exposed the failed gate. Pre-d
 
 Do not say:150msE2Eachieved,frozenv1validated,Hunseenbyallpreviouswork,PhaseBcomplete,physicalglassesvalidated,pilotimpact.
 Interview1:Why didPhaseBnotrun?Everyeligiblecandidatefailedtheunchangedlatencygate. Interview2:Doesitmeanaccuracyfailed?No;Tperformanceandlatencyareseparate. Interview3:Couldyourerunforabetterlatency?No;thefirstgateiskeptandanyrevisedmodelneedsanexplicitnewversion.
+
+## Owner1000ms decision and deadline checkpoint
+The owner changed the150msbar to1000ms before freeze. Original failed gates remain unchanged;no remeasurement. Freeze: e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1.
+|Fact|Number/status|Source|
+|---|---|---|
+|Ownerlatencyrequirement|1000ms,not a new timing result|experiments/2026-12-28-accuracy/OWNER_DECISION.json|
+|Dataset completion|{"visa": {"status": "COMPLETE", "completed_categories": 12, "missing": []}, "mvtec": {"status": "PARTIAL", "completed_categories": 9, "missing": ["screw", "tile", "toothbrush", "transistor", "wood", "zipper"]}, "ksdd2": {"status": "NOT_RUN", "completed_categories": 0, "missing": ["ksdd2"]}, "mvtec_ad2": {"status": "NOT_RUN", "completed_categories": 0, "missing": []}}|experiments/2026-12-28-accuracy/results/OWNER1000_CHECKPOINT.json|
+|Measured recall/FA andCP95|Per completed category andseed;no missing-category extrapolation|experiments/2026-12-28-accuracy/results/phaseB_results.json|
+
+APM: made the changed owner requirement explicit before freezing. Pre-doc: committed predictions beforeH/B,and retained deadline-incomplete results aspartial. SDE: resumable per-image checkpoints and source-verified reuse.
+Do not say:fullPhaseBcomplete,allMVTeccomplete,KSDD2testedthisversion,glassesvalidated,1000mscamera-to-verdict.
+Interview1:Was thebar changed?Yes,byownerbeforefreeze;oldfailuresremain. Interview2:WasHusedtoselect?No,currentversionselectionusedT;Hwasgloballyseenbyolderwork. Interview3:CanpartialmacrostandforfullMVTec?No.

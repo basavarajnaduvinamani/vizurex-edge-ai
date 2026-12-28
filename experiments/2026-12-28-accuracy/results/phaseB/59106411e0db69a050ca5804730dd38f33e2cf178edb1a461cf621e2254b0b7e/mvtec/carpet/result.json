@@ -1,0 +1,285 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "carpet",
+      "seed": 0,
+      "n_defect": 89,
+      "n_good": 28,
+      "auroc": 1.0,
+      "threshold": 0.16278116822242705,
+      "caught": 89,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.9593991424503682,
+        1.0
+      ],
+      "false_alarms": 3,
+      "false_alarm_rate": 0.10714285714285714,
+      "fa_cp95": [
+        0.022665090639058947,
+        0.2822643957153243
+      ],
+      "oracle_recall_at_5fa": 1.0,
+      "oracle_fa": 0.03571428571428571,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 19,
+          "n": 19,
+          "recall": 1.0,
+          "cp95": [
+            0.8235330881930346,
+            1.0
+          ]
+        },
+        "cut": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "hole": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "metal_contamination": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "thread": {
+          "caught": 19,
+          "n": 19,
+          "recall": 1.0,
+          "cp95": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.2151785714285706
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "carpet",
+      "seed": 1,
+      "n_defect": 89,
+      "n_good": 28,
+      "auroc": 1.0,
+      "threshold": 0.1639628255367276,
+      "caught": 89,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.9593991424503682,
+        1.0
+      ],
+      "false_alarms": 3,
+      "false_alarm_rate": 0.10714285714285714,
+      "fa_cp95": [
+        0.022665090639058947,
+        0.2822643957153243
+      ],
+      "oracle_recall_at_5fa": 1.0,
+      "oracle_fa": 0.03571428571428571,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 19,
+          "n": 19,
+          "recall": 1.0,
+          "cp95": [
+            0.8235330881930346,
+            1.0
+          ]
+        },
+        "cut": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "hole": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "metal_contamination": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "thread": {
+          "caught": 19,
+          "n": 19,
+          "recall": 1.0,
+          "cp95": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.21428571428571427
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "carpet",
+      "seed": 2,
+      "n_defect": 89,
+      "n_good": 28,
+      "auroc": 1.0,
+      "threshold": 0.14801245689392079,
+      "caught": 89,
+      "recall": 1.0,
+      "recall_cp95": [
+        0.9593991424503682,
+        1.0
+      ],
+      "false_alarms": 1,
+      "false_alarm_rate": 0.03571428571428571,
+      "fa_cp95": [
+        0.0009037987556580578,
+        0.18347759754462367
+      ],
+      "oracle_recall_at_5fa": 1.0,
+      "oracle_fa": 0.03571428571428571,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": true,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "color": {
+          "caught": 19,
+          "n": 19,
+          "recall": 1.0,
+          "cp95": [
+            0.8235330881930346,
+            1.0
+          ]
+        },
+        "cut": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "hole": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "metal_contamination": {
+          "caught": 17,
+          "n": 17,
+          "recall": 1.0,
+          "cp95": [
+            0.8049356770309067,
+            1.0
+          ]
+        },
+        "thread": {
+          "caught": 19,
+          "n": 19,
+          "recall": 1.0,
+          "cp95": [
+            0.8235330881930346,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.9999999999999999,
+        1.0
+      ],
+      "recall_bootstrap_ci95": [
+        1.0,
+        1.0
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.10714285714285714
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 1.0,
+  "reference_seed_std_ddof1": 0.0,
+  "n_unique_images": 117,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

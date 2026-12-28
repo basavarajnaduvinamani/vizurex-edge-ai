@@ -2,9 +2,9 @@
   "version": "v1",
   "config_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
   "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
-  "code_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+  "code_commit": "f59331ad02aa08db9276ceb6412f3d28b1c7248b",
   "run_all_sha256": "78de6db4ea6c85c90cd16856a4a46b3f7566016c0b3af1902ae444c35f654746",
-  "generated_utc": "2026-12-28T07:33:05Z",
+  "generated_utc": "2026-12-28T07:49:07Z",
   "headline_rule": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300",
   "oracle_note": "oracle_recall_at_5fa is ORACLE (threshold chosen on the test set) and is never the headline",
   "datasets": {
@@ -1310,17 +1310,8 @@
     },
     "mvtec": {
       "label": "DEVELOPMENT (previously seen)",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "categories_missing": [
-        "bottle",
-        "cable",
-        "capsule",
-        "carpet",
-        "grid",
-        "hazelnut",
-        "leather",
-        "metal_nut",
-        "pill",
         "screw",
         "tile",
         "toothbrush",
@@ -1328,14 +1319,1407 @@
         "wood",
         "zipper"
       ],
-      "categories": {},
+      "categories": {
+        "bottle": {
+          "n_good": 20,
+          "n_defect": 63,
+          "image_auroc": {
+            "mean": 1.0,
+            "std_ddof1": 0.0,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 63,
+                "n": 63,
+                "cp95": [
+                  0.9431276476679837,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 63,
+                "n": 63,
+                "cp95": [
+                  0.9431276476679837,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 63,
+                "n": 63,
+                "cp95": [
+                  0.9431276476679837,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.15,
+                "count": 3,
+                "n": 20,
+                "cp95": [
+                  0.03207093718546371,
+                  0.378926826545314
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.15,
+                "count": 3,
+                "n": 20,
+                "cp95": [
+                  0.03207093718546371,
+                  0.378926826545314
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.15,
+                "count": 3,
+                "n": 20,
+                "cp95": [
+                  0.03207093718546371,
+                  0.378926826545314
+                ]
+              }
+            ],
+            "mean": 0.15
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "broken_large": {
+              "caught": 20,
+              "n": 20,
+              "recall": 1.0,
+              "cp95": [
+                0.8315665290169146,
+                1.0
+              ]
+            },
+            "broken_small": {
+              "caught": 22,
+              "n": 22,
+              "recall": 1.0,
+              "cp95": [
+                0.8456274871844254,
+                1.0
+              ]
+            },
+            "contamination": {
+              "caught": 21,
+              "n": 21,
+              "recall": 1.0,
+              "cp95": [
+                0.8389023847809204,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.11324736714363098,
+            0.11269959139823914,
+            0.11689015483856201
+          ]
+        },
+        "cable": {
+          "n_good": 58,
+          "n_defect": 92,
+          "image_auroc": {
+            "mean": 0.9441529235382308,
+            "std_ddof1": 0.012898400905224632,
+            "per_seed": [
+              0.9589580209895051,
+              0.9381559220389806,
+              0.9353448275862069
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.8260869565217391,
+                "count": 76,
+                "n": 92,
+                "cp95": [
+                  0.7329954020139688,
+                  0.8971984903984382
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.8043478260869565,
+                "count": 74,
+                "n": 92,
+                "cp95": [
+                  0.7085262787942338,
+                  0.8797239824931543
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.9130434782608695,
+                "count": 84,
+                "n": 92,
+                "cp95": [
+                  0.835833249111793,
+                  0.9617079429640893
+                ]
+              }
+            ],
+            "mean": 0.8478260869565218
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.0,
+                "count": 0,
+                "n": 58,
+                "cp95": [
+                  0.0,
+                  0.061621008903919826
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.0,
+                "count": 0,
+                "n": 58,
+                "cp95": [
+                  0.0,
+                  0.061621008903919826
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.15517241379310345,
+                "count": 9,
+                "n": 58,
+                "cp95": [
+                  0.07349327186624974,
+                  0.2742315240041287
+                ]
+              }
+            ],
+            "mean": 0.05172413793103448
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.8913043478260869,
+              0.8586956521739131,
+              0.8695652173913043
+            ],
+            "mean": 0.8731884057971014
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "bent_wire": {
+              "caught": 13,
+              "n": 13,
+              "recall": 1.0,
+              "cp95": [
+                0.7529473619995289,
+                1.0
+              ]
+            },
+            "cable_swap": {
+              "caught": 0,
+              "n": 12,
+              "recall": 0.0,
+              "cp95": [
+                0.0,
+                0.26464846939705117
+              ]
+            },
+            "combined": {
+              "caught": 11,
+              "n": 11,
+              "recall": 1.0,
+              "cp95": [
+                0.7150858470818455,
+                1.0
+              ]
+            },
+            "cut_inner_insulation": {
+              "caught": 14,
+              "n": 14,
+              "recall": 1.0,
+              "cp95": [
+                0.7683642383498834,
+                1.0
+              ]
+            },
+            "cut_outer_insulation": {
+              "caught": 10,
+              "n": 10,
+              "recall": 1.0,
+              "cp95": [
+                0.6915028921812392,
+                1.0
+              ]
+            },
+            "missing_cable": {
+              "caught": 12,
+              "n": 12,
+              "recall": 1.0,
+              "cp95": [
+                0.7353515306029488,
+                1.0
+              ]
+            },
+            "missing_wire": {
+              "caught": 6,
+              "n": 10,
+              "recall": 0.6,
+              "cp95": [
+                0.26237807660694507,
+                0.8784477418801728
+              ]
+            },
+            "poke_insulation": {
+              "caught": 10,
+              "n": 10,
+              "recall": 1.0,
+              "cp95": [
+                0.6915028921812392,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.22376427340507507,
+            0.21101437401771547,
+            0.19300979161262513
+          ]
+        },
+        "capsule": {
+          "n_good": 23,
+          "n_defect": 109,
+          "image_auroc": {
+            "mean": 0.9539954793245581,
+            "std_ddof1": 0.005386153197853769,
+            "per_seed": [
+              0.9593139210211409,
+              0.9485440765855605,
+              0.9541284403669725
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.8165137614678899,
+                "count": 89,
+                "n": 109,
+                "cp95": [
+                  0.7309445885901193,
+                  0.8841691679991207
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.8990825688073395,
+                "count": 98,
+                "n": 109,
+                "cp95": [
+                  0.8266026678721946,
+                  0.9485362779479094
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.7889908256880734,
+                "count": 86,
+                "n": 109,
+                "cp95": [
+                  0.7003973519008174,
+                  0.8612870107073624
+                ]
+              }
+            ],
+            "mean": 0.834862385321101
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.08695652173913043,
+                "count": 2,
+                "n": 23,
+                "cp95": [
+                  0.010709966037875886,
+                  0.2803793359094109
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.08695652173913043,
+                "count": 2,
+                "n": 23,
+                "cp95": [
+                  0.010709966037875886,
+                  0.2803793359094109
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.08695652173913043,
+                "count": 2,
+                "n": 23,
+                "cp95": [
+                  0.010709966037875886,
+                  0.2803793359094109
+                ]
+              }
+            ],
+            "mean": 0.08695652173913043
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.7064220183486238,
+              0.6422018348623854,
+              0.6513761467889908
+            ],
+            "mean": 0.6666666666666666
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "crack": {
+              "caught": 18,
+              "n": 23,
+              "recall": 0.782608695652174,
+              "cp95": [
+                0.5629692737631855,
+                0.9253965923511963
+              ]
+            },
+            "faulty_imprint": {
+              "caught": 15,
+              "n": 22,
+              "recall": 0.6818181818181818,
+              "cp95": [
+                0.4512755724262295,
+                0.8613534784462021
+              ]
+            },
+            "poke": {
+              "caught": 16,
+              "n": 21,
+              "recall": 0.7619047619047619,
+              "cp95": [
+                0.5283401723453787,
+                0.9178241244069774
+              ]
+            },
+            "scratch": {
+              "caught": 20,
+              "n": 23,
+              "recall": 0.8695652173913043,
+              "cp95": [
+                0.6641108624628791,
+                0.9722484925772068
+              ]
+            },
+            "squeeze": {
+              "caught": 20,
+              "n": 20,
+              "recall": 1.0,
+              "cp95": [
+                0.8315665290169146,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.18614579248428345,
+            0.16212014484405518,
+            0.18936252427101136
+          ]
+        },
+        "carpet": {
+          "n_good": 28,
+          "n_defect": 89,
+          "image_auroc": {
+            "mean": 1.0,
+            "std_ddof1": 0.0,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 89,
+                "n": 89,
+                "cp95": [
+                  0.9593991424503682,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 89,
+                "n": 89,
+                "cp95": [
+                  0.9593991424503682,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 89,
+                "n": 89,
+                "cp95": [
+                  0.9593991424503682,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.10714285714285714,
+                "count": 3,
+                "n": 28,
+                "cp95": [
+                  0.022665090639058947,
+                  0.2822643957153243
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.10714285714285714,
+                "count": 3,
+                "n": 28,
+                "cp95": [
+                  0.022665090639058947,
+                  0.2822643957153243
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.03571428571428571,
+                "count": 1,
+                "n": 28,
+                "cp95": [
+                  0.0009037987556580578,
+                  0.18347759754462367
+                ]
+              }
+            ],
+            "mean": 0.08333333333333333
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "color": {
+              "caught": 19,
+              "n": 19,
+              "recall": 1.0,
+              "cp95": [
+                0.8235330881930346,
+                1.0
+              ]
+            },
+            "cut": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "hole": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "metal_contamination": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "thread": {
+              "caught": 19,
+              "n": 19,
+              "recall": 1.0,
+              "cp95": [
+                0.8235330881930346,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": true
+          },
+          "thresholds": [
+            0.16278116822242705,
+            0.1639628255367276,
+            0.14801245689392079
+          ]
+        },
+        "grid": {
+          "n_good": 21,
+          "n_defect": 57,
+          "image_auroc": {
+            "mean": 0.9977722082985241,
+            "std_ddof1": 0.0038586484156365964,
+            "per_seed": [
+              0.9933166248955723,
+              1.0,
+              1.0
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 57,
+                "n": 57,
+                "cp95": [
+                  0.9373325190855151,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 57,
+                "n": 57,
+                "cp95": [
+                  0.9373325190855151,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 57,
+                "n": 57,
+                "cp95": [
+                  0.9373325190855151,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.47619047619047616,
+                "count": 10,
+                "n": 21,
+                "cp95": [
+                  0.25713062640640744,
+                  0.7021931612163559
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.3333333333333333,
+                "count": 7,
+                "n": 21,
+                "cp95": [
+                  0.1458769423430967,
+                  0.5696754829041243
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.14285714285714285,
+                "count": 3,
+                "n": 21,
+                "cp95": [
+                  0.03048896762151555,
+                  0.363423987016981
+                ]
+              }
+            ],
+            "mean": 0.31746031746031744
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.9824561403508771,
+              1.0,
+              1.0
+            ],
+            "mean": 0.9941520467836257
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "bent": {
+              "caught": 12,
+              "n": 12,
+              "recall": 1.0,
+              "cp95": [
+                0.7353515306029488,
+                1.0
+              ]
+            },
+            "broken": {
+              "caught": 12,
+              "n": 12,
+              "recall": 1.0,
+              "cp95": [
+                0.7353515306029488,
+                1.0
+              ]
+            },
+            "glue": {
+              "caught": 11,
+              "n": 11,
+              "recall": 1.0,
+              "cp95": [
+                0.7150858470818455,
+                1.0
+              ]
+            },
+            "metal_contamination": {
+              "caught": 11,
+              "n": 11,
+              "recall": 1.0,
+              "cp95": [
+                0.7150858470818455,
+                1.0
+              ]
+            },
+            "thread": {
+              "caught": 11,
+              "n": 11,
+              "recall": 1.0,
+              "cp95": [
+                0.7150858470818455,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.16155585956573487,
+            0.1775237205028534,
+            0.16816744899749758
+          ]
+        },
+        "hazelnut": {
+          "n_good": 40,
+          "n_defect": 70,
+          "image_auroc": {
+            "mean": 0.9996428571428572,
+            "std_ddof1": 0.0006185895741317654,
+            "per_seed": [
+              1.0,
+              1.0,
+              0.9989285714285714
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 70,
+                "n": 70,
+                "cp95": [
+                  0.9486662028489763,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 70,
+                "n": 70,
+                "cp95": [
+                  0.9486662028489763,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.9714285714285714,
+                "count": 68,
+                "n": 70,
+                "cp95": [
+                  0.9005710699078315,
+                  0.9965209429289579
+                ]
+              }
+            ],
+            "mean": 0.9904761904761905
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.025,
+                "count": 1,
+                "n": 40,
+                "cp95": [
+                  0.0006327449320494191,
+                  0.1315858584827657
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.05,
+                "count": 2,
+                "n": 40,
+                "cp95": [
+                  0.006113646599350836,
+                  0.16919686395941758
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.025,
+                "count": 1,
+                "n": 40,
+                "cp95": [
+                  0.0006327449320494191,
+                  0.1315858584827657
+                ]
+              }
+            ],
+            "mean": 0.03333333333333333
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "crack": {
+              "caught": 18,
+              "n": 18,
+              "recall": 1.0,
+              "cp95": [
+                0.8146980318621477,
+                1.0
+              ]
+            },
+            "cut": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "hole": {
+              "caught": 18,
+              "n": 18,
+              "recall": 1.0,
+              "cp95": [
+                0.8146980318621477,
+                1.0
+              ]
+            },
+            "print": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": true,
+            "1": true,
+            "2": true
+          },
+          "thresholds": [
+            0.22216969847679136,
+            0.21426703691482543,
+            0.2236306648254394
+          ]
+        },
+        "leather": {
+          "n_good": 32,
+          "n_defect": 92,
+          "image_auroc": {
+            "mean": 1.0,
+            "std_ddof1": 0.0,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 92,
+                "n": 92,
+                "cp95": [
+                  0.9606967122604819,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 92,
+                "n": 92,
+                "cp95": [
+                  0.9606967122604819,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 92,
+                "n": 92,
+                "cp95": [
+                  0.9606967122604819,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.15625,
+                "count": 5,
+                "n": 32,
+                "cp95": [
+                  0.052750564402134104,
+                  0.3278787656820418
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.21875,
+                "count": 7,
+                "n": 32,
+                "cp95": [
+                  0.09277153228471932,
+                  0.39972826371210746
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.375,
+                "count": 12,
+                "n": 32,
+                "cp95": [
+                  0.21100031642399286,
+                  0.5630775449030734
+                ]
+              }
+            ],
+            "mean": 0.25
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "color": {
+              "caught": 19,
+              "n": 19,
+              "recall": 1.0,
+              "cp95": [
+                0.8235330881930346,
+                1.0
+              ]
+            },
+            "cut": {
+              "caught": 19,
+              "n": 19,
+              "recall": 1.0,
+              "cp95": [
+                0.8235330881930346,
+                1.0
+              ]
+            },
+            "fold": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "glue": {
+              "caught": 19,
+              "n": 19,
+              "recall": 1.0,
+              "cp95": [
+                0.8235330881930346,
+                1.0
+              ]
+            },
+            "poke": {
+              "caught": 18,
+              "n": 18,
+              "recall": 1.0,
+              "cp95": [
+                0.8146980318621477,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.12531289148330688,
+            0.1205957064628601,
+            0.1167494375705719
+          ]
+        },
+        "metal_nut": {
+          "n_good": 22,
+          "n_defect": 93,
+          "image_auroc": {
+            "mean": 1.0,
+            "std_ddof1": 0.0,
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 1.0,
+                "count": 93,
+                "n": 93,
+                "cp95": [
+                  0.9611110014657241,
+                  1.0
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 1.0,
+                "count": 93,
+                "n": 93,
+                "cp95": [
+                  0.9611110014657241,
+                  1.0
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 1.0,
+                "count": 93,
+                "n": 93,
+                "cp95": [
+                  0.9611110014657241,
+                  1.0
+                ]
+              }
+            ],
+            "mean": 1.0
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.13636363636363635,
+                "count": 3,
+                "n": 22,
+                "cp95": [
+                  0.029055851128746674,
+                  0.34912209725740806
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.09090909090909091,
+                "count": 2,
+                "n": 22,
+                "cp95": [
+                  0.011205586024150983,
+                  0.29161274155393346
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.18181818181818182,
+                "count": 4,
+                "n": 22,
+                "cp95": [
+                  0.05186729931243689,
+                  0.4028457830778714
+                ]
+              }
+            ],
+            "mean": 0.13636363636363635
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "bent": {
+              "caught": 25,
+              "n": 25,
+              "recall": 1.0,
+              "cp95": [
+                0.8628148284692875,
+                1.0
+              ]
+            },
+            "color": {
+              "caught": 22,
+              "n": 22,
+              "recall": 1.0,
+              "cp95": [
+                0.8456274871844254,
+                1.0
+              ]
+            },
+            "flip": {
+              "caught": 23,
+              "n": 23,
+              "recall": 1.0,
+              "cp95": [
+                0.8518148710847756,
+                1.0
+              ]
+            },
+            "scratch": {
+              "caught": 23,
+              "n": 23,
+              "recall": 1.0,
+              "cp95": [
+                0.8518148710847756,
+                1.0
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.15234611868858336,
+            0.1565497212409973,
+            0.15319821667671202
+          ]
+        },
+        "pill": {
+          "n_good": 26,
+          "n_defect": 141,
+          "image_auroc": {
+            "mean": 0.9738134206219312,
+            "std_ddof1": 0.005182760501909411,
+            "per_seed": [
+              0.9789961811238407,
+              0.9738134206219312,
+              0.9686306601200219
+            ]
+          },
+          "recall_at_threshold": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.851063829787234,
+                "count": 120,
+                "n": 141,
+                "cp95": [
+                  0.781388857534873,
+                  0.905379821659223
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.900709219858156,
+                "count": 127,
+                "n": 141,
+                "cp95": [
+                  0.8390197377707314,
+                  0.944645838522637
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.8226950354609929,
+                "count": 116,
+                "n": 141,
+                "cp95": [
+                  0.7494889171899428,
+                  0.8818480167033378
+                ]
+              }
+            ],
+            "mean": 0.8581560283687942
+          },
+          "fa": {
+            "per_seed": [
+              {
+                "seed": 0,
+                "value": 0.038461538461538464,
+                "count": 1,
+                "n": 26,
+                "cp95": [
+                  0.0009732878933350303,
+                  0.19636964676253896
+                ]
+              },
+              {
+                "seed": 1,
+                "value": 0.07692307692307693,
+                "count": 2,
+                "n": 26,
+                "cp95": [
+                  0.009455391003712744,
+                  0.25130291669537386
+                ]
+              },
+              {
+                "seed": 2,
+                "value": 0.038461538461538464,
+                "count": 1,
+                "n": 26,
+                "cp95": [
+                  0.0009732878933350303,
+                  0.19636964676253896
+                ]
+              }
+            ],
+            "mean": 0.05128205128205129
+          },
+          "oracle_recall_at_5fa": {
+            "label": "ORACLE (test-set-chosen threshold; not the deployment threshold)",
+            "per_seed": [
+              0.9574468085106383,
+              0.8297872340425532,
+              0.9219858156028369
+            ],
+            "mean": 0.9030732860520093
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_type": {
+            "color": {
+              "caught": 19,
+              "n": 25,
+              "recall": 0.76,
+              "cp95": [
+                0.5487119821833135,
+                0.9064355606682571
+              ]
+            },
+            "combined": {
+              "caught": 17,
+              "n": 17,
+              "recall": 1.0,
+              "cp95": [
+                0.8049356770309067,
+                1.0
+              ]
+            },
+            "contamination": {
+              "caught": 19,
+              "n": 21,
+              "recall": 0.9047619047619048,
+              "cp95": [
+                0.6962255930860758,
+                0.9882506821155542
+              ]
+            },
+            "crack": {
+              "caught": 16,
+              "n": 26,
+              "recall": 0.6153846153846154,
+              "cp95": [
+                0.40570753529859144,
+                0.7977397563449796
+              ]
+            },
+            "faulty_imprint": {
+              "caught": 17,
+              "n": 19,
+              "recall": 0.8947368421052632,
+              "cp95": [
+                0.668623335543234,
+                0.9869878356282226
+              ]
+            },
+            "pill_type": {
+              "caught": 9,
+              "n": 9,
+              "recall": 1.0,
+              "cp95": [
+                0.6637328831200571,
+                1.0
+              ]
+            },
+            "scratch": {
+              "caught": 23,
+              "n": 24,
+              "recall": 0.9583333333333334,
+              "cp95": [
+                0.7887983165430269,
+                0.9989456475545303
+              ]
+            }
+          },
+          "point_bar_pass": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "thresholds": [
+            0.18507433843612672,
+            0.17921912074089053,
+            0.20337770771980285
+          ]
+        }
+      },
       "macro": {
-        "n_categories": 0,
-        "image_auroc_mean": null,
-        "image_auroc_per_seed": null,
-        "pooled_recall_seed0": null,
-        "pooled_fa_seed0": null,
+        "n_categories": 9,
+        "image_auroc_mean": 0.985486320991789,
+        "image_auroc_per_seed": [
+          0.9878427497811175,
+          0.9845014910273859,
+          0.9841147221668637
+        ],
+        "pooled_recall_seed0": {
+          "value": 0.9292803970223326,
+          "count": 749,
+          "n": 806,
+          "cp95": [
+            0.9093423003566523,
+            0.9460009673569778
+          ]
+        },
+        "pooled_fa_seed0": {
+          "value": 0.1037037037037037,
+          "count": 28,
+          "n": 270,
+          "cp95": [
+            0.07002386725470695,
+            0.14638589644710268
+          ]
+        },
         "pooled_claim_allowed": false,
+        "pixel_auroc_mean": null,
+        "aupro_mean": null,
+        "minimum_defect_count_met": true,
+        "claim_limit": "Public benchmark results, not a partner-product validation; count alone does not establish the operational bar or independent sampling.",
         "scope": "Only the explicitly counted completed categories; no full-dataset claim while status is PARTIAL."
       }
     },

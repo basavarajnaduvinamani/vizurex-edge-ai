@@ -1,0 +1,366 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "cable",
+      "seed": 0,
+      "n_defect": 92,
+      "n_good": 58,
+      "auroc": 0.9589580209895051,
+      "threshold": 0.22376427340507507,
+      "caught": 76,
+      "recall": 0.8260869565217391,
+      "recall_cp95": [
+        0.7329954020139688,
+        0.8971984903984382
+      ],
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "fa_cp95": [
+        0.0,
+        0.061621008903919826
+      ],
+      "oracle_recall_at_5fa": 0.8913043478260869,
+      "oracle_fa": 0.034482758620689655,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "bent_wire": {
+          "caught": 13,
+          "n": 13,
+          "recall": 1.0,
+          "cp95": [
+            0.7529473619995289,
+            1.0
+          ]
+        },
+        "cable_swap": {
+          "caught": 0,
+          "n": 12,
+          "recall": 0.0,
+          "cp95": [
+            0.0,
+            0.26464846939705117
+          ]
+        },
+        "combined": {
+          "caught": 11,
+          "n": 11,
+          "recall": 1.0,
+          "cp95": [
+            0.7150858470818455,
+            1.0
+          ]
+        },
+        "cut_inner_insulation": {
+          "caught": 14,
+          "n": 14,
+          "recall": 1.0,
+          "cp95": [
+            0.7683642383498834,
+            1.0
+          ]
+        },
+        "cut_outer_insulation": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "missing_cable": {
+          "caught": 12,
+          "n": 12,
+          "recall": 1.0,
+          "cp95": [
+            0.7353515306029488,
+            1.0
+          ]
+        },
+        "missing_wire": {
+          "caught": 6,
+          "n": 10,
+          "recall": 0.6,
+          "cp95": [
+            0.26237807660694507,
+            0.8784477418801728
+          ]
+        },
+        "poke_insulation": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.923913043478261,
+        0.9851949025487255
+      ],
+      "recall_bootstrap_ci95": [
+        0.75,
+        0.9021739130434783
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "cable",
+      "seed": 1,
+      "n_defect": 92,
+      "n_good": 58,
+      "auroc": 0.9381559220389806,
+      "threshold": 0.21101437401771547,
+      "caught": 74,
+      "recall": 0.8043478260869565,
+      "recall_cp95": [
+        0.7085262787942338,
+        0.8797239824931543
+      ],
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "fa_cp95": [
+        0.0,
+        0.061621008903919826
+      ],
+      "oracle_recall_at_5fa": 0.8586956521739131,
+      "oracle_fa": 0.034482758620689655,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "bent_wire": {
+          "caught": 13,
+          "n": 13,
+          "recall": 1.0,
+          "cp95": [
+            0.7529473619995289,
+            1.0
+          ]
+        },
+        "cable_swap": {
+          "caught": 0,
+          "n": 12,
+          "recall": 0.0,
+          "cp95": [
+            0.0,
+            0.26464846939705117
+          ]
+        },
+        "combined": {
+          "caught": 10,
+          "n": 11,
+          "recall": 0.9090909090909091,
+          "cp95": [
+            0.5872200830116173,
+            0.9977010277861857
+          ]
+        },
+        "cut_inner_insulation": {
+          "caught": 14,
+          "n": 14,
+          "recall": 1.0,
+          "cp95": [
+            0.7683642383498834,
+            1.0
+          ]
+        },
+        "cut_outer_insulation": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "missing_cable": {
+          "caught": 12,
+          "n": 12,
+          "recall": 1.0,
+          "cp95": [
+            0.7353515306029488,
+            1.0
+          ]
+        },
+        "missing_wire": {
+          "caught": 5,
+          "n": 10,
+          "recall": 0.5,
+          "cp95": [
+            0.18708602844739852,
+            0.8129139715526015
+          ]
+        },
+        "poke_insulation": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.8971092578710644,
+        0.973575712143928
+      ],
+      "recall_bootstrap_ci95": [
+        0.717391304347826,
+        0.8913043478260869
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "cable",
+      "seed": 2,
+      "n_defect": 92,
+      "n_good": 58,
+      "auroc": 0.9353448275862069,
+      "threshold": 0.19300979161262513,
+      "caught": 84,
+      "recall": 0.9130434782608695,
+      "recall_cp95": [
+        0.835833249111793,
+        0.9617079429640893
+      ],
+      "false_alarms": 9,
+      "false_alarm_rate": 0.15517241379310345,
+      "fa_cp95": [
+        0.07349327186624974,
+        0.2742315240041287
+      ],
+      "oracle_recall_at_5fa": 0.8695652173913043,
+      "oracle_fa": 0.034482758620689655,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "bent_wire": {
+          "caught": 13,
+          "n": 13,
+          "recall": 1.0,
+          "cp95": [
+            0.7529473619995289,
+            1.0
+          ]
+        },
+        "cable_swap": {
+          "caught": 4,
+          "n": 12,
+          "recall": 0.3333333333333333,
+          "cp95": [
+            0.09924609114958328,
+            0.6511244935811844
+          ]
+        },
+        "combined": {
+          "caught": 11,
+          "n": 11,
+          "recall": 1.0,
+          "cp95": [
+            0.7150858470818455,
+            1.0
+          ]
+        },
+        "cut_inner_insulation": {
+          "caught": 14,
+          "n": 14,
+          "recall": 1.0,
+          "cp95": [
+            0.7683642383498834,
+            1.0
+          ]
+        },
+        "cut_outer_insulation": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "missing_cable": {
+          "caught": 12,
+          "n": 12,
+          "recall": 1.0,
+          "cp95": [
+            0.7353515306029488,
+            1.0
+          ]
+        },
+        "missing_wire": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        },
+        "poke_insulation": {
+          "caught": 10,
+          "n": 10,
+          "recall": 1.0,
+          "cp95": [
+            0.6915028921812392,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.8912996626686657,
+        0.9750796476761617
+      ],
+      "recall_bootstrap_ci95": [
+        0.8586956521739131,
+        0.967391304347826
+      ],
+      "fa_bootstrap_ci95": [
+        0.06896551724137931,
+        0.2413793103448276
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.9441529235382308,
+  "reference_seed_std_ddof1": 0.012898400905224632,
+  "n_unique_images": 150,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}

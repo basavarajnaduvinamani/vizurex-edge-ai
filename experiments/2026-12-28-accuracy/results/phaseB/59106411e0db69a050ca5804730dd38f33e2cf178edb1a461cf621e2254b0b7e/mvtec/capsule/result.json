@@ -1,0 +1,285 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "dataset": "mvtec",
+      "category": "capsule",
+      "seed": 0,
+      "n_defect": 109,
+      "n_good": 23,
+      "auroc": 0.9593139210211409,
+      "threshold": 0.18614579248428345,
+      "caught": 89,
+      "recall": 0.8165137614678899,
+      "recall_cp95": [
+        0.7309445885901193,
+        0.8841691679991207
+      ],
+      "false_alarms": 2,
+      "false_alarm_rate": 0.08695652173913043,
+      "fa_cp95": [
+        0.010709966037875886,
+        0.2803793359094109
+      ],
+      "oracle_recall_at_5fa": 0.7064220183486238,
+      "oracle_fa": 0.043478260869565216,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "crack": {
+          "caught": 18,
+          "n": 23,
+          "recall": 0.782608695652174,
+          "cp95": [
+            0.5629692737631855,
+            0.9253965923511963
+          ]
+        },
+        "faulty_imprint": {
+          "caught": 15,
+          "n": 22,
+          "recall": 0.6818181818181818,
+          "cp95": [
+            0.4512755724262295,
+            0.8613534784462021
+          ]
+        },
+        "poke": {
+          "caught": 16,
+          "n": 21,
+          "recall": 0.7619047619047619,
+          "cp95": [
+            0.5283401723453787,
+            0.9178241244069774
+          ]
+        },
+        "scratch": {
+          "caught": 20,
+          "n": 23,
+          "recall": 0.8695652173913043,
+          "cp95": [
+            0.6641108624628791,
+            0.9722484925772068
+          ]
+        },
+        "squeeze": {
+          "caught": 20,
+          "n": 20,
+          "recall": 1.0,
+          "cp95": [
+            0.8315665290169146,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.91222576785002,
+        0.9936278420422816
+      ],
+      "recall_bootstrap_ci95": [
+        0.7431192660550459,
+        0.8899082568807339
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.21739130434782608
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "capsule",
+      "seed": 1,
+      "n_defect": 109,
+      "n_good": 23,
+      "auroc": 0.9485440765855605,
+      "threshold": 0.16212014484405518,
+      "caught": 98,
+      "recall": 0.8990825688073395,
+      "recall_cp95": [
+        0.8266026678721946,
+        0.9485362779479094
+      ],
+      "false_alarms": 2,
+      "false_alarm_rate": 0.08695652173913043,
+      "fa_cp95": [
+        0.010709966037875886,
+        0.2803793359094109
+      ],
+      "oracle_recall_at_5fa": 0.6422018348623854,
+      "oracle_fa": 0.043478260869565216,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "crack": {
+          "caught": 21,
+          "n": 23,
+          "recall": 0.9130434782608695,
+          "cp95": [
+            0.7196206640905891,
+            0.9892900339621241
+          ]
+        },
+        "faulty_imprint": {
+          "caught": 16,
+          "n": 22,
+          "recall": 0.7272727272727273,
+          "cp95": [
+            0.4977787987336511,
+            0.892710751629603
+          ]
+        },
+        "poke": {
+          "caught": 19,
+          "n": 21,
+          "recall": 0.9047619047619048,
+          "cp95": [
+            0.6962255930860758,
+            0.9882506821155542
+          ]
+        },
+        "scratch": {
+          "caught": 22,
+          "n": 23,
+          "recall": 0.9565217391304348,
+          "cp95": [
+            0.7805133925465195,
+            0.9988998313695585
+          ]
+        },
+        "squeeze": {
+          "caught": 20,
+          "n": 20,
+          "recall": 1.0,
+          "cp95": [
+            0.8315665290169146,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.885520542481053,
+        0.9920223374551256
+      ],
+      "recall_bootstrap_ci95": [
+        0.8440366972477065,
+        0.9541284403669725
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.21739130434782608
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    },
+    {
+      "dataset": "mvtec",
+      "category": "capsule",
+      "seed": 2,
+      "n_defect": 109,
+      "n_good": 23,
+      "auroc": 0.9541284403669725,
+      "threshold": 0.18936252427101136,
+      "caught": 86,
+      "recall": 0.7889908256880734,
+      "recall_cp95": [
+        0.7003973519008174,
+        0.8612870107073624
+      ],
+      "false_alarms": 2,
+      "false_alarm_rate": 0.08695652173913043,
+      "fa_cp95": [
+        0.010709966037875886,
+        0.2803793359094109
+      ],
+      "oracle_recall_at_5fa": 0.6513761467889908,
+      "oracle_fa": 0.043478260869565216,
+      "oracle_label": "ORACLE,test-set-chosen,not deployment threshold",
+      "point_bar_pass": false,
+      "product_claim_supported": false,
+      "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+      "freeze_commit": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1",
+      "limits": "Public benchmark,not partner parts; CP assumes independent images. AD2 repeated lighting views are dependent; no product claim from image CP intervals.",
+      "under_300_defects": true,
+      "per_defect_type": {
+        "crack": {
+          "caught": 16,
+          "n": 23,
+          "recall": 0.6956521739130435,
+          "cp95": [
+            0.4708083339914933,
+            0.8678971203019001
+          ]
+        },
+        "faulty_imprint": {
+          "caught": 16,
+          "n": 22,
+          "recall": 0.7272727272727273,
+          "cp95": [
+            0.4977787987336511,
+            0.892710751629603
+          ]
+        },
+        "poke": {
+          "caught": 14,
+          "n": 21,
+          "recall": 0.6666666666666666,
+          "cp95": [
+            0.4303245170958757,
+            0.8541230576569032
+          ]
+        },
+        "scratch": {
+          "caught": 20,
+          "n": 23,
+          "recall": 0.8695652173913043,
+          "cp95": [
+            0.6641108624628791,
+            0.9722484925772068
+          ]
+        },
+        "squeeze": {
+          "caught": 20,
+          "n": 20,
+          "recall": 1.0,
+          "cp95": [
+            0.8315665290169146,
+            1.0
+          ]
+        }
+      },
+      "defect_type_status": "folder labels",
+      "image_auroc_bootstrap_ci95": [
+        0.8950737933785401,
+        0.9952134024730753
+      ],
+      "recall_bootstrap_ci95": [
+        0.7064220183486238,
+        0.8623853211009175
+      ],
+      "fa_bootstrap_ci95": [
+        0.0,
+        0.21739130434782608
+      ],
+      "bootstrap_note": "1000 within-label draws,seed20261228; AD2 resamples filename-prefix part groups retaining all lighting views; others image-level as available identifiers"
+    }
+  ],
+  "reference_seed_mean_auroc": 0.9539954793245581,
+  "reference_seed_std_ddof1": 0.005386153197853769,
+  "n_unique_images": 132,
+  "n_reference_seeds": 3,
+  "sample_size_note": "Three reference models evaluate the same images; do not count them as3xindependent images",
+  "pixel_status": "Pending CPU analysis of saved patch maps; no additional inference authorized",
+  "novelty": "Published AnomalyDINO-based method; this is evaluation,not a new foundational method"
+}
