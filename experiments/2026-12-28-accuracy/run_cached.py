@@ -88,7 +88,9 @@ def prefill(base,tasks,directory,batch_size,workers,dual):
               requested_batch_size=batch_size,oom_batch_sizes=oom,blocks=blocks,
               peak_cuda_bytes=torch.cuda.max_memory_allocated() if str(base.device).startswith('cuda') else None,
               storage='raw model output dtype; FP32 A1,FP16 A2; memory-mapped per-image cache',workers=workers)
-    save_json(directory/'CACHE.json',meta);return meta
+    target=directory/'CACHE.json'
+    if target.exists():target=directory/f'CACHE_REUSE_{time.time_ns()}.json'
+    save_json(target,meta);return meta
 
 def memo_mask(features,grid,*args,**kwargs):
     key=(hashlib.sha256(np.ascontiguousarray(features).tobytes()).digest(),tuple(grid))
@@ -134,7 +136,7 @@ def run(a,batch_size,workers,keep_cache=False,layer_options=None,rot_options=Non
 
 def main():
     # Reuse the authoritative runner parser and computation; only replace run dispatch.
-    p=argparse.ArgumentParser(add_help=False);p.add_argument('--batch-size',type=int,default=16);p.add_argument('--workers',type=int,default=0);p.add_argument('--keep-cache',action='store_true');p.add_argument('--layer-options',nargs='+');p.add_argument('--rot-options',nargs='+',type=int)
+    p=argparse.ArgumentParser(add_help=False,allow_abbrev=False);p.add_argument('--batch-size',type=int,default=16);p.add_argument('--workers',type=int,default=0);p.add_argument('--keep-cache',action='store_true');p.add_argument('--layer-options',nargs='+');p.add_argument('--rot-options',nargs='+',type=int)
     cache_args,remaining=p.parse_known_args()
     R.run=lambda a:run(a,cache_args.batch_size,cache_args.workers,cache_args.keep_cache,cache_args.layer_options,cache_args.rot_options)
     R.main(remaining)
