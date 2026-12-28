@@ -74,3 +74,13 @@ Interview1:Wasproductionchanged?No. Interview2:Weretestsrerun?No;existinggreenga
 APM: stagedresultsforreview. Pre-doc: nonewexperimentclaim. SDE: deployedanexactsourcecommitwithauthenticatedHTTPchecks.
 Do not say:productionpromoted,freshbrowserorLighthousegatespassed.
 Interview1:Productionchanged?No. Interview2:Testsrerun?OnlyHTTPchecks,nofullsuite. Interview3:Deployedsource?26f9f4a.
+
+## Protected preview8b4d2a8
+|Fact|Number/status|Source|
+|---|---|---|
+|Preview|1deployment,READY,source8b4d2a8|ops/reports/T-PREVIEW-8b4d2a8.json|
+|Checks|4routes+healthpassed;nonstatistical,CIinapplicable|ops/reports/T-PREVIEW-8b4d2a8.json|
+|Production|Unchanged,HOLD|ops/reports/T-PREVIEW-8b4d2a8.json|
+APM: stagedworkforreview. Pre-doc: nonewexperimentclaim. SDE: protectedpreviewfromanexactcommit.
+Do not say:productionpromoted,freshbrowserorLighthousegatespassed.
+Interview1:Productionchanged?No. Interview2:Suitesrerun?No;authenticatedHTTPchecksran. Interview3:Deployedsource?8b4d2a8.
