@@ -202,6 +202,86 @@
       "kind": "fact",
       "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
       "note": "Latency bar raised by the owner before the freeze, seconds per image (1000 ms p95)"
+    },
+    "fact.sprint_weeks": {
+      "value": 2,
+      "display": "2",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "rule",
+      "note": "Sprint length in weeks, one developer (owner-stated)"
+    },
+    "plan.bar_recall": {
+      "value": 0.9,
+      "display": "90%",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): catch rate bar per part"
+    },
+    "plan.bar_lb": {
+      "value": 0.8,
+      "display": "80%",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): one-sided 95% lower bound on the catch rate"
+    },
+    "plan.bar_fa": {
+      "value": 0.05,
+      "display": "5%",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): good pieces flagged, at most"
+    },
+    "plan.bar_lots": {
+      "value": 2,
+      "display": "2",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): held-out lots, at least (March)"
+    },
+    "plan.may_lots": {
+      "value": 3,
+      "display": "3",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): held-out good lots, at least (May)"
+    },
+    "plan.bar_defects": {
+      "value": 30,
+      "display": "30",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): defective test pieces per part, at least"
+    },
+    "plan.bar_good": {
+      "value": 150,
+      "display": "150",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Next-phase plan v7.2 (internal; pass bar §2, dataset protocol §6, month plan §11): good test pieces per part, at least"
+    },
+    "plan.claim_defects": {
+      "value": 300,
+      "display": "300",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): defects per claim needed to prove 90% recall"
+    },
+    "plan.claim_caught": {
+      "value": 281,
+      "display": "281",
+      "label": "rule",
+      "kind": "plan",
+      "evidence": "rule",
+      "note": "Accuracy plan, Dec 28 2026 (internal; honesty protocol): caught out of 300 for the claim"
     }
   }
 }

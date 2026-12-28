@@ -1063,10 +1063,10 @@ def testset(add, part, rel):
 
 # ---- What more compute unlocks: run facts, development values and published results of the same method family ----
 COMPUTE_JSON = "experiments/2026-12-28-compute/COMPUTE_ROADMAP.json"
-COMPUTE_KINDS = ("fact", "dev", "pub", "proj", "ask")
+COMPUTE_KINDS = ("fact", "dev", "pub", "proj", "ask", "plan")
 
 
-def compute_roadmap(add, path=None):
+def compute_roadmap(add, code_sha=None, path=None):
     """compute.* rows from COMPUTE_ROADMAP.json; projections must name an http(s) source."""
     rel = path or COMPUTE_JSON
     file = ROOT / rel
@@ -1088,6 +1088,14 @@ def compute_roadmap(add, path=None):
             evidence = "blob/" + source_commit(evidence) + "/" + evidence
         add("compute." + key, row["value"], row["display"], rel, label=row["label"], kind=row["kind"],
             evidence=evidence, note=row["note"])
+    entries = data["entries"]
+    if "plan.claim_caught" in entries and "plan.claim_defects" in entries:
+        x, n = entries["plan.claim_caught"]["value"], entries["plan.claim_defects"]["value"]
+        lb = cp_lower(x, n)
+        add("compute.plan.claim_lb95", lb, f"{lb * 100:.1f}%",
+            f"computed:Clopper-Pearson one-sided 95% lower bound, {x} of {n} caught", label="computed",
+            commit=code_sha, kind="plan", evidence="rule", note="Lower bound if the claim rule is met",
+            inputs={"x": x, "n": n, "confidence": .95})
 
 
 def generate():
@@ -1244,7 +1252,7 @@ def generate():
     kconfirm(add, code_sha)
     visa(add)
     accuracy_v2(add, code_sha)
-    compute_roadmap(add)
+    compute_roadmap(add, code_sha)
     generate.explorer = breakdown(add)
     latency(add)
     live(add)
