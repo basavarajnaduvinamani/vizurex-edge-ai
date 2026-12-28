@@ -77,6 +77,7 @@ def cpu(a):
     cpu_name=subprocess.check_output(['powershell','-NoProfile','-Command','(Get-CimInstance Win32_Processor | Select-Object -First 1).Name'],text=True).strip()
     train,_,test=F.load_items('mvtec',a.data_root,'screw');refs,_=R.reference_and_calibration(train,16,0);warm,timed=timing_items(test)
     base=dict(label='EXPLORATORY',hardware=cpu_name,torch_version=torch.__version__,threads=torch.get_num_threads(),interop_threads=torch.get_num_interop_threads(),
+        experiment_code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R.ROOT,text=True).strip(),helper_sha256=F.canonical_sha(Path(__file__)),
         config_sha256=digest,freeze_commit=freeze,bar_ms=1000,seed=0,k=16,res=448,device='cpu',cuda_visible_devices=visible,cuda_available=False,
         cuda_note='Windows recovery uses -1 to mask all devices because the initial empty-value CUDA-isolation check failed before any inference.',
         execution_note='Measured after D due the initial setup failure. D may have warmed filesystem caches;this is warm scoring,not cold-storage or a like-for-like GPU comparison.',
