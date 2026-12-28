@@ -96,7 +96,7 @@ PatchCore: https://arxiv.org/abs/2106.08265 .
 - Same-device WASM CPU, one thread. No inference server, analytics or transmitted
   photo upload. Test-time images never update the bank/threshold.
 - Real photos and 2–3 owned sample parts remain pending; capture plan:
-  `CAPTURE_SAMPLES.md`. Generated samples cannot establish real-part accuracy.
+  `docs/archive/CAPTURE_SAMPLES.md`. Generated samples cannot establish real-part accuracy.
 
 Sources: `deploy/onboarding/`, `docs/step1/browser_parity.json`.
 
@@ -192,7 +192,7 @@ Weakest gap: no owned-part/real capture qualification.
 One next upgrade: collect the pre-split owned-part capture pack, only after the next instruction.
 STOP. No robustness study, main merge, production release or public-access change.
 '''
-    (ROOT / 'MILESTONE_REPORT_STEP1.md').write_text(report, encoding='utf-8')
+    (ROOT / 'docs/archive/MILESTONE_REPORT_STEP1.md').write_text(report, encoding='utf-8')
     facts = f'''# RESUME_FACTS_VisureX
 
 Updated 2026-11-04. Step 1 facts; generated examples are not a factory benchmark.

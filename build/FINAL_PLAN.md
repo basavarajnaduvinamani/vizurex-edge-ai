@@ -44,7 +44,7 @@ Every part starts as **Manual**: scan a lot card, record findings with a pedal a
 
 ## 3. What it looks like
 
-**Design language.** Keep the quality-paperwork look of `DESIGN_PLAN.md` and `deploy/onboarding/style.css` (record paper, graphite ink, ballpoint-blue actions, IBM Plex). Leads get dense tables; inspectors never see one.
+**Design language.** Keep the quality-paperwork look of `docs/archive/DESIGN_PLAN.md` and `deploy/onboarding/style.css` (record paper, graphite ink, ballpoint-blue actions, IBM Plex). Leads get dense tables; inspectors never see one.
 
 **The hang tag** (the existing `.decision-slip`, readable at 2 m). There are three core tags, each with its own colour, shape and sound:
 
