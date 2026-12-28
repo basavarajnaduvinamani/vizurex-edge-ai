@@ -551,6 +551,8 @@ def _pooled(given, x, n, what):
 def _label(ds, d):
     text, status = str(ds.get("label", "")).upper(), str(ds.get("status", "")).upper()
     label = next((lab for lab in ACC2_LABELS if lab[:3] in text), None)
+    if label is None and d == "visa_report" and "REPORT HALF" in text and "NOT USED FOR SELECTION" in text:
+        label = "CONFIRM"  # held-out half, never used to pick settings (older baselines saw it; caveat shown)
     if status == "PARTIAL" or d == "mvtec_ad2_partial":
         label = "PARTIAL"
     if label is None:
