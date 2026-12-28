@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-28T08:33:35.282040+00:00",
+  "freeze_sha256": "59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e",
+  "source_intent": "experiments\\2026-12-28-accuracy\\results\\phaseB\\59106411e0db69a050ca5804730dd38f33e2cf178edb1a461cf621e2254b0b7e\\mvtec\\screw\\calibration\\32e0dfadca2a451206ef94e22cff59b0965bf9e05ca1990a54d2f35b9b2dc765.inflight.json",
+  "archived_intent": "experiments\\2026-12-28-accuracy\\results\\recovery\\screw-training-normal-314-original-intent.json",
+  "intent_sha256": "6a39aa0eb176d9fcdd23fc961fd679cd6275c9d74cfdcfcb605573fc0af00361",
+  "image_key": "screw/train/good/314.png",
+  "image_sha256": "287ac4a2ba3a464610ceb03c64a33ef5b7d7b7c815114142c25d17e639be6d41",
+  "label": "training normal,calibration only",
+  "completed_calibration_records": 52,
+  "test_records_before_resume": 0,
+  "saved_score_for_this_normal": false,
+  "prior_attempt_completion": "UNKNOWN,no score saved",
+  "action": "Original intent archived unchanged;allow exactly one documented recalculation of this interrupted training-normal calibration item while resuming. Completed calibration/test records are never rescored.",
+  "authorization": "Owner resume instruction after request to audit interrupted marker;no threshold rule or model changes",
+  "limits": "Not a new test sample. A prior calibration forward may have occurred before interruption;that uncertainty is retained,not silently erased."
+}
