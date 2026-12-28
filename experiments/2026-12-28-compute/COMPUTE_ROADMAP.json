@@ -165,11 +165,11 @@
     },
     "fact.ad2_blocked": {
       "value": "blocked",
-      "display": "blocked by disk space",
+      "display": "6 of 8 scenes downloaded; not yet scored",
       "label": "development",
       "kind": "fact",
       "evidence": "exp:experiments/2026-12-28-accuracy/acquisition/fabric-blocked.json",
-      "note": "MVTec AD 2 download stopped: remaining categories did not fit on the laptop disk"
+      "note": "MVTec AD 2: 6 of 8 scenes downloaded (can, fruit_jelly, rice, sheet_metal, vial, wallplugs; acquisition log); fabric and walnuts blocked by laptop disk space; none scored yet (PREREG_2027.md Test 1)"
     },
     "proj.hires_px": {
       "value": 672,
