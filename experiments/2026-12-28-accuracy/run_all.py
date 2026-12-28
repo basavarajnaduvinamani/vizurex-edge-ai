@@ -256,10 +256,10 @@ def step_select_and_freeze(a, dry):
     cands = select(rows, latency_ineligible_backbones())
     if not cands:
         raise RuntimeError('No eligible complete candidate')
-    report = RES / 'SELECTION.json'
+    report = RES / 'SELECTION_owner1000.json'
     sel = dict(rule='PROTOCOL.md: VisA T macro image AUROC over complete 12-category x 3-seed grids; tie smaller '
                     'latency; A3 only as res672 per-category override when base T mean<.95 and 3-seed mean higher; '
-                    'each candidate must pass freeze_candidate.py 100-image p50/p95<=150 ms gate',
+                    'owner decision before freeze: reuse original100image gate under1000ms; preserve150msfailure',
                excluded=dict(latency=sorted(latency_ineligible_backbones()), incomplete='arms without 36 T rows'),
                candidates=[{k: v for k, v in c.items()} for c in cands], written_utc=time.strftime('%FT%TZ'))
     for i, c in enumerate(cands):
@@ -271,16 +271,15 @@ def step_select_and_freeze(a, dry):
     report.write_text(json.dumps(sel, indent=2) + '\n', encoding='utf-8')
     for c in cands:
         gate = RES / 'gates' / f'latency100_{gate_cid(c)}.json'
-        if gate.exists():
-            if json.loads(gate.read_text()).get('pass_latency'):
-                raise RuntimeError('Gate passed earlier but CONFIG.json missing; resolve manually (no rerun)')
-            log('SKIP latency-failed candidate', gate.name)
+        if not gate.exists():
+            raise RuntimeError('Owner requires saved gate reuse; missing gate '+gate.name)
+        saved=json.loads(gate.read_text())
+        if saved['p50_ms']>1000 or saved['p95_ms']>1000:
+            log('SKIP saved gate above owner1000ms bar',gate.name)
             continue
-        if gate.with_suffix('.attempt.json').exists():
-            raise RuntimeError('Interrupted latency gate ' + gate.name + '; protocol forbids rerun. STOP.')
         cmd = [sys.executable, EXP / 'freeze_candidate.py', '--data-root', a.visa_root, '--selection-report', report,
                '--backbone', c['backbone'], '--res', c['res'], '--k', c['k'], '--layers', c['layers'],
-               '--rot', c['rot'], '--coreset', c['coreset'] or 0.1]
+               '--rot', c['rot'], '--coreset', c['coreset'] or 0.1, '--reuse-gate', gate, '--latency-bar-ms',1000]
         if c['overrides']:
             ovp = RES / f'A3_OVERRIDES_{gate_cid(c)}.json'
             ovp.write_text(json.dumps({'visa': {cat: {'res': 672} for cat in c['overrides']}}, indent=2) + '\n')
@@ -289,7 +288,7 @@ def step_select_and_freeze(a, dry):
         if (EXP / 'CONFIG.json').exists():
             append_predictions(rows, c)
             return 'written'
-    raise RuntimeError('No candidate passed the 150 ms latency gate; nothing frozen')
+    raise RuntimeError('No candidate passed the owner1000ms saved latency gate; nothing frozen')
 
 
 def append_predictions(rows, cand):
@@ -319,13 +318,14 @@ def step_commit_freeze(a, state, dry):
     if dry:
         log('WOULD COMMIT freeze: CONFIG.json CONFIG.sha256 PREDICTIONS.md SELECTION.json gates phaseA.csv')
         return None
-    files = [EXP / 'CONFIG.json', EXP / 'CONFIG.sha256', EXP / 'PREDICTIONS.md', RES / 'SELECTION.json',
+    files = [EXP / 'CONFIG.json', EXP / 'CONFIG.sha256', EXP / 'PREDICTIONS.md', RES / 'SELECTION_owner1000.json',
              RES / 'phaseA.csv', RES / 'configs_tried.jsonl', RES / 'attempts.jsonl', RES / 'cache_execution',
              *Path(RES).glob('A3_OVERRIDES_*.json'), *Path(RES / 'gates').glob('latency100_*'), Path(__file__)]
     h = commit(files, 'Freeze T-ACC v1 config and predictions before Phase B')
     if freeze_state() != 'committed':
         raise RuntimeError('Freeze commit failed; Phase B aborted')
     push(a.branch)
+    subprocess.run(['gh','pr','comment','11','--body',f'[codex] T-ACC FROZEN {h}\nOwner1000msbar recorded before freeze;saved gates reused,no remeasurement.AD2 omitted;production HOLD.'],cwd=ROOT,check=True)
     write_status(f'FREEZE committed {h}; Phase B next')
     return h
 
@@ -557,6 +557,8 @@ def main(argv=None):
         write_status(f'DONE Phase B; results/phaseB_results.json; freeze {fc}')
         commit([RES / 'phaseB_results.json', RES / 'STATUS'], 'T-ACC Phase B results summary')
         push(a.branch)
+        done=git('rev-parse','HEAD').stdout.strip()
+        subprocess.run(['gh','pr','comment','11','--body',f'[codex] T-ACC B DONE {done}\nVisA H,MVTec andKSDD2 saved;AD2 omitted;production HOLD.'],cwd=ROOT,check=True)
 
 
 if __name__ == '__main__':

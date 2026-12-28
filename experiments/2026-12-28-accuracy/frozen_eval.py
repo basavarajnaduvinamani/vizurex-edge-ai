@@ -86,6 +86,18 @@ def score_groups(model,banks,item,masking):
     torch.cuda.synchronize()
     return np.array(scores),np.stack(maps),1000*(time.perf_counter()-started)
 
+def saved_visa_calibration(config,res,cat,seeds,n_cal):
+    variant=argparse.Namespace(dataset='visa',backbone=config['backbone'],res=res,layers=config['layers'],mask='auto',rot=config['rot'],fp16=config['fp16'],weights=config['weights'],coreset=config['coreset'])
+    cid=R.config_id(variant,config['k']);columns=[];sources=[]
+    for seed in seeds:
+        path=R.EXP/'results/scores'/cid/f'{cat}_seed{seed}_tune.npz'
+        with np.load(path) as z:values=z['cal_scores'].copy()
+        if values.shape!=(n_cal,) or not np.isfinite(values).all():raise RuntimeError('Saved normal calibration incomplete')
+        rows=[r for r in csv.DictReader((R.EXP/'results/phaseA.csv').open()) if r['config_id']==cid and r['category']==cat and r['seed']==str(seed) and r['subset']=='tune']
+        if len(rows)!=1 or abs(R.threshold_from_normals(values,config['pct'])-float(rows[0]['threshold']))>1e-12:raise RuntimeError('Saved calibration threshold mismatch')
+        columns.append(values);sources.append(dict(path=str(path.relative_to(R.ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+    return np.stack(columns,axis=1),sources
+
 def atomic_npz(p,**data):
     tmp=p.with_suffix('.tmp');p.parent.mkdir(parents=True,exist_ok=True)
     with tmp.open('wb') as f:np.savez_compressed(f,**data)
@@ -194,12 +206,18 @@ def run(a):
         cached=C.CachedBackbone(model,directory,config['layers'])
         banks=[R.build_bank(cached,r,angles,config['coreset'] if k=='full' else 0,'cuda',seed,config['fp16']) for seed,r in zip(seeds,refs)]
         # Banks fitted only to normals; no test data has been encoded at this point.
-        calibration=record_images(model,banks,cal,masking,out/'calibration','CALIBRATION')
-        cs=np.stack([r['scores'] for r in calibration]);taus=np.array([R.threshold_from_normals(cs[:,j],config['pct']) for j in range(len(seeds))])
+        calibration_sources=None
+        if a.dataset=='visa' and config.get('visa_calibration_reuse'):
+            cs,calibration_sources=saved_visa_calibration(config,resolution,cat,seeds,len(cal))
+        else:
+            calibration=record_images(model,banks,cal,masking,out/'calibration','CALIBRATION')
+            cs=np.stack([r['scores'] for r in calibration])
+        taus=np.array([R.threshold_from_normals(cs[:,j],config['pct']) for j in range(len(seeds))])
         C.save_json(out/'manifest.json',dict(freeze_sha256=digest,freeze_commit=commit,dataset=a.dataset,category=cat,
             references=[[it.key for it in r] for r in refs],calibration=[it.key for it in cal],tests=[it.key for it in test],thresholds=taus.tolist(),n_cal=len(cal),masking=masking,
             input_smaller_edge=resolution,
             acquisition=acquisition,
+            calibration_sources=calibration_sources,
             pixels=dict(shorter_side=config.get('pixel_side',256),gaussian_sigma=4,region_connectivity=8,fpr_limit=.3),
             subset='H,seen by older baselines' if a.dataset=='visa' else 'DEVELOPMENT,previously seen' if a.dataset in ['mvtec','ksdd2'] else 'new version public AD2 evaluation'))
         records=record_images(model,banks,test,masking,out/'test','TEST')

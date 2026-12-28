@@ -1,0 +1,250 @@
+{
+  "recorded_utc": "2026-12-28T07:04:51.540206+00:00",
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "test_output": "12 passed in0.60s;exit0",
+  "scope": "Only changed evaluation/orchestration tests; prior unchangedguards not rerun",
+  "normal_calibration": [
+    {
+      "category": "candle",
+      "n_cal": 170,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\candle_seed0_tune.npz",
+          "sha256": "9150479078e50eca3359bc51167d91afab2db7ea4e166948f04aad4b1cf16d14"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\candle_seed1_tune.npz",
+          "sha256": "8328cc78dfa655c5e87c33efb30914a85a8c376449e4024f50187110965d9b33"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\candle_seed2_tune.npz",
+          "sha256": "b653dfe447df3b1518c0a1384426e2cd7fe5bfe338ae582967842744fee501bb"
+        }
+      ]
+    },
+    {
+      "category": "capsules",
+      "n_cal": 98,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\capsules_seed0_tune.npz",
+          "sha256": "15db027aa3489794bcf8371b66567cafcbf9ac0b5b3bc71327de726276b716ca"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\capsules_seed1_tune.npz",
+          "sha256": "dcb11619662247f868cf470195960973444c1cb0d7454612916474660915ac48"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\capsules_seed2_tune.npz",
+          "sha256": "130b156b183aacf1747925f6268c517f84b143d8740d2b900e5bd7096b4d2e28"
+        }
+      ]
+    },
+    {
+      "category": "cashew",
+      "n_cal": 80,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\cashew_seed0_tune.npz",
+          "sha256": "6fba35c3aab9d422a653069a7cb0419b02c4808b6ad38a80fe4779ff1aee9fce"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\cashew_seed1_tune.npz",
+          "sha256": "6d42e74a9f4f46955806c36169e5d58ebe01c240bcefc2302409d83c212dc4c5"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\cashew_seed2_tune.npz",
+          "sha256": "08530be4578da5540551130796018bfae742ba4c0521b4092e048a4d98a27426"
+        }
+      ]
+    },
+    {
+      "category": "chewinggum",
+      "n_cal": 81,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\chewinggum_seed0_tune.npz",
+          "sha256": "b24e4caed180f91e8932b830a30d31d3b4b0b4589e4ddda05ad83b752ee03592"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\chewinggum_seed1_tune.npz",
+          "sha256": "6253595778093e5dc511f423d07fb39a44cec2f0d90e260186ca1049d143e564"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\chewinggum_seed2_tune.npz",
+          "sha256": "06bbf5f2f660a81a8e364d6e898dd52df745468670adcd021f248fa8a381edcc"
+        }
+      ]
+    },
+    {
+      "category": "fryum",
+      "n_cal": 80,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\fryum_seed0_tune.npz",
+          "sha256": "56111498cf4f3d560a55545e05b9bed2292ee90cf3c059e6d90323271d610f6f"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\fryum_seed1_tune.npz",
+          "sha256": "58c280c1deb7b4589495857282c280ebde7d72ba524771559abec020330d006b"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\fryum_seed2_tune.npz",
+          "sha256": "764ba5f21ac76d559faa15f4324d9a08b39a6cf0df3f056c990348562de377f1"
+        }
+      ]
+    },
+    {
+      "category": "macaroni1",
+      "n_cal": 170,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\macaroni1_seed0_tune.npz",
+          "sha256": "6e8aba2dab7db1a15d118e29814cb2e15b8f9094095dba112258282047cb108c"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\macaroni1_seed1_tune.npz",
+          "sha256": "d8d8d6f8ae2b4189302b524108782ed442e1351a2970bd8a75c02332e922c989"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\macaroni1_seed2_tune.npz",
+          "sha256": "3ae364e49d58e29e65ed14cea362cebf50e70e63530c9e3dccd3e4628b563d73"
+        }
+      ]
+    },
+    {
+      "category": "macaroni2",
+      "n_cal": 170,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\macaroni2_seed0_tune.npz",
+          "sha256": "cb22960e021d3ffa9cb0d59682a76d58612dfeff1402cad0241d0db02ff14108"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\macaroni2_seed1_tune.npz",
+          "sha256": "967ccf9524e2030247c6a503d56c47cc962beb0eb0055297125c75b10d473901"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\macaroni2_seed2_tune.npz",
+          "sha256": "f1cce32c95e47f43019321b0c3bce3ad1f395491ff0996300a83858ee38199f6"
+        }
+      ]
+    },
+    {
+      "category": "pcb1",
+      "n_cal": 171,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb1_seed0_tune.npz",
+          "sha256": "76d34f7be66611fe8cbd8efcebc51d9394515812ff5a428272830202ea6cb400"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb1_seed1_tune.npz",
+          "sha256": "8a9a9fa38a82b6208db8aa54c9df60206d6acd0ffc76dd2cbbfb6b1a49bdb23d"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb1_seed2_tune.npz",
+          "sha256": "4e035d5ea4738c3f3b37273ae8d13b48bfa090b70176922e0c7396eed5afb74f"
+        }
+      ]
+    },
+    {
+      "category": "pcb2",
+      "n_cal": 170,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb2_seed0_tune.npz",
+          "sha256": "aec70f56fe2e4d8d4cbee4b30bae30691540d9858d8bfb76f53974ace5972f6f"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb2_seed1_tune.npz",
+          "sha256": "72042cb4eb1d1e939cc7598daa8ecfde32fcc3a0869c3b7a8b42fbb96575bd52"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb2_seed2_tune.npz",
+          "sha256": "28167d5d838373332e722df81c876f1c98e77cbe19dd0ee6822bfd71ca7e2d4d"
+        }
+      ]
+    },
+    {
+      "category": "pcb3",
+      "n_cal": 171,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb3_seed0_tune.npz",
+          "sha256": "013b9a1de23ffdbbb28fbc28cbe13406fb84c12f3a13bfeba73dd317631cf8ef"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb3_seed1_tune.npz",
+          "sha256": "859ca2365ce645728ea7a731ab876ce6ba6a422c7a1ba34bbf81774ba6179f76"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_672_k16_Llast_mauto_r45_hub\\pcb3_seed2_tune.npz",
+          "sha256": "5902dc1d61084f857027c1fb2953f92865465a055daba25be7df0aa2815d604f"
+        }
+      ]
+    },
+    {
+      "category": "pcb4",
+      "n_cal": 171,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\pcb4_seed0_tune.npz",
+          "sha256": "c70152bd82297c83c3be191032c8c7d20587f3efb09675c4ece9180998cd4c47"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\pcb4_seed1_tune.npz",
+          "sha256": "9e3596b22e96cb3b44e621df8ddb49efdc0ea38ff8bd1813094efa529b028be8"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\pcb4_seed2_tune.npz",
+          "sha256": "13fdb02df31cacee614b467c51043ee5a7fa82b008f61c945586778b911f9d7f"
+        }
+      ]
+    },
+    {
+      "category": "pipe_fryum",
+      "n_cal": 80,
+      "seeds": 3,
+      "threshold_matches": true,
+      "sources": [
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\pipe_fryum_seed0_tune.npz",
+          "sha256": "eefa9efafabdfacdc062ed3a032d1bfeb4b5083e8f9933b1b1034fa203f0e7d8"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\pipe_fryum_seed1_tune.npz",
+          "sha256": "bbaf15e853d5a9cb2e8e2f6c05100ffdafc4773642b5aa81cc0b6e9813899296"
+        },
+        {
+          "path": "experiments\\2026-12-28-accuracy\\results\\scores\\visa_dinov2_vits14_448_k16_Llast_mauto_r45_hub\\pipe_fryum_seed2_tune.npz",
+          "sha256": "ba3ffddafa551001981bf698a81337d5ced213f8b85b04f720c614dbd6e7726a"
+        }
+      ]
+    }
+  ],
+  "limits": "No new inference;normal calibration scores reused from completedTconfiguration,each threshold checked against savedCSV"
+}

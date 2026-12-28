@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-28T07:02:25.931025+00:00",
+  "source": "ops/inbox8a6087a:ops/tasks/T-ACC.md OWNER DECISION12:30IST and owner chat instruction",
+  "old_latency_bar_ms": 150,
+  "new_latency_bar_ms": 1000,
+  "reason": "Owner plant target2-3secondsperpart;changed beforefreeze",
+  "required_phrase": "latency bar changed by owner before freeze, from 150 to 1000 ms",
+  "remeasure": false,
+  "ad2": "SKIPPED",
+  "a3": "No new inference",
+  "deadline_ist": "2026-12-28T13:20:00+05:30"
+}

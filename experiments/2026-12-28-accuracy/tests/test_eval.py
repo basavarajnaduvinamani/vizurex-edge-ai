@@ -66,3 +66,14 @@ def test_partial_ad2_acquisition_and_fullshot_sparse_data_are_rejected(tmp_path,
     receipt.write_text(json.dumps(dict(complete=True,category='can',train_limit=48,files=[])))
     with pytest.raises(RuntimeError,match='not full-shot'):F.verify_ad2_receipt(tmp_path,'can','full')
     with pytest.raises(RuntimeError,match='no retained files'):F.verify_ad2_receipt(tmp_path,'can',16)
+
+def test_owner_gate_reuses_measurements_without_changing_original(tmp_path,monkeypatch):
+    monkeypatch.setattr(FC.R,'ROOT',tmp_path)
+    path=tmp_path/'latency100_sample.json';cases=[dict(ms=200+i) for i in range(100)]
+    raw=json.dumps(dict(n=100,cases=cases,p50_ms=249.5,p95_ms=294.05,bar_ms=150,pass_latency=False))
+    path.write_text(raw)
+    reused=FC.reused_gate(path,'sample',1000)
+    assert reused['pass_latency'] and reused['measurement_reused']
+    assert reused['original_bar_ms']==150 and not reused['original_pass_latency']
+    assert path.read_text()==raw and reused['p95_ms']==294.05
+    with pytest.raises(RuntimeError,match='another candidate'):FC.reused_gate(path,'other',1000)
