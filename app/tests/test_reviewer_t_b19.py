@@ -127,10 +127,12 @@ def test_overview_names_the_best_result_from_keys():
     assert items == [
         "What we tested: {} test images across {} categories".format(d("tested.distinct_images"), d("tested.n_categories")),
         "Pre-registered KolektorSDD2 check: passed, {} of {} defects caught".format(d("kconfirm.caught"), d("kconfirm.n_defect")),
-        "Screw, the hardest part: Model v2 lifted it from {} to {} AUROC; the fixed jig is next".format(
-            d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc")),
+        "Screw, the hardest part: Model v2 lifted it from {} to {} AUROC; at the frozen threshold about {} screw defects"
+        " are caught, which is why the inspector decides".format(
+            d("screw.auroc_k8"), d("acc2.mvtec_ad.cat.screw.image_auroc"), d("acc2.screw_in10")),
         "All sources"]
-    assert d("tested.distinct_images") == "4,057"
+    assert d("tested.distinct_images") == "4,057" and d("acc2.screw_in10") == "6 in 10"
+    assert "missed" not in line.lower()
     assert 'href="/results#prereg"' in line and 'href="/results#kconfirm"' in line and 'href="/results#tested"' in line
     ran = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.search(r'<p class="hl-ran".*?</p>', text, re.S).group())).strip()
     assert ran == "Built with One laptop GPU (GTX 1650, {} GB) · no training · {} good photos per part, no defect examples · {} ms per image (p95)".format(

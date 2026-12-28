@@ -625,6 +625,11 @@ def accuracy_v2(add, code_sha=None, path=None):
                 add(C + field, r[field], str(r[field]), rel, n="seed 0", **meta)
             add(C + "missed", n_def - caught, str(n_def - caught), rel, n=f"of {n_def} defective, seed 0", **meta)
             add(C + "recall", caught / n_def, pct(caught / n_def), rel, n=f"{caught} of {n_def} caught, seed 0", **meta)
+            if (d, cat) == ("mvtec_ad", "screw"):
+                tenths = round(caught / n_def * 10)
+                add("acc2.screw_in10", f"{tenths} in 10", f"{tenths} in 10",
+                    f"computed:{C}recall ({caught} of {n_def} caught, seed 0) rounded to the nearest tenth",
+                    label="computed", commit=code_sha)
             add(C + "recall_lb95", lb, pct(lb), rel, n=f"{caught} of {n_def} caught, seed 0",
                 inputs={"x": caught, "n": n_def, "confidence": .95}, **meta)
             add(C + "fa_rate", fa / n_good, pct(fa / n_good), rel, n=f"{fa} of {n_good} good flagged, seed 0", **meta)
