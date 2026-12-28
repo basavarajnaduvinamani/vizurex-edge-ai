@@ -63,3 +63,13 @@ Phase B uses `--dataset mvtec|mvtec_ad2 --data-root <root> --subset all` with th
 ## Files
 - `splits/visa_1cls.csv`: the official spot-diff 1cls CSV (sha256 `04768fb4...`), copied from `assets/2026-12-27`.
 - `splits/visa_split.json`: the deterministic tune/report split (seed 20261228, stratified by label). The runner regenerates it and asserts it is unchanged.
+
+## LEAN MODE: one resumable command (`run_all.py`)
+`run_all.py` chains the remaining work with the existing code paths: A3 rows through `run_cached.py` (done rows skipped) -> PROTOCOL selection (complete 12x3 T grids only; ViT-B FP16 latency-ineligible; A2b incomplete; A3 only as the per-category res672 override that `freeze_candidate.py` accepts) -> `freeze_candidate.py` 100-image latency gate (150 ms bar), CONFIG.json + sha256 + PREDICTIONS.md (plus a tune-half table) -> git commit of the freeze, aborting if it fails -> `frozen_eval.py` once each on VisA H, MVTec AD (DEVELOPMENT), KSDD2 (DEVELOPMENT), MVTec AD 2 test_public scenes present locally (PARTIAL) -> `pixel_metrics.py` -> `results/phaseB_results.json` + `results/STATUS`, with a commit and push after each dataset. If a candidate fails the latency gate, the next one by the rule is tried. A failed gate is never rerun. An interrupted gate stops the chain.
+`TORCH_HOME` and `VISUREX_DINOV2_SOURCE` must be set as for the A1 runs. Placeholders: `<VISA>`, `<MVTEC>`, `<KSDD2>` (train/ and test/ with `*_GT.png`), `<AD2>`.
+```powershell
+python experiments\2026-12-28-accuracy\run_all.py --dry-run --visa-root <VISA> --mvtec-root <MVTEC> --ksdd2-root <KSDD2> --ad2-root <AD2>
+python experiments\2026-12-28-accuracy\run_all.py --resume --visa-root <VISA> --mvtec-root <MVTEC> --ksdd2-root <KSDD2> --ad2-root <AD2> *>> artifacts\run_all.log
+```
+Rerunning the same command resumes. Check `results\STATUS` (one line) and `Get-Content artifacts\run_all.log -Tail 20`.
+Results schema: `results/phaseB_schema.json`. For each dataset, `label`, `status` (COMPLETE/PARTIAL/NOT_RUN), `categories_missing` and `macro` (seed-mean and per-seed image AUROC, pixel AUROC/AUPRO means, pooled seed-0 recall/FA with CP95, `pooled_claim_allowed` = defects>=300). For each category, `n_good`, `n_defect`, `image_auroc` {mean, std_ddof1, per_seed}, `recall_at_threshold` and `fa` {per_seed: [{seed, value, count, n, cp95}], mean}, `oracle_recall_at_5fa` (labelled ORACLE), `pixel_auroc`/`aupro` (null where not available, e.g. VisA H), `per_defect_type` (seed 0, MVTec folders), `point_bar_pass` per seed, `thresholds`. At the top level, `config_sha256`, `freeze_commit`, `code_commit`, `run_all_sha256`. `PREDICTIONS_DRAFT.md` is a DRAFT from A1 T rows only.
