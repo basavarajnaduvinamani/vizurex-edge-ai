@@ -381,7 +381,7 @@ def step_phaseb(a, digest, dry):
         if name == 'ksdd2':
             cmd += ['--index', ksdd2_index(Path(root), out / 'ksdd2_index.csv')]
         call(cmd)
-        if name != 'visa':
+        if name in ('mvtec', 'mvtec_ad2'):
             for cat in cats:
                 d = out / digest / name / cat
                 if (d / 'result.json').exists() and not (d / 'pixels.json').exists():
