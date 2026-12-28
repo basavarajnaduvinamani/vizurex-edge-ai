@@ -40,3 +40,6 @@ No site deploy/preview during A/B: one push and one "[codex] DONE" comment per p
 - If the limit is near: commit checkpoints first, then a one-line status naming the exact resume command.
 - Bars unchanged: tune/report split, freeze before Phase B, 3 seeds, thresholds from normals, CP bounds, every config logged.
 RESUME 11:40: run `python experiments\2026-12-28-accuracy\run_all.py --resume --visa-root <VISA> --mvtec-root <MVTEC> --ksdd2-root <KSDD2> --ad2-root <AD2> *>> artifacts\run_all.log` from experiments/2026-12-28-accuracy/run_all.py (Claude, 4219e32); verify --dry-run first; fix if it disagrees with PROTOCOL.
+
+## OWNER DECISION 12:30 IST Dec 28: latency bar raised 150 ms -> 1000 ms p95 per image (uncached, same scope as gates)
+Reason: the 150 ms number was a panel guess; the owner's plant target is a verdict in 2-3 s per part. Changed BEFORE freeze; record it in CONFIG.json and PREDICTIONS.md as "latency bar changed by owner before freeze, from 150 to 1000 ms". Re-use the existing gate JSONs (do not re-measure). Then run run_all.py --resume --skip-a3 (no MVTec AD 2): select, freeze, Phase B (VisA report half, MVTec, KSDD2), results JSON. Lean mode. Target done 13:20 IST. Comment "[codex] T-ACC FROZEN <hash>" and "[codex] T-ACC B DONE <hash>".
