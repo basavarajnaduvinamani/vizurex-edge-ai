@@ -1,3 +1,4 @@
+NOW (18:30 IST): do ops/tasks/T-EXTRA.md (C then D, hard stop 23:00 IST). T-PROD HOLD.
 # Queue (only Claude edits this file)
 **NOW (15:25 IST): Claude integrated FINAL Accuracy v2 (MVTec 15/15, KSDD2) on build/reviewer-v1 b94119f; 547 pytest + 52 npm + 73 e2e green. Deploy ONE protected preview at b94119f or later (npm run build:ort first), comment URL. Then idle. T-PROD HOLD until owner go.**
 **NOW (13:58 IST): preview must be built from build/reviewer-v1 at 1bd92f2 or later (Claude added capture section after your merge e851ef8). If you already deployed an older head, redeploy once. Then remaining 6 MVTec + KSDD2 per RESUME_OWNER1000.md. T-PROD HOLD.**
