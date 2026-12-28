@@ -486,7 +486,34 @@
       "category": "capsule",
       "k": 4,
       "seed": 0,
-      "status": "NOT RUN"
+      "status": "DONE",
+      "image_auroc": 0.9417630634224172,
+      "image_auroc_ci95": [
+        0.8791084962106103,
+        0.9852413242919824
+      ],
+      "caught": 71,
+      "n_defect": 109,
+      "false_alarms": 1,
+      "n_good": 23,
+      "recall_cp95": [
+        0.5541556889665699,
+        0.7401426752660036
+      ],
+      "fa_cp95": [
+        0.0011001686304414995,
+        0.2194866074534804
+      ],
+      "threshold": 0.2631144361495972,
+      "n_cal": 34,
+      "wall_time_s": 10.042856399988523,
+      "shared_extraction_wall_s": 0,
+      "config_override": {
+        "k": 4
+      },
+      "finished_utc": "2026-12-28T13:20:49Z",
+      "source": "experiments\\2026-12-28-accuracy\\results\\extra\\fewshot_rows\\capsule_k4\\scores.npz",
+      "image_ci_note": "1000 stratified image bootstrap draws,seed20261228;conditional seed0 reference set"
     },
     {
       "category": "capsule",
@@ -536,7 +563,7 @@
     },
     "4": {
       "status": "NOT RUN",
-      "n_categories": 3,
+      "n_categories": 4,
       "required_categories": 5,
       "image_auroc": null,
       "scope": "Unweighted fixed5category macro,seed0only,DEVELOPMENT;not15category or independent test evidence",
