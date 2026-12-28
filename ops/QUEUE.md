@@ -1,3 +1,4 @@
+NOW (20:06 IST): T-PROD CONFIRMED by owner. Do ops/tasks/T-PROD.md (promote approved 88cd5a9 preview to visurex-demo.vercel.app, public, record rollback).
 NOW (19:35 IST): deploy ONE protected preview of latest build/reviewer-v1 (npm run build:ort first), comment URL. T-PROD HOLD.
 NOW (18:30 IST): do ops/tasks/T-EXTRA.md (C then D, hard stop 23:00 IST). T-PROD HOLD.
 # Queue (only Claude edits this file)

@@ -1,9 +1,10 @@
-# T-PROD (ON HOLD: owner will decide after click-through): put the final build live at 06:00 IST
-At 06:00 IST Dec 28 (not before), promote the latest green protected preview of build/reviewer-v1 (after T-LIVE and T-CONFIRM are integrated, or without them if they are not ready by 05:30) to production at https://visurex-demo.vercel.app.
-- Before promoting: all suites green on that commit; record the current production deployment URL in ops/reports/T-PROD.md as the rollback target.
-- Production must be PUBLIC (no Vercel protection) so the professor can open it; previews may stay protected.
-- After: open /, /try, /results, /evidence, /sampling, /model, /sources on production, confirm 200 and no old-look page, screenshot, comment "[codex] T-PROD DONE <url>". If anything fails, roll back to the recorded deployment immediately and report.
-Claude may push small fixes until 03:00 IST; after that only critical fixes.
+# T-PROD: CONFIRMED by owner 2026-12-28 20:05 IST — promote the approved preview to production NOW
 
-STATUS: ON HOLD (owner changed mind 00:44 IST). Do NOT promote until this file says CONFIRMED.
-OWNER 02:20 IST: ONE launch only, after T-ACC results are on the site and owner clicks through (~08:30 IST). Not at 06:00.
+Owner approved the click-through of https://visurex-onboarding-erujcj7lw-basavarajnaduvinamani34-1831.vercel.app (build/reviewer-v1 88cd5a9) and said: deploy it to the main link.
+
+1. Record the CURRENT production deployment URL of https://visurex-demo.vercel.app in ops/reports/T-PROD.md as the rollback target.
+2. Promote exactly that approved deployment (88cd5a9; no rebuild from a newer commit) to production at https://visurex-demo.vercel.app.
+3. Production must be PUBLIC (no Vercel protection) so the professor can open it; previews may stay protected.
+4. Check unauthenticated: /, /results, /try?step=1, /try?step=5, /evidence, /sampling, /model, /sources, /healthz all 200, home shows "94.0%" and "Model v2", no old-look page. Screenshot home.
+5. Comment "[codex] T-PROD DONE <url> rollback=<url>". If anything fails, roll back to the recorded deployment immediately and report.
+Lean mode.
