@@ -4,7 +4,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 281
   },
   "acc2.claim_defects": {
@@ -12,7 +12,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 300
   },
   "acc2.claim_recall": {
@@ -20,7 +20,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:ACCURACY_PLAN honesty protocol: a 90% recall claim needs about 300 defects, 281 or more caught",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.9
   },
   "acc2.config_sha": {
@@ -39,10 +39,257 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": "e3df2d1ed99bb715f14cac0b49c4e00e6eb99eb1"
   },
+  "acc2.ksdd2.cat.ksdd2.caught": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "75",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 75
+  },
+  "acc2.ksdd2.cat.ksdd2.fa_rate": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "3.6%",
+    "label": "development",
+    "n": "32 of 894 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.035794183445190156
+  },
+  "acc2.ksdd2.cat.ksdd2.fa_ub95": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "4.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 894,
+      "x": 32
+    },
+    "label": "development",
+    "n": "32 of 894 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.04778219018707269
+  },
+  "acc2.ksdd2.cat.ksdd2.false_alarms": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "32",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 32
+  },
+  "acc2.ksdd2.cat.ksdd2.image_auroc": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "0.953",
+    "label": "development",
+    "n": "894 good, 110 defective, mean of 3 seeds",
+    "name": "Ksdd2",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9528235373872959
+  },
+  "acc2.ksdd2.cat.ksdd2.missed": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "35",
+    "label": "development",
+    "n": "of 110 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 35
+  },
+  "acc2.ksdd2.cat.ksdd2.n_defect": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "110",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 110
+  },
+  "acc2.ksdd2.cat.ksdd2.n_good": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "894",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 894
+  },
+  "acc2.ksdd2.cat.ksdd2.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "80.3%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8030303030303031
+  },
+  "acc2.ksdd2.cat.ksdd2.recall": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "68.2%",
+    "label": "development",
+    "n": "75 of 110 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6818181818181818
+  },
+  "acc2.ksdd2.cat.ksdd2.recall_lb95": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "60.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 110,
+      "x": 75
+    },
+    "label": "development",
+    "n": "75 of 110 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6011091219804198
+  },
+  "acc2.ksdd2.caught": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "75",
+    "label": "development",
+    "n": "pooled over 1 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 75
+  },
+  "acc2.ksdd2.claim_allowed": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "no",
+    "label": "development",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "no"
+  },
+  "acc2.ksdd2.fa_rate": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "3.6%",
+    "label": "development",
+    "n": "32 of 894 good flagged, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.035794183445190156
+  },
+  "acc2.ksdd2.fa_ub95": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "4.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 894,
+      "x": 32
+    },
+    "label": "development",
+    "n": "32 of 894 good flagged, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.04778219018707269
+  },
+  "acc2.ksdd2.false_alarms": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "32",
+    "label": "development",
+    "n": "pooled over 1 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 32
+  },
+  "acc2.ksdd2.label": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "DEVELOPMENT",
+    "label": "development",
+    "n": "",
+    "name": "KolektorSDD2",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": "DEVELOPMENT"
+  },
+  "acc2.ksdd2.macro_auroc": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "0.953",
+    "label": "development",
+    "n": "mean of 1 categories",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9528235373872959
+  },
+  "acc2.ksdd2.n_categories": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "1",
+    "label": "development",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.ksdd2.n_defect": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "110",
+    "label": "development",
+    "n": "pooled over 1 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 110
+  },
+  "acc2.ksdd2.n_good": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "894",
+    "label": "development",
+    "n": "pooled over 1 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 894
+  },
+  "acc2.ksdd2.recall": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "68.2%",
+    "label": "development",
+    "n": "75 of 110 caught, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6818181818181818
+  },
+  "acc2.ksdd2.recall_lb95": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "60.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 110,
+      "x": 75
+    },
+    "label": "development",
+    "n": "75 of 110 caught, pooled, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6011091219804198
+  },
+  "acc2.ksdd2.seeds": {
+    "caveat": "KolektorSDD2 test images were already seen in earlier runs: development data, not proof.",
+    "display": "3",
+    "label": "development",
+    "n": "",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.mvtec_ad.cat.bottle.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.964",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9641926249356393
+  },
   "acc2.mvtec_ad.cat.bottle.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "63",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -51,7 +298,7 @@
   "acc2.mvtec_ad.cat.bottle.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "15.0%",
-    "label": "partial",
+    "label": "development",
     "n": "3 of 20 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -65,7 +312,7 @@
       "n": 20,
       "x": 3
     },
-    "label": "partial",
+    "label": "development",
     "n": "3 of 20 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -74,7 +321,7 @@
   "acc2.mvtec_ad.cat.bottle.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "3",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -83,7 +330,7 @@
   "acc2.mvtec_ad.cat.bottle.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1.000",
-    "label": "partial",
+    "label": "development",
     "n": "20 good, 63 defective, mean of 3 seeds",
     "name": "Bottle",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -93,7 +340,7 @@
   "acc2.mvtec_ad.cat.bottle.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "of 63 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -102,7 +349,7 @@
   "acc2.mvtec_ad.cat.bottle.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "63",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -111,7 +358,7 @@
   "acc2.mvtec_ad.cat.bottle.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "20",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -126,10 +373,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
+  "acc2.mvtec_ad.cat.bottle.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.990",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9904929661284009
+  },
   "acc2.mvtec_ad.cat.bottle.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "100.0%",
-    "label": "partial",
+    "label": "development",
     "n": "63 of 63 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -143,16 +399,25 @@
       "n": 63,
       "x": 63
     },
-    "label": "partial",
+    "label": "development",
     "n": "63 of 63 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9535615485160618
   },
+  "acc2.mvtec_ad.cat.cable.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.892",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8924318300431008
+  },
   "acc2.mvtec_ad.cat.cable.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "76",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -161,7 +426,7 @@
   "acc2.mvtec_ad.cat.cable.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0.0%",
-    "label": "partial",
+    "label": "development",
     "n": "0 of 58 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -175,7 +440,7 @@
       "n": 58,
       "x": 0
     },
-    "label": "partial",
+    "label": "development",
     "n": "0 of 58 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -184,7 +449,7 @@
   "acc2.mvtec_ad.cat.cable.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -193,7 +458,7 @@
   "acc2.mvtec_ad.cat.cable.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0.944",
-    "label": "partial",
+    "label": "development",
     "n": "58 good, 92 defective, mean of 3 seeds",
     "name": "Cable",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -203,7 +468,7 @@
   "acc2.mvtec_ad.cat.cable.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "16",
-    "label": "partial",
+    "label": "development",
     "n": "of 92 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -212,7 +477,7 @@
   "acc2.mvtec_ad.cat.cable.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "92",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -221,7 +486,7 @@
   "acc2.mvtec_ad.cat.cable.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "58",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -236,10 +501,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.8731884057971014
   },
+  "acc2.mvtec_ad.cat.cable.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.945",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9452619196654295
+  },
   "acc2.mvtec_ad.cat.cable.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "82.6%",
-    "label": "partial",
+    "label": "development",
     "n": "76 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -253,16 +527,25 @@
       "n": 92,
       "x": 76
     },
-    "label": "partial",
+    "label": "development",
     "n": "76 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.7479164860764813
   },
+  "acc2.mvtec_ad.cat.capsule.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.972",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9717617019036758
+  },
   "acc2.mvtec_ad.cat.capsule.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "89",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -271,7 +554,7 @@
   "acc2.mvtec_ad.cat.capsule.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "8.7%",
-    "label": "partial",
+    "label": "development",
     "n": "2 of 23 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -285,7 +568,7 @@
       "n": 23,
       "x": 2
     },
-    "label": "partial",
+    "label": "development",
     "n": "2 of 23 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -294,7 +577,7 @@
   "acc2.mvtec_ad.cat.capsule.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "2",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -303,7 +586,7 @@
   "acc2.mvtec_ad.cat.capsule.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0.954",
-    "label": "partial",
+    "label": "development",
     "n": "23 good, 109 defective, mean of 3 seeds",
     "name": "Capsule",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -313,7 +596,7 @@
   "acc2.mvtec_ad.cat.capsule.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "20",
-    "label": "partial",
+    "label": "development",
     "n": "of 109 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -322,7 +605,7 @@
   "acc2.mvtec_ad.cat.capsule.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "109",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -331,7 +614,7 @@
   "acc2.mvtec_ad.cat.capsule.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "23",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -346,10 +629,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.6666666666666666
   },
+  "acc2.mvtec_ad.cat.capsule.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.989",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9893209188941667
+  },
   "acc2.mvtec_ad.cat.capsule.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "81.7%",
-    "label": "partial",
+    "label": "development",
     "n": "89 of 109 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -363,16 +655,25 @@
       "n": 109,
       "x": 89
     },
-    "label": "partial",
+    "label": "development",
     "n": "89 of 109 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.7446508856699517
   },
+  "acc2.mvtec_ad.cat.carpet.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.976",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9757170819731128
+  },
   "acc2.mvtec_ad.cat.carpet.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "89",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -381,7 +682,7 @@
   "acc2.mvtec_ad.cat.carpet.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "10.7%",
-    "label": "partial",
+    "label": "development",
     "n": "3 of 28 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -395,7 +696,7 @@
       "n": 28,
       "x": 3
     },
-    "label": "partial",
+    "label": "development",
     "n": "3 of 28 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -404,7 +705,7 @@
   "acc2.mvtec_ad.cat.carpet.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "3",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -413,7 +714,7 @@
   "acc2.mvtec_ad.cat.carpet.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1.000",
-    "label": "partial",
+    "label": "development",
     "n": "28 good, 89 defective, mean of 3 seeds",
     "name": "Carpet",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -423,7 +724,7 @@
   "acc2.mvtec_ad.cat.carpet.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "of 89 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -432,7 +733,7 @@
   "acc2.mvtec_ad.cat.carpet.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "89",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -441,7 +742,7 @@
   "acc2.mvtec_ad.cat.carpet.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "28",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -456,10 +757,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
+  "acc2.mvtec_ad.cat.carpet.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.991",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.991305234237423
+  },
   "acc2.mvtec_ad.cat.carpet.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "100.0%",
-    "label": "partial",
+    "label": "development",
     "n": "89 of 89 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -473,16 +783,25 @@
       "n": 89,
       "x": 89
     },
-    "label": "partial",
+    "label": "development",
     "n": "89 of 89 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9669002787637259
   },
+  "acc2.mvtec_ad.cat.grid.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.959",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9590503411734587
+  },
   "acc2.mvtec_ad.cat.grid.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "57",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -491,7 +810,7 @@
   "acc2.mvtec_ad.cat.grid.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "47.6%",
-    "label": "partial",
+    "label": "development",
     "n": "10 of 21 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -505,7 +824,7 @@
       "n": 21,
       "x": 10
     },
-    "label": "partial",
+    "label": "development",
     "n": "10 of 21 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -514,7 +833,7 @@
   "acc2.mvtec_ad.cat.grid.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "10",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -523,7 +842,7 @@
   "acc2.mvtec_ad.cat.grid.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0.998",
-    "label": "partial",
+    "label": "development",
     "n": "21 good, 57 defective, mean of 3 seeds",
     "name": "Grid",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -533,7 +852,7 @@
   "acc2.mvtec_ad.cat.grid.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "of 57 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -542,7 +861,7 @@
   "acc2.mvtec_ad.cat.grid.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "57",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -551,7 +870,7 @@
   "acc2.mvtec_ad.cat.grid.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "21",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -566,10 +885,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9941520467836257
   },
+  "acc2.mvtec_ad.cat.grid.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.991",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.990628379498296
+  },
   "acc2.mvtec_ad.cat.grid.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "100.0%",
-    "label": "partial",
+    "label": "development",
     "n": "57 of 57 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -583,16 +911,25 @@
       "n": 57,
       "x": 57
     },
-    "label": "partial",
+    "label": "development",
     "n": "57 of 57 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9488005163229608
   },
+  "acc2.mvtec_ad.cat.hazelnut.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.976",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9758192715759605
+  },
   "acc2.mvtec_ad.cat.hazelnut.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "70",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -601,7 +938,7 @@
   "acc2.mvtec_ad.cat.hazelnut.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "2.5%",
-    "label": "partial",
+    "label": "development",
     "n": "1 of 40 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -615,7 +952,7 @@
       "n": 40,
       "x": 1
     },
-    "label": "partial",
+    "label": "development",
     "n": "1 of 40 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -624,7 +961,7 @@
   "acc2.mvtec_ad.cat.hazelnut.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -633,7 +970,7 @@
   "acc2.mvtec_ad.cat.hazelnut.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1.000",
-    "label": "partial",
+    "label": "development",
     "n": "40 good, 70 defective, mean of 3 seeds",
     "name": "Hazelnut",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -643,7 +980,7 @@
   "acc2.mvtec_ad.cat.hazelnut.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "of 70 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -652,7 +989,7 @@
   "acc2.mvtec_ad.cat.hazelnut.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "70",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -661,7 +998,7 @@
   "acc2.mvtec_ad.cat.hazelnut.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "40",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -676,10 +1013,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
+  "acc2.mvtec_ad.cat.hazelnut.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.996",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9959950530615508
+  },
   "acc2.mvtec_ad.cat.hazelnut.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "100.0%",
-    "label": "partial",
+    "label": "development",
     "n": "70 of 70 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -693,16 +1039,25 @@
       "n": 70,
       "x": 70
     },
-    "label": "partial",
+    "label": "development",
     "n": "70 of 70 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9581066559331114
   },
+  "acc2.mvtec_ad.cat.leather.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.967",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.967024485448796
+  },
   "acc2.mvtec_ad.cat.leather.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "92",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -711,7 +1066,7 @@
   "acc2.mvtec_ad.cat.leather.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "15.6%",
-    "label": "partial",
+    "label": "development",
     "n": "5 of 32 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -725,7 +1080,7 @@
       "n": 32,
       "x": 5
     },
-    "label": "partial",
+    "label": "development",
     "n": "5 of 32 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -734,7 +1089,7 @@
   "acc2.mvtec_ad.cat.leather.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "5",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -743,7 +1098,7 @@
   "acc2.mvtec_ad.cat.leather.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1.000",
-    "label": "partial",
+    "label": "development",
     "n": "32 good, 92 defective, mean of 3 seeds",
     "name": "Leather",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -753,7 +1108,7 @@
   "acc2.mvtec_ad.cat.leather.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "of 92 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -762,7 +1117,7 @@
   "acc2.mvtec_ad.cat.leather.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "92",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -771,7 +1126,7 @@
   "acc2.mvtec_ad.cat.leather.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "32",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -786,10 +1141,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
+  "acc2.mvtec_ad.cat.leather.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.988",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9881372655979218
+  },
   "acc2.mvtec_ad.cat.leather.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "100.0%",
-    "label": "partial",
+    "label": "development",
     "n": "92 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -803,16 +1167,25 @@
       "n": 92,
       "x": 92
     },
-    "label": "partial",
+    "label": "development",
     "n": "92 of 92 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9679621368245482
   },
+  "acc2.mvtec_ad.cat.metal_nut.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.954",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.953903111528
+  },
   "acc2.mvtec_ad.cat.metal_nut.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "93",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -821,7 +1194,7 @@
   "acc2.mvtec_ad.cat.metal_nut.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "13.6%",
-    "label": "partial",
+    "label": "development",
     "n": "3 of 22 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -835,7 +1208,7 @@
       "n": 22,
       "x": 3
     },
-    "label": "partial",
+    "label": "development",
     "n": "3 of 22 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -844,7 +1217,7 @@
   "acc2.mvtec_ad.cat.metal_nut.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "3",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -853,7 +1226,7 @@
   "acc2.mvtec_ad.cat.metal_nut.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1.000",
-    "label": "partial",
+    "label": "development",
     "n": "22 good, 93 defective, mean of 3 seeds",
     "name": "Metal nut",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -863,7 +1236,7 @@
   "acc2.mvtec_ad.cat.metal_nut.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0",
-    "label": "partial",
+    "label": "development",
     "n": "of 93 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -872,7 +1245,7 @@
   "acc2.mvtec_ad.cat.metal_nut.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "93",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -881,7 +1254,7 @@
   "acc2.mvtec_ad.cat.metal_nut.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "22",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -896,10 +1269,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 1.0
   },
+  "acc2.mvtec_ad.cat.metal_nut.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.976",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9756488738733444
+  },
   "acc2.mvtec_ad.cat.metal_nut.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "100.0%",
-    "label": "partial",
+    "label": "development",
     "n": "93 of 93 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -913,16 +1295,25 @@
       "n": 93,
       "x": 93
     },
-    "label": "partial",
+    "label": "development",
     "n": "93 of 93 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9683011110088852
   },
+  "acc2.mvtec_ad.cat.pill.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.973",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9732558797184172
+  },
   "acc2.mvtec_ad.cat.pill.caught": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "120",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -931,7 +1322,7 @@
   "acc2.mvtec_ad.cat.pill.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "3.8%",
-    "label": "partial",
+    "label": "development",
     "n": "1 of 26 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -945,7 +1336,7 @@
       "n": 26,
       "x": 1
     },
-    "label": "partial",
+    "label": "development",
     "n": "1 of 26 good flagged, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -954,7 +1345,7 @@
   "acc2.mvtec_ad.cat.pill.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "1",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -963,7 +1354,7 @@
   "acc2.mvtec_ad.cat.pill.image_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "0.974",
-    "label": "partial",
+    "label": "development",
     "n": "26 good, 141 defective, mean of 3 seeds",
     "name": "Pill",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
@@ -973,7 +1364,7 @@
   "acc2.mvtec_ad.cat.pill.missed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "21",
-    "label": "partial",
+    "label": "development",
     "n": "of 141 defective, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -982,7 +1373,7 @@
   "acc2.mvtec_ad.cat.pill.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "141",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -991,7 +1382,7 @@
   "acc2.mvtec_ad.cat.pill.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "26",
-    "label": "partial",
+    "label": "development",
     "n": "seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -1006,10 +1397,19 @@
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.9030732860520093
   },
+  "acc2.mvtec_ad.cat.pill.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.976",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9758005568935474
+  },
   "acc2.mvtec_ad.cat.pill.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "85.1%",
-    "label": "partial",
+    "label": "development",
     "n": "120 of 141 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -1023,25 +1423,793 @@
       "n": 141,
       "x": 120
     },
-    "label": "partial",
+    "label": "development",
     "n": "120 of 141 caught, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
     "value": 0.7926572271015776
   },
-  "acc2.mvtec_ad.caught": {
+  "acc2.mvtec_ad.cat.screw.aupro": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "749",
-    "label": "partial",
-    "n": "pooled over 9 categories, seed 0",
+    "display": "0.934",
+    "label": "development",
+    "n": "mean over seeds",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 749
+    "value": 0.933901666090439
+  },
+  "acc2.mvtec_ad.cat.screw.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "77",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 77
+  },
+  "acc2.mvtec_ad.cat.screw.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "2.4%",
+    "label": "development",
+    "n": "1 of 41 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.024390243902439025
+  },
+  "acc2.mvtec_ad.cat.screw.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "11.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 41,
+      "x": 1
+    },
+    "label": "development",
+    "n": "1 of 41 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.11055312897984335
+  },
+  "acc2.mvtec_ad.cat.screw.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.mvtec_ad.cat.screw.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.920",
+    "label": "development",
+    "n": "41 good, 119 defective, mean of 3 seeds",
+    "name": "Screw",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.92040718726515
+  },
+  "acc2.mvtec_ad.cat.screw.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "42",
+    "label": "development",
+    "n": "of 119 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 42
+  },
+  "acc2.mvtec_ad.cat.screw.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "119",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 119
+  },
+  "acc2.mvtec_ad.cat.screw.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "41",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 41
+  },
+  "acc2.mvtec_ad.cat.screw.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "72.5%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7254901960784313
+  },
+  "acc2.mvtec_ad.cat.screw.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.989",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9886385879789561
+  },
+  "acc2.mvtec_ad.cat.screw.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "64.7%",
+    "label": "development",
+    "n": "77 of 119 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6470588235294118
+  },
+  "acc2.mvtec_ad.cat.screw.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "56.9%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 119,
+      "x": 77
+    },
+    "label": "development",
+    "n": "77 of 119 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.5685995576237414
+  },
+  "acc2.mvtec_ad.cat.tile.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.875",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8753686232469828
+  },
+  "acc2.mvtec_ad.cat.tile.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "84",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 84
+  },
+  "acc2.mvtec_ad.cat.tile.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.0%",
+    "label": "development",
+    "n": "0 of 33 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.0
+  },
+  "acc2.mvtec_ad.cat.tile.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "8.7%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 33,
+      "x": 0
+    },
+    "label": "development",
+    "n": "0 of 33 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.08678118929147496
+  },
+  "acc2.mvtec_ad.cat.tile.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.tile.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1.000",
+    "label": "development",
+    "n": "33 good, 84 defective, mean of 3 seeds",
+    "name": "Tile",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.tile.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "development",
+    "n": "of 84 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.tile.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "84",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 84
+  },
+  "acc2.mvtec_ad.cat.tile.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "33",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 33
+  },
+  "acc2.mvtec_ad.cat.tile.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "100.0%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.tile.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.953",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9532890704631295
+  },
+  "acc2.mvtec_ad.cat.tile.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "development",
+    "n": "84 of 84 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.tile.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "96.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 84,
+      "x": 84
+    },
+    "label": "development",
+    "n": "84 of 84 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9649649693950579
+  },
+  "acc2.mvtec_ad.cat.toothbrush.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.953",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9534307582065723
+  },
+  "acc2.mvtec_ad.cat.toothbrush.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "30",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 30
+  },
+  "acc2.mvtec_ad.cat.toothbrush.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "25.0%",
+    "label": "development",
+    "n": "3 of 12 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.25
+  },
+  "acc2.mvtec_ad.cat.toothbrush.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "52.7%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 12,
+      "x": 3
+    },
+    "label": "development",
+    "n": "3 of 12 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.5273266035603439
+  },
+  "acc2.mvtec_ad.cat.toothbrush.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.mvtec_ad.cat.toothbrush.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.996",
+    "label": "development",
+    "n": "12 good, 30 defective, mean of 3 seeds",
+    "name": "Toothbrush",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9962962962962963
+  },
+  "acc2.mvtec_ad.cat.toothbrush.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "development",
+    "n": "of 30 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.toothbrush.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "30",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 30
+  },
+  "acc2.mvtec_ad.cat.toothbrush.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "12",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 12
+  },
+  "acc2.mvtec_ad.cat.toothbrush.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "96.7%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9666666666666668
+  },
+  "acc2.mvtec_ad.cat.toothbrush.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.992",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9921115542564015
+  },
+  "acc2.mvtec_ad.cat.toothbrush.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "development",
+    "n": "30 of 30 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.toothbrush.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "90.5%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 30,
+      "x": 30
+    },
+    "label": "development",
+    "n": "30 of 30 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9049661471446958
+  },
+  "acc2.mvtec_ad.cat.transistor.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.726",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.7258830010456547
+  },
+  "acc2.mvtec_ad.cat.transistor.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "37",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 37
+  },
+  "acc2.mvtec_ad.cat.transistor.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3.3%",
+    "label": "development",
+    "n": "2 of 60 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.03333333333333333
+  },
+  "acc2.mvtec_ad.cat.transistor.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "10.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 60,
+      "x": 2
+    },
+    "label": "development",
+    "n": "2 of 60 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.10123589492416164
+  },
+  "acc2.mvtec_ad.cat.transistor.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "2",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 2
+  },
+  "acc2.mvtec_ad.cat.transistor.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.983",
+    "label": "development",
+    "n": "60 good, 40 defective, mean of 3 seeds",
+    "name": "Transistor",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9827777777777778
+  },
+  "acc2.mvtec_ad.cat.transistor.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3",
+    "label": "development",
+    "n": "of 40 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 3
+  },
+  "acc2.mvtec_ad.cat.transistor.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "40",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 40
+  },
+  "acc2.mvtec_ad.cat.transistor.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "60",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 60
+  },
+  "acc2.mvtec_ad.cat.transistor.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "91.7%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9166666666666666
+  },
+  "acc2.mvtec_ad.cat.transistor.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.906",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9057588624603697
+  },
+  "acc2.mvtec_ad.cat.transistor.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "92.5%",
+    "label": "development",
+    "n": "37 of 40 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.925
+  },
+  "acc2.mvtec_ad.cat.transistor.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "81.7%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 40,
+      "x": 37
+    },
+    "label": "development",
+    "n": "37 of 40 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8174131499840988
+  },
+  "acc2.mvtec_ad.cat.wood.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.935",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9348406405720615
+  },
+  "acc2.mvtec_ad.cat.wood.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "60",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 60
+  },
+  "acc2.mvtec_ad.cat.wood.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "42.1%",
+    "label": "development",
+    "n": "8 of 19 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.42105263157894735
+  },
+  "acc2.mvtec_ad.cat.wood.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "63.2%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 19,
+      "x": 8
+    },
+    "label": "development",
+    "n": "8 of 19 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.6318847929794847
+  },
+  "acc2.mvtec_ad.cat.wood.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "8",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 8
+  },
+  "acc2.mvtec_ad.cat.wood.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.982",
+    "label": "development",
+    "n": "19 good, 60 defective, mean of 3 seeds",
+    "name": "Wood",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9818713450292398
+  },
+  "acc2.mvtec_ad.cat.wood.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0",
+    "label": "development",
+    "n": "of 60 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0
+  },
+  "acc2.mvtec_ad.cat.wood.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "60",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 60
+  },
+  "acc2.mvtec_ad.cat.wood.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "19",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 19
+  },
+  "acc2.mvtec_ad.cat.wood.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "92.2%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9222222222222222
+  },
+  "acc2.mvtec_ad.cat.wood.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.942",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.942469519136313
+  },
+  "acc2.mvtec_ad.cat.wood.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "100.0%",
+    "label": "development",
+    "n": "60 of 60 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1.0
+  },
+  "acc2.mvtec_ad.cat.wood.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "95.1%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 60,
+      "x": 60
+    },
+    "label": "development",
+    "n": "60 of 60 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9512970866899025
+  },
+  "acc2.mvtec_ad.cat.zipper.aupro": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.858",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.8575344577864904
+  },
+  "acc2.mvtec_ad.cat.zipper.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "117",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 117
+  },
+  "acc2.mvtec_ad.cat.zipper.fa_rate": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "3.1%",
+    "label": "development",
+    "n": "1 of 32 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.03125
+  },
+  "acc2.mvtec_ad.cat.zipper.fa_ub95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "14.0%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 32,
+      "x": 1
+    },
+    "label": "development",
+    "n": "1 of 32 good flagged, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.13984946027422604
+  },
+  "acc2.mvtec_ad.cat.zipper.false_alarms": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1
+  },
+  "acc2.mvtec_ad.cat.zipper.image_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.993",
+    "label": "development",
+    "n": "32 good, 119 defective, mean of 3 seeds",
+    "name": "Zipper",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9933473389355743
+  },
+  "acc2.mvtec_ad.cat.zipper.missed": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "2",
+    "label": "development",
+    "n": "of 119 defective, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 2
+  },
+  "acc2.mvtec_ad.cat.zipper.n_defect": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "119",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 119
+  },
+  "acc2.mvtec_ad.cat.zipper.n_good": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "32",
+    "label": "development",
+    "n": "seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 32
+  },
+  "acc2.mvtec_ad.cat.zipper.oracle_recall_at_5fa": {
+    "caveat": "ORACLE: threshold chosen on the test set at 5% false alarms; not a deployment threshold.",
+    "display": "97.5%",
+    "label": "oracle",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9747899159663866
+  },
+  "acc2.mvtec_ad.cat.zipper.pixel_auroc": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "0.939",
+    "label": "development",
+    "n": "mean over seeds",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9388009536497984
+  },
+  "acc2.mvtec_ad.cat.zipper.recall": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "98.3%",
+    "label": "development",
+    "n": "117 of 119 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9831932773109243
+  },
+  "acc2.mvtec_ad.cat.zipper.recall_lb95": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "94.8%",
+    "inputs": {
+      "confidence": 0.95,
+      "n": 119,
+      "x": 117
+    },
+    "label": "development",
+    "n": "117 of 119 caught, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 0.9480410545941113
+  },
+  "acc2.mvtec_ad.caught": {
+    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
+    "display": "1154",
+    "label": "development",
+    "n": "pooled over 15 categories, seed 0",
+    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
+    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
+    "value": 1154
   },
   "acc2.mvtec_ad.claim_allowed": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "no",
-    "label": "partial",
+    "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -1049,118 +2217,109 @@
   },
   "acc2.mvtec_ad.fa_rate": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "10.4%",
-    "label": "partial",
-    "n": "28 of 270 good flagged, pooled, seed 0",
+    "display": "9.2%",
+    "label": "development",
+    "n": "43 of 467 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 0.1037037037037037
+    "value": 0.09207708779443255
   },
   "acc2.mvtec_ad.fa_ub95": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "13.9%",
+    "display": "11.7%",
     "inputs": {
       "confidence": 0.95,
-      "n": 270,
-      "x": 28
+      "n": 467,
+      "x": 43
     },
-    "label": "partial",
-    "n": "28 of 270 good flagged, pooled, seed 0",
+    "label": "development",
+    "n": "43 of 467 good flagged, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 0.13941216707721713
+    "value": 0.1171303329078612
   },
   "acc2.mvtec_ad.false_alarms": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "28",
-    "label": "partial",
-    "n": "pooled over 9 categories, seed 0",
+    "display": "43",
+    "label": "development",
+    "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 28
+    "value": 43
   },
   "acc2.mvtec_ad.label": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "PARTIAL",
-    "label": "partial",
+    "display": "DEVELOPMENT",
+    "label": "development",
     "n": "",
     "name": "MVTec AD",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": "PARTIAL"
+    "value": "DEVELOPMENT"
   },
   "acc2.mvtec_ad.macro_auroc": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "0.985",
-    "label": "partial",
-    "n": "mean of 9 categories",
+    "display": "0.983",
+    "label": "development",
+    "n": "mean of 15 categories",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 0.985486320991789
+    "value": 0.9829384556153425
   },
   "acc2.mvtec_ad.n_categories": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "9",
-    "label": "partial",
+    "display": "15",
+    "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 9
+    "value": 15
   },
   "acc2.mvtec_ad.n_defect": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "806",
-    "label": "partial",
-    "n": "pooled over 9 categories, seed 0",
+    "display": "1258",
+    "label": "development",
+    "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 806
+    "value": 1258
   },
   "acc2.mvtec_ad.n_good": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "270",
-    "label": "partial",
-    "n": "pooled over 9 categories, seed 0",
+    "display": "467",
+    "label": "development",
+    "n": "pooled over 15 categories, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 270
-  },
-  "acc2.mvtec_ad.n_missing": {
-    "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "6",
-    "label": "partial",
-    "n": "categories not run",
-    "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
-    "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 6
+    "value": 467
   },
   "acc2.mvtec_ad.recall": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "92.9%",
-    "label": "partial",
-    "n": "749 of 806 caught, pooled, seed 0",
+    "display": "91.7%",
+    "label": "development",
+    "n": "1154 of 1258 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 0.9292803970223326
+    "value": 0.9173290937996821
   },
   "acc2.mvtec_ad.recall_lb95": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
-    "display": "91.3%",
+    "display": "90.3%",
     "inputs": {
       "confidence": 0.95,
-      "n": 806,
-      "x": 749
+      "n": 1258,
+      "x": 1154
     },
-    "label": "partial",
-    "n": "749 of 806 caught, pooled, seed 0",
+    "label": "development",
+    "n": "1154 of 1258 caught, pooled, seed 0",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": 0.912603359306797
+    "value": 0.9034225857976774
   },
   "acc2.mvtec_ad.seeds": {
     "caveat": "MVTec AD test images were already seen in earlier sweeps: development data, not proof.",
     "display": "3",
-    "label": "partial",
+    "label": "development",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
@@ -1183,12 +2342,12 @@
     "value": "Headline = recall/FA at the frozen normal-only 96th-percentile threshold; pass = recall>=0.90 AND FA<=0.05 (point), CP95 bounds shown; pooled claim only if defects>=300"
   },
   "acc2.run_commit": {
-    "display": "f59331a",
+    "display": "403b5e7",
     "label": "rule",
     "n": "",
     "source": "experiments/2026-12-28-accuracy/results/phaseB_results.json",
     "source_commit": "3c06bce08bfd3a5dda6f3d4fd257cf373a0c5ce5",
-    "value": "f59331ad02aa08db9276ceb6412f3d28b1c7248b"
+    "value": "403b5e76a39a36336c068b5c0bc988f938d59028"
   },
   "acc2.status": {
     "display": "Done",
@@ -3964,7 +5123,7 @@
     "n": "",
     "note": "Lower bound if the claim rule is met",
     "source": "computed:Clopper-Pearson one-sided 95% lower bound, 281 of 300 caught",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.9084514029799071
   },
   "compute.plan.lb_all_of_small": {
@@ -3980,7 +5139,7 @@
     "n": "",
     "note": "Best possible lower bound with this few defects",
     "source": "computed:Clopper-Pearson one-sided 95% lower bound, 20 of 20 caught",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.8608916593317348
   },
   "compute.plan.may_lots": {
@@ -4142,7 +5301,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 29
   },
   "evidence.assist_fa_ub95": {
@@ -4156,7 +5315,7 @@
     "label": "computed",
     "n": "59 good",
     "source": "rule:Clopper-Pearson one-sided 95% upper bound, x of n good flagged (shown rounded up)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.049507609888226944
   },
   "evidence.assist_good": {
@@ -4164,7 +5323,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:REVAMP_PLAN v7.2 \u00a78b (1F-16, 1F-17)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 59
   },
   "evidence.assist_recall_lb95": {
@@ -4178,7 +5337,7 @@
     "label": "computed",
     "n": "29 defective",
     "source": "rule:Clopper-Pearson one-sided 95% lower bound, x of n caught (shown rounded down)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.9018553723227043
   },
   "explore.ksdd2.caught": {
@@ -4376,7 +5535,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.0
   },
   "fa.0_of_41_upper95": {
@@ -4389,7 +5548,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.07046111727016408
   },
   "fa.1_of_41_observed": {
@@ -4401,7 +5560,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.024390243902439025
   },
   "fa.1_of_41_upper95": {
@@ -4414,7 +5573,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.11055312897984335
   },
   "fa.2_of_41_observed": {
@@ -4426,7 +5585,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:observed_rate",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.04878048780487805
   },
   "fa.2_of_41_upper95": {
@@ -4439,7 +5598,7 @@
     "label": "computed",
     "n": "41 good images",
     "source": "computed:clopper_pearson_upper_one_sided_95",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.14570550339142996
   },
   "kconfirm.auroc": {
@@ -4576,7 +5735,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:product bar = 90% recall, as in the screw pre-registered bar",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.9
   },
   "kconfirm.recall": {
@@ -6604,7 +7763,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0
   },
   "text.000": {
@@ -6612,7 +7771,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": "000"
   },
   "text.001": {
@@ -6620,7 +7779,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": "001"
   },
   "text.0_13": {
@@ -6628,7 +7787,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.13
   },
   "text.0_27": {
@@ -6636,7 +7795,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.27
   },
   "text.0_5": {
@@ -6644,7 +7803,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.5
   },
   "text.0_50": {
@@ -6652,7 +7811,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.5
   },
   "text.0_6": {
@@ -6660,7 +7819,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.6
   },
   "text.0_60": {
@@ -6668,7 +7827,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.6
   },
   "text.0_7": {
@@ -6676,7 +7835,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.7
   },
   "text.0_70": {
@@ -6684,7 +7843,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.7
   },
   "text.0_75": {
@@ -6692,7 +7851,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.75
   },
   "text.0_8": {
@@ -6700,7 +7859,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.8
   },
   "text.0_80": {
@@ -6708,7 +7867,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.8
   },
   "text.0_9": {
@@ -6716,7 +7875,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.9
   },
   "text.0_90": {
@@ -6724,7 +7883,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.9
   },
   "text.1": {
@@ -6732,7 +7891,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1
   },
   "text.100_0pct": {
@@ -6740,7 +7899,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1.0
   },
   "text.100pct": {
@@ -6748,7 +7907,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1.0
   },
   "text.1024": {
@@ -6756,7 +7915,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1024
   },
   "text.14": {
@@ -6764,7 +7923,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 14
   },
   "text.16": {
@@ -6772,7 +7931,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 16
   },
   "text.1_0": {
@@ -6780,7 +7939,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1.0
   },
   "text.1_00": {
@@ -6788,7 +7947,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1.0
   },
   "text.2": {
@@ -6796,7 +7955,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 2
   },
   "text.2026": {
@@ -6804,7 +7963,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 2026
   },
   "text.224": {
@@ -6812,7 +7971,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 224
   },
   "text.26": {
@@ -6820,7 +7979,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 26
   },
   "text.3": {
@@ -6828,7 +7987,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 3
   },
   "text.4": {
@@ -6836,7 +7995,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 4
   },
   "text.448": {
@@ -6844,7 +8003,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 448
   },
   "text.5": {
@@ -6852,7 +8011,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 5
   },
   "text.5pct": {
@@ -6860,7 +8019,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.05
   },
   "text.64": {
@@ -6868,7 +8027,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 64
   },
   "text.8": {
@@ -6876,7 +8035,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 8
   },
   "text.95pct": {
@@ -6884,7 +8043,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B3 approved mockup presentation and fixed method",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.95
   },
   "tools.example_aql": {
@@ -6892,7 +8051,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 1.0
   },
   "tools.example_lot": {
@@ -6900,7 +8059,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 5000
   },
   "tools.example_p": {
@@ -6908,7 +8067,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B16 example input for the tools (not a plant figure)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 0.01
   },
   "tools.table_source": {
@@ -6924,7 +8083,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B13 screw checks = the MVTec AD screw defect types (SCREW_CHECKS)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 5
   },
   "try.setup.views": {
@@ -6932,7 +8091,7 @@
     "label": "rule",
     "n": "",
     "source": "rule:T-B10 simulated part setup (owner-approved)",
-    "source_commit": "2380375b0ce056584ff1409dd72f63df03f005c5",
+    "source_commit": "48a33f24be0d7c2c9a20fc64a12ba9ff1a7b1a82",
     "value": 4
   },
   "tryit.good_000.flagged": {
