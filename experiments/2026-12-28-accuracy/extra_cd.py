@@ -72,11 +72,14 @@ def cpu_summary(base,records,complete):
 def cpu(a):
     target=OUT/'cpu_latency.json'
     if target.exists():raise RuntimeError('C already has a record; no timing rerun')
-    cfg,digest,freeze=verify();assert os.environ.get('CUDA_VISIBLE_DEVICES')=='' and not torch.cuda.is_available()
+    cfg,digest,freeze=verify();visible=os.environ.get('CUDA_VISIBLE_DEVICES')
+    assert visible in ('','-1') and not torch.cuda.is_available()
     cpu_name=subprocess.check_output(['powershell','-NoProfile','-Command','(Get-CimInstance Win32_Processor | Select-Object -First 1).Name'],text=True).strip()
     train,_,test=F.load_items('mvtec',a.data_root,'screw');refs,_=R.reference_and_calibration(train,16,0);warm,timed=timing_items(test)
     base=dict(label='EXPLORATORY',hardware=cpu_name,torch_version=torch.__version__,threads=torch.get_num_threads(),interop_threads=torch.get_num_interop_threads(),
-        config_sha256=digest,freeze_commit=freeze,bar_ms=1000,seed=0,k=16,res=448,device='cpu',cuda_visible_devices='',
+        config_sha256=digest,freeze_commit=freeze,bar_ms=1000,seed=0,k=16,res=448,device='cpu',cuda_visible_devices=visible,cuda_available=False,
+        cuda_note='Windows recovery uses -1 to mask all devices because the initial empty-value CUDA-isolation check failed before any inference.',
+        execution_note='Measured after D due the initial setup failure. D may have warmed filesystem caches;this is warm scoring,not cold-storage or a like-for-like GPU comparison.',
         warmup_keys=[i.key for i in warm],timed_keys=[i.key for i in timed],started_utc=now(),
         order='Sort full relative test paths; first20warmup,next100timed,without overlap',
         scope='Warm CPU one-image decode+resize+encode+PCAmask+cosine1NN+top1percent score;bank enrollment excluded. No ONNX,browser,camera or network claim.',

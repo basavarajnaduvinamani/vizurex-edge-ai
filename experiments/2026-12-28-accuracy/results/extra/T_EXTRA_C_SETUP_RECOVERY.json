@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-28T13:23:28.704183+00:00",
+  "initial_setup_status": "AssertionError at CUDA-isolation check,before model construction or any warmup/timed inference",
+  "n_prior_warmup": 0,
+  "n_prior_timed": 0,
+  "archived_record": "experiments\\2026-12-28-accuracy\\results\\extra\\cpu_latency_setup_failure.json",
+  "archived_sha256": "1a22b7e2d60c4437c3abbd8fe4d12b50ab8c0199a2f05059dcc4a240cb009398",
+  "requested_cuda_visible_devices": "",
+  "recovery_cuda_visible_devices": "-1",
+  "recovery_reason": "Windows empty-value environment propagation did not pass safety check; -1 disables all visible CUDA devices;runtime CUDA/model/bankCPU assertions remain mandatory",
+  "actual_order": [
+    "Csetupfailed",
+    "Dcompleted",
+    "Csetuprecoveryandfirstmeasurements"
+  ],
+  "deviation": "The launcher advanced to D after C setup failure. Recovery C waits for D to exit to avoid concurrent scoring load;D may have warmed filesystemcache.",
+  "no_completed_measurement_rerun": true,
+  "original_config_unchanged": true
+}
