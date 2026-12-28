@@ -126,7 +126,7 @@ def source_rows(values):
             key=key, kind=kind, text=text, label=row.get("label", ""), commit=row["source_commit"],
             link=(REPOSITORY_URL + "/blob/" + row["source_commit"] + "/" + row["source"]) if kind == "file"
             else (REPOSITORY_URL + "/blob/" + row["source_commit"] + "/app/scripts/build_results_json.py")))
-    order = ["mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "visa", "explore", "breakdown", "latency",
+    order = ["acc2", "mvtec", "screw", "prereg", "probe", "evidence", "fa", "ksdd2", "visa", "explore", "breakdown", "latency",
              "model", "card", "tools", "tryit", "samples", "calib", "try", "live", "bottle", "kdemo", "text"]
     return dict(sorted(groups.items(), key=lambda g: (order.index(g[0]) if g[0] in order else len(order), g[0])))
 
@@ -155,6 +155,25 @@ def parity_scores():
         return {}
     return {r["sample"]: float(r.get("recorded_score", r.get("recorded")))
             for r in rows if "sample" in r and r.get("recorded_score", r.get("recorded")) is not None}
+
+
+# Accuracy v2 datasets in display order, and the earlier number each one is compared with (none for MVTec AD 2).
+ACC2_ORDER = ("visa_report", "mvtec_ad", "ksdd2", "mvtec_ad2_partial")
+ACC2_OLD = {"visa_report": "visa.macro_auroc_k16", "mvtec_ad": "mvtec.macro_auroc_k8", "ksdd2": "ksdd2.full.auroc"}
+
+
+def acc2_rows(values):
+    """[(dataset, earlier macro key or None, [category, ...])] from results.json; empty when v2 is not merged."""
+    if "acc2.status" not in values:
+        return []
+    rows = []
+    for d in ACC2_ORDER:
+        if f"acc2.{d}.label" not in values:
+            continue
+        cats = sorted(k.split(".")[3] for k in values if k.startswith(f"acc2.{d}.cat.") and k.endswith(".image_auroc"))
+        old = ACC2_OLD.get(d)
+        rows.append((d, old if old in values else None, cats))
+    return rows
 
 
 def latency_rows(values):
@@ -331,7 +350,7 @@ def build_router(ident, env):
         latency = latency_rows(values)
         return render(2, "Results & method", "reviewer/results.html", "results", path="/results", cats=cats, ksdd2=ksdd2, visa=visa,
                       explore=explore, explore_names=EXPLORE, types=types, type_names=TYPE_NAMES, misses=misses,
-                      latency=latency, pack=pack)
+                      latency=latency, pack=pack, acc2=acc2_rows(values))
 
     @router.get("/results/explorer.json")
     def explorer_data():
@@ -562,7 +581,7 @@ def build_router(ident, env):
     def model_card():
         values = load_results()
         return render(0, "Model card", "reviewer/model.html", "results pg-model", path="/model", tool="model",
-                      latency=latency_rows(values), live=live_run(values))
+                      latency=latency_rows(values), live=live_run(values), acc2=acc2_rows(values))
 
     def record_state(part, d):
         values = load_results()

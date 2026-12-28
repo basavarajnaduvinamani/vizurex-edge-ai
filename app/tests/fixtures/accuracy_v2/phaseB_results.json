@@ -1,0 +1,126 @@
+{
+ "_comment": "SYNTHETIC TEST FIXTURE: fake numbers for tests only, not a result. Never copy to experiments/.",
+ "config_sha": "000000000000fa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4efa4e",
+ "datasets": {
+  "ksdd2": {
+   "categories": {
+    "ksdd2": {
+     "fa": 0.0224,
+     "fa_cp95": [
+      0.0137,
+      0.0343
+     ],
+     "image_auroc": 0.93,
+     "n_defect": 246,
+     "n_good": 894,
+     "recall": 0.813,
+     "recall_cp95": [
+      0.7586,
+      0.8597
+     ]
+    }
+   },
+   "label": "DEVELOPMENT",
+   "macro_image_auroc": 0.93
+  },
+  "mvtec_ad": {
+   "categories": {
+    "bottle": {
+     "fa": 0.0,
+     "fa_ub95": 0.1391,
+     "image_auroc": 0.999,
+     "n_defect": 63,
+     "n_good": 20,
+     "oracle_recall_at_5fa": 1.0,
+     "recall": 1.0,
+     "recall_lb95": 0.9536
+    },
+    "screw": {
+     "fa": 0.0732,
+     "fa_ub95": 0.1784,
+     "image_auroc": 0.871,
+     "n_defect": 119,
+     "n_good": 41,
+     "oracle_recall_at_5fa": 0.75,
+     "recall": 0.6723,
+     "recall_lb95": 0.5946
+    }
+   },
+   "label": "DEVELOPMENT",
+   "macro_image_auroc": 0.935
+  },
+  "mvtec_ad2_partial": {
+   "categories": {
+    "can": {
+     "fa": 0.125,
+     "fa_ub95": 0.245,
+     "image_auroc": 0.701,
+     "n_defect": 40,
+     "n_good": 40,
+     "recall": 0.5,
+     "recall_lb95": 0.3611
+    }
+   },
+   "label": "PARTIAL",
+   "macro_image_auroc": 0.701
+  },
+  "visa_report": {
+   "categories": {
+    "candle": {
+     "aupro": 0.802,
+     "fa": 0.04,
+     "fa_ub95": 0.1206,
+     "image_auroc": 0.951,
+     "n_defect": 50,
+     "n_good": 50,
+     "oracle_recall_at_5fa": 0.94,
+     "pixel_auroc": 0.951,
+     "recall": 0.9,
+     "recall_lb95": 0.8012
+    },
+    "macaroni2": {
+     "fa": 0.08,
+     "fa_ub95": 0.1738,
+     "image_auroc": 0.802,
+     "n_defect": 50,
+     "n_good": 50,
+     "oracle_recall_at_5fa": 0.7,
+     "recall": 0.6,
+     "recall_lb95": 0.4739
+    },
+    "pcb1": {
+     "fa": 0.06,
+     "fa_cp95": [
+      0.0125,
+      0.1655
+     ],
+     "image_auroc": 0.902,
+     "n_defect": 50,
+     "n_good": 50,
+     "recall": 0.82,
+     "recall_cp95": [
+      0.6856,
+      0.9142
+     ]
+    }
+   },
+   "label": "CONFIRM",
+   "macro_image_auroc": 0.885
+  }
+ },
+ "freeze_commit": "fa4efa4efa4efa4efa4efa4efa4efa4efa4efa4e",
+ "pass_rule": "Synthetic pass rule for the test fixture",
+ "predictions": {
+  "mvtec_ad": {
+   "macro_image_auroc": 0.97
+  },
+  "visa_report": {
+   "macro_image_auroc": {
+    "hi": 0.94,
+    "lo": 0.9
+   },
+   "recall": 0.85
+  }
+ },
+ "run_commit": "0fa4e0fa0fa4e0fa0fa4e0fa0fa4e0fa0fa4e0fa"
+}

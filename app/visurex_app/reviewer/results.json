@@ -3422,7 +3422,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 18
   },
   "testset.ksdd2.defects": {
@@ -3430,7 +3430,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 20
   },
   "testset.ksdd2.false_alarms": {
@@ -3438,7 +3438,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 0
   },
   "testset.ksdd2.good": {
@@ -3446,7 +3446,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 20
   },
   "testset.ksdd2.n": {
@@ -3454,7 +3454,7 @@
     "label": "exploratory",
     "n": "20 good, 20 defective",
     "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 40
   },
   "testset.ksdd2.threshold": {
@@ -3462,7 +3462,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/ksdd2/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 0.145673006772995
   },
   "testset.screw.caught": {
@@ -3470,7 +3470,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 60
   },
   "testset.screw.defects": {
@@ -3478,7 +3478,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 119
   },
   "testset.screw.false_alarms": {
@@ -3486,7 +3486,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 1
   },
   "testset.screw.good": {
@@ -3494,7 +3494,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 41
   },
   "testset.screw.n": {
@@ -3502,7 +3502,7 @@
     "label": "exploratory",
     "n": "41 good, 119 defective",
     "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 160
   },
   "testset.screw.threshold": {
@@ -3510,7 +3510,7 @@
     "label": "exploratory",
     "n": "",
     "source": "app/visurex_app/static/demo/mvtec_screw/testset/testset.json",
-    "source_commit": "b650f1cabaa6d944d9c16d53ba074595898146ce",
+    "source_commit": "b3ca8bc4d630f3159c802abecf42739d65399da1",
     "value": 0.2156924307346344
   },
   "text.0": {
