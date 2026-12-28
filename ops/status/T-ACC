@@ -1,1 +1,1 @@
-DOING codex 2026-12-28T01:58:58.021286+00:00 A1 DONE4321908; k8.9259592592592593,k16.9406370370370372; both gates passed; startingA2; H/B unscored; productionHOLD
+DOING codex 2026-12-28T02:10:10.410201+00:00 A2 incomplete/latency-ineligible c8d6d79; both BFP16 encoders n20 p95>1031ms; zero accuracy rows. A2b best completed S backbone next;150ms bar unchanged,H/Bunscored
