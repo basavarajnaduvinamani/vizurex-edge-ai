@@ -5,11 +5,11 @@
   "entries": {
     "fact.gpu_gb": {
       "value": 4,
-      "display": "4 GB",
+      "display": "4",
       "label": "rule",
       "kind": "fact",
       "evidence": "experiments/2026-12-27-latency/torch_cuda.json",
-      "note": "Laptop GPU: NVIDIA GeForce GTX 1650, 4 GB card (hardware name in the latency file)"
+      "note": "Laptop GPU memory in GB: NVIDIA GeForce GTX 1650, 4 GB card (hardware name in the latency file)"
     },
     "fact.fullshot_done": {
       "value": 2,
@@ -29,38 +29,14 @@
     },
     "fact.fullshot_cap_min": {
       "value": 35,
-      "display": "35 min",
+      "display": "35",
       "label": "development",
       "kind": "fact",
       "evidence": "exp:experiments/2026-12-28-accuracy/A2b.md",
-      "note": "Time cap for the full-shot step"
-    },
-    "fact.vitb_p95_ms": {
-      "value": 1033.3047302246093,
-      "display": "about 1 s",
-      "label": "development",
-      "kind": "fact",
-      "evidence": "exp:experiments/2026-12-28-accuracy/A2.md",
-      "note": "ViT-B/14 FP16 encoder p95 on the GTX 1650 (1033 ms, encoder only)"
-    },
-    "fact.bar_old_ms": {
-      "value": 150,
-      "display": "150 ms",
-      "label": "rule",
-      "kind": "fact",
-      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
-      "note": "Latency bar before the owner decision"
-    },
-    "fact.bar_new_ms": {
-      "value": 1000,
-      "display": "1 s",
-      "label": "rule",
-      "kind": "fact",
-      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
-      "note": "Latency bar raised by the owner before the freeze"
+      "note": "Time cap for the full-shot step, minutes"
     },
     "fact.plant_s": {
-      "value": "2-3",
+      "value": "2–3",
       "display": "2–3 s",
       "label": "rule",
       "kind": "fact",
@@ -84,7 +60,7 @@
       "note": "VisA tune half, k=16, macro image AUROC, mean of 3 reference seeds"
     },
     "pub.adino_visa_k8": {
-      "value": 0.926,
+      "value": 92.6,
       "display": "92.6",
       "label": "published",
       "kind": "pub",
@@ -92,7 +68,7 @@
       "note": "AnomalyDINO-S 448 px, VisA, 8 shots (WACV 2025, as recorded in our PROTOCOL.md)"
     },
     "pub.adino_visa_k16": {
-      "value": 0.938,
+      "value": 93.8,
       "display": "93.8",
       "label": "published",
       "kind": "pub",
@@ -133,7 +109,7 @@
     },
     "proj.dino2_iters": {
       "value": 40000,
-      "display": "4×10⁴",
+      "display": "40000",
       "label": "projection",
       "kind": "proj",
       "evidence": "https://arxiv.org/abs/2510.17611",
@@ -181,11 +157,11 @@
     },
     "ask.gpu_gb": {
       "value": 24,
-      "display": "24 GB",
+      "display": "24",
       "label": "estimate",
       "kind": "ask",
       "evidence": "rule",
-      "note": "Our request, not a paper figure: one 24 GB GPU"
+      "note": "Our request, not a paper figure: one GPU with 24 GB of memory"
     },
     "fact.ad2_blocked": {
       "value": "blocked",
@@ -202,6 +178,30 @@
       "kind": "proj",
       "evidence": "https://github.com/dammsi/AnomalyDINO",
       "note": "AnomalyDINO README: input resolution of the higher-resolution rows"
+    },
+    "fact.vitb_s": {
+      "value": 1.0333047302246092,
+      "display": "1",
+      "label": "development",
+      "kind": "fact",
+      "evidence": "exp:experiments/2026-12-28-accuracy/A2.md",
+      "note": "ViT-B/14 FP16 encoder p95 on the GTX 1650, in seconds (1033 ms, encoder only)"
+    },
+    "fact.bar_old_s": {
+      "value": 0.15,
+      "display": "0.15",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
+      "note": "Latency bar before the owner decision, seconds per image (150 ms)"
+    },
+    "fact.bar_new_s": {
+      "value": 1,
+      "display": "1",
+      "label": "rule",
+      "kind": "fact",
+      "evidence": "commit:8a6087a48b229f175dcebdb20ec89eff4469c8c2",
+      "note": "Latency bar raised by the owner before the freeze, seconds per image (1000 ms p95)"
     }
   }
 }

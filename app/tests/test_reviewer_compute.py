@@ -1,0 +1,83 @@
+"""What more compute unlocks: presence on /results, /model and /sources, the chips, and a source link on every projected number."""
+import re
+import sys
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).parent))
+from app.main import app
+from app.visurex_app.reviewer import load_results
+from test_reviewer_t_b11 import check_numbers, section
+
+LABEL = "Projection: published results of the same method family at the same reference budget, not yet run by us."
+
+
+def get(path):
+    return TestClient(app).get(path).text
+
+
+def test_section_sits_after_accuracy_v2_and_before_the_details():
+    text = get("/results")
+    block = section(text, "cmp")
+    assert block and "What more compute unlocks" in block
+    at = text.index('class="blk cmp"')
+    assert at < text.index('class="blk resn"')
+    if 'id="acc2"' in text:
+        assert text.index('id="acc2"') < at
+    assert text.index('id="kconfirm"') < at
+    assert 'href="#compute"' in text
+    check_numbers(text, load_results())
+
+
+def test_labels_and_chips_distinguish_confirmed_development_projection():
+    block = section(get("/results"), "cmp")
+    assert LABEL in " ".join(re.sub(r"<[^>]+>", "", block).split())
+    for kind, word in (("conf", "Confirmed"), ("dev", "Development"), ("proj", "Projection")):
+        assert f'data-chip="{kind}">{word}<' in block, kind
+    for heading in ("What we ran on", "Where we are", "Projected with a modern GPU", "What it would take"):
+        assert heading in block
+    assert "run-once process" in block
+    values = load_results()
+    for key in ("compute.dev.visa_tune_k8", "compute.dev.visa_tune_k16", "compute.pub.adino_visa_k8", "compute.pub.adino_visa_k16"):
+        assert f'data-src="{key}">{values[key]["display"]}<' in block, key
+    if "acc2.status" not in values:
+        assert "confirmed numbers land with the frozen run" in block
+
+
+def test_every_projected_number_has_a_source_link():
+    values = load_results()
+    block = section(get("/results"), "cmp")
+    table = re.search(r'<table class="t num cmpt".*?</table>', block, re.S).group()
+    assert table.count("<tr data-step=") == 3
+    proj = [k for k in values if k.startswith("compute.proj.")]
+    assert proj
+    for key in proj:
+        assert values[key]["evidence"].startswith("https://"), key
+        assert values[key]["label"] == "projection"
+    for row in re.findall(r"<tr data-step.*?</tr>", table, re.S):
+        for cell in re.findall(r'<td class="r">(.*?)</td>', row, re.S):
+            keys = re.findall(r'data-src="(compute\.proj\.[^"]+)"', cell)
+            assert keys, cell
+            for key in keys:
+                assert f'data-ev="{key[len("compute."):]}" href="{values[key]["evidence"]}"' in cell, key
+    for key in proj:
+        if f'data-src="{key}"' in block:
+            assert values[key]["evidence"] in block, key
+
+
+def test_model_pointer_and_sources_entry():
+    model = get("/model")
+    assert "data-cmp-pointer" in model and 'href="/results#compute"' in model
+    sources = get("/sources")
+    assert 'id="g-compute"' in sources and "What more compute unlocks" in sources
+    assert 'id="k-compute.proj.full_visa"' in sources
+    check_numbers(model, load_results())
+
+
+def test_no_hype_words_or_names():
+    block = section(get("/results"), "cmp").lower()
+    for word in ("revolutionary", "game-changing", "cutting-edge", "world-class", "unprecedented", "guaranteed", "viraj"):
+        assert word not in block, word
