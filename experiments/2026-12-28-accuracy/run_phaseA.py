@@ -265,7 +265,9 @@ class Backbone:
         from torchvision import transforms
         self.torch, self.device, self.fp16, self.res = torch, device, fp16, res
         if weights == 'hub':
-            self.model = torch.hub.load('facebookresearch/dinov2', name)
+            pinned = os.environ.get('VISUREX_DINOV2_SOURCE')
+            self.model = (torch.hub.load(pinned, name, source='local') if pinned
+                          else torch.hub.load('facebookresearch/dinov2', name))
         elif weights == 'timm':
             import timm
             self.model = timm.create_model({'dinov2_vits14': 'vit_small_patch14_dinov2.lvd142m',
@@ -392,7 +394,8 @@ def done_keys(csv_path):
 FIELDS = ['config_id', 'dataset', 'category', 'seed', 'subset', 'backbone', 'res', 'k', 'layers', 'mask', 'rot',
           'coreset', 'fp16', 'weights', 'n_refs', 'bank_size', 'n_cal', 'n_good', 'n_bad', 'auroc', 'threshold',
           'recall', 'recall_cp_lo', 'recall_cp_hi', 'fa', 'fa_cp_lo', 'fa_cp_hi', 'oracle_recall_at_5fa',
-          'oracle_fa', 'pixel_auroc', 'vram_peak_mb', 'p50_ms', 'p95_ms', 'bank_s', 'git_commit', 'finished_utc']
+          'oracle_fa', 'pixel_auroc', 'vram_peak_mb', 'p50_ms', 'p95_ms', 'bank_s', 'git_commit', 'finished_utc',
+          'timing_scope', 'cached_score_p50_ms', 'cached_score_p95_ms']
 
 
 def run(a):
@@ -481,6 +484,10 @@ def run(a):
                            p50_ms=float(np.percentile(times, 50)), p95_ms=float(np.percentile(times, 95)),
                            bank_s=bank_s, git_commit=commit,
                            finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+                row['timing_scope'] = 'uncached decode+encoder+mask+search' if not getattr(model, 'is_cached', False) else 'cached feature transfer+mask+search; not end-to-end latency'
+                if getattr(model, 'is_cached', False):
+                    row['cached_score_p50_ms'], row['cached_score_p95_ms'] = row['p50_ms'], row['p95_ms']
+                    row['p50_ms'] = row['p95_ms'] = float('nan')
                 sdir = out_csv.parent / 'scores' / cid
                 sdir.mkdir(parents=True, exist_ok=True)
                 np.savez_compressed(sdir / f'{cat}_seed{seed}_{a.subset}.npz', scores=s, labels=y, cal_scores=cal_scores,

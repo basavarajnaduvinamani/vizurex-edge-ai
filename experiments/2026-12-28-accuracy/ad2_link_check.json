@@ -1,0 +1,63 @@
+{
+  "checked_utc": "2026-12-28T01:12:38.386024+00:00",
+  "official_page": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2/downloads",
+  "official_page_vial_wallplugs_links_incorrectly_point_to": "sheet_metal.tar.gz",
+  "derived_category_links": [
+    {
+      "category": "vial",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/vial.tar.gz",
+      "status": 200,
+      "size": "812067164",
+      "content_type": "application/gzip"
+    },
+    {
+      "category": "wallplugs",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/wallplugs.tar.gz",
+      "status": 200,
+      "size": "2210879897",
+      "content_type": "application/gzip"
+    },
+    {
+      "category": "can",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/can.tar.gz",
+      "status": 200,
+      "size": "2854215530",
+      "content_type": "application/gzip"
+    },
+    {
+      "category": "fabric",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/fabric.tar.gz",
+      "status": 200,
+      "size": "10837826502",
+      "content_type": null
+    },
+    {
+      "category": "fruit_jelly",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/fruit_jelly.tar.gz",
+      "status": 200,
+      "size": "1287968687",
+      "content_type": "application/gzip"
+    },
+    {
+      "category": "rice",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/rice.tar.gz",
+      "status": 200,
+      "size": "6763156245",
+      "content_type": null
+    },
+    {
+      "category": "sheet_metal",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/sheet_metal.tar.gz",
+      "status": 200,
+      "size": "1652118784",
+      "content_type": "application/gzip"
+    },
+    {
+      "category": "walnuts",
+      "url": "https://mvtec-datasets.com/datasets/mvtec_ad2/walnuts.tar.gz",
+      "status": 200,
+      "size": "6321331441",
+      "content_type": null
+    }
+  ]
+}

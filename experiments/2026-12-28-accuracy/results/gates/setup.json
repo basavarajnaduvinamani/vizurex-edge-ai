@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "candle_t_n": 100,
+  "cached_max_abs_score_difference": 1.007860357116197e-06,
+  "bank_max_abs_element_difference": 9.231269359588623e-06,
+  "official_faiss_n": 10,
+  "official_faiss_max_abs_score_difference": 9.211626919580773e-08,
+  "official_rows": [
+    {
+      "key": "candle/Data/Images/Anomaly/000.JPG",
+      "official_faiss_score": 0.1417038386518305,
+      "runner_gpu_score": 0.14170389825647528,
+      "absolute_difference": 5.960464477539063e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/003.JPG",
+      "official_faiss_score": 0.25193969769911334,
+      "runner_gpu_score": 0.25193972479213367,
+      "absolute_difference": 2.7093020327217943e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/004.JPG",
+      "official_faiss_score": 0.22178674827922473,
+      "runner_gpu_score": 0.22178680246526544,
+      "absolute_difference": 5.4186040709947036e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/005.JPG",
+      "official_faiss_score": 0.21733248233795166,
+      "runner_gpu_score": 0.21733250943097202,
+      "absolute_difference": 2.7093020354973518e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/013.JPG",
+      "official_faiss_score": 0.16862855716185135,
+      "runner_gpu_score": 0.16862857883626764,
+      "absolute_difference": 2.167441628952993e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/015.JPG",
+      "official_faiss_score": 0.2009554234418002,
+      "runner_gpu_score": 0.20095537467436356,
+      "absolute_difference": 4.876743664450345e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/017.JPG",
+      "official_faiss_score": 0.1803153482350436,
+      "runner_gpu_score": 0.18031533739783548,
+      "absolute_difference": 1.0837208130887177e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/018.JPG",
+      "official_faiss_score": 0.20282767035744406,
+      "runner_gpu_score": 0.2028277353806929,
+      "absolute_difference": 6.502324884083421e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/022.JPG",
+      "official_faiss_score": 0.16140505942431363,
+      "runner_gpu_score": 0.16140496730804443,
+      "absolute_difference": 9.211626919580773e-08
+    },
+    {
+      "key": "candle/Data/Images/Anomaly/023.JPG",
+      "official_faiss_score": 0.2346439307386225,
+      "runner_gpu_score": 0.2346440011804754,
+      "absolute_difference": 7.04418529062778e-08
+    }
+  ],
+  "bar": 1e-05,
+  "cache": {
+    "tasks": 654,
+    "unique_files": 654,
+    "seconds": 57.51714670000365,
+    "requested_batch_size": 16,
+    "oom_batch_sizes": [],
+    "blocks": [
+      11
+    ],
+    "peak_cuda_bytes": 443841024,
+    "storage": "raw model output dtype; FP32 A1,FP16 A2; memory-mapped per-image cache",
+    "workers": 0
+  },
+  "scope": "Correctness gate only; no report H images opened; shared exact official weights, independent official wrapper and FAISS scoring",
+  "completed_utc": "2026-12-28T01:22:57Z"
+}
