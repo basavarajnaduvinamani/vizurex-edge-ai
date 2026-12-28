@@ -50,3 +50,9 @@ Headless Chrome home check: visible expected text, no page errors. Screenshot vi
 Strongest result: approved exact-source production build public; all required route gates pass.
 Weakest gap: this is a release smoke check, not new full functional or hardware validation.
 Next upgrade: none in this task; retain rollback for recovery.
+
+## T-PROD2: footer credit release
+Status: DOING. Owner-approved source c4143cd.
+ROLLBACK: https://visurex-onboarding-dgif7h7mx-basavarajnaduvinamani34-1831.vercel.app
+Rollback deployment ID: dpl_2Ev1G4pgTbAbnDJYfQvw3JyFxp6Y.
+The previous T-PROD rollback remains historical; this is the rollback target for T-PROD2.
