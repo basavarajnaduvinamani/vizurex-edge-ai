@@ -69,7 +69,7 @@ Interview1:Didthemodelfreezechange?No,onlytheownerlatencycriterionchangedbeforef
 |FivecategorymacroimageAUROC,k8|0.9760720321284457;95percentCI[0.9619967628251064, 0.9874698840786277];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
 |FivecategorymacroimageAUROC,k4|0.9699629153421319;95percentCI[0.9542985229955792, 0.9832814061826132];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
 |FivecategorymacroimageAUROC,k1|0.9648573157300442;95percentCI[0.9488636342701504, 0.9790515320134963];fixed5categories,reference seed0only|experiments/2026-12-28-accuracy/results/extra/fewshot.json|
-|Rowcommits|15/15,counterfactuallyk16baseline reused|experiments/2026-12-28-accuracy/results/extra/T_EXTRA_COMPLETION.json|
+|Rowcommits|15/15 rows committed; saved k=16 baseline reused|experiments/2026-12-28-accuracy/results/extra/T_EXTRA_COMPLETION.json|
 
 APM: measuredwarmCPUscoringagainstthe1000msrequirementwithlimits. Pre-doc: evaluatedafixedfew-shotcurvewithconditionalimagebootstrapCIs. SDE: builtper-rowcommits,checkpointing,anddeadline-controlledCPU/GPUworkers.
 Do not say:independenttestdata,novelAnomalyDINO,three-seedcurve,cold-storagetiming,phone/glasseslatency,productionvalidated,CsuccessfullyranbeforeD.
