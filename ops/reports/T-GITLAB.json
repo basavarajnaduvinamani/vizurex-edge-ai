@@ -1,0 +1,180 @@
+{
+  "utc": "2026-12-29T03:01:56.881234+00:00",
+  "rows": [
+    {
+      "branch": "main",
+      "old_sha": "b7b07acca21238d460830702f36f2c4e59f37f79",
+      "origin_sha": "4b0f7778f9874c5ef379b5715350c8dad78f32fa",
+      "status": "SKIPPED",
+      "reason": "GitLab has commits not in GitHub",
+      "gitlab_only_commits": [
+        "b7b07acca21238d460830702f36f2c4e59f37f79",
+        "4ae18638c3559d2870d8619f181d6720b507551b",
+        "5388c26ce57f230aa58b54d8890de226980476c5",
+        "69bd3be7775593d854cb083baacf8bf39b24741f",
+        "426102707a4171bf37a0d675c685823cde1e0a0d",
+        "e7fee2807bca74bcdee21e6236ef6483ea30debe",
+        "c959d5b11e5f60aeaa5cf8420ed223f69ecd34ea",
+        "8cc752b90d62da2a0ac30b10673f67836d4ee6f7",
+        "8ac35746b9ec379fbc4cdb4268d190bc6b26e8a4",
+        "dd8dfa02bbe84e73eb03ca0915fa1a62b9254ba8",
+        "46d4e515d3657a053dcb98ca5f0b6b9c4935776d",
+        "92da51362e3eebf94486e950a7b27da45ba7e265",
+        "d5e3f8b227753aace4cf30e81d46257a4894001d",
+        "d1c2937d5f5a79a7b0e4fcd7aaf0c7f299c3f5e0",
+        "15e7a3b190554aae5622e2722c8c537040c2bd84",
+        "12bbbcca92061f61ac3460c44ed16a34b700f9ad",
+        "b4c3fcd39daab81742cc71a82718d7a8eca01ada",
+        "2e05740e962da734e393a4bda295072a94d10d1e",
+        "b8c6c3bcad283e5c9230dc457000497f831a2e1a",
+        "c9e9529a08af4e61d9cf5707c4530d73e3f77976",
+        "fece43bfb63721cc11f64178e3e9d34039969f26",
+        "1c95aaf4d41441b94ce07e7e8e1d0c16c6f1fe6a",
+        "2cbee8c4ef30860fb090a0eb9636afca1f901c25",
+        "36f68e2d437710d5ca609502196c12b8d177229b",
+        "5896249871bfb34e3a62b848d31e90b985b80f52",
+        "c7ae38abb39de10e3ef9db0cee38f1693378ead0",
+        "db154c7a0d2b1c31f10924f7c51d772dbe1796f7",
+        "4fb68695e1a4f5a7f9c28f1edd0712478bd8e8cd",
+        "eced784f6dd685b368bfb5fd2f011e1a8ddc3577",
+        "e22d00c39132eda0fb001493ad1cd23e77b10088",
+        "35a209aca9389794285b4fc05772200349a6c229",
+        "33830e0eab43c03f476728cf6cb7726d1c5a2a1a",
+        "8618f4405700df2c886a9e9c8ce06eb73f068051",
+        "e87b7fb5f27beace67966d092d51bfeb6e3ae806",
+        "af5a3e02fa6e14196ec14161ea0a511081c85689",
+        "7ad5ea7f5dcbd02a73c361aafd320087a336c747",
+        "657a1393808959ecc9560fa91e4f8efc3c49e076",
+        "47829cfcb44d28d9e91bae53a1d1911c2ff59ddd",
+        "0df7d55ed1c066cbde16d5a10e65cbc487db397b",
+        "a2f4d7bd5485d47c44b4fc3f014715d7dd34972a",
+        "db816542a74ac64eb4bf49349747841877a72f2a",
+        "9fa08f595b00c21d86666137e86178c7e6a0aa10",
+        "a6d31b7f77626dec3404fcfee3a160c7ca2896cf",
+        "e159f96d12bb91207eff56262f53b6deb418989c",
+        "d9b35953a9dd95db6d84294eee1581385eaeaba0",
+        "b9d6416ceacefe0ebba66642887f669bc4bc6982",
+        "929103e1e25c7f1016472109ade553fbb17cf982",
+        "51bcd26739f21573b1034731125c479bfeeab20c",
+        "ebc87219c26744ab17d5a0a66c033de9f2346b22",
+        "3c0778ffcc923da5cf63d069aa0049848098fcf3",
+        "b690140e812bdee2dfb6f5b3e16afdc7f1fc4e75",
+        "6c470da3dd2a4af4eca00df8027b3875cb9db29f",
+        "9ddaa960af729b7dad2187d78fb8e2e8bdad490a",
+        "80227f625f8b90ab0bf3ad003274a92a1a274517",
+        "51e6fec49a44b32eac8dd7c771c4852004724914",
+        "f6fad645e3729b8c7babcd09098021e1be647777",
+        "6c784704f789b6fa7e21a93b1968f6a855ccaff0",
+        "ea5286f3b72ee6c0e9deb48a5f12eacc0df40101",
+        "ef9b631dc1b0a1f35f97bc63aa2c110c7fdaea09",
+        "d4d839838cb19616602a5ed6c6de247483dc41a7",
+        "3b4e33cc1e217e63c122f66508e9f6cd886bb371",
+        "f613504d0c5d68f59328d134b027665b3f0a388d",
+        "498780c6142605d04c1458c04079dc5f7102211f",
+        "2cd898ca71c60a957628d49f2b4461faa6348c19",
+        "4461315e114ce3b4575f35a7e795a57b25f4aa10",
+        "05f93ecc71aa18b4c1c23eb8a362720e2d5bbe73",
+        "d6e16a48d00cdeacd86fb446d2043acbdc36d6ea"
+      ],
+      "gitlab_sha": "b7b07acca21238d460830702f36f2c4e59f37f79",
+      "identical": false
+    },
+    {
+      "branch": "build/reviewer-v1",
+      "old_sha": null,
+      "origin_sha": "716195db5e8703ea06e7c279daa0f22498e6360f",
+      "status": "PUSHED_IN_BATCHES",
+      "reason": "Plain push exceeded 90 second watchdog",
+      "push_output": "Content-length transport retry exceeded 120 seconds. remote: fatal: pack exceeds maximum allowed size (200.00 MiB)        \nerror: remote unpack failed: index-pack abnormal exit\n",
+      "gitlab_sha": "716195db5e8703ea06e7c279daa0f22498e6360f",
+      "identical": true,
+      "previous_status": "TIMED_OUT",
+      "transport_retry": "Command-scoped http.postBuffer=524288000; no persistent configuration change"
+    },
+    {
+      "branch": "exp/2026-12-28-accuracy",
+      "old_sha": null,
+      "origin_sha": "a12041f84c80e47e5fadc56061ed455e5f0d5b8c",
+      "status": "PUSHED",
+      "push_output": "To https://git.cs.bham.ac.uk/projects-2025-26/bxn577.git\n*\trefs/remotes/origin/exp/2026-12-28-accuracy:refs/heads/exp/2026-12-28-accuracy\t[new branch]\nDone\nremote: \nremote: To create a merge request for exp/2026-12-28-accuracy, visit:        \nremote:   https://git.cs.bham.ac.uk/projects-2025-26/bxn577/-/merge_requests/new?merge_request%5Bsource_branch%5D=exp%2F2026-12-28-accuracy        \nremote:",
+      "gitlab_sha": "a12041f84c80e47e5fadc56061ed455e5f0d5b8c",
+      "identical": true
+    },
+    {
+      "branch": "prereg/2026-12-28-ksdd2",
+      "old_sha": null,
+      "origin_sha": "cad7b8a8c54953744f6f6d66b8fd8a50616e8339",
+      "status": "PUSHED",
+      "push_output": "To https://git.cs.bham.ac.uk/projects-2025-26/bxn577.git\n*\trefs/remotes/origin/prereg/2026-12-28-ksdd2:refs/heads/prereg/2026-12-28-ksdd2\t[new branch]\nDone\nremote: \nremote: To create a merge request for prereg/2026-12-28-ksdd2, visit:        \nremote:   https://git.cs.bham.ac.uk/projects-2025-26/bxn577/-/merge_requests/new?merge_request%5Bsource_branch%5D=prereg%2F2026-12-28-ksdd2        \nremote:",
+      "gitlab_sha": "cad7b8a8c54953744f6f6d66b8fd8a50616e8339",
+      "identical": true
+    },
+    {
+      "branch": "prereg/2026-12-27",
+      "old_sha": null,
+      "origin_sha": "bf4c170e710c612a015c5bbd699783e401987e2d",
+      "status": "PUSHED",
+      "push_output": "To https://git.cs.bham.ac.uk/projects-2025-26/bxn577.git\n*\trefs/remotes/origin/prereg/2026-12-27:refs/heads/prereg/2026-12-27\t[new branch]\nDone\nremote: \nremote: To create a merge request for prereg/2026-12-27, visit:        \nremote:   https://git.cs.bham.ac.uk/projects-2025-26/bxn577/-/merge_requests/new?merge_request%5Bsource_branch%5D=prereg%2F2026-12-27        \nremote:",
+      "gitlab_sha": "bf4c170e710c612a015c5bbd699783e401987e2d",
+      "identical": true
+    },
+    {
+      "branch": "exp/2026-12-14-gpu-eval",
+      "old_sha": "4aa508c2bd60d0eb0ccd7e2b8264597e6731207c",
+      "origin_sha": "4aa508c2bd60d0eb0ccd7e2b8264597e6731207c",
+      "status": "UNCHANGED",
+      "reason": "Already identical; no push needed",
+      "gitlab_sha": "4aa508c2bd60d0eb0ccd7e2b8264597e6731207c",
+      "identical": true
+    },
+    {
+      "branch": "feat/meta-bridge-skeleton",
+      "old_sha": "db6885df433c9e8390d2ebb930c227ac68efb4e5",
+      "origin_sha": "db6885df433c9e8390d2ebb930c227ac68efb4e5",
+      "status": "UNCHANGED",
+      "reason": "Already identical; no push needed",
+      "gitlab_sha": "db6885df433c9e8390d2ebb930c227ac68efb4e5",
+      "identical": true
+    }
+  ],
+  "initial_transfer": "Initial build/reviewer-v1 push cancelled after over five minutes; process I/O counters unchanged across observations. No GitLab branch confirmed created. Bounded retry follows.",
+  "commit_presence": {
+    "88cd5a9": [
+      "gitlab/build/reviewer-v1"
+    ],
+    "e3df2d1": [
+      "gitlab/exp/2026-12-28-accuracy"
+    ],
+    "da58145": [
+      "gitlab/prereg/2026-12-28-ksdd2"
+    ],
+    "bf4c170": [
+      "gitlab/prereg/2026-12-27",
+      "gitlab/prereg/2026-12-28-ksdd2"
+    ],
+    "716195d": [
+      "gitlab/build/reviewer-v1"
+    ]
+  },
+  "verified_utc": "2026-12-29T03:17:32.680423+00:00",
+  "batch_transfers": [
+    {
+      "sha": "51cb95bb6446dc4006f7e74bee81a546f90bb8ba",
+      "raw_bytes": 131360877,
+      "exit_code": 0,
+      "output": "To https://git.cs.bham.ac.uk/projects-2025-26/bxn577.git\n*\t51cb95bb6446dc4006f7e74bee81a546f90bb8ba:refs/heads/build/reviewer-v1\t[new branch]\nDone\nremote: \nremote: To create a merge request for build/reviewer-v1, visit:        \nremote:   https://git.cs.bham.ac.uk/projects-2025-26/bxn577/-/merge_requests/new?merge_request%5Bsource_branch%5D=build%2Freviewer-v1        \nremote: \n"
+    },
+    {
+      "sha": "3411d3101cc9c31576f5065600a94d50bc979db1",
+      "raw_bytes": 119071160,
+      "exit_code": 0,
+      "output": "To https://git.cs.bham.ac.uk/projects-2025-26/bxn577.git\n \t3411d3101cc9c31576f5065600a94d50bc979db1:refs/heads/build/reviewer-v1\t51cb95b..3411d31\nDone\nremote: \nremote: To create a merge request for build/reviewer-v1, visit:        \nremote:   https://git.cs.bham.ac.uk/projects-2025-26/bxn577/-/merge_requests/new?merge_request%5Bsource_branch%5D=build%2Freviewer-v1        \nremote: \n"
+    },
+    {
+      "sha": "716195db5e8703ea06e7c279daa0f22498e6360f",
+      "raw_bytes": 130125467,
+      "exit_code": 0,
+      "output": "To https://git.cs.bham.ac.uk/projects-2025-26/bxn577.git\n \t716195db5e8703ea06e7c279daa0f22498e6360f:refs/heads/build/reviewer-v1\t3411d31..716195d\nDone\nremote: \nremote: To create a merge request for build/reviewer-v1, visit:        \nremote:   https://git.cs.bham.ac.uk/projects-2025-26/bxn577/-/merge_requests/new?merge_request%5Bsource_branch%5D=build%2Freviewer-v1        \nremote: \n"
+    }
+  ]
+}

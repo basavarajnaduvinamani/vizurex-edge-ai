@@ -78,3 +78,19 @@ Do not say: model/results changed; full regression or real-device tests run.
 1. What source is live? The approved 716195d release, recorded in T-PROD.md.
 2. What was verified? Nine public routes and required home, evidence and footer wording.
 3. What remains outside scope? Full regression and physical-device validation.
+
+
+## T-GITLAB: non-destructive university copy
+| Fact | Number / value | Source |
+|---|---|---|
+| Approved branch heads identical across remotes | 6/7 | ops/reports/T-GITLAB.json |
+| Requested commits confirmed on GitLab | 5/5 | ops/reports/T-GITLAB.json |
+| GitLab-only main commits preserved | 67 | ops/reports/T-GITLAB.json |
+| Successful reviewer-branch transfer batches | 3 | ops/reports/T-GITLAB.json |
+APM: Preserved the university copy while publishing the eligible project branches.
+Pre-doc: Published cited experiment and preregistration branches to the university GitLab; no new result claim.
+SDE: Recovered from a GitLab pack-size limit using normal incremental fast-forward pushes and verified remote hashes.
+Do not say: main synchronized; full mirror; force-pushed; new model/device results.
+1. Does university main match GitHub? No; its 67 unique commits were preserved.
+2. What matches? All six other approved branches, and all five requested commits exist on GitLab.
+3. How was the pack limit handled? Three smaller fast-forward transfers to the same reviewer branch, ending at the exact GitHub head.
