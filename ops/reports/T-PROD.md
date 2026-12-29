@@ -97,3 +97,8 @@ Final unauthenticated checks: 9/9 HTTP 200: /, /results, /try?step=1, /try?step=
 Strongest result: approved site update public and all required gates pass.
 Weakest gap: initial alias propagation briefly returned previous copy; rollback and recovery recorded.
 Next upgrade: await resolved deployment identity before future public content checks.
+
+## T-PROD4: review fixes
+Status: DOING. Approved source 716195db5e8703ea06e7c279daa0f22498e6360f.
+ROLLBACK: https://visurex-onboarding-f34kjgzkr-basavarajnaduvinamani34-1831.vercel.app
+Rollback deployment ID: dpl_2fpUCPoZ42sTbW1C6H3UkZrLoT2S. Public alias resolved before deployment.
