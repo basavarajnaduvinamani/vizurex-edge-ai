@@ -1,0 +1,71 @@
+{
+  "checkedUtc": "2026-12-28T19:02:43.465Z",
+  "source": "e931e9270d0bb3ba4d8143b2f36cef3e9a804cd0",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true,
+      "home94": true,
+      "catches": true,
+      "path100": true,
+      "noMissedBy": true
+    },
+    {
+      "path": "/results",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/try?step=1",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/try?step=5",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/evidence",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/sampling",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/model",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/sources",
+      "status": 200,
+      "pass": true,
+      "author": true,
+      "guides": true
+    },
+    {
+      "path": "/healthz",
+      "status": 200,
+      "pass": true
+    }
+  ]
+}

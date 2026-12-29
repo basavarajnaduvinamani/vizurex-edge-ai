@@ -1,0 +1,59 @@
+{
+  "base": "https://visurex-onboarding-c79jrp0go-basavarajnaduvinamani34-1831.vercel.app",
+  "checks": [
+    {
+      "path": "/healthz",
+      "status": 200,
+      "body": "{\"ok\":true,\"mode\":\"demo\",\"version\":\"0.1.0\"}"
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/"
+    },
+    {
+      "path": "/results",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/results"
+    },
+    {
+      "path": "/sample-check",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/try"
+    },
+    {
+      "path": "/evidence",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/evidence"
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/"
+    },
+    {
+      "path": "/results",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/results"
+    },
+    {
+      "path": "/sample-check",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/try"
+    },
+    {
+      "path": "/evidence",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/evidence"
+    }
+  ],
+  "browserErrors": []
+}

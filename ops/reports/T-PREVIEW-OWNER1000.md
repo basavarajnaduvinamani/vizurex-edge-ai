@@ -1,0 +1,13 @@
+https://visurex-onboarding-4t6gufs3b-basavarajnaduvinamani34-1831.vercel.app
+
+# Protected preview
+
+Source 1bd92f25a9bca075028e8a3fd42c127b37f6b10e;deployment dpl_7YhrDxn643XRYRd81CkRFnQCebdf. Built with npm run build:ort first. Protected preview only;production unchanged.
+
+AuthenticatedHTTPhome/results/try/evidence andhealthpassed;unauthenticatedrootredirect302. Browser/Lighthouse/screenshotsNOTRUN: auto-review blocked retrievalofdevelopmentenvironmentsecrets. No protection settings changed.
+
+HostedAppCIcurrentlyfails;thisisnotagreenrelease. Targetedgenerator1pass,compute7pass,attherespectivesourcecommitsintheJSONrecord. Existingfullsuitewasnotrerun.
+
+Strongest result: protectedpreviewisREADYandverifiedthroughauthenticatedHTTP.
+Weakest gap: AppCIisnotgreenandbrowserverificationwasnotperformed.
+Next: resumefrozenMVTecworkandhandofftheCIlimitationtoClaude.

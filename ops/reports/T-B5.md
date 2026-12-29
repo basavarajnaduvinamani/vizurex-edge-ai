@@ -1,0 +1,14 @@
+# T-B5 — DONE (claude)
+
+Commit on build/reviewer-v1: 6666d19.
+
+- `/evidence` is built from the final B2_evidence mock-up (`templates/reviewer/evidence.html`). It has: the "No real part is Assisting yet" header; the two requirement cards, 29/29 and 0/59, via `num()` (current state: Not started); "One miss or one false alarm … fails"; Manual vs Assisting; the per-check table read from the new `reviewer/checks.json` (Scratch, Dent, Rust, Burr, Missing plating, Missing thread are all Manual / Not started, written as words); and MVTec AD screw as "Benchmark only", linking to /results. It also shows "What one miss looks like" (the scratch-head sample; numbers from results.json); "Why the bar is this strict" (`data-ui-ordinal`); the finish card → `/`; and the optional extension form posting to `/reviewer/enter` ("Demo data, fictional factory" bench).
+- **Landing animation:** this is the mock-up's CSS keyframes (ported in T-B3). They are defined only under `prefers-reduced-motion:no-preference`, and they play on "Play sequence" (rig.mjs only toggles a class). With reduced motion the button is hidden and the static strip shows. "Illustration of the planned rig" and "Where we are going (not built)" sit outside the animated frames, so they are visible in every frame. The animation shows no numbers. Keyframes animate opacity/transform; one chip also changes its background colour (paint only, no layout change), as in the mock-up. On phone the mock-up hides "Play sequence", so the phone view shows the static strip. Not cut.
+- **Phone pass at 390x844:** scrollWidth is 390 on all four pages (no horizontal scroll). The header nav, wordmark and step button are now ≥44 px tall. The nav collapses as drawn and the stepper button stays visible. The table scrolls inside its card. Remaining items under 44 px: inline text links, and the six 10 px score-strip dots on Try it. The dots are optional shortcuts to the same samples as the ≥62 px sample buttons.
+
+Tests: pytest 150 passed, 2 skipped. Node static 25/25. Source-key test green (the page scan covers /evidence). New: test_evidence_requirements_and_manual_checks (29/29 and 0/59 from results.json, Manual on every real check, no "Assisting" on any real row) and test_reviewer_css_respects_reduced_motion. e2e reviewer_tryit passes. landing_budget (local): LCP 2033 ms, 142,086 bytes, PASS.
+
+Shots: build/reports/shots/T-B5/{overview,results,sample-check,evidence}_{1440x900,390x844,390_full}.png, overview_rig_reduced_{1440x900,390x844}.png, overview_rig_mid2_5s_1440x900.png (no phone mid-animation shot, because the mock-up hides Play on phone). Compare (mock-up | build): compare/{landing,results,tryit,evidence}_compare_{1440x900,390x844}.png.
+Differences from the mock-up on Evidence: the extension form under the finish card (card requirement), and the footer adds the MVTec licence line. The header is 2 px taller on phone (44 px tap targets).
+
+deploy: Codex T-B7

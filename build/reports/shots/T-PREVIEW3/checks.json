@@ -1,0 +1,78 @@
+{
+  "base": "https://visurex-onboarding-n3k1bi3fi-basavarajnaduvinamani34-1831.vercel.app",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalPath": "/",
+      "externalLinks": []
+    },
+    {
+      "path": "/results",
+      "status": 200,
+      "finalPath": "/results",
+      "externalLinks": [
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/be0e07dfa8fd88c1444031ca9bd9138615ae9f90/docs/sprint/S2_RESULTS/summary.json",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/be0e07dfa8fd88c1444031ca9bd9138615ae9f90/docs/sprint/S2_RESULTS/summary.json",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/be0e07dfa8fd88c1444031ca9bd9138615ae9f90/docs/sprint/S2_RESULTS/summary.json",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/26d9740bbc33e5a66f264c261917f7e1d12c5f28/experiments/2026-12-27-probe/per_seed.csv",
+        "https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_Detection_CVPR_2019_paper.html",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/be0e07dfa8fd88c1444031ca9bd9138615ae9f90/docs/sprint/S2_RESULTS/summary.json",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/be0e07dfa8fd88c1444031ca9bd9138615ae9f90/docs/sprint/S2_RESULTS/summary.json",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/bf4c170e710c612a015c5bbd699783e401987e2d/experiments/2026-12-27-probe/PREREG.md",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/bf4c170e710c612a015c5bbd699783e401987e2d",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/commit/bf4c170e710c612a015c5bbd699783e401987e2d",
+        "https://github.com/basavarajnaduvinamani/vizurex-edge-ai/blob/be0e07dfa8fd88c1444031ca9bd9138615ae9f90/docs/sprint/S2_RESULTS/summary.json"
+      ]
+    },
+    {
+      "path": "/evidence",
+      "status": 200,
+      "finalPath": "/evidence",
+      "externalLinks": []
+    },
+    {
+      "path": "/try?step=1",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    },
+    {
+      "path": "/try?step=2",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    },
+    {
+      "path": "/try?step=3",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    },
+    {
+      "path": "/try?step=4",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    },
+    {
+      "path": "/try?step=5",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    },
+    {
+      "path": "/try?step=5&part=bottle",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    },
+    {
+      "path": "/sample-check",
+      "status": 200,
+      "finalPath": "/try",
+      "externalLinks": []
+    }
+  ],
+  "browserErrors": []
+}

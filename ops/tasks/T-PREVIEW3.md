@@ -1,0 +1,3 @@
+# T-PREVIEW3: preview deploy of build/reviewer-v1 at 32c08ef (do while KSDD2 runs on the GPU; ~10 min)
+Same steps as T-PREVIEW2 (preview only; never --prod/promote/alias). Snapshot build/reviewer-v1 32c08ef: guided /try (5 steps, 16 refs), Screw/Bottle switch, Hardest-of-15 chart, KSDD2 "Running" section.
+Check: /, /results, /try?step=1..5 (and part=bottle on step 5), /evidence, /sample-check redirects to /try; no links to other domains; LCP of landing. Screenshots 1440x900 + 390x844 of /try steps 2 and 5 and /results into build/reports/shots/T-PREVIEW3/ on ops/inbox. Comment the URL on PR #11.

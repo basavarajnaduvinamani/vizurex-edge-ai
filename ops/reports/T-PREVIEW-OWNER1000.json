@@ -1,0 +1,50 @@
+{
+  "url": "https://visurex-onboarding-4t6gufs3b-basavarajnaduvinamani34-1831.vercel.app",
+  "deployment_id": "dpl_7YhrDxn643XRYRd81CkRFnQCebdf",
+  "source_commit": "1bd92f25a9bca075028e8a3fd42c127b37f6b10e",
+  "target": "preview",
+  "ready": true,
+  "checks": {
+    "home": {
+      "marker_present": true,
+      "main_present": true,
+      "login_page": false
+    },
+    "results": {
+      "marker_present": true,
+      "main_present": true,
+      "login_page": false
+    },
+    "try": {
+      "marker_present": true,
+      "main_present": true,
+      "login_page": false
+    },
+    "evidence": {
+      "marker_present": true,
+      "main_present": true,
+      "login_page": false
+    }
+  },
+  "health": {
+    "ok": true,
+    "mode": "demo",
+    "version": "0.1.0"
+  },
+  "unauthenticated_http_status": 302,
+  "production_unchanged": true,
+  "production_deployments": 6,
+  "browser_checks": "NOT RUN: automatic review rejected development-env retrieval;safeauthenticatedHTTPused instead",
+  "app_ci": "FAILURE on1bd92f2;notgreen. Prior known generated-result deterministic check failure;current failure not rediagnosed.",
+  "targeted_tests": {
+    "generator": {
+      "passed": 1,
+      "source_commit": "744c691"
+    },
+    "compute": {
+      "passed": 7,
+      "source_commit": "8426b8b"
+    }
+  },
+  "recorded_utc": "2026-12-28T08:32:38.700469+00:00"
+}
