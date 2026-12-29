@@ -64,3 +64,17 @@ Do not say: no release issue occurred; new model/result changes; full regression
 1. Did the first check pass? No; old home copy was returned and rollback was immediate.
 2. What recovered it? Verified candidate directly, re-promoted same build, waited for exact public alias identity, reran all gates.
 3. What remains outside these checks? Full workflow regression and physical hardware validation.
+
+## T-PROD4 release facts
+| Fact | Number / value | Source |
+|---|---|---|
+| Approved source | 716195db5e8703ea06e7c279daa0f22498e6360f | ops/reports/T-PROD.md |
+| Required public routes passing | 9/9 | ops/reports/T-PROD4-checks.json |
+| HTML pages with footer checks | 8/8 | ops/reports/T-PROD4-checks.json |
+APM: Released approved reviewer copy and safety rules.
+Pre-doc: No new research result.
+SDE: Deployed exact approved source with nine public route checks and rollback recorded.
+Do not say: model/results changed; full regression or real-device tests run.
+1. What source is live? The approved 716195d release, recorded in T-PROD.md.
+2. What was verified? Nine public routes and required home, evidence and footer wording.
+3. What remains outside scope? Full regression and physical-device validation.

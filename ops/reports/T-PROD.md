@@ -102,3 +102,18 @@ Next upgrade: await resolved deployment identity before future public content ch
 Status: DOING. Approved source 716195db5e8703ea06e7c279daa0f22498e6360f.
 ROLLBACK: https://visurex-onboarding-f34kjgzkr-basavarajnaduvinamani34-1831.vercel.app
 Rollback deployment ID: dpl_2fpUCPoZ42sTbW1C6H3UkZrLoT2S. Public alias resolved before deployment.
+
+### T-PROD4 outcome: DONE
+Exact source: 716195db5e8703ea06e7c279daa0f22498e6360f.
+Live: https://visurex-demo.vercel.app
+Deployment: https://visurex-onboarding-hyzzgfwu3-basavarajnaduvinamani34-1831.vercel.app
+Deployment ID: dpl_ASbCPgzdHt4JViV3LdKtY39xJrZw.
+ROLLBACK: https://visurex-onboarding-f34kjgzkr-basavarajnaduvinamani34-1831.vercel.app
+
+Built exact detached source with npm --prefix app run build:ort, staged with app/stage_vercel.py --name prod-review-716195d, deployed via vercel deploy --prod --yes to the existing project. Waited for public alias inspection to resolve the new deployment ID before content checks.
+
+All 9 unauthenticated routes HTTP 200. Home shows 3,811 and Try it on MVTec screws; contains neither 4,057 nor Missed by. Evidence shows Safety-critical checks never enter Assisting. All 8 HTML pages show author and guidance footer credits. Sources: T-PROD4-checks.json. No code/model/result edits or merges. Existing suites not rerun for deployment-only work.
+
+Strongest result: approved review fixes public; all required route/content gates pass.
+Weakest gap: release smoke checks do not replace full regression or physical-device testing.
+Next upgrade: none requested for this release.
